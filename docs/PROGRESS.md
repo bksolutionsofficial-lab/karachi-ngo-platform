@@ -10,7 +10,7 @@ observed.
 |---|---|---|
 | Database migrations (4 files, 33 tables) | ✅ | ✅ Applied to PostgreSQL 16 and inspected |
 | Seed data (51 permissions, 8 roles, 40 settings, 11 pages, 8 sections, 11 nav items) | ✅ | ✅ Counted in the live database |
-| Backend (235 Java files) | ✅ | ⚠️ **Never compiled** — see KI-01 |
+| Backend (246 Java files) | ✅ | ⚠️ Syntax + semantic cross-checks pass; never passed through `javac` — see KI-01 |
 | Backend unit tests (7 suites) | ✅ | ⚠️ Never executed (same reason) |
 | Backend integration test (`SchemaValidationIT`) | ✅ | ⚠️ Never executed |
 | Frontend (129 TS, 27 HTML, 34 SCSS files) | ✅ | ✅ `ng build` clean, `ng test` 23 green |
@@ -44,6 +44,14 @@ cd frontend && npx ng test --watch=false
 # Formatting
 cd frontend && npx prettier --check "src/**/*.{ts,html,scss}"
   → All matched files use Prettier code style!
+
+# Java structural verification (no JDK available)
+tree-sitter-java parse of all 246 files
+  → 0 syntax errors
+  → every capitalised identifier in code resolves to a declared or imported type
+  → every @Column/@JoinColumn matches a parsed DDL column: 0 mismatches
+  → package and top-level type name match the file path: 0 mismatches
+  → 33 tables parsed from the migrations, all entity @Table names found
 
 # Cross-checks (scripts, not test suites)
   → every @PreAuthorize code exists in the seed: 51/51

@@ -5,18 +5,33 @@ reader can decide whether it matters for their use.
 
 ## Blocking for a real deployment
 
-### KI-01 — The Maven build has never been executed
+### KI-01 — The backend has never been *compiled* (only parsed and analysed)
 
-**Impact: high.** No JDK or Maven is available in the development sandbox, and Maven Central is
-unreachable from it, so `mvn verify` has never run. The Java sources have been reviewed and
-cross-checked mechanically (every `@PreAuthorize` code appears in the seed, every entity column
-appears in a migration, every frontend route maps to a controller), but **compilation is unproven**.
+**Impact: medium-high.** No JDK or Maven is available in the development sandbox, and Maven Central is
+unreachable from it, so `mvn verify` has never run. Syntax and semantic consistency have been
+verified by other means (below), but nothing has been through `javac`, so **compile errors cannot be
+ruled out**. Typical survivors at this stage are missing imports, wrong argument types in a builder
+chain, and generic inference failures — not structural mistakes.
 
-**Mitigation.** The CI workflow runs `mvn -B -ntp verify` on the first push. Expect a round of
-compile errors on the first run; they are the normal consequence of writing 235 files without a
-compiler, not a sign the design is wrong.
+**What has been verified instead:**
 
-**Resolution.** Push, watch the backend workflow, fix what it reports.
+| Check | Method | Result |
+|---|---|---|
+| Syntax of all 246 Java files | `tree-sitter-java` grammar (full Java 21 parse) | 0 errors |
+| Every capitalised identifier in code resolves | cross-file type index, comments and strings stripped | 0 unresolved project types |
+| `@Enumerated`, `@JdbcTypeCode` | inline fully-qualified annotations confirmed | consistent |
+| JSONB mapping | `jsonb` columns confirmed in V1 and V2; annotations match | consistent |
+| Entity ↔ schema columns | every `@Column(name=…)`/`@JoinColumn` matched against parsed DDL | 0 mismatches |
+| `@PreAuthorize` codes | 51/51 present in the seed | exact |
+| Env-variable contract | 47 declared vs documented | exact |
+| File ↔ class ↔ package | every file's first top-level type and package match its path | 0 mismatches |
+
+**Mitigation.** The CI workflow runs `mvn -B -ntp verify` — but GitHub Actions is not enabled on this
+repository, so it will not run until it is. Until then, run `mvn -B verify` locally before trusting
+the backend.
+
+**Resolution.** Compile it once, fix whatever `javac` reports, and change this entry to a resolved
+note in `PROGRESS.md`.
 
 ### KI-02 — Admin screens have never been rendered in a real browser
 
