@@ -70,14 +70,19 @@ jobs:
             # summary is not exposed by the REST API, so on failure the diagnostic is posted
             # as a pull-request comment, which is plain JSON over api.github.com.
             {
-              echo 'Maven failed. First 120 lines mentioning an error, symbol, location or version:'
+              echo '### Errors'
               echo '```'
-              grep -nE 'ERROR|BUILD FAILURE|Could not (resolve|transfer|find)|symbol:|location:|Non-resolvable|Failure to find' /tmp/mvn.log | head -120
+              grep -nE '^\[ERROR\]' /tmp/mvn.log | head -80
               echo '```'
               echo
-              echo 'Last 40 lines:'
+              echo '### Root cause (Spring context failures)'
               echo '```'
-              tail -n 40 /tmp/mvn.log
+              grep -nE 'Caused by:|^Description:|^Action:|Error creating bean|UnsatisfiedDependency|No qualifying bean|APPLICATION FAILED|Failed to (load|configure|determine)' /tmp/mvn.log | head -40
+              echo '```'
+              echo
+              echo '### Application log lines at ERROR'
+              echo '```'
+              grep -nE ' ERROR ' /tmp/mvn.log | head -40
               echo '```'
             } > /tmp/body.md
             if [ -n "$PR_NUMBER" ]; then
