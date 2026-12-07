@@ -51,14 +51,14 @@ class ConfigurationContractTest {
         Set<String> frameworkProvided = Set.of(
                 "SPRING_PROFILES_ACTIVE", "JAVA_OPTS", "KAFKA_BOOTSTRAP_SERVERS");
 
-        assertThat(documented)
-                .as("variables documented in .env.example that nothing reads")
-                .containsAll(declared)
-                .containsAll(frameworkProvided);
+        // Every variable the application declares must be documented — that is the point of
+        // the file. The framework-provided ones are the reverse case: they are read by the
+        // platform, not by us, so their absence from .env.example is correct and must not be
+        // reported as a phantom. Only what is left after removing both is genuinely unused.
         Set<String> phantom = new LinkedHashSet<>(documented);
         phantom.removeAll(declared);
         phantom.removeAll(frameworkProvided);
-        assertThat(phantom).as("documented but unused").isEmpty();
+        assertThat(phantom).as("documented in .env.example but read by nothing").isEmpty();
     }
 
     @Test

@@ -28,13 +28,17 @@ public final class TokenUtil {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
-    /** Numeric recovery code formatted as xxxx-xxxx. */
+    /**
+     * Numeric recovery code formatted as xxxx-xxxx: eight digits, which is what
+     * {@code substring(4, 8)} below requires. Reading one byte per digit avoids both the
+     * bias of {@code % 10} on a byte and the {@code Math.abs(Integer.MIN_VALUE)} trap.
+     */
     public static String recoveryCode() {
-        byte[] bytes = new byte[5];
+        byte[] bytes = new byte[8];
         RANDOM.nextBytes(bytes);
-        StringBuilder digits = new StringBuilder();
+        StringBuilder digits = new StringBuilder(8);
         for (byte b : bytes) {
-            digits.append(Math.abs(b % 10));
+            digits.append(Byte.toUnsignedInt(b) % 10);
         }
         return digits.substring(0, 4) + "-" + digits.substring(4, 8);
     }

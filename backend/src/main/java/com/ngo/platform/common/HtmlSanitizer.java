@@ -19,7 +19,8 @@ public class HtmlSanitizer {
             .addTags("figure", "figcaption", "h1", "h2", "h3", "h4", "h5", "h6", "hr", "iframe")
             .addAttributes("a", "target", "rel")
             .addAttributes("img", "src", "alt", "width", "height", "loading")
-            .addAttributes("iframe", "src", "title", "width", "height", "allow", "allowfullscreen", "frameborder")
+            .addAttributes("iframe", "src", "title", "width", "height", "allow", "allowfullscreen",
+                    "frameborder", "loading")
             .addProtocols("a", "href", "http", "https", "mailto", "tel")
             .addProtocols("img", "src", "http", "https", "data")
             .addProtocols("iframe", "src", "https")
