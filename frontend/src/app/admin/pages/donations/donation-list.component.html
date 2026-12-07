@@ -1,0 +1,104 @@
+<app-page-header
+  title="Donation register"
+  subtitle="Manually recorded contributions. Only verified donations count toward campaign totals."
+  eyebrow="Finance"
+>
+  <div header-actions>
+    @if (store.can('EXPORT_DONATION')) {
+      <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()">Export CSV</app-button>
+    }
+    @if (store.can('CREATE_DONATION')) {
+      <app-button size="sm" link="/admin/donations/new">Record a donation</app-button>
+    }
+  </div>
+</app-page-header>
+
+@if (summary(); as figures) {
+  <div class="summary-grid">
+    <app-stat-card
+      label="Verified total"
+      [value]="figures.verifiedTotal"
+      [prefix]="figures.currency"
+      icon="✅"
+      hint="counts toward campaign totals"
+    />
+    <app-stat-card
+      label="Awaiting verification"
+      [value]="figures.pendingTotal"
+      [prefix]="figures.currency"
+      icon="⏳"
+      hint="not yet reported as income"
+    />
+    <app-stat-card label="Verified donations" [value]="figures.verifiedCount" icon="🧾" />
+    <app-stat-card label="Pending records" [value]="figures.pendingCount" icon="📋" />
+  </div>
+}
+
+<app-alert tone="info" title="Verification is a control, not a formality">
+  A donation is money pledged or transferred; a <strong>verified</strong> donation is money confirmed
+  against the bank statement. The public site only ever reports the second kind.
+</app-alert>
+
+<app-content-list-shell
+  title=""
+  subtitle=""
+  [filterForm]="filters"
+  searchId="donation-search"
+  searchLabel="Donor or reference"
+  searchPlaceholder="Search donor name or receipt number…"
+  [selects]="selects()"
+  [loading]="loading()"
+  [error]="error()"
+  [page]="currentPage()"
+  [pageSize]="result()?.size ?? 20"
+  [totalElements]="total()"
+  [totalPages]="totalPages()"
+  emptyIcon="💚"
+  emptyTitle="No donations match those filters"
+  emptyMessage="Adjust the date range or status, or record the first donation."
+  (applyFilters)="reload(0)"
+  (resetFilters)="reset()"
+  (pageChange)="reload($event)"
+>
+  <table class="data-table">
+    <caption class="sr-only">Donations</caption>
+    <thead>
+      <tr>
+        <th scope="col">Donor</th>
+        <th scope="col">Amount</th>
+        <th scope="col">Campaign</th>
+        <th scope="col">Method</th>
+        <th scope="col">Status</th>
+        <th scope="col">Received</th>
+        <th scope="col"><span class="sr-only">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (donation of rows(); track donation.id) {
+        <tr>
+          <td>
+            <a class="cell-title row-link" [routerLink]="['/admin/donations', donation.id]">
+              {{ donation.donor.anonymous ? 'Anonymous donor' : donation.donor.fullName }}
+            </a>
+            <div class="cell-muted">{{ donation.referenceNumber }}</div>
+          </td>
+          <td class="amount">{{ donation.currency }} {{ donation.amount | number: '1.0-0' }}</td>
+          <td class="cell-muted">{{ donation.campaignTitle ?? '—' }}</td>
+          <td class="cell-muted">{{ humanise(donation.paymentMethod) }}</td>
+          <td><app-badge [status]="donation.status" /></td>
+          <td class="cell-muted nowrap">{{ donation.donationDate | date: 'd MMM y' }}</td>
+          <td class="cell-actions">
+            <a class="row-link" [routerLink]="['/admin/donations', donation.id]">Open</a>
+            @if (canVerify() && donation.status === 'PENDING') {
+              <button type="button" class="row-link row-link--button verify" (click)="verify(donation)">Verify</button>
+              <button type="button" class="row-link row-link--button reject" (click)="reject(donation)">Reject</button>
+            }
+            @if (canVerify() && donation.status === 'VERIFIED' && !donation.receiptNumber) {
+              <button type="button" class="row-link row-link--button" (click)="issueReceipt(donation)">Issue receipt</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</app-content-list-shell>

@@ -1,0 +1,243 @@
+@if (loading()) {
+  <app-skeleton height="2.5rem" width="18rem" />
+  <div style="margin-top: 1.5rem"><app-skeleton height="26rem" radius="var(--radius-lg)" /></div>
+} @else {
+  <app-page-header
+    [title]="isEdit() ? (page()?.title ?? 'Edit page') : 'New page'"
+    [subtitle]="unsavedNote()"
+    eyebrow="Website content"
+  >
+    <app-button variant="ghost" size="sm" link="/admin/cms/pages">← All pages</app-button>
+    @if (isEdit()) {
+      <app-button
+        variant="ghost"
+        size="sm"
+        (pressed)="publishAction(page()!.status === 'PUBLISHED' ? 'unpublish' : 'publish')"
+        [disabled]="dirty()"
+      >
+        {{ page()!.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
+      </app-button>
+    }
+    <app-button size="sm" [loading]="saving()" (pressed)="save()">
+      {{ isEdit() ? 'Save changes' : 'Create draft' }}
+    </app-button>
+    @if (!isEdit()) {
+      <app-button size="sm" variant="secondary" [loading]="saving()" (pressed)="save(true)">Save &amp; publish</app-button>
+    }
+  </app-page-header>
+
+  @if (isEdit() && page()!.status === 'PUBLISHED') {
+    <app-alert tone="success" title="This page is live">
+      Changes are saved as a new revision and take effect immediately after saving.
+    </app-alert>
+  }
+  @if (isEdit() && page()!.status === 'DRAFT') {
+    <app-alert tone="info" title="Draft">
+      This page is not visible on the public site. Publish it when it is ready.
+    </app-alert>
+  }
+  @if (error()) {
+    <app-alert tone="danger" title="Could not save">{{ error() }}</app-alert>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="editor-layout">
+      <div class="editor-main">
+        <div class="tabs" role="tablist" aria-label="Editor sections">
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            [class.tab--active]="activeTab() === 'content'"
+            [attr.aria-selected]="activeTab() === 'content'"
+            (click)="setTab('content')"
+          >
+            Content
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            [class.tab--active]="activeTab() === 'seo'"
+            [attr.aria-selected]="activeTab() === 'seo'"
+            (click)="setTab('seo')"
+          >
+            Search &amp; social
+          </button>
+          <button
+            type="button"
+            role="tab"
+            class="tab"
+            [class.tab--active]="activeTab() === 'settings'"
+            [attr.aria-selected]="activeTab() === 'settings'"
+            (click)="setTab('settings')"
+          >
+            Settings
+          </button>
+        </div>
+
+        <!-- ==================================== content -->
+        @if (activeTab() === 'content') {
+          <div class="panel" role="tabpanel">
+            <app-form-field label="Page title" inputId="cms-title" [required]="true">
+              <input id="cms-title" type="text" formControlName="title" (blur)="onTitleBlur()" placeholder="e.g. Our approach to literacy" />
+            </app-form-field>
+
+            <div class="row">
+              <app-form-field
+                label="URL slug"
+                inputId="cms-slug"
+                [required]="true"
+                hint="Lowercase words separated by hyphens. Changing this breaks existing links."
+              >
+                <input id="cms-slug" type="text" formControlName="slug" placeholder="our-approach" />
+              </app-form-field>
+              <app-form-field label="Sort order" inputId="cms-sort" hint="Used when pages are listed.">
+                <input id="cms-sort" type="number" formControlName="sortOrder" min="0" max="9999" />
+              </app-form-field>
+            </div>
+
+            <app-form-field label="Subtitle" inputId="cms-subtitle" hint="Shown below the title in the page hero.">
+              <input id="cms-subtitle" type="text" formControlName="subtitle" />
+            </app-form-field>
+
+            <app-form-field
+              label="Summary"
+              inputId="cms-excerpt"
+              hint="Used in listings and as a fallback meta description."
+              [maxLength]="600"
+            >
+              <textarea id="cms-excerpt" formControlName="excerpt" rows="3"></textarea>
+            </app-form-field>
+
+            <app-form-field label="Page content" inputId="cms-content-shell">
+              <app-rich-text-editor formControlName="contentHtml" label="Page body" />
+            </app-form-field>
+          </div>
+        }
+
+        <!-- ==================================== seo -->
+        @if (activeTab() === 'seo') {
+          <div class="panel" role="tabpanel">
+            <p class="panel__note">
+              Leave these blank to inherit sensible defaults from the page title and summary. Never
+              stuff keywords — write for a person reading the search result.
+            </p>
+
+            <app-form-field
+              label="Meta title"
+              inputId="cms-seo-title"
+              hint="Ideally under 60 characters."
+              [maxLength]="160"
+            >
+              <input id="cms-seo-title" type="text" formControlName="seoTitle" />
+            </app-form-field>
+
+            <app-form-field
+              label="Meta description"
+              inputId="cms-seo-desc"
+              hint="Ideally 150–160 characters. This is the sentence shown in search results."
+              [maxLength]="320"
+            >
+              <textarea id="cms-seo-desc" formControlName="seoDescription" rows="3"></textarea>
+            </app-form-field>
+
+            <app-form-field
+              label="Social share image URL"
+              inputId="cms-og"
+              hint="Absolute https URL, ideally 1200×630."
+            >
+              <input id="cms-og" type="url" formControlName="ogImageUrl" placeholder="https://…" />
+            </app-form-field>
+
+            <label class="check">
+              <input type="checkbox" formControlName="noIndex" />
+              <span>
+                <strong>Hide from search engines</strong>
+                <span class="check__note">Adds a noindex directive. Use sparingly.</span>
+              </span>
+            </label>
+          </div>
+        }
+
+        <!-- ==================================== settings -->
+        @if (activeTab() === 'settings') {
+          <div class="panel" role="tabpanel">
+            <app-form-field label="Template" inputId="cms-template" hint="Controls the page layout.">
+              <select id="cms-template" formControlName="template">
+                <option value="STANDARD">Standard article</option>
+                <option value="LANDING">Landing page</option>
+                <option value="LEGAL">Legal document</option>
+              </select>
+            </app-form-field>
+
+            <label class="check">
+              <input type="checkbox" formControlName="showInNavigation" />
+              <span>
+                <strong>Offer this page in navigation</strong>
+                <span class="check__note">
+                  Navigation is managed separately — this only marks the page as eligible.
+                </span>
+              </span>
+            </label>
+          </div>
+        }
+      </div>
+
+      <aside class="editor-aside">
+        <div class="side-card">
+          <h2 class="side-card__title">Hero image</h2>
+          <app-image-upload
+            label="Page hero image"
+            [upload]="uploadImage.bind(this)"
+            [currentUrl]="form.controls.heroImageUrl.value"
+            [uploading]="uploading()"
+            (removed)="removeImage()"
+          />
+        </div>
+
+        @if (isEdit()) {
+          <div class="side-card">
+            <h2 class="side-card__title">Details</h2>
+            <dl class="side-facts">
+              <div><dt>Status</dt><dd><app-badge [status]="page()!.status" /></dd></div>
+              <div><dt>Type</dt><dd>{{ page()!.pageType }}</dd></div>
+              <div><dt>Slug</dt><dd class="mono">/{{ page()!.slug }}</dd></div>
+              <div><dt>Created</dt><dd>{{ page()!.createdAt | date: 'd MMM y' }}</dd></div>
+              <div><dt>Updated</dt><dd>{{ page()!.updatedAt | date: 'd MMM y, HH:mm' }}</dd></div>
+              @if (page()!.publishedAt) {
+                <div><dt>Published</dt><dd>{{ page()!.publishedAt | date: 'd MMM y' }}</dd></div>
+              }
+            </dl>
+
+            @if (page()!.status === 'PUBLISHED') {
+              <a class="side-link" [href]="'/pages/' + page()!.slug" target="_blank" rel="noopener noreferrer">
+                View on the public site ↗
+              </a>
+            }
+          </div>
+
+          @if (store.can('DELETE_CMS_PAGE') && page()!.pageType !== 'LEGAL' && page()!.pageType !== 'SYSTEM') {
+            <div class="side-card side-card--danger">
+              <h2 class="side-card__title">Danger zone</h2>
+              <p class="side-card__note">
+                Legal and system pages cannot be deleted. This page is neither, so it can be removed.
+              </p>
+              <app-button variant="danger" size="sm" (pressed)="deletePage()">Delete this page</app-button>
+            </div>
+          }
+        }
+
+        <div class="side-card side-card--muted">
+          <h2 class="side-card__title">Before you publish</h2>
+          <ul class="checklist">
+            <li>Facts and figures are accurate and sourced.</li>
+            <li>Images have descriptive alt text.</li>
+            <li>The summary makes sense without the body.</li>
+            <li>The meta description reads like a sentence.</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </form>
+}

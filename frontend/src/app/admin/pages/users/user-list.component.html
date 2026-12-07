@@ -1,0 +1,155 @@
+<app-page-header
+  title="Staff accounts"
+  subtitle="Invite colleagues, manage roles and control access. Password hashes are never exposed by the API."
+  eyebrow="Administration"
+>
+  @if (store.can('EXPORT_USER')) {
+    <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()">
+      Export CSV
+    </app-button>
+  }
+  @if (store.can('CREATE_USER')) {
+    <app-button link="/admin/users/new" size="sm">Invite a user</app-button>
+  }
+</app-page-header>
+
+<form [formGroup]="filters" class="filters" (ngSubmit)="applyFilters()" role="search">
+  <app-form-field label="Search" inputId="user-search" hint="Name, email or designation.">
+    <input
+      id="user-search"
+      type="search"
+      formControlName="q"
+      placeholder="Search staff…"
+      autocomplete="off"
+      (input)="onSearch(filters.controls.q.value)"
+    />
+  </app-form-field>
+
+  <app-form-field label="Role" inputId="user-role-filter">
+    <select id="user-role-filter" formControlName="role" (change)="applyFilters()">
+      <option value="">All roles</option>
+      @for (role of roles(); track role.id) {
+        <option [value]="role.code">{{ role.name }}</option>
+      }
+    </select>
+  </app-form-field>
+
+  <app-form-field label="Status" inputId="user-status-filter">
+    <select id="user-status-filter" formControlName="status" (change)="applyFilters()">
+      <option value="">All statuses</option>
+      <option value="ACTIVE">Active</option>
+      <option value="PENDING">Invitation pending</option>
+      <option value="INACTIVE">Inactive</option>
+      <option value="SUSPENDED">Suspended</option>
+    </select>
+  </app-form-field>
+
+  <div class="filters__actions">
+    <app-button variant="ghost" size="sm" type="submit">Apply</app-button>
+    <app-button variant="quiet" size="sm" (pressed)="clearFilters()">Reset</app-button>
+  </div>
+</form>
+
+@if (error()) {
+  <app-alert tone="danger" title="The list could not be loaded">{{ error() }}</app-alert>
+}
+
+@if (loading()) {
+  <div class="table-card" aria-busy="true">
+    @for (row of [1, 2, 3, 4, 5]; track row) {
+      <app-skeleton height="3.4rem" radius="var(--radius-sm)" />
+    }
+  </div>
+} @else if (rows().length === 0) {
+  <app-empty-state
+    icon="👥"
+    title="No accounts match those filters"
+    message="Try a different search term, or reset the filters to see every staff account."
+  >
+    @if (store.can('CREATE_USER')) {
+      <app-button link="/admin/users/new">Invite a user</app-button>
+    }
+  </app-empty-state>
+} @else {
+  <div class="table-card">
+    <table class="data-table">
+      <caption class="sr-only">Staff accounts, page {{ currentPage() + 1 }} of {{ totalPages() }}</caption>
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Roles</th>
+          <th scope="col">Status</th>
+          <th scope="col">2FA</th>
+          <th scope="col">Last sign-in</th>
+          <th scope="col"><span class="sr-only">Actions</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (user of rows(); track user.id) {
+          <tr>
+            <td data-label="Name">
+              <div class="identity">
+                <span class="identity__avatar" aria-hidden="true">{{ user.fullName.charAt(0) }}</span>
+                <div class="identity__text">
+                  <a class="identity__name" [routerLink]="['/admin/users', user.id]">{{ user.fullName }}</a>
+                  <span class="identity__email">{{ user.email }}</span>
+                </div>
+              </div>
+            </td>
+            <td data-label="Roles">
+              <div class="role-chips">
+                @for (role of user.roles; track role) {
+                  <span class="role-chip">{{ role }}</span>
+                } @empty {
+                  <span class="muted">None</span>
+                }
+              </div>
+            </td>
+            <td data-label="Status">
+              <div class="status-cell">
+                <app-badge [status]="user.status" />
+                @if (user.locked) {
+                  <app-badge text="Locked" tone="danger" />
+                }
+              </div>
+            </td>
+            <td data-label="2FA">
+              @if (user.twoFactorEnabled) {
+                <span class="tf-on" title="Two-factor enabled">
+                  <span aria-hidden="true">✅</span><span class="sr-only">Enabled</span>
+                </span>
+              } @else {
+                <span class="tf-off" title="Two-factor not enabled">
+                  <span aria-hidden="true">—</span><span class="sr-only">Not enabled</span>
+                </span>
+              }
+            </td>
+            <td class="nowrap" data-label="Last sign-in">
+              @if (user.lastLoginAt) {
+                {{ user.lastLoginAt | date: 'd MMM y, HH:mm' }}
+              } @else {
+                <span class="muted">Never</span>
+              }
+            </td>
+            <td class="actions-cell" data-label="Actions">
+              <a class="row-action" [routerLink]="['/admin/users', user.id]">Manage</a>
+              @if (user.status === 'PENDING' && store.can('CREATE_USER')) {
+                <button type="button" class="row-action row-action--button" (click)="resendInvite(user)">
+                  Resend invite
+                </button>
+              }
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <app-pagination
+    [page]="currentPage()"
+    [size]="page()?.size ?? 20"
+    [totalElements]="total()"
+    [totalPages]="totalPages()"
+    (pageChange)="goToPage($event)"
+  />
+}

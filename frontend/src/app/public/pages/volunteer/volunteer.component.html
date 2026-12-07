@@ -1,0 +1,215 @@
+<app-page-hero
+  eyebrow="Volunteer"
+  title="Give your time where it counts"
+  subtitle="Two hours a week in a classroom changes more than a donation of the same value. Tell us what you can offer."
+/>
+
+<div class="container section">
+  <div class="volunteer-layout">
+    <div class="volunteer-layout__main">
+      @if (succeeded()) {
+        <div class="success-panel" id="volunteer-success" tabindex="-1" role="status" aria-live="polite">
+          <span class="success-panel__icon" aria-hidden="true">✅</span>
+          <h2 class="success-panel__title">Application received</h2>
+          <p class="success-panel__body">
+            Thank you. Our volunteer coordinator reviews applications within five working days and will
+            contact you to arrange a short conversation. We may ask for references for roles that involve
+            direct work with children — this is standard safeguarding practice, not a reflection on you.
+          </p>
+          <app-button variant="ghost" (pressed)="succeeded.set(false)">Submit another application</app-button>
+        </div>
+      } @else {
+        <form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="volunteer-heading">
+          <h2 class="form-heading" id="volunteer-heading">Volunteer application</h2>
+          <p class="form-intro">
+            Takes about three minutes. Fields marked <span aria-hidden="true">*</span> are required.
+          </p>
+
+          @if (failure()) {
+            <app-alert tone="danger" title="We could not submit your application">
+              {{ failure() }}
+            </app-alert>
+          }
+
+          <fieldset class="form-section">
+            <legend class="form-section__legend">About you</legend>
+
+            <div class="form-row">
+              <app-form-field label="Full name" inputId="vol-name" [required]="true">
+                <input id="vol-name" type="text" formControlName="fullName" autocomplete="name" placeholder="Your name" />
+              </app-form-field>
+
+              <app-form-field label="Email address" inputId="vol-email" [required]="true">
+                <input
+                  id="vol-email"
+                  type="email"
+                  formControlName="email"
+                  autocomplete="email"
+                  inputmode="email"
+                  placeholder="you@example.com"
+                />
+              </app-form-field>
+            </div>
+
+            <div class="form-row">
+              <app-form-field label="Phone number" inputId="vol-phone" [required]="true" hint="We use this to arrange a first call.">
+                <input
+                  id="vol-phone"
+                  type="tel"
+                  formControlName="phone"
+                  autocomplete="tel"
+                  inputmode="tel"
+                  placeholder="+92 300 0000000"
+                />
+              </app-form-field>
+
+              <app-form-field label="City" inputId="vol-city" [required]="true">
+                <input id="vol-city" type="text" formControlName="city" autocomplete="address-level2" placeholder="Karachi" />
+              </app-form-field>
+            </div>
+
+            <app-form-field
+              label="Occupation (optional)"
+              inputId="vol-occupation"
+              hint="Student, teacher, engineer, retired — it helps us place you well."
+            >
+              <input
+                id="vol-occupation"
+                type="text"
+                formControlName="occupation"
+                autocomplete="organization-title"
+                placeholder="What do you do?"
+              />
+            </app-form-field>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section__legend">Your availability</legend>
+
+            <div class="form-row">
+              <app-form-field label="When are you available?" inputId="vol-availability" [required]="true">
+                <select id="vol-availability" formControlName="availability">
+                  <option value="" disabled>Choose an option</option>
+                  @for (option of availabilityOptions; track option) {
+                    <option [value]="option">{{ option }}</option>
+                  }
+                </select>
+              </app-form-field>
+
+              <app-form-field label="Area of interest" inputId="vol-interest" [required]="true">
+                <select id="vol-interest" formControlName="areaOfInterest">
+                  <option value="" disabled>Choose an option</option>
+                  @for (interest of interests; track interest) {
+                    <option [value]="interest">{{ interest }}</option>
+                  }
+                </select>
+              </app-form-field>
+            </div>
+
+            <app-form-field
+              label="Skills you would bring (optional)"
+              inputId="vol-skills"
+              hint="Languages, subject expertise, design, data, sports coaching — anything relevant."
+              [maxLength]="1000"
+            >
+              <textarea
+                id="vol-skills"
+                formControlName="skills"
+                rows="3"
+                placeholder="e.g. Fluent in Urdu and English; can teach maths up to grade 8."
+              ></textarea>
+            </app-form-field>
+          </fieldset>
+
+          <fieldset class="form-section">
+            <legend class="form-section__legend">Your motivation</legend>
+
+            <app-form-field
+              label="Why do you want to volunteer with us?"
+              inputId="vol-motivation"
+              [required]="true"
+              hint="At least 50 characters. Be specific — it genuinely helps us place you."
+              [maxLength]="2000"
+            >
+              <textarea
+                id="vol-motivation"
+                formControlName="motivation"
+                rows="5"
+                placeholder="What draws you to this work, and what do you hope to contribute?"
+              ></textarea>
+            </app-form-field>
+
+            <div class="consent" [class.consent--invalid]="form.controls.consent.touched && form.controls.consent.invalid">
+              <input id="vol-consent" type="checkbox" formControlName="consent" />
+              <label for="vol-consent">
+                I confirm the information above is accurate and consent to it being used to process my
+                volunteer application, in line with the
+                <a routerLink="/privacy-policy">privacy policy</a>.
+                <span class="consent__required" aria-hidden="true">*</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <app-captcha (tokenChange)="onCaptchaToken($event)" />
+
+          <div class="form-actions">
+            <app-button type="submit" size="lg" [loading]="submitting()">Submit application</app-button>
+          </div>
+        </form>
+      }
+    </div>
+
+    <aside class="volunteer-layout__aside">
+      <div class="info-card">
+        <h2 class="info-card__title">What happens next</h2>
+        <ol class="timeline">
+          <li>
+            <span class="timeline__num" aria-hidden="true">1</span>
+            <div>
+              <h3>Review</h3>
+              <p>A coordinator reads your application and checks availability against current needs.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline__num" aria-hidden="true">2</span>
+            <div>
+              <h3>Conversation</h3>
+              <p>A short call or meeting to understand your skills and answer your questions.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline__num" aria-hidden="true">3</span>
+            <div>
+              <h3>Orientation & safeguarding briefing</h3>
+              <p>Every volunteer who works with children completes our safeguarding briefing.</p>
+            </div>
+          </li>
+          <li>
+            <span class="timeline__num" aria-hidden="true">4</span>
+            <div>
+              <h3>Placement</h3>
+              <p>You are matched to a school and programme, with a named contact.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+
+      <div class="info-card info-card--muted">
+        <h2 class="info-card__title">Safeguarding</h2>
+        <p class="info-card__body">
+          Roles involving direct contact with children require references and, where applicable, a
+          police clearance. We will never place an unscreened volunteer alone with children.
+        </p>
+      </div>
+
+      <div class="info-card info-card--muted">
+        <h2 class="info-card__title">Questions first?</h2>
+        <p class="info-card__body">
+          If you would rather ask something before applying, send us a message and mention volunteering
+          in the subject.
+        </p>
+        <app-button link="/contact" variant="ghost" block>Contact us</app-button>
+      </div>
+    </aside>
+  </div>
+</div>

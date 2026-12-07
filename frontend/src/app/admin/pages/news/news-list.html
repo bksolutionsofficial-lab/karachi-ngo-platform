@@ -1,0 +1,73 @@
+<app-content-list-shell
+  title="News"
+  subtitle="Articles published to the news feed. Revisions are retained for legal review."
+  eyebrow="Content"
+  [filterForm]="filters"
+  searchId="news-search-search"
+  searchPlaceholder="Search news…"
+  [selects]="selects()"
+  [loading]="loading()"
+  [error]="error()"
+  [page]="currentPage()"
+  [pageSize]="result()?.size ?? 20"
+  [totalElements]="total()"
+  [totalPages]="totalPages()"
+  emptyIcon="📰"
+  emptyTitle="No articles yet"
+  emptyMessage="Write the first update from the field."
+  (applyFilters)="reload(0)"
+  (resetFilters)="reset()"
+  (pageChange)="reload($event)"
+>
+  <div header-actions>
+    @if (store.can('CREATE_NEWS')) {
+      <app-button size="sm" link="/admin/news/new">New</app-button>
+    }
+  </div>
+
+  <table class="data-table">
+    <caption class="sr-only">News</caption>
+    <thead>
+      <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Status</th>
+        <th scope="col">Published</th>
+        <th scope="col">Updated</th>
+        <th scope="col"><span class="sr-only">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of rows(); track item.id) {
+        <tr>
+          <td>
+            @if (store.can('EDIT_NEWS')) {
+              <a class="cell-title row-link" [routerLink]="['/admin/news', item.id]">{{ item.title }}</a>
+            } @else {
+              <span class="cell-title">{{ item.title }}</span>
+            }
+            <div class="cell-muted">{{ item.slug }}</div>
+          </td>
+          <td><app-badge [status]="item.status" /></td>
+          <td class="cell-muted nowrap">{{ item.publishedAt ? (item.publishedAt | date: 'd MMM y') : '—' }}</td>
+          <td class="cell-muted nowrap">{{ item.updatedAt ? (item.updatedAt | date: 'd MMM y') : '—' }}</td>
+          <td class="cell-actions">
+            @if (store.can('EDIT_NEWS')) {
+              <a class="row-link" [routerLink]="['/admin/news', item.id]">Edit</a>
+            }
+            @if (item.status === 'PUBLISHED') {
+              <a class="row-link row-link--muted" [href]="publicUrl(item.slug)" target="_blank" rel="noopener noreferrer">View ↗</a>
+            }
+            @if (store.can('EDIT_NEWS')) {
+              <button type="button" class="row-link row-link--button" (click)="togglePublish(item)">
+                {{ item.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
+              </button>
+            }
+            @if (store.can('DELETE_NEWS')) {
+              <button type="button" class="row-link row-link--button row-link--danger" (click)="remove(item)">Delete</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</app-content-list-shell>

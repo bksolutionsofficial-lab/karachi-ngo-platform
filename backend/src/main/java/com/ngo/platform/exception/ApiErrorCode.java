@@ -1,0 +1,30 @@
+package com.ngo.platform.exception;
+
+/** Machine-readable error codes returned to clients. Stable identifiers, safe to switch on. */
+public enum ApiErrorCode {
+    VALIDATION_ERROR,
+    BAD_REQUEST,
+    UNAUTHORIZED,
+    INVALID_CREDENTIALS,
+    TWO_FACTOR_REQUIRED,
+    INVALID_TWO_FACTOR_CODE,
+    ACCOUNT_LOCKED,
+    ACCOUNT_DISABLED,
+    ACCOUNT_PENDING,
+    FORBIDDEN,
+    NOT_FOUND,
+    CONFLICT,
+    DUPLICATE_RESOURCE,
+    RATE_LIMITED,
+    CAPTCHA_FAILED,
+    FILE_TOO_LARGE,
+    UNSUPPORTED_MEDIA_TYPE,
+    INVALID_TOKEN,
+    SESSION_EXPIRED,
+    CSRF_FAILED,
+    BUSINESS_RULE_VIOLATION,
+    LAST_SUPER_ADMIN,
+    PRIVILEGE_ESCALATION,
+    REAUTHENTICATION_REQUIRED,
+    INTERNAL_ERROR
+}

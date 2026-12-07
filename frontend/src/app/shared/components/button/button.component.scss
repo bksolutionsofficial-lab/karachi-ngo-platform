@@ -1,0 +1,127 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  &:active:not(:disabled) {
+    transform: translateY(1px);
+  }
+
+  &:disabled,
+  &[aria-disabled='true'] {
+    opacity: 0.55;
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.btn--sm {
+  padding: 0.5rem 0.9rem;
+  font-size: var(--text-sm);
+}
+.btn--md {
+  padding: 0.7rem 1.3rem;
+  font-size: var(--text-base);
+}
+.btn--lg {
+  padding: 0.95rem 1.75rem;
+  font-size: var(--text-md);
+}
+.btn--block {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--brand-primary);
+  color: #fff;
+  border-color: var(--brand-primary);
+  box-shadow: var(--shadow-xs);
+
+  &:hover {
+    background: var(--brand-primary-strong);
+    border-color: var(--brand-primary-strong);
+    color: #fff;
+  }
+}
+
+.btn--secondary {
+  background: var(--brand-secondary);
+  color: #1c1508;
+  border-color: var(--brand-secondary);
+
+  &:hover {
+    background: var(--brand-secondary-strong);
+    border-color: var(--brand-secondary-strong);
+    color: #1c1508;
+  }
+}
+
+.btn--ghost {
+  background: transparent;
+  color: var(--brand-primary);
+  border-color: var(--line-200);
+
+  &:hover {
+    background: var(--brand-primary-soft);
+    border-color: var(--brand-primary);
+    color: var(--brand-primary-strong);
+  }
+}
+
+.btn--danger {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+
+  &:hover {
+    background: #8f1d17;
+    border-color: #8f1d17;
+    color: #fff;
+  }
+}
+
+.btn--quiet {
+  background: transparent;
+  color: var(--ink-600);
+  border-color: transparent;
+
+  &:hover {
+    background: var(--surface-sunken);
+    color: var(--ink-800);
+  }
+}
+
+.btn__icon {
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.btn__spinner {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: btn-spin 0.7s linear infinite;
+}
+
+@keyframes btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

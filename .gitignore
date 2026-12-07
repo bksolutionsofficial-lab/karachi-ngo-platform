@@ -1,0 +1,52 @@
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+*.iml
+
+# ---- Node / Angular ----
+node_modules/
+dist/
+.angular/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+playwright-report/
+test-results/
+blob-report/
+frontend/.env
+
+# ---- Java / Maven ----
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+*.log
+hs_err_pid*
+replay_pid*
+
+# ---- Environment & secrets ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.jks
+secrets/
+
+# ---- Runtime data ----
+storage/uploads/
+data/
+*.db
+*.sqlite
+*.dump
+backups/
+
+# ---- Tooling caches ----
+.mvn/
+.npm/
+.eslintcache

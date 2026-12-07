@@ -1,0 +1,193 @@
+<div class="admin-shell" [class.admin-shell--collapsed]="sidebarCollapsed()">
+  <!-- ---------------------------------------------------------------- sidebar -->
+  <aside class="sidebar" [class.sidebar--open]="mobileNavOpen()" aria-label="Admin navigation">
+    <div class="sidebar__head">
+      <a routerLink="/admin" class="sidebar__brand" (click)="mobileNavOpen.set(false)">
+        <span class="sidebar__mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="22" height="22" role="presentation">
+            <path
+              d="M16 3 3 9.5v4.2L16 7.4l13 6.3V9.5L16 3Zm0 7.6L6.8 15.2v2.1L16 12.7l9.2 4.6v-2.1L16 10.6ZM8.9 19v6.2c2 2 4.5 3.3 7.1 3.3s5.1-1.3 7.1-3.3V19l-7.1-3.5L8.9 19Z"
+              fill="currentColor"
+            />
+          </svg>
+        </span>
+        <span class="sidebar__brand-text">
+          <span class="sidebar__brand-name">{{ settingsService.siteName() }}</span>
+          <span class="sidebar__brand-sub">Administration</span>
+        </span>
+      </a>
+      <button
+        type="button"
+        class="sidebar__collapse"
+        [attr.aria-label]="sidebarCollapsed() ? 'Expand sidebar' : 'Collapse sidebar'"
+        [attr.aria-expanded]="!sidebarCollapsed()"
+        (click)="toggleSidebar()"
+      >
+        <span aria-hidden="true">{{ sidebarCollapsed() ? '»' : '«' }}</span>
+      </button>
+    </div>
+
+    <nav class="sidebar__nav">
+      @for (group of navGroups(); track group.label) {
+        <div class="nav-group">
+          <p class="nav-group__label">{{ group.label }}</p>
+          <ul class="nav-group__list">
+            @for (link of group.items; track link.path) {
+              <li>
+                <a
+                  class="nav-link"
+                  [routerLink]="link.path"
+                  routerLinkActive="nav-link--active"
+                  [routerLinkActiveOptions]="{ exact: !!link.exact }"
+                  [attr.title]="sidebarCollapsed() ? link.label : null"
+                  (click)="mobileNavOpen.set(false)"
+                >
+                  <span class="nav-link__icon" aria-hidden="true">{{ link.icon }}</span>
+                  <span class="nav-link__label">{{ link.label }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </nav>
+
+    <div class="sidebar__foot">
+      <a routerLink="/" class="sidebar__exit" target="_blank" rel="noopener">
+        <span aria-hidden="true">↗</span>
+        <span class="sidebar__exit-label">View public site</span>
+      </a>
+    </div>
+  </aside>
+
+  @if (mobileNavOpen()) {
+    <button
+      type="button"
+      class="sidebar-scrim"
+      aria-label="Close navigation"
+      (click)="mobileNavOpen.set(false)"
+    ></button>
+  }
+
+  <!-- ---------------------------------------------------------------- main -->
+  <div class="admin-main">
+    <header class="topbar">
+      <button
+        type="button"
+        class="topbar__burger"
+        aria-label="Open navigation"
+        [attr.aria-expanded]="mobileNavOpen()"
+        (click)="toggleMobileNav()"
+      >
+        <span aria-hidden="true">☰</span>
+      </button>
+
+      <div class="topbar__context">
+        <span class="topbar__role">
+          {{ store.roleCodes()[0] || 'Staff' }}
+        </span>
+      </div>
+
+      <div class="topbar__actions">
+        <!-- notifications -->
+        <div class="menu">
+          <button
+            type="button"
+            class="icon-button"
+            [attr.aria-expanded]="notificationsOpen()"
+            aria-haspopup="true"
+            aria-label="Notifications"
+            (click)="toggleNotifications()"
+          >
+            <span aria-hidden="true">🔔</span>
+            @if (unreadCount() > 0) {
+              <span class="icon-button__badge">{{ unreadCount() > 9 ? '9+' : unreadCount() }}</span>
+              <span class="sr-only">{{ unreadCount() }} unread</span>
+            }
+          </button>
+
+          @if (notificationsOpen()) {
+            <div class="dropdown dropdown--wide" role="menu">
+              <div class="dropdown__head">
+                <span>Notifications</span>
+                @if (unreadCount() > 0) {
+                  <button type="button" class="link-button" (click)="markAllRead()">Mark all read</button>
+                }
+              </div>
+              <ul class="notification-list">
+                @for (item of notifications(); track item.id) {
+                  <li class="notification">
+                    @if (item.link) {
+                      <a [routerLink]="item.link" (click)="notificationsOpen.set(false)">{{ item.title }}</a>
+                    } @else {
+                      <span class="notification__title">{{ item.title }}</span>
+                    }
+                    <p class="notification__message">{{ item.message }}</p>
+                  </li>
+                } @empty {
+                  <li class="notification__empty">Nothing new right now.</li>
+                }
+              </ul>
+              <a class="dropdown__footer" routerLink="/admin/notifications" (click)="notificationsOpen.set(false)">
+                View all notifications
+              </a>
+            </div>
+          }
+        </div>
+
+        <!-- user menu -->
+        <div class="menu">
+          <button
+            type="button"
+            class="user-button"
+            [attr.aria-expanded]="userMenuOpen()"
+            aria-haspopup="true"
+            (click)="toggleUserMenu()"
+          >
+            <span class="avatar" aria-hidden="true">{{ initials() }}</span>
+            <span class="user-button__text">
+              <span class="user-button__name">{{ store.displayName() }}</span>
+              <span class="user-button__role">{{ store.roleCodes().join(' · ') }}</span>
+            </span>
+            <span aria-hidden="true" class="user-button__chevron">▾</span>
+          </button>
+
+          @if (userMenuOpen()) {
+            <div class="dropdown" role="menu">
+              <div class="dropdown__identity">
+                <p class="dropdown__name">{{ store.displayName() }}</p>
+                <p class="dropdown__email">{{ store.user()?.email }}</p>
+              </div>
+              <a class="dropdown__item" routerLink="/admin/profile" (click)="userMenuOpen.set(false)">
+                My profile & security
+              </a>
+              @if (store.can('MANAGE_SETTINGS')) {
+                <a class="dropdown__item" routerLink="/admin/settings" (click)="userMenuOpen.set(false)">
+                  Settings
+                </a>
+              }
+              <button type="button" class="dropdown__item dropdown__item--danger" (click)="signOut()">
+                Sign out
+              </button>
+            </div>
+          }
+        </div>
+      </div>
+    </header>
+
+    @if (store.mustChangePassword()) {
+      <div class="force-banner" role="alert">
+        <span aria-hidden="true">⚠️</span>
+        <p>
+          You are using a temporary password.
+          <a routerLink="/admin/profile" [queryParams]="{ forceChange: '1' }">Change it now</a>
+          to continue securely.
+        </p>
+      </div>
+    }
+
+    <main class="admin-content" id="main-content" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>

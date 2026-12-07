@@ -1,0 +1,73 @@
+<app-content-list-shell
+  title="Campaigns"
+  subtitle="Fundraising campaigns. The raised total is computed from verified donations only."
+  eyebrow="Fundraising"
+  [filterForm]="filters"
+  searchId="campaigns-search-search"
+  searchPlaceholder="Search campaigns…"
+  [selects]="selects()"
+  [loading]="loading()"
+  [error]="error()"
+  [page]="currentPage()"
+  [pageSize]="result()?.size ?? 20"
+  [totalElements]="total()"
+  [totalPages]="totalPages()"
+  emptyIcon="🎯"
+  emptyTitle="No campaigns yet"
+  emptyMessage="Open a campaign to start collecting verified contributions."
+  (applyFilters)="reload(0)"
+  (resetFilters)="reset()"
+  (pageChange)="reload($event)"
+>
+  <div header-actions>
+    @if (store.can('CREATE_CAMPAIGN')) {
+      <app-button size="sm" link="/admin/campaigns/new">New</app-button>
+    }
+  </div>
+
+  <table class="data-table">
+    <caption class="sr-only">Campaigns</caption>
+    <thead>
+      <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Status</th>
+        <th scope="col">Goal</th>
+        <th scope="col">Updated</th>
+        <th scope="col"><span class="sr-only">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of rows(); track item.id) {
+        <tr>
+          <td>
+            @if (store.can('EDIT_CAMPAIGN')) {
+              <a class="cell-title row-link" [routerLink]="['/admin/campaigns', item.id]">{{ item.title }}</a>
+            } @else {
+              <span class="cell-title">{{ item.title }}</span>
+            }
+            <div class="cell-muted">{{ item.slug }}</div>
+          </td>
+          <td><app-badge [status]="item.status" /></td>
+          <td class="nowrap">{{ item.currency }} {{ item.goalAmount | number: '1.0-0' }}</td>
+          <td class="cell-muted nowrap">{{ item.updatedAt ? (item.updatedAt | date: 'd MMM y') : '—' }}</td>
+          <td class="cell-actions">
+            @if (store.can('EDIT_CAMPAIGN')) {
+              <a class="row-link" [routerLink]="['/admin/campaigns', item.id]">Edit</a>
+            }
+            @if (item.status === 'PUBLISHED') {
+              <a class="row-link row-link--muted" [href]="publicUrl(item.slug)" target="_blank" rel="noopener noreferrer">View ↗</a>
+            }
+            @if (store.can('EDIT_CAMPAIGN')) {
+              <button type="button" class="row-link row-link--button" (click)="togglePublish(item)">
+                {{ item.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
+              </button>
+            }
+            @if (store.can('DELETE_CAMPAIGN')) {
+              <button type="button" class="row-link row-link--button row-link--danger" (click)="remove(item)">Delete</button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</app-content-list-shell>

@@ -1,0 +1,130 @@
+<app-page-header
+  title="Volunteer applications"
+  subtitle="Applications are reviewed within five working days. Approving creates a volunteer record."
+  eyebrow="Volunteers"
+>
+  <div header-actions>
+    @if (store.can('EXPORT_VOLUNTEER')) {
+      <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()">Export volunteers</app-button>
+    }
+    <app-button variant="ghost" size="sm" link="/admin/volunteers">Volunteer register →</app-button>
+  </div>
+</app-page-header>
+
+<app-content-list-shell
+  title=""
+  subtitle=""
+  [filterForm]="filters"
+  searchId="app-search"
+  searchLabel="Applicant"
+  searchPlaceholder="Name or email…"
+  [selects]="selects()"
+  [loading]="loading()"
+  [error]="error()"
+  [page]="currentPage()"
+  [pageSize]="result()?.size ?? 20"
+  [totalElements]="total()"
+  [totalPages]="totalPages()"
+  emptyIcon="📝"
+  emptyTitle="No applications match those filters"
+  emptyMessage="New applications arrive from the public volunteer form."
+  (applyFilters)="reload(0)"
+  (resetFilters)="reset()"
+  (pageChange)="reload($event)"
+>
+  <table class="data-table">
+    <caption class="sr-only">Volunteer applications</caption>
+    <thead>
+      <tr>
+        <th scope="col">Applicant</th>
+        <th scope="col">Interest</th>
+        <th scope="col">Availability</th>
+        <th scope="col">Status</th>
+        <th scope="col">Received</th>
+        <th scope="col"><span class="sr-only">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (application of rows(); track application.id) {
+        <tr>
+          <td>
+            <span class="cell-title">{{ application.fullName }}</span>
+            <div class="cell-muted">{{ application.email }}</div>
+          </td>
+          <td class="cell-muted">{{ application.areaOfInterest ?? '—' }}</td>
+          <td class="cell-muted">{{ application.availability ?? '—' }}</td>
+          <td><app-badge [status]="application.status" /></td>
+          <td class="cell-muted nowrap">{{ application.createdAt | date: 'd MMM y' }}</td>
+          <td class="cell-actions">
+            <button type="button" class="row-link row-link--button" (click)="openApplication(application)">
+              {{ application.status === 'PENDING' || application.status === 'UNDER_REVIEW' ? 'Review' : 'View' }}
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</app-content-list-shell>
+
+<app-modal
+  [open]="detailOpen()"
+  [title]="selected()?.fullName ?? 'Application'"
+  [description]="selected()?.email ?? ''"
+  size="lg"
+  (closed)="detailOpen.set(false)"
+>
+  @if (selected(); as application) {
+    <dl class="application-facts">
+      <div><dt>Phone</dt><dd>{{ application.phone }}</dd></div>
+      <div><dt>City</dt><dd>{{ application.city ?? '—' }}</dd></div>
+      <div><dt>Occupation</dt><dd>{{ application.occupation ?? '—' }}</dd></div>
+      <div><dt>Availability</dt><dd>{{ application.availability ?? '—' }}</dd></div>
+      <div><dt>Area of interest</dt><dd>{{ application.areaOfInterest ?? '—' }}</dd></div>
+      <div><dt>Received</dt><dd>{{ application.createdAt | date: 'd MMM y, HH:mm' }}</dd></div>
+    </dl>
+
+    <section class="free-text">
+      <h3>Motivation</h3>
+      <p>{{ application.motivation }}</p>
+    </section>
+
+    @if (application.skills) {
+      <section class="free-text">
+        <h3>Skills offered</h3>
+        <p>{{ application.skills }}</p>
+      </section>
+    }
+
+    @if (application.status === 'APPROVED' || application.status === 'REJECTED') {
+      <app-alert [tone]="application.status === 'APPROVED' ? 'success' : 'info'">
+        Decided{{ application.reviewedAt ? ' on ' + (application.reviewedAt | date: 'd MMM y') : '' }}.
+        {{ application.reviewNotes || '' }}
+      </app-alert>
+    } @else {
+      <form [formGroup]="reviewForm" class="review-form">
+        <app-form-field label="Decision" inputId="review-decision">
+          <select id="review-decision" formControlName="decision">
+            <option value="APPROVED">Approve — create a volunteer record</option>
+            <option value="REJECTED">Decline</option>
+            <option value="UNDER_REVIEW">Keep under review</option>
+          </select>
+        </app-form-field>
+        <app-form-field
+          label="Notes"
+          inputId="review-notes"
+          hint="Recorded against the application and visible to the volunteer team."
+          [maxLength]="1000"
+        >
+          <textarea id="review-notes" formControlName="notes" rows="3"></textarea>
+        </app-form-field>
+      </form>
+    }
+  }
+
+  <div modal-footer>
+    <app-button variant="ghost" (pressed)="detailOpen.set(false)">Close</app-button>
+    @if (selected()?.status !== 'APPROVED' && selected()?.status !== 'REJECTED') {
+      <app-button [loading]="reviewing()" (pressed)="submitReview()">Record decision</app-button>
+    }
+  </div>
+</app-modal>

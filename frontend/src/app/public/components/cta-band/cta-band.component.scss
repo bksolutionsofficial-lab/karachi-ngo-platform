@@ -1,0 +1,68 @@
+.cta-band {
+  background: var(--brand-primary);
+  color: #fff;
+  border-radius: var(--radius-xl);
+  margin-block: clamp(2.5rem, 6vw, 4rem);
+  overflow: hidden;
+  position: relative;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: auto -6% -55% auto;
+    width: 26rem;
+    height: 26rem;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgb(201 146 42 / 30%), transparent 68%);
+    pointer-events: none;
+  }
+}
+
+.cta-band__inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  padding: clamp(2rem, 5vw, 3.5rem);
+
+  .eyebrow {
+    color: var(--brand-secondary);
+  }
+}
+
+.cta-band__text {
+  max-width: 44rem;
+}
+
+.cta-band__title {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+}
+
+.cta-band__body {
+  margin: var(--space-3) 0 0;
+  color: #cfe0db;
+  font-size: var(--text-md);
+  line-height: 1.65;
+}
+
+.cta-band__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  :where(.btn--ghost) {
+    color: #fff;
+    border-color: rgb(255 255 255 / 35%);
+
+    &:hover {
+      background: rgb(255 255 255 / 12%);
+      color: #fff;
+      border-color: #fff;
+    }
+  }
+}

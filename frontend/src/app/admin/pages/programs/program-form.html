@@ -1,0 +1,104 @@
+@if (loading()) {
+  <app-skeleton height="2.5rem" width="16rem" />
+  <div style="margin-top: 1.5rem"><app-skeleton height="24rem" radius="var(--radius-lg)" /></div>
+} @else {
+  <app-page-header
+    [title]="isEdit() ? (entity()?.title ?? 'Program') : 'New program'"
+    [subtitle]="dirty() ? 'Unsaved changes' : 'All changes saved'"
+    eyebrow="Content"
+  >
+    <app-button variant="ghost" size="sm" link="/admin/programs">← Back</app-button>
+    @if (isEdit()) {
+      <app-button
+        variant="ghost"
+        size="sm"
+        [loading]="saving()"
+        [disabled]="dirty()"
+        (pressed)="togglePublish()"
+      >
+        {{ entity()!.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
+      </app-button>
+    }
+    <app-button size="sm" [loading]="saving()" (pressed)="save()">Save</app-button>
+    <app-button size="sm" variant="secondary" [loading]="saving()" (pressed)="save(true)">Save &amp; publish</app-button>
+  </app-page-header>
+
+  @if (isEdit() && entity()!.status === 'PUBLISHED') {
+    <app-alert tone="success" title="Published">Changes take effect immediately after saving.</app-alert>
+  }
+  @if (error()) {
+    <app-alert tone="danger" title="Could not save">{{ error() }}</app-alert>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="save()" novalidate>
+    <div class="editor-layout">
+      <div class="editor-main">
+        <div class="panel">
+          <app-form-field label="Title" inputId="ent-title" [required]="true">
+            <input id="ent-title" type="text" formControlName="title" (blur)="onTitleBlur()" />
+          </app-form-field>
+
+          <div class="row">
+            <app-form-field label="URL slug" inputId="ent-slug" [required]="true" hint="Lowercase, hyphen separated.">
+              <input id="ent-slug" type="text" formControlName="slug" />
+            </app-form-field>
+            <app-form-field label="Sort order" inputId="ent-sort">
+              <input id="ent-sort" type="number" formControlName="sortOrder" min="0" max="9999" />
+            </app-form-field>
+          </div>
+
+          <app-form-field label="Short summary" inputId="ent-short" hint="One or two sentences for listings and search results." [maxLength]="600">
+            <textarea id="ent-short" formControlName="shortDescription" rows="3"></textarea>
+          </app-form-field>
+
+          <app-form-field label="Full description" inputId="ent-body-shell">
+            <app-rich-text-editor formControlName="descriptionHtml" label="Full description" />
+          </app-form-field>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel__title">Search &amp; social</h2>
+          <app-form-field label="Meta title" inputId="ent-seo-title" [maxLength]="160">
+            <input id="ent-seo-title" type="text" formControlName="seoTitle" />
+          </app-form-field>
+          <app-form-field label="Meta description" inputId="ent-seo-desc" [maxLength]="320">
+            <textarea id="ent-seo-desc" formControlName="seoDescription" rows="3"></textarea>
+          </app-form-field>
+        </div>
+      </div>
+
+      <aside class="editor-aside">
+        <div class="side-card">
+          <h2 class="side-card__title">Cover image</h2>
+          <app-image-upload
+            label="Cover image"
+            [upload]="uploadImage.bind(this)"
+            [currentUrl]="entity()?.coverImageUrl ?? null"
+            [uploading]="uploading()"
+            (removed)="clearImage()"
+          />
+        </div>
+
+        <div class="side-card">
+          <h2 class="side-card__title">Publishing</h2>
+          <label class="check">
+            <input type="checkbox" formControlName="featured" />
+            <span>Feature on the home page</span>
+          </label>
+          @if (isEdit()) {
+            <dl class="side-facts">
+              <div><dt>Status</dt><dd><app-badge [status]="entity()!.status" /></dd></div>
+              <div><dt>Slug</dt><dd class="mono">/{{ entity()!.slug }}</dd></div>
+              <div><dt>Updated</dt><dd>{{ entity()!.updatedAt | date: 'd MMM y' }}</dd></div>
+            </dl>
+            @if (entity()!.status === 'PUBLISHED') {
+              <a class="side-link" [href]="'programs/' + entity()!.slug" target="_blank" rel="noopener noreferrer">
+                View on the public site ↗
+              </a>
+            }
+          }
+        </div>
+      </aside>
+    </div>
+  </form>
+}

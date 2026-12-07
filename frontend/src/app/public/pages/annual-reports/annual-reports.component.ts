@@ -1,0 +1,180 @@
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { DomSanitizer } from '@angular/platform-browser';
+import { catchError, of } from 'rxjs';
+import { PublicContentService } from '../../../core/services/public-content.service';
+import { SeoService } from '../../../core/services/seo.service';
+import { ReportDocument } from '../../../core/models/content.models';
+import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
+import { AlertComponent } from '../../../shared/components/alert/alert.component';
+
+interface ReportGroup {
+  label: string;
+  reports: ReportDocument[];
+}
+
+/**
+ * Annual reports library.
+ *
+ * Downloads go through the API endpoint, which increments a download counter and streams the
+ * stored file — the frontend never links directly to a storage path, so a private bucket stays
+ * private and every download is attributable.
+ */
+@Component({
+  selector: 'app-annual-reports',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    DecimalPipe,
+    PageHeroComponent,
+    SkeletonComponent,
+    EmptyStateComponent,
+    AlertComponent,
+  ],
+  template: `
+    <app-page-hero
+      eyebrow="Accountability"
+      title="Annual reports & financial statements"
+      subtitle="Our published record of what we set out to do, what we achieved and how we spent every rupee."
+    />
+
+    <div class="container section">
+      <app-alert tone="info" title="Documents are published after board approval">
+        Where a year's report is not listed, it has not yet been approved for publication. We do not
+        publish draft figures.
+      </app-alert>
+
+      @if (loading()) {
+        <div class="report-stack">
+          <app-skeleton height="5rem" radius="var(--radius-lg)" />
+          <app-skeleton height="5rem" radius="var(--radius-lg)" />
+        </div>
+      } @else if (reports().length === 0) {
+        <app-empty-state
+          icon="📄"
+          title="No reports published yet"
+          message="Once our board approves the current annual report it will appear here for download."
+        />
+      } @else {
+        @for (group of groups(); track group.label) {
+          @if (group.reports.length) {
+            <section class="report-group" [attr.aria-labelledby]="'group-' + $index">
+              <h2 class="report-group__title" [id]="'group-' + $index">{{ group.label }}</h2>
+              <ul class="report-list">
+                @for (report of group.reports; track report.id) {
+                  <li class="report-row">
+                    <span class="report-row__icon" aria-hidden="true">📄</span>
+                    <div class="report-row__body">
+                      <h3 class="report-row__title">{{ report.title }}</h3>
+                      @if (report.description) {
+                        <p class="report-row__description">{{ report.description }}</p>
+                      }
+                      <p class="report-row__meta">
+                        @if (report.periodYear) {
+                          <span>{{ report.periodYear }}</span>
+                        }
+                        @if (report.documentFilename) {
+                          <span aria-hidden="true">·</span>
+                          <span>{{ report.documentFilename }}</span>
+                        }
+                        @if (report.documentSizeBytes) {
+                          <span aria-hidden="true">·</span>
+                          <span>{{ report.documentSizeBytes | number: '1.0-0' }} bytes</span>
+                        }
+                        <span aria-hidden="true">·</span>
+                        <span>{{ report.downloadCount | number }} downloads</span>
+                      </p>
+                    </div>
+                    <a class="report-row__download" [href]="downloadUrl(report.id)">
+                      Download
+                      <span class="sr-only">{{ report.title }}</span>
+                      <span aria-hidden="true">↓</span>
+                    </a>
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+        }
+      }
+    </div>
+  `,
+  styles: [
+    `
+      .report-stack { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
+      .report-group { margin-top: var(--space-7); }
+      .report-group:first-of-type { margin-top: var(--space-6); }
+      .report-group__title { margin: 0 0 var(--space-3); font-size: 1.25rem; }
+      .report-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+      .report-row {
+        display: flex; align-items: flex-start; gap: var(--space-4);
+        padding: var(--space-4) var(--space-5);
+        background: var(--surface); border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+      }
+      .report-row__icon {
+        display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem;
+        border-radius: var(--radius-md); background: var(--surface-sunken); font-size: 1.1rem;
+      }
+      .report-row__body { flex: 1; min-width: 0; }
+      .report-row__title { margin: 0; font-family: var(--font-body); font-size: var(--text-md); }
+      .report-row__description { margin: .2rem 0 0; font-size: var(--text-sm); color: var(--ink-500); }
+      .report-row__meta {
+        display: flex; flex-wrap: wrap; gap: .35rem; margin: var(--space-2) 0 0;
+        font-size: var(--text-xs); color: var(--ink-400);
+      }
+      .report-row__download {
+        flex: none; display: inline-flex; align-items: center; gap: .3em;
+        align-self: center; padding: .45rem 1rem; border-radius: var(--radius-pill);
+        background: var(--brand-primary-soft); color: var(--brand-primary-strong);
+        font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+      }
+      .report-row__download:hover { background: var(--brand-primary); color: #fff; }
+      @media (max-width: 640px) {
+        .report-row { flex-wrap: wrap; }
+        .report-row__download { margin-left: calc(2.5rem + var(--space-4)); }
+      }
+    `,
+  ],
+})
+export class AnnualReportsComponent {
+  private readonly content = inject(PublicContentService);
+  private readonly seo = inject(SeoService);
+  private readonly sanitizer = inject(DomSanitizer);
+
+  protected readonly loading = signal(true);
+  protected readonly reports = signal<ReportDocument[]>([]);
+
+  protected readonly groups = computed<ReportGroup[]>(() => {
+    const labels: [string, string[]][] = [
+      ['Annual reports', ['ANNUAL_REPORT']],
+      ['Financial statements & audits', ['FINANCIAL_STATEMENT', 'AUDIT']],
+      ['Policies', ['POLICY']],
+      ['Other publications', ['OTHER']],
+    ];
+    return labels.map(([label, types]) => ({
+      label,
+      reports: this.reports().filter((report) => types.includes(report.reportType)),
+    }));
+  });
+
+  constructor() {
+    this.seo.apply({
+      title: 'Annual reports',
+      description:
+        'Download our annual reports, financial statements and audit documents. Published after board approval.',
+      path: '/annual-reports',
+    });
+    this.content
+      .reports()
+      .pipe(catchError(() => of([] as ReportDocument[])))
+      .subscribe((reports) => {
+        this.reports.set(reports);
+        this.loading.set(false);
+      });
+  }
+
+  downloadUrl(id: number): string {
+    return this.content.reportDownloadUrl(id);
+  }
+}
