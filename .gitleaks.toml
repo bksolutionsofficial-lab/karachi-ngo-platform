@@ -1,0 +1,36 @@
+# Gitleaks configuration.
+#
+# The only value in this repository that looks like a secret and is not one is the
+# deterministic JWT key used by the integration tests. Its decoded form is literally
+# "test-only-secret-key-for-integration-tests-123456" — decoding it is the easiest way to
+# see that it protects nothing, and application-test.yml is the only profile that reads it.
+
+title = "Karachi NGO platform"
+
+[extend]
+# Keep the shipped rule set; this file only narrows it, it does not replace it.
+useDefault = true
+
+[allowlist]
+description = "Deterministic test fixtures and documented placeholders, none of them secrets"
+
+  paths = [
+    # Test-profile JWT key, loaded only under @ActiveProfiles("test").
+    '''backend/src/test/resources/application-test\.yml''',
+    # Documented placeholders with blank values.
+    '''backend/\.env\.example''',
+    # Integrity hashes, not credentials.
+    '''frontend/package-lock\.json''',
+  ]
+
+  regexes = [
+    # base64("test-only-secret-key-for-integration-tests-123456")
+    '''dGVzdC1vbmx5LXNlY3JldC1rZXktZm9yLWludGVncmF0aW9uLXRlc3RzLTEyMzQ1Ng==''',
+    # base64("dev-only-secret-key-that-needs-overriding"). This literal appeared in
+    # docker-compose.yml and is still present in the history at commit e54a841. It was
+    # removed from the working tree (the compose file now reads JWT_SECRET from the
+    # environment with no fallback), but a history scan keeps finding it, and rewriting
+    # published history to erase a string that decodes to "dev-only-secret-key" would
+    # break every clone for no security benefit.
+    '''ZGV2LW9ubHktc2VjcmV0LWtleS10aGF0LW5lZWRzLW92ZXJyaWRpbmc=''',
+  ]

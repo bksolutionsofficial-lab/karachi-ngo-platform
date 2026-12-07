@@ -1,0 +1,178 @@
+<app-page-header
+  title="Media library"
+  subtitle="Images and documents used across the site. Files are validated by content signature, not filename."
+  eyebrow="Content"
+/>
+
+<div
+  class="dropzone"
+  [class.dropzone--active]="dragActive()"
+  (dragover)="onDragOver($event)"
+  (dragleave)="onDragLeave($event)"
+  (drop)="onDrop($event)"
+>
+  <div class="dropzone__inner">
+    <span class="dropzone__icon" aria-hidden="true">⬆️</span>
+    <div class="dropzone__text">
+      <p class="dropzone__title">Drop images here, or choose files</p>
+      <p class="dropzone__note">JPG, PNG, WebP, GIF or AVIF · maximum 10 MB per file</p>
+    </div>
+    <label class="dropzone__button">
+      <span>Choose files</span>
+      <input
+        type="file"
+        multiple
+        accept="image/jpeg,image/png,image/webp,image/gif,image/avif"
+        class="sr-only"
+        (change)="onFilesChosen($event)"
+      />
+    </label>
+  </div>
+  @if (uploadingCount() > 0) {
+    <p class="dropzone__uploading" role="status">
+      Uploading {{ uploadingCount() }} file{{ uploadingCount() === 1 ? '' : 's' }}…
+    </p>
+  }
+</div>
+
+<form [formGroup]="filters" class="filters" (ngSubmit)="onSearch()" role="search">
+  <app-form-field label="Search" inputId="media-search">
+    <input
+      id="media-search"
+      type="search"
+      formControlName="q"
+      placeholder="Filename or alt text…"
+    />
+  </app-form-field>
+  <app-form-field label="Category" inputId="media-category">
+    <select id="media-category" formControlName="category" (change)="onSearch()">
+      <option value="">All categories</option>
+      @for (category of categories(); track category) {
+        <option [value]="category">{{ category }}</option>
+      }
+    </select>
+  </app-form-field>
+  <div class="filters__actions">
+    <app-button type="submit" variant="ghost" size="sm">Search</app-button>
+  </div>
+</form>
+
+@if (error()) {
+  <app-alert tone="danger" title="Library unavailable">{{ error() }}</app-alert>
+}
+
+@if (loading()) {
+  <div class="media-grid">
+    @for (placeholder of [1, 2, 3, 4, 5, 6]; track placeholder) {
+      <app-skeleton height="13rem" radius="var(--radius-lg)" />
+    }
+  </div>
+} @else if (items().length === 0) {
+  <app-empty-state
+    icon="🖼"
+    title="No media yet"
+    message="Upload photographs for programmes, news and the gallery. Every image should have alt text describing what it shows."
+  />
+} @else {
+  <ul class="media-grid">
+    @for (item of items(); track item.id) {
+      <li class="media-card">
+        <button type="button" class="media-card__preview" (click)="openDetail(item)">
+          <img [src]="item.url" [alt]="item.altText || ''" loading="lazy" decoding="async" />
+          @if (!item.altText) {
+            <span class="media-card__warn" title="Missing alt text">⚠</span>
+          }
+        </button>
+        <div class="media-card__body">
+          <p class="media-card__name" [title]="item.originalFilename">
+            {{ item.originalFilename }}
+          </p>
+          <p class="media-card__meta">
+            {{ formatSize(item.sizeBytes) }}
+            @if (item.width && item.height) {
+              · {{ item.width }}×{{ item.height }}
+            }
+            · {{ item.category }}
+          </p>
+          <div class="media-card__actions">
+            <button type="button" class="link" (click)="openDetail(item)">Edit</button>
+            <button type="button" class="link" (click)="copyUrl(item)">Copy URL</button>
+          </div>
+        </div>
+      </li>
+    }
+  </ul>
+
+  <app-pagination
+    [page]="currentPage()"
+    [size]="page()?.size ?? 24"
+    [totalElements]="total()"
+    [totalPages]="totalPages()"
+    (pageChange)="reload($event)"
+  />
+}
+
+<app-modal
+  [open]="detailOpen()"
+  title="Image details"
+  description="Alt text is read by screen readers and shown when an image fails to load. Describe what the image shows, not the filename."
+  size="md"
+  (closed)="detailOpen.set(false)"
+>
+  @if (selected(); as item) {
+    <div class="detail-preview">
+      <img [src]="item.url" [alt]="item.altText || ''" />
+    </div>
+
+    <form [formGroup]="editForm" (ngSubmit)="saveDetail()">
+      <app-form-field
+        label="Alt text"
+        inputId="media-alt"
+        hint="Required for meaningful images. Leave empty only for decorative images."
+      >
+        <input id="media-alt" type="text" formControlName="altText" maxlength="250" />
+      </app-form-field>
+      <app-form-field
+        label="Caption"
+        inputId="media-caption"
+        hint="Optional. Shown under the image in galleries."
+      >
+        <input id="media-caption" type="text" formControlName="caption" maxlength="300" />
+      </app-form-field>
+      <app-form-field label="Category" inputId="media-cat-edit">
+        <input id="media-cat-edit" type="text" formControlName="category" maxlength="60" />
+      </app-form-field>
+      <app-form-field label="Visibility" inputId="media-visibility">
+        <select id="media-visibility" formControlName="visibility">
+          <option value="PUBLIC">Public — served to visitors</option>
+          <option value="PRIVATE">Private — staff only</option>
+        </select>
+      </app-form-field>
+
+      <dl class="detail-facts">
+        <div>
+          <dt>Type</dt>
+          <dd>{{ item.contentType }}</dd>
+        </div>
+        <div>
+          <dt>Size</dt>
+          <dd>{{ formatSize(item.sizeBytes) }}</dd>
+        </div>
+        <div>
+          <dt>Uploaded</dt>
+          <dd>{{ item.createdAt }}</dd>
+        </div>
+        <div>
+          <dt>URL</dt>
+          <dd class="mono">{{ item.url }}</dd>
+        </div>
+      </dl>
+    </form>
+  }
+
+  <div modal-footer>
+    <app-button variant="danger" (pressed)="remove(selected()!)">Delete</app-button>
+    <app-button variant="ghost" (pressed)="detailOpen.set(false)">Cancel</app-button>
+    <app-button (pressed)="saveDetail()">Save</app-button>
+  </div>
+</app-modal>

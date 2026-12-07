@@ -1,0 +1,209 @@
+<app-page-header
+  [title]="greeting() + ', ' + firstName()"
+  subtitle="A live view of the platform. Numbers refresh each time this page loads."
+  eyebrow="Overview"
+>
+  <app-button variant="ghost" size="sm" (pressed)="reload()" [loading]="loading()">
+    Refresh
+  </app-button>
+  @if (store.can('MANAGE_ARTICLE')) {
+    <app-button link="/admin/news/new" size="sm">Write an update</app-button>
+  }
+</app-page-header>
+
+@if (loading()) {
+  <div class="metrics" aria-busy="true">
+    @for (placeholder of [1, 2, 3, 4]; track placeholder) {
+      <app-skeleton height="7.5rem" radius="var(--radius-lg)" />
+    }
+  </div>
+  <div class="panels">
+    <app-skeleton height="18rem" radius="var(--radius-lg)" />
+    <app-skeleton height="18rem" radius="var(--radius-lg)" />
+  </div>
+} @else if (failed()) {
+  <app-alert tone="danger" title="The dashboard could not load">
+    We could not reach the API. Check that the backend is running, then
+    <button type="button" class="inline-link" (click)="reload()">try again</button>.
+  </app-alert>
+} @else {
+  <!-- ============================================================ notifications / work -->
+  @if (data()!.stats.unreadNotifications > 0) {
+    <div class="notice">
+      <span aria-hidden="true">🔔</span>
+      <p>
+        You have <strong>{{ data()!.stats.unreadNotifications }}</strong> unread notification{{
+          data()!.stats.unreadNotifications === 1 ? '' : 's'
+        }}. <a routerLink="/admin/notifications">Review them</a>.
+      </p>
+    </div>
+  }
+
+  <!-- ============================================================ metrics -->
+  @if (hasAnyMetrics()) {
+    @if (financeMetrics().length) {
+      <section class="metric-section" aria-labelledby="finance-heading">
+        <h2 class="metric-section__title" id="finance-heading">Fundraising</h2>
+        <div class="metrics">
+          @for (metric of financeMetrics(); track metric.label) {
+            <app-stat-card
+              [label]="metric.label"
+              [value]="metric.value"
+              [icon]="metric.icon"
+              [hint]="metric.hint ?? ''"
+              [prefix]="metric.prefix ?? ''"
+            />
+          }
+        </div>
+      </section>
+    }
+
+    @if (contentMetrics().length) {
+      <section class="metric-section" aria-labelledby="content-heading">
+        <h2 class="metric-section__title" id="content-heading">Content</h2>
+        <div class="metrics">
+          @for (metric of contentMetrics(); track metric.label) {
+            <app-stat-card [label]="metric.label" [value]="metric.value" [icon]="metric.icon" />
+          }
+        </div>
+      </section>
+    }
+
+    @if (operationsMetrics().length) {
+      <section class="metric-section" aria-labelledby="ops-heading">
+        <h2 class="metric-section__title" id="ops-heading">Operations</h2>
+        <div class="metrics">
+          @for (metric of operationsMetrics(); track metric.label) {
+            <app-stat-card [label]="metric.label" [value]="metric.value" [icon]="metric.icon" />
+          }
+        </div>
+      </section>
+    }
+
+    @if (adminMetrics().length) {
+      <section class="metric-section" aria-labelledby="admin-heading">
+        <h2 class="metric-section__title" id="admin-heading">Administration</h2>
+        <div class="metrics">
+          @for (metric of adminMetrics(); track metric.label) {
+            <app-stat-card [label]="metric.label" [value]="metric.value" [icon]="metric.icon" />
+          }
+        </div>
+      </section>
+    }
+  } @else {
+    <app-empty-state
+      icon="🔒"
+      title="Your role has no dashboard metrics"
+      message="Your account can access specific areas of the platform. Use the navigation to reach them."
+    />
+  }
+
+  <!-- ============================================================ panels -->
+  <div class="panels">
+    <!-- pending work -->
+    <section class="panel" aria-labelledby="pending-heading">
+      <header class="panel__head">
+        <h2 class="panel__title" id="pending-heading">Needs attention</h2>
+        <p class="panel__subtitle">Work waiting on your team, with a direct link to the queue.</p>
+      </header>
+
+      @if (pendingWork().length === 0) {
+        <p class="panel__empty">Nothing is waiting — the queues are clear.</p>
+      } @else {
+        <ul class="work-list">
+          @for (item of pendingWork(); track item.type) {
+            <li class="work">
+              <a [routerLink]="item.link" class="work__link">
+                <span class="work__count" [class.work__count--zero]="item.count === 0">{{
+                  item.count
+                }}</span>
+                <span class="work__label">{{ item.label }}</span>
+                <span class="work__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          }
+        </ul>
+      }
+    </section>
+
+    <!-- upcoming events -->
+    <section class="panel" aria-labelledby="events-heading">
+      <header class="panel__head">
+        <h2 class="panel__title" id="events-heading">Upcoming events</h2>
+        <p class="panel__subtitle">Published events with a future start date.</p>
+      </header>
+
+      @if (upcomingEvents().length === 0) {
+        <p class="panel__empty">No upcoming events are published.</p>
+      } @else {
+        <ul class="event-list">
+          @for (event of upcomingEvents(); track event.id) {
+            <li class="event">
+              <div class="event__date" aria-hidden="true">
+                <span class="event__day">{{ event.startsAt | date: 'd' }}</span>
+                <span class="event__month">{{ event.startsAt | date: 'MMM' }}</span>
+              </div>
+              <div class="event__body">
+                <p class="event__title">{{ event.title }}</p>
+                <p class="event__meta">
+                  {{ event.startsAt | date: 'EEE d MMM, h:mm a' }}
+                  @if (event.location) {
+                    · {{ event.location }}
+                  }
+                </p>
+              </div>
+            </li>
+          }
+        </ul>
+      }
+      @if (store.can('VIEW_EVENT')) {
+        <a class="panel__link" routerLink="/admin/events">Manage events →</a>
+      }
+    </section>
+  </div>
+
+  <!-- ============================================================ activity -->
+  @if (store.can('VIEW_AUDIT_LOG')) {
+    <section class="panel panel--wide" aria-labelledby="activity-heading">
+      <header class="panel__head">
+        <h2 class="panel__title" id="activity-heading">Recent activity</h2>
+        <p class="panel__subtitle">
+          The last entries in the audit trail. Every administrative action is recorded.
+        </p>
+      </header>
+
+      @if (recentActivity().length === 0) {
+        <p class="panel__empty">No audit entries yet.</p>
+      } @else {
+        <div class="table-scroll">
+          <table class="activity-table">
+            <caption class="sr-only">
+              Recent audit log entries
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col">Actor</th>
+                <th scope="col">Action</th>
+                <th scope="col">Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (entry of recentActivity(); track entry.id) {
+                <tr>
+                  <td class="activity-table__time">{{ entry.createdAt | date: 'd MMM, HH:mm' }}</td>
+                  <td>{{ entry.actorEmail ?? 'System' }}</td>
+                  <td>
+                    <span class="action-cell">{{ entry.module }}</span>
+                  </td>
+                  <td class="activity-table__summary">{{ entry.summary }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+        <a class="panel__link" routerLink="/admin/audit-logs">Open the full audit log →</a>
+      }
+    </section>
+  }
+}

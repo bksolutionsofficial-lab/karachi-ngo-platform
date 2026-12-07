@@ -1,0 +1,89 @@
+<app-content-list-shell
+  title="Reports & publications"
+  subtitle="Annual reports, audited statements and policies available for public download."
+  eyebrow="Accountability"
+  [filterForm]="filters"
+  searchId="reports-search-search"
+  searchPlaceholder="Search reports & publications…"
+  [selects]="selects()"
+  [loading]="loading()"
+  [error]="error()"
+  [page]="currentPage()"
+  [pageSize]="result()?.size ?? 20"
+  [totalElements]="total()"
+  [totalPages]="totalPages()"
+  emptyIcon="📊"
+  emptyTitle="No reports yet"
+  emptyMessage="Upload an approved report so supporters can download it."
+  (applyFilters)="reload(0)"
+  (resetFilters)="reset()"
+  (pageChange)="reload($event)"
+>
+  <table class="data-table">
+    <caption class="sr-only">
+      Reports & publications
+    </caption>
+    <thead>
+      <tr>
+        <th scope="col">Title</th>
+        <th scope="col">Type</th>
+        <th scope="col">Status</th>
+        <th scope="col">Updated</th>
+        <th scope="col"><span class="sr-only">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (item of rows(); track item.id) {
+        <tr>
+          <td>
+            @if (store.can('MANAGE_REPORT')) {
+              <a class="cell-title row-link" [routerLink]="['/admin/reports', item.id]">{{
+                item.title
+              }}</a>
+            } @else {
+              <span class="cell-title">{{ item.title }}</span>
+            }
+            <div class="cell-muted">
+              {{ item.documentFilename || item.reportType.replaceAll('_', ' ').toLowerCase() }}
+            </div>
+          </td>
+          <td>
+            <span class="cell-muted">{{ item.reportType.replaceAll('_', ' ') }}</span>
+          </td>
+          <td><app-badge [status]="item.status" /></td>
+          <td class="cell-muted nowrap">
+            {{ item.updatedAt ? (item.updatedAt | date: 'd MMM y') : '—' }}
+          </td>
+          <td class="cell-actions">
+            @if (store.can('MANAGE_REPORT')) {
+              <a class="row-link" [routerLink]="['/admin/reports', item.id]">Edit</a>
+            }
+            @if (item.status === 'PUBLISHED') {
+              <a
+                class="row-link row-link--muted"
+                [href]="publicUrl(item.id)"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View ↗</a
+              >
+            }
+            @if (store.can('MANAGE_REPORT')) {
+              <button type="button" class="row-link row-link--button" (click)="togglePublish(item)">
+                {{ item.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
+              </button>
+            }
+            @if (store.can('MANAGE_REPORT')) {
+              <button
+                type="button"
+                class="row-link row-link--button row-link--danger"
+                (click)="remove(item)"
+              >
+                Delete
+              </button>
+            }
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</app-content-list-shell>

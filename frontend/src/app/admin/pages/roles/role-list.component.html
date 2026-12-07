@@ -1,0 +1,170 @@
+<app-page-header
+  title="Roles & permissions"
+  subtitle="Roles bundle permissions. Accounts receive the union of their roles' permissions, and the API checks them on every request."
+  eyebrow="Administration"
+>
+  @if (store.can('MANAGE_ROLES')) {
+    <app-button size="sm" (pressed)="openCreate()">Create a role</app-button>
+  }
+</app-page-header>
+
+@if (error()) {
+  <app-alert tone="danger" title="Roles could not be loaded">{{ error() }}</app-alert>
+}
+
+@if (loading()) {
+  <div class="role-grid">
+    <app-skeleton height="12rem" radius="var(--radius-lg)" />
+    <app-skeleton height="12rem" radius="var(--radius-lg)" />
+    <app-skeleton height="12rem" radius="var(--radius-lg)" />
+  </div>
+} @else {
+  <div class="role-grid">
+    @for (role of roles(); track role.id) {
+      <article class="role-card">
+        <header class="role-card__head">
+          <div>
+            <h2 class="role-card__name">{{ role.name }}</h2>
+            <p class="role-card__code">{{ role.code }}</p>
+          </div>
+          @if (role.systemRole) {
+            <app-badge text="System" tone="brand" />
+          }
+        </header>
+
+        @if (role.description) {
+          <p class="role-card__description">{{ role.description }}</p>
+        }
+
+        <dl class="role-card__stats">
+          <div>
+            <dt>Accounts</dt>
+            <dd>{{ role.userCount }}</dd>
+          </div>
+          <div>
+            <dt>Permissions</dt>
+            <dd>{{ role.permissions.length }}</dd>
+          </div>
+        </dl>
+
+        <div class="role-card__actions">
+          @if (store.can('MANAGE_ROLES')) {
+            <app-button size="sm" variant="ghost" (pressed)="openEdit(role)">Edit</app-button>
+          }
+          @if (store.can('MANAGE_ROLES') && !role.systemRole) {
+            <app-button size="sm" variant="quiet" (pressed)="deleteRole(role)">Delete</app-button>
+          }
+        </div>
+      </article>
+    }
+  </div>
+
+  <section class="matrix" aria-labelledby="matrix-heading">
+    <h2 class="matrix__title" id="matrix-heading">All permissions</h2>
+    <p class="matrix__note">
+      {{ moduleKeys().length }} modules. Permission codes are referenced directly by the API's
+      authorization rules, so they are stable identifiers.
+    </p>
+    <div class="matrix__groups">
+      @for (moduleKey of moduleKeys(); track moduleKey) {
+        <div class="matrix__group">
+          <h3 class="matrix__group-title">{{ moduleKey }}</h3>
+          <ul class="matrix__list">
+            @for (permission of permissionsForModule(moduleKey); track permission.id) {
+              <li class="matrix__item">
+                <span class="matrix__code">{{ permission.code }}</span>
+                <span class="matrix__label">{{ permission.name }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
+    </div>
+  </section>
+}
+
+<!-- ============================================================ editor -->
+<app-modal
+  [open]="editorOpen()"
+  [title]="editing() ? 'Edit ' + editing()!.name : 'Create a role'"
+  description="Select the permissions this role grants. You can only grant permissions your own account holds."
+  size="lg"
+  (closed)="editorOpen.set(false)"
+>
+  @if (escalationError()) {
+    <app-alert tone="danger" title="Cannot save">{{ escalationError() }}</app-alert>
+  }
+
+  <form [formGroup]="form" (ngSubmit)="save()">
+    <div class="editor-row">
+      <app-form-field
+        label="Role code"
+        inputId="role-code"
+        [required]="true"
+        hint="Uppercase, underscore separated. Cannot be changed once created."
+      >
+        <input id="role-code" type="text" formControlName="code" placeholder="CONTENT_REVIEWER" />
+      </app-form-field>
+      <app-form-field label="Display name" inputId="role-name" [required]="true">
+        <input id="role-name" type="text" formControlName="name" placeholder="Content Reviewer" />
+      </app-form-field>
+    </div>
+
+    <app-form-field label="Description" inputId="role-description">
+      <input
+        id="role-description"
+        type="text"
+        formControlName="description"
+        placeholder="What this role is for"
+      />
+    </app-form-field>
+
+    <div class="picker">
+      <p class="picker__count">
+        {{ selectedPermissions().length }} permission{{
+          selectedPermissions().length === 1 ? '' : 's'
+        }}
+        selected
+      </p>
+      @for (moduleKey of moduleKeys(); track moduleKey) {
+        <details class="picker__module">
+          <summary class="picker__summary">
+            <span class="picker__module-name">{{ moduleKey }}</span>
+            <button
+              type="button"
+              class="picker__toggle"
+              (click)="$event.preventDefault(); selectAllInModule(moduleKey)"
+            >
+              {{ moduleAllSelected(moduleKey) ? 'Clear' : 'Select all' }}
+            </button>
+          </summary>
+          <div class="picker__permissions">
+            @for (permission of permissionsForModule(moduleKey); track permission.id) {
+              <label
+                class="permission-option"
+                [class.permission-option--on]="hasPermission(permission.code)"
+              >
+                <input
+                  type="checkbox"
+                  [checked]="hasPermission(permission.code)"
+                  (change)="togglePermission(permission.code)"
+                />
+                <span class="permission-option__body">
+                  <span class="permission-option__name">{{ permission.name }}</span>
+                  <span class="permission-option__code">{{ permission.code }}</span>
+                </span>
+              </label>
+            }
+          </div>
+        </details>
+      }
+    </div>
+  </form>
+
+  <div modal-footer>
+    <app-button variant="ghost" (pressed)="editorOpen.set(false)">Cancel</app-button>
+    <app-button [loading]="saving()" (pressed)="save()">
+      {{ editing() ? 'Save changes' : 'Create role' }}
+    </app-button>
+  </div>
+</app-modal>

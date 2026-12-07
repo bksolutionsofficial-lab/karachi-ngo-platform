@@ -1,0 +1,32 @@
+:host {
+  display: block;
+}
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+
+app-alert {
+  display: block;
+  margin-bottom: var(--space-5);
+}
+
+.amount {
+  font-weight: 600;
+  color: var(--ink-900);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.nowrap {
+  white-space: nowrap;
+}
+
+.verify {
+  color: var(--success);
+}
+.reject {
+  color: var(--danger);
+}

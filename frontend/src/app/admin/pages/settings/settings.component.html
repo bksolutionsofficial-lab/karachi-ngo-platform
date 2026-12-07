@@ -1,0 +1,166 @@
+<app-page-header
+  title="Website settings"
+  subtitle="Branding, contact details and donation information. Changes take effect on the public site as soon as they are saved."
+  eyebrow="Configuration"
+>
+  <div header-actions>
+    @if (store.can('MANAGE_SECURITY_SETTINGS')) {
+      <app-button variant="ghost" size="sm" link="/admin/security">Security policy →</app-button>
+    }
+    @if (canManage() && dirty()) {
+      <app-button variant="quiet" size="sm" (pressed)="reset()">Discard</app-button>
+    }
+    @if (canManage()) {
+      <app-button size="sm" [disabled]="!dirty()" [loading]="saving()" (pressed)="save()">
+        Save changes
+      </app-button>
+    }
+  </div>
+</app-page-header>
+
+@if (!canManage()) {
+  <app-alert tone="info" title="Read-only">
+    Your role can view settings but not change them. Ask an administrator for the
+    <code>MANAGE_SETTINGS</code> permission when you need to update the site.
+  </app-alert>
+}
+
+@if (loading()) {
+  <div class="settings-stack">
+    <app-skeleton height="12rem" radius="var(--radius-lg)" />
+    <app-skeleton height="12rem" radius="var(--radius-lg)" />
+  </div>
+} @else if (error()) {
+  <app-alert tone="danger" title="Could not load settings">{{ error() }}</app-alert>
+} @else {
+  <form (ngSubmit)="save()" class="settings-stack" novalidate>
+    @for (section of groups(); track section.group) {
+      <section class="settings-card" [attr.aria-labelledby]="'group-' + section.group">
+        <header class="settings-card__head">
+          <span class="settings-card__icon" aria-hidden="true">{{ section.meta.icon }}</span>
+          <div>
+            <h2 class="settings-card__title" [id]="'group-' + section.group">
+              {{ section.meta.title }}
+            </h2>
+            <p class="settings-card__description">{{ section.meta.description }}</p>
+          </div>
+        </header>
+
+        <div class="settings-card__grid">
+          @for (item of section.items; track item.key) {
+            @if (item.type === 'IMAGE') {
+              <div class="settings-card__field settings-card__field--wide">
+                <span class="field-label">
+                  {{ item.label }}
+                  @if (item.publicValue) {
+                    <span class="pill pill--public" title="Visible on the public site">Public</span>
+                  }
+                </span>
+                @if (item.description) {
+                  <p class="field-hint">{{ item.description }}</p>
+                }
+                <app-image-upload
+                  [label]="item.label"
+                  [currentUrl]="control(item.key).value || null"
+                  [currentAlt]="item.label"
+                  [uploading]="uploadingKey() === item.key"
+                  [upload]="uploader(item.key)"
+                  (removed)="clearImage(item.key)"
+                />
+                <p class="field-path">
+                  <code>{{ item.key }}</code>
+                  @if (control(item.key).value) {
+                    <span>· {{ control(item.key).value }}</span>
+                  }
+                </p>
+              </div>
+            } @else if (item.type === 'BOOLEAN') {
+              <div class="settings-card__field">
+                <label class="toggle" [attr.for]="'set-' + item.key">
+                  <input
+                    [id]="'set-' + item.key"
+                    type="checkbox"
+                    [formControl]="control(item.key)"
+                    [attr.aria-describedby]="item.description ? 'desc-' + item.key : null"
+                  />
+                  <span class="toggle__track" aria-hidden="true"
+                    ><span class="toggle__thumb"></span
+                  ></span>
+                  <span class="toggle__label">{{ item.label }}</span>
+                </label>
+                @if (item.description) {
+                  <p class="field-hint" [id]="'desc-' + item.key">{{ item.description }}</p>
+                }
+              </div>
+            } @else if (item.type === 'TEXTAREA') {
+              <app-form-field
+                class="settings-card__field settings-card__field--wide"
+                [label]="item.label"
+                [inputId]="'set-' + item.key"
+                [hint]="item.description ?? ''"
+                [maxLength]="4000"
+              >
+                <textarea
+                  [id]="'set-' + item.key"
+                  rows="3"
+                  [formControl]="control(item.key)"
+                ></textarea>
+              </app-form-field>
+            } @else if (item.type === 'COLOR') {
+              <app-form-field
+                class="settings-card__field"
+                [label]="item.label"
+                [inputId]="'set-' + item.key"
+                [hint]="item.description ?? ''"
+              >
+                <div class="color-row">
+                  <span
+                    class="color-swatch"
+                    [style.background]="control(item.key).value"
+                    aria-hidden="true"
+                  ></span>
+                  <input
+                    [id]="'set-' + item.key"
+                    type="text"
+                    [formControl]="control(item.key)"
+                    placeholder="#0f5c4e"
+                  />
+                </div>
+              </app-form-field>
+            } @else {
+              <app-form-field
+                class="settings-card__field"
+                [label]="item.label"
+                [inputId]="'set-' + item.key"
+                [hint]="item.description ?? ''"
+              >
+                <input
+                  [id]="'set-' + item.key"
+                  [type]="
+                    item.type === 'EMAIL' ? 'email' : item.type === 'NUMBER' ? 'number' : 'text'
+                  "
+                  [formControl]="control(item.key)"
+                />
+              </app-form-field>
+            }
+          }
+        </div>
+      </section>
+    }
+  </form>
+
+  @if (canManage()) {
+    <div class="save-bar">
+      <p class="save-bar__text">
+        @if (dirty()) {
+          You have unsaved changes.
+        } @else {
+          All settings are saved.
+        }
+      </p>
+      <app-button [disabled]="!dirty()" [loading]="saving()" (pressed)="save()"
+        >Save changes</app-button
+      >
+    </div>
+  }
+}

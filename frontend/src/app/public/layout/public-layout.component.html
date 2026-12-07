@@ -1,0 +1,223 @@
+<header class="site-header" [class.site-header--scrolled]="scrolled()">
+  @if (settings().announcement) {
+    <div class="announcement">
+      <div class="container announcement__inner">
+        <span aria-hidden="true">📣</span>
+        <p>{{ settings().announcement }}</p>
+      </div>
+    </div>
+  }
+
+  <div class="header-bar">
+    <div class="container header-bar__inner">
+      <a routerLink="/" class="brand" (click)="closeMenu()" aria-label="Home">
+        @if (settings().logoUrl) {
+          <img class="brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
+        } @else {
+          <span class="brand__mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" width="32" height="32" role="presentation">
+              <path
+                d="M16 3 3 9.5v4.2L16 7.4l13 6.3V9.5L16 3Zm0 7.6L6.8 15.2v2.1L16 12.7l9.2 4.6v-2.1L16 10.6ZM8.9 19v6.2c2 2 4.5 3.3 7.1 3.3s5.1-1.3 7.1-3.3V19l-7.1-3.5L8.9 19Z"
+                fill="currentColor"
+              />
+            </svg>
+          </span>
+        }
+        <span class="brand__text">
+          <span class="brand__name">{{ settings().siteName }}</span>
+          @if (settings().tagline) {
+            <span class="brand__tagline">{{ settings().tagline }}</span>
+          }
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Main">
+        <ul class="primary-nav__list">
+          @for (link of topLevel(); track link.id + link.url) {
+            <li class="primary-nav__item">
+              <a
+                [routerLink]="link.url"
+                routerLinkActive="is-active"
+                [routerLinkActiveOptions]="{ exact: link.url === '/' }"
+                class="primary-nav__link"
+              >
+                {{ link.label }}
+              </a>
+              @if (link.children.length) {
+                <ul class="primary-nav__sub">
+                  @for (child of link.children; track child.id) {
+                    <li>
+                      <a
+                        [routerLink]="child.url"
+                        [target]="child.openNewTab ? '_blank' : '_self'"
+                        [attr.rel]="child.openNewTab ? 'noopener noreferrer' : null"
+                      >
+                        {{ child.label }}
+                      </a>
+                    </li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="header-bar__actions">
+        <a routerLink="/volunteer" class="header-bar__secondary">Volunteer</a>
+        <app-button link="/donation-information" variant="secondary" size="sm"> Donate </app-button>
+        <button
+          type="button"
+          class="menu-toggle"
+          [attr.aria-expanded]="menuOpen()"
+          aria-controls="mobile-nav"
+          [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
+          (click)="toggleMenu()"
+        >
+          <span class="menu-toggle__bar" [class.menu-toggle__bar--open]="menuOpen()"></span>
+          <span class="menu-toggle__bar" [class.menu-toggle__bar--open]="menuOpen()"></span>
+          <span class="menu-toggle__bar" [class.menu-toggle__bar--open]="menuOpen()"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile drawer -->
+  @if (menuOpen()) {
+    <div class="mobile-nav" id="mobile-nav">
+      <nav aria-label="Mobile">
+        <ul class="mobile-nav__list">
+          @for (link of topLevel(); track link.id + link.url) {
+            <li>
+              <a [routerLink]="link.url" (click)="closeMenu()">{{ link.label }}</a>
+              @if (link.children.length) {
+                <ul class="mobile-nav__sub">
+                  @for (child of link.children; track child.id) {
+                    <li>
+                      <a [routerLink]="child.url" (click)="closeMenu()">{{ child.label }}</a>
+                    </li>
+                  }
+                </ul>
+              }
+            </li>
+          }
+        </ul>
+        <div class="mobile-nav__actions">
+          <app-button link="/volunteer" variant="ghost" block (pressed)="closeMenu()">
+            Volunteer with us
+          </app-button>
+          <app-button
+            link="/donation-information"
+            variant="secondary"
+            block
+            (pressed)="closeMenu()"
+          >
+            Donate
+          </app-button>
+        </div>
+      </nav>
+    </div>
+    <button
+      class="mobile-nav__scrim"
+      type="button"
+      aria-label="Close menu"
+      (click)="closeMenu()"
+    ></button>
+  }
+</header>
+
+<main id="main-content" tabindex="-1">
+  <router-outlet />
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <p class="footer-brand__name">{{ settings().siteName }}</p>
+        @if (settings().footerAbout || settings().description) {
+          <p class="footer-brand__about">{{ settings().footerAbout || settings().description }}</p>
+        }
+        @if (settings().social.length) {
+          <ul class="footer-social" aria-label="Social media">
+            @for (social of settings().social; track social.url) {
+              <li>
+                <a
+                  [href]="social.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.aria-label]="social.label"
+                >
+                  {{ social.label }}
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      </div>
+
+      <nav class="footer-col" aria-labelledby="footer-explore">
+        <h2 class="footer-col__title" id="footer-explore">Explore</h2>
+        <ul>
+          @for (link of footerItems(); track link.id + link.url) {
+            <li>
+              <a [routerLink]="link.url">{{ link.label }}</a>
+            </li>
+          }
+        </ul>
+      </nav>
+
+      <div class="footer-col">
+        <h2 class="footer-col__title">Get involved</h2>
+        <ul>
+          <li><a routerLink="/volunteer">Become a volunteer</a></li>
+          <li><a routerLink="/partner">Become a partner</a></li>
+          <li><a routerLink="/donation-information">Ways to give</a></li>
+          <li><a routerLink="/contact">Contact us</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h2 class="footer-col__title">Contact</h2>
+        <address class="footer-contact">
+          @if (settings().addressLines.length) {
+            @for (line of settings().addressLines; track line) {
+              <span>{{ line }}</span>
+            }
+            @if (settings().city || settings().country) {
+              <span
+                >{{ settings().city }}{{ settings().city && settings().country ? ', ' : ''
+                }}{{ settings().country }}</span
+              >
+            }
+          } @else {
+            <span class="footer-contact__empty">Address to be published in Settings</span>
+          }
+          @if (settings().contactPhone) {
+            <a [href]="'tel:' + settings().contactPhone">{{ settings().contactPhone }}</a>
+          }
+          @if (settings().contactEmail) {
+            <a [href]="'mailto:' + settings().contactEmail">{{ settings().contactEmail }}</a>
+          }
+          @if (settings().officeHours) {
+            <span>{{ settings().officeHours }}</span>
+          }
+        </address>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        @if (settings().siteName) {
+          © {{ year }} {{ settings().siteName }}.
+        }
+        {{ settings().footerCopyright }}
+      </p>
+      <ul class="footer-bottom__links">
+        <li><a routerLink="/privacy-policy">Privacy Policy</a></li>
+        <li><a routerLink="/terms-and-conditions">Terms &amp; Conditions</a></li>
+        <li><a routerLink="/admin/login" rel="nofollow">Staff sign in</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>

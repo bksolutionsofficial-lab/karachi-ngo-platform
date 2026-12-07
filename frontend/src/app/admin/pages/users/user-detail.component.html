@@ -1,0 +1,490 @@
+@if (loading()) {
+  <div class="loading">
+    <app-skeleton height="3rem" /><app-skeleton height="18rem" radius="var(--radius-lg)" />
+  </div>
+} @else if (user(); as account) {
+  <app-page-header [title]="account.fullName" [subtitle]="account.email" eyebrow="Staff account">
+    <app-button variant="ghost" size="sm" link="/admin/users">← All accounts</app-button>
+    @if (store.can('MANAGE_USERS')) {
+      <app-button variant="ghost" size="sm" (pressed)="openRoleModal()">Change roles</app-button>
+    }
+    @if (store.can('MANAGE_USERS') && !isSelf()) {
+      <app-button
+        variant="danger"
+        size="sm"
+        [loading]="busy() === 'delete'"
+        (pressed)="deleteUser()"
+      >
+        Delete
+      </app-button>
+    }
+  </app-page-header>
+
+  <!-- ============================================================ summary -->
+  <section class="summary" aria-label="Account summary">
+    <div class="summary__identity">
+      <span class="summary__avatar" aria-hidden="true">{{ initials(account.fullName) }}</span>
+      <div>
+        <p class="summary__name">
+          {{ account.fullName }}
+          @if (isSelf()) {
+            <span class="summary__you">(you)</span>
+          }
+        </p>
+        <p class="summary__designation">{{ account.designation || 'No designation recorded' }}</p>
+      </div>
+    </div>
+
+    <dl class="summary__facts">
+      <div>
+        <dt>Status</dt>
+        <dd><app-badge [status]="account.status" /></dd>
+      </div>
+      <div>
+        <dt>Two-factor</dt>
+        <dd>
+          @if (account.twoFactorEnabled) {
+            <app-badge text="Enabled" tone="success" />
+          } @else {
+            <app-badge text="Not enabled" tone="warning" />
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Active sessions</dt>
+        <dd>{{ account.activeSessions }}</dd>
+      </div>
+      <div>
+        <dt>Last sign-in</dt>
+        <dd>
+          @if (account.lastLoginAt) {
+            {{ account.lastLoginAt | date: 'd MMM y, HH:mm' }}
+          } @else {
+            Never
+          }
+        </dd>
+      </div>
+    </dl>
+  </section>
+
+  @if (account.locked) {
+    <app-alert tone="warning" title="This account is locked">
+      Failed sign-in attempts exceeded the threshold{{
+        account.lockedUntil ? ' until ' + (account.lockedUntil | date: 'd MMM y, HH:mm') : ''
+      }}. Unlocking clears the counter; it does not reset the password.
+      <div class="alert-actions">
+        <app-button size="sm" variant="ghost" [loading]="busy() === 'unlock'" (pressed)="unlock()">
+          Unlock account
+        </app-button>
+      </div>
+    </app-alert>
+  }
+
+  @if (account.forcePasswordChange) {
+    <app-alert tone="info"> This user must change their password at next sign-in. </app-alert>
+  }
+
+  <!-- ============================================================ tabs -->
+  <div class="tabs" role="tablist" aria-label="Account sections">
+    @for (entry of tabs; track entry.id) {
+      <button
+        type="button"
+        role="tab"
+        class="tab"
+        [class.tab--active]="tab() === entry.id"
+        [attr.aria-selected]="tab() === entry.id"
+        [attr.aria-controls]="'panel-' + entry.id"
+        [id]="'tab-' + entry.id"
+        (click)="switchTab(entry.id)"
+      >
+        {{ entry.label }}
+      </button>
+    }
+  </div>
+
+  <!-- ============================================================ details -->
+  @if (tab() === 'details') {
+    <section class="panel" role="tabpanel" id="panel-details" aria-labelledby="tab-details">
+      <h2 class="panel__title">Profile details</h2>
+      <form [formGroup]="detailsForm" (ngSubmit)="saveDetails()" novalidate>
+        <div class="form-row">
+          <app-form-field label="First name" inputId="ud-first" [required]="true">
+            <input
+              id="ud-first"
+              type="text"
+              formControlName="firstName"
+              autocomplete="given-name"
+            />
+          </app-form-field>
+          <app-form-field label="Last name" inputId="ud-last" [required]="true">
+            <input id="ud-last" type="text" formControlName="lastName" autocomplete="family-name" />
+          </app-form-field>
+        </div>
+        <div class="form-row">
+          <app-form-field label="Phone" inputId="ud-phone">
+            <input id="ud-phone" type="tel" formControlName="phone" autocomplete="tel" />
+          </app-form-field>
+          <app-form-field label="Designation" inputId="ud-designation">
+            <input
+              id="ud-designation"
+              type="text"
+              formControlName="designation"
+              placeholder="e.g. Programme Manager"
+            />
+          </app-form-field>
+        </div>
+        @if (store.can('MANAGE_USERS')) {
+          <app-button type="submit" [loading]="busy() === 'details'">Save changes</app-button>
+        }
+      </form>
+
+      <dl class="meta">
+        <div>
+          <dt>Account created</dt>
+          <dd>{{ account.createdAt | date: 'd MMMM y' }}</dd>
+        </div>
+        <div>
+          <dt>Last updated</dt>
+          <dd>{{ account.updatedAt | date: 'd MMMM y' }}</dd>
+        </div>
+        <div>
+          <dt>Email verified</dt>
+          <dd>{{ account.emailVerified ? 'Yes' : 'No' }}</dd>
+        </div>
+        <div>
+          <dt>Failed sign-ins</dt>
+          <dd>{{ account.failedLoginAttempts }}</dd>
+        </div>
+        <div>
+          <dt>Password changed</dt>
+          <dd>
+            {{
+              account.passwordChangedAt ? (account.passwordChangedAt | date: 'd MMMM y') : 'Never'
+            }}
+          </dd>
+        </div>
+        <div>
+          <dt>2FA confirmed</dt>
+          <dd>
+            {{
+              account.twoFactorConfirmedAt
+                ? (account.twoFactorConfirmedAt | date: 'd MMMM y')
+                : 'Not enrolled'
+            }}
+          </dd>
+        </div>
+      </dl>
+    </section>
+  }
+
+  <!-- ============================================================ roles -->
+  @if (tab() === 'roles') {
+    <section class="panel" role="tabpanel" id="panel-roles" aria-labelledby="tab-roles">
+      <header class="panel__head">
+        <div>
+          <h2 class="panel__title">Assigned roles</h2>
+          <p class="panel__note">
+            Permissions are the union of the roles below. A role can only be granted if you hold all
+            of its permissions yourself — the server enforces this.
+          </p>
+        </div>
+        @if (store.can('MANAGE_USERS')) {
+          <app-button size="sm" variant="ghost" (pressed)="openRoleModal()"
+            >Change roles</app-button
+          >
+        }
+      </header>
+
+      <ul class="role-list">
+        @for (role of account.roles; track role.id) {
+          <li class="role-item">
+            <span class="role-item__code">{{ role.code }}</span>
+            <span class="role-item__name">{{ role.name }}</span>
+          </li>
+        } @empty {
+          <li class="role-item role-item--empty">
+            No roles assigned — this account cannot access the panel.
+          </li>
+        }
+      </ul>
+
+      <h3 class="panel__subtitle">Effective permissions ({{ account.permissions.length }})</h3>
+      <div class="permission-cloud">
+        @for (permission of account.permissions; track permission) {
+          <span class="permission">{{ permission }}</span>
+        }
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================ security -->
+  @if (tab() === 'security') {
+    <section class="panel" role="tabpanel" id="panel-security" aria-labelledby="tab-security">
+      <h2 class="panel__title">Security actions</h2>
+
+      <div class="action-grid">
+        <article class="action">
+          <h3 class="action__title">Account status</h3>
+          <p class="action__note">
+            Deactivating keeps the record; suspending blocks sign-in and ends active sessions.
+          </p>
+          <div class="action__buttons">
+            @if (account.status !== 'ACTIVE') {
+              <app-button
+                size="sm"
+                [loading]="busy() === 'status-ACTIVE'"
+                (pressed)="changeStatus('ACTIVE')"
+              >
+                Activate
+              </app-button>
+            }
+            @if (account.status === 'ACTIVE') {
+              <app-button
+                size="sm"
+                variant="ghost"
+                [loading]="busy() === 'status-INACTIVE'"
+                (pressed)="changeStatus('INACTIVE')"
+              >
+                Deactivate
+              </app-button>
+              <app-button
+                size="sm"
+                variant="danger"
+                [loading]="busy() === 'status-SUSPENDED'"
+                (pressed)="changeStatus('SUSPENDED')"
+              >
+                Suspend
+              </app-button>
+            }
+          </div>
+        </article>
+
+        <article class="action">
+          <h3 class="action__title">Password</h3>
+          <p class="action__note">
+            Send a single-use reset link, or set a temporary password that must be changed at
+            sign-in.
+          </p>
+          <div class="action__buttons">
+            <app-button size="sm" variant="ghost" (pressed)="openPasswordModal()"
+              >Reset password</app-button
+            >
+          </div>
+        </article>
+
+        <article class="action">
+          <h3 class="action__title">Two-factor authentication</h3>
+          <p class="action__note">
+            Removing 2FA lowers this account's protection. Confirm identity before resetting.
+          </p>
+          <div class="action__buttons">
+            <app-button
+              size="sm"
+              variant="ghost"
+              [disabled]="!account.twoFactorEnabled"
+              [loading]="busy() === '2fa'"
+              (pressed)="resetTwoFactor()"
+            >
+              Reset 2FA
+            </app-button>
+          </div>
+        </article>
+
+        <article class="action">
+          <h3 class="action__title">Active sessions</h3>
+          <p class="action__note">
+            {{ account.activeSessions }} session{{ account.activeSessions === 1 ? '' : 's' }}
+            currently open. Revoking signs the user out on every device.
+          </p>
+          <div class="action__buttons">
+            <app-button
+              size="sm"
+              variant="danger"
+              [disabled]="account.activeSessions === 0"
+              [loading]="busy() === 'sessions'"
+              (pressed)="revokeSessions()"
+            >
+              Revoke all sessions
+            </app-button>
+          </div>
+        </article>
+      </div>
+
+      <p class="panel__footnote">
+        Every action on this page is written to the audit log with your user id, the target account,
+        the client IP address and a timestamp.
+      </p>
+    </section>
+  }
+
+  <!-- ============================================================ sessions -->
+  @if (tab() === 'sessions') {
+    <section class="panel" role="tabpanel" id="panel-sessions" aria-labelledby="tab-sessions">
+      <h2 class="panel__title">Session history</h2>
+      <p class="panel__note">
+        The most recent sign-in attempts for this account. Refresh tokens are stored hashed and are
+        never displayed.
+      </p>
+
+      @if (historyLoading()) {
+        <app-skeleton height="8rem" radius="var(--radius-md)" />
+      } @else if (!history()?.content?.length) {
+        <app-empty-state
+          icon="🔐"
+          title="No sign-in history"
+          message="This account has not attempted a sign-in yet."
+        />
+      } @else {
+        <div class="table-scroll">
+          <table class="mini-table">
+            <caption class="sr-only">
+              Sign-in history
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">When</th>
+                <th scope="col">Result</th>
+                <th scope="col">IP address</th>
+                <th scope="col">Device</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (entry of history()!.content; track entry.id) {
+                <tr>
+                  <td class="nowrap">{{ entry.createdAt | date: 'd MMM y, HH:mm' }}</td>
+                  <td>
+                    @if (entry.success) {
+                      <app-badge text="Success" tone="success" />
+                    } @else {
+                      <app-badge
+                        [text]="entry.failureReason ? humanise(entry.failureReason) : 'Failed'"
+                        tone="danger"
+                      />
+                    }
+                  </td>
+                  <td class="mono">{{ entry.ipAddress ?? '—' }}</td>
+                  <td class="device">{{ entry.userAgent ?? 'Unknown' }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+
+  <!-- ============================================================ audit -->
+  @if (tab() === 'history') {
+    <section class="panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history">
+      <h2 class="panel__title">Audit trail</h2>
+      @if (!auditTrail()?.content?.length) {
+        <app-empty-state
+          icon="📜"
+          title="No audit entries"
+          message="No administrative action has targeted this account yet."
+        />
+      } @else {
+        <ul class="audit-list">
+          @for (entry of auditTrail()!.content; track entry.id) {
+            <li class="audit">
+              <span class="audit__action">{{ entry.action }}</span>
+              <span class="audit__summary">{{ entry.summary }}</span>
+              <span class="audit__meta"
+                >{{ entry.createdAt | date: 'd MMM y, HH:mm' }} ·
+                {{ entry.ipAddress ?? 'no IP' }}</span
+              >
+            </li>
+          }
+        </ul>
+      }
+    </section>
+  }
+}
+
+<!-- ============================================================ password modal -->
+<app-modal
+  [open]="passwordModalOpen()"
+  title="Reset password"
+  description="Choose how the user receives their new credentials."
+  (closed)="passwordModalOpen.set(false)"
+>
+  <form [formGroup]="passwordForm" (ngSubmit)="submitPasswordReset()">
+    <fieldset class="radio-group">
+      <legend class="radio-group__legend">Delivery</legend>
+      <label class="radio">
+        <input type="radio" formControlName="mode" value="email" />
+        <span>
+          <strong>Email a reset link</strong>
+          <span class="radio__note">Single use, expires in 60 minutes. Preferred.</span>
+        </span>
+      </label>
+      <label class="radio">
+        <input type="radio" formControlName="mode" value="temporary" />
+        <span>
+          <strong>Set a temporary password</strong>
+          <span class="radio__note">You must share it securely; it is shown only once.</span>
+        </span>
+      </label>
+    </fieldset>
+
+    @if (passwordForm.controls.mode.value === 'temporary') {
+      <app-form-field
+        label="Temporary password"
+        inputId="temp-password"
+        [required]="true"
+        hint="At least 12 characters. The user must change it at next sign-in."
+      >
+        <input
+          id="temp-password"
+          type="text"
+          formControlName="temporaryPassword"
+          autocomplete="off"
+        />
+      </app-form-field>
+    }
+
+    <label class="checkbox">
+      <input type="checkbox" formControlName="forceChange" />
+      <span>Require a password change at next sign-in (recommended)</span>
+    </label>
+  </form>
+
+  <div modal-footer>
+    <app-button variant="ghost" (pressed)="passwordModalOpen.set(false)">Cancel</app-button>
+    <app-button [loading]="busy() === 'password'" (pressed)="submitPasswordReset()"
+      >Confirm reset</app-button
+    >
+  </div>
+</app-modal>
+
+<!-- ============================================================ roles modal -->
+<app-modal
+  [open]="roleModalOpen()"
+  title="Change roles"
+  description="Permissions are recalculated immediately. Changes are audited."
+  (closed)="roleModalOpen.set(false)"
+>
+  <fieldset class="role-picker">
+    <legend class="sr-only">Select roles</legend>
+    @for (role of allRoles(); track role.id) {
+      <label class="role-option" [class.role-option--selected]="hasRole(role.code)">
+        <input type="checkbox" [checked]="hasRole(role.code)" (change)="toggleRole(role.code)" />
+        <span class="role-option__body">
+          <span class="role-option__name">{{ role.name }}</span>
+          <span class="role-option__code">{{ role.code }}</span>
+          @if (role.description) {
+            <span class="role-option__description">{{ role.description }}</span>
+          }
+        </span>
+        @if (role.systemRole) {
+          <span class="role-option__badge">System</span>
+        }
+      </label>
+    }
+  </fieldset>
+
+  <div modal-footer>
+    <app-button variant="ghost" (pressed)="roleModalOpen.set(false)">Cancel</app-button>
+    <app-button [loading]="busy() === 'roles'" (pressed)="saveRoles()">Save roles</app-button>
+  </div>
+</app-modal>

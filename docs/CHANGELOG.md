@@ -1,0 +1,106 @@
+# Changelog
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- **Database** — four Flyway migrations (33 tables) covering authentication, audit, CMS, media,
+  programmes, projects, campaigns, donations, volunteers, news, events, gallery, reports, inquiries,
+  notifications and settings; 51 permissions across 8 modules; 8 seeded roles; 40 typed settings.
+- **Backend** — 235 Java files: JWT access tokens with rotating refresh cookies, TOTP two-factor
+  authentication with recovery codes, invitation and password-reset flows, role-based authorisation
+  with privilege-escalation guards, append-only audit logging, jsoup rich-text sanitisation,
+  magic-byte upload validation, fixed-window rate limiting, CAPTCHA abstraction, OpenAPI
+  documentation, structured error responses with trace ids.
+- **Donations** — manual recording (no gateway by design), PENDING → VERIFIED as the only path into
+  public totals, refunds that preserve the original record, receipt numbering, CSV export, and a
+  `CardDataGuard` that refuses card numbers, security codes and expiry patterns in free text.
+- **Frontend** — Angular 22 standalone application: public site (32 routes), five auth screens,
+  admin shell, dashboard, user/role/permission management, page editor, homepage and navigation
+  editors, media library, CRUD for programmes, projects, campaigns, news, events, reports,
+  donations, volunteers, gallery, inquiries, audit log, notifications and settings.
+- **Accessibility** — skip links, focus management in modals, labelled form controls with
+  `aria-describedby`, live regions for toasts, `data-label` mobile tables, visible focus rings.
+- **Tests** — 7 backend unit suites, 1 Testcontainers schema test, 3 frontend specs (23 assertions).
+- **Tooling** — Dockerfile, docker-compose, four GitHub Actions workflows, Prettier configuration.
+- **Documentation** — architecture, requirements, RBAC matrix, API reference, testing, deployment,
+  decisions, known issues, this changelog.
+
+### Fixed
+
+- **Footer printed the copyright twice.** The template rendered
+  `© <year> <site name>.` and then appended the whole `footer.copyright` setting,
+  which itself began with `© Karachi Education Foundation. All rights reserved.` —
+  producing two © symbols and two organisation names. The year/name prefix now
+  renders only when a name exists, and the seed value is just the rights sentence.
+- **The seed invented an organisation identity.** `site.name`, `site.short_name`,
+  `seo.default_title` and `donation.receipt_prefix` were seeded as
+  "Karachi Education Foundation" / "KEF". No real organisation was ever supplied, and
+  every other client-specific field (email, phone, bank details, registration
+  numbers) was deliberately left empty — so seeding a name was inconsistent with the
+  stated anti-fabrication rule and would have shipped a fabricated NGO identity.
+  They now ship empty; the site falls back to `NGO Platform`, receipts to
+  `NGO-<year>-<id>`, and the JSON-LD Organization block is omitted until a real name
+  is entered.
+- Frontend gated 31 admin actions on permission codes that do not exist on the server; every such
+  check silently failed. Aligned with the real authorities and typed `AuthStore.can` so an unknown
+  code is now a compile error.
+- Backend had no `@SpringBootApplication` class and could not start.
+- 37 Angular template errors that `tsc` does not report (missing pipes and components, boolean
+  attribute bindings).
+- Nine components read route parameters once, so navigating between two records showed stale data.
+- Reports linked to a nonexistent slug route instead of the id-based download endpoint.
+- Password validator tolerated three repeated characters while documenting four.
+
+#### Found by the first real build
+
+The backend had never been compiled. GitHub Actions compiled it, and eleven defects
+surfaced that no static check had caught:
+
+- **The application could not start.** `CampaignRepository` declared
+  `countByPublishStatusAndDeletedAtIsNull`, but `Campaign` names that field `status`
+  (`Project` is the one entity that calls it `publishStatus`). Spring Data refused to
+  create the repository, so every integration test errored in context startup.
+- **Recovery codes threw.** `TokenUtil.recoveryCode` allocated five bytes and sliced
+  `substring(4, 8)`; it also mapped `Math.abs(b % 10)`, which is `-128` for one byte
+  value in 256. Fixed by reading eight bytes with `Byte.toUnsignedInt`.
+- `MediaController` annotated a parameter with `@RequestBody` without importing it.
+- `User` declared `getRoles()` but no `setRoles()`, although `UserService` and
+  `BootstrapSeeder` both call it. The setter copies into a `HashSet`, because
+  `BootstrapSeeder` passes `Set.of(...)`, which is immutable.
+- `MailService` built Thymeleaf contexts with a double-brace initialiser, which compiles
+  only by creating an anonymous subclass of a **final** class.
+- `HtmlSanitizer` set `loading="lazy"` on embedded iframes but never whitelisted the
+  attribute for `iframe`, so jsoup stripped it straight back out.
+- `ConfigurationContractTest.noPhantomVariables` asserted the inverse of its own intent.
+  Corrected, it immediately found three real entries.
+- `SchemaValidationIT.expectedTables` named six tables that have never existed, and
+  omitted three that do.
+
+### Security
+
+- **No committed secrets in `docker-compose.yml`.** It shipped a literal `JWT_SECRET`
+  and datasource password (gitleaks, correctly, objected). Both now come from the
+  environment; `JWT_SECRET` has no fallback, so the prod startup validator fails loudly
+  instead of signing tokens with a key published on GitHub.
+
+- Access token held in memory only; never in `localStorage` or `sessionStorage`.
+- Refresh token in an `HttpOnly`, `Secure`, `SameSite` cookie, rotated on every use.
+- CSRF defence in two modes (double-submit cookie, or strict Origin allowlist for cross-site
+  deployments), with Origin verification always applied.
+- Rich text sanitised on write, so stored content can never be executable markup.
+- `StartupSecurityValidator` refuses to boot the `staging`/`prod` profiles with a weak JWT secret, a
+  wildcard CORS origin, or Turnstile selected without a secret.
+- Uploads validated by magic bytes, not extension; served through an opaque key.
+
+## [0.1.0] — unreleased
+
+Initial build. Not yet deployed; see `PROGRESS.md` for what has been verified.
+
+### Verified
+- Migrations V1–V4 re-applied to a real PostgreSQL 16 after the seed change:
+  33 tables, 8 roles, 51 permissions, 40 settings (33 public), 11 CMS pages,
+  8 homepage sections — the exact values `SchemaValidationIT` asserts.

@@ -1,0 +1,246 @@
+<!-- ============================================================ HERO -->
+<section class="hero">
+  <div class="hero__inner container">
+    <div class="hero__copy">
+      <p class="hero__eyebrow">
+        <span class="hero__dot" aria-hidden="true"></span>
+        {{ hero().eyebrow }}
+      </p>
+      <h1 class="hero__title">{{ hero().title }}</h1>
+      <p class="hero__body">{{ hero().body }}</p>
+      <div class="hero__actions">
+        <app-button [link]="hero().ctaUrl" size="lg" variant="primary">
+          {{ hero().ctaLabel }}
+        </app-button>
+        <app-button [link]="hero().secondaryCtaUrl" size="lg" variant="ghost">
+          {{ hero().secondaryCtaLabel }}
+        </app-button>
+      </div>
+    </div>
+
+    <div class="hero__media" aria-hidden="true">
+      @if (hero().imageUrl) {
+        <img class="hero__image" [src]="hero().imageUrl!" alt="" width="720" height="820" />
+      } @else {
+        <div class="hero__illustration">
+          <span class="hero__shape hero__shape--one"></span>
+          <span class="hero__shape hero__shape--two"></span>
+          <div class="hero__card">
+            <p class="hero__card-eyebrow">Our commitment</p>
+            <p class="hero__card-title">
+              Safe, free, quality schooling for underserved neighbourhoods
+            </p>
+            <p class="hero__card-note">Content managed in the administration panel</p>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <div class="hero__trust container">
+    <p class="hero__trust-label">Built on transparency</p>
+    <ul class="hero__trust-list">
+      <li><a routerLink="/financial-transparency">Financial transparency</a></li>
+      <li><a routerLink="/annual-reports">Annual reports</a></li>
+      <li><a routerLink="/our-story">Our story</a></li>
+      <li><a routerLink="/impact">Impact</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============================================================ PROGRAMMES -->
+@if (loading()) {
+  <section class="container section">
+    <app-skeleton height="2rem" width="14rem" />
+    <div class="grid-3" style="margin-top: 2rem">
+      <app-skeleton height="18rem" radius="var(--radius-lg)" />
+      <app-skeleton height="18rem" radius="var(--radius-lg)" />
+      <app-skeleton height="18rem" radius="var(--radius-lg)" />
+    </div>
+  </section>
+} @else {
+  @if (programCards().length) {
+    <section class="section">
+      <div class="container">
+        <app-section-heading
+          eyebrow="What we do"
+          title="Programmes built around the child"
+          description="Each programme targets a specific barrier to learning — from foundational literacy to keeping girls in school through secondary."
+        >
+          <app-button link="/programs" variant="ghost">All programmes →</app-button>
+        </app-section-heading>
+        <div class="grid-3">
+          @for (card of programCards(); track card.link) {
+            <app-content-card [data]="card" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================ STORY / APPROACH -->
+  @if (storySections().length) {
+    <section class="section section--sunken">
+      <div class="container story">
+        <div class="story__aside">
+          <p class="eyebrow">How we work</p>
+          <h2 class="story__title">Partnership, not charity.</h2>
+          <p class="story__body">
+            We build with the community, not around it — teachers, parents and local leadership
+            shape every school we support.
+          </p>
+          <app-button link="/mission-vision" variant="ghost">Our mission &amp; vision</app-button>
+        </div>
+        <div class="story__blocks">
+          @for (section of storySections(); track section.id) {
+            <article class="story__block">
+              @if (section.title) {
+                <h3>{{ section.title }}</h3>
+              }
+              <app-rich-text [content]="section.body" />
+            </article>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================ CAMPAIGNS -->
+  @if (activeCampaigns().length) {
+    <section class="section">
+      <div class="container">
+        <app-section-heading
+          eyebrow="Support a cause"
+          title="Campaigns making progress right now"
+          description="Figures reflect verified contributions recorded by our finance team — never pledges or estimates."
+        >
+          <app-button link="/campaigns" variant="ghost">All campaigns →</app-button>
+        </app-section-heading>
+        <div class="grid-3">
+          @for (campaign of activeCampaigns(); track campaign.id) {
+            <app-campaign-card [campaign]="campaign" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================ PROJECTS -->
+  @if (projectCards().length) {
+    <section class="section section--sunken">
+      <div class="container">
+        <app-section-heading
+          eyebrow="On the ground"
+          title="Where our work is happening"
+          description="Active and completed projects, with locations and status published by our programme team."
+        >
+          <app-button link="/projects" variant="ghost">All projects →</app-button>
+        </app-section-heading>
+        <div class="grid-3">
+          @for (card of projectCards(); track card.link) {
+            <app-content-card [data]="card" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================ IMPACT STRIP -->
+  <section class="impact-strip">
+    <div class="container impact-strip__inner">
+      <div class="impact-strip__intro">
+        <p class="eyebrow">Accountability</p>
+        <h2 class="impact-strip__title">We publish what we spend and what we learn.</h2>
+        <p>
+          Our annual reports and financial statements are public. If a number is not yet available,
+          we say so rather than estimate.
+        </p>
+      </div>
+      <ul class="impact-strip__links">
+        <li>
+          <a routerLink="/annual-reports">
+            <span class="impact-strip__link-title">Annual reports</span>
+            <span class="impact-strip__link-note">Download PDF archives</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/financial-transparency">
+            <span class="impact-strip__link-title">Financial transparency</span>
+            <span class="impact-strip__link-note">How funds are allocated</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/success-stories">
+            <span class="impact-strip__link-title">Success stories</span>
+            <span class="impact-strip__link-note">Voices from our classrooms</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============================================================ NEWS -->
+  @if (newsCards().length) {
+    <section class="section">
+      <div class="container">
+        <app-section-heading
+          eyebrow="Latest"
+          title="News from the field"
+          description="Updates written by our team after school visits, training sessions and community meetings."
+        >
+          <app-button link="/news" variant="ghost">All news →</app-button>
+        </app-section-heading>
+        <div class="grid-3">
+          @for (card of newsCards(); track card.link) {
+            <app-content-card [data]="card" />
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <!-- ============================================================ EVENTS -->
+  @if (upcomingEvents().length) {
+    <section class="section section--sunken">
+      <div class="container">
+        <app-section-heading
+          eyebrow="Calendar"
+          title="Upcoming events"
+          description="Community events, volunteer orientation days and school milestones."
+        >
+          <app-button link="/events" variant="ghost">All events →</app-button>
+        </app-section-heading>
+        <ul class="event-list">
+          @for (event of upcomingEvents(); track event.id) {
+            <li class="event-row">
+              <div class="event-row__date" aria-hidden="true">
+                <span class="event-row__day">{{ event.startsAt | date: 'd' }}</span>
+                <span class="event-row__month">{{ event.startsAt | date: 'MMM' }}</span>
+              </div>
+              <div class="event-row__body">
+                <h3 class="event-row__title">
+                  <a [routerLink]="['/events', event.slug]">{{ event.title }}</a>
+                </h3>
+                <p class="event-row__meta">
+                  <time [attr.datetime]="event.startsAt">{{
+                    event.startsAt | date: 'EEEE, d MMMM y · h:mm a'
+                  }}</time>
+                  @if (event.locationName) {
+                    <span aria-hidden="true">·</span>
+                    <span>{{ event.locationName }}</span>
+                  }
+                </p>
+              </div>
+              <a class="event-row__cta" [routerLink]="['/events', event.slug]">
+                Details <span aria-hidden="true">→</span>
+                <span class="sr-only">for {{ event.title }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  }
+
+  <app-cta-band />
+}

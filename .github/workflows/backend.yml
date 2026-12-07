@@ -1,0 +1,126 @@
+name: Backend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+  pull_request:
+    paths:
+      - 'backend/**'
+      - '.github/workflows/backend.yml'
+  workflow_dispatch:
+
+concurrency:
+  # A newer commit on the same ref cancels the previous run: nothing is learned from a stale build.
+  group: backend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+  # Only so a failed build can post its diagnosis as a pull-request comment:
+  # the log stream and job summary are both unreachable from some environments.
+  pull-requests: write
+
+jobs:
+  verify:
+    name: Build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: ngo_platform_test
+          POSTGRES_USER: ngo_test
+          POSTGRES_PASSWORD: ngo_test
+        ports:
+          - 5432:5432
+        # Without this, the first connection attempt races the server's startup and the build
+        # fails for a reason that has nothing to do with the change.
+        options: >-
+          --health-cmd "pg_isready -U ngo_test -d ngo_platform_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compile, unit-test and package
+        working-directory: backend
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: |
+          set +e
+          mvn -B -ntp verify > /tmp/mvn.log 2>&1
+          status=$?
+          if [ $status -ne 0 ]; then
+            # Run logs are streamed from storage some environments cannot reach, and the job
+            # summary is not exposed by the REST API, so on failure the diagnostic is posted
+            # as a pull-request comment, which is plain JSON over api.github.com.
+            {
+              echo '### Errors'
+              echo '```'
+              grep -nE '^\[ERROR\]' /tmp/mvn.log | head -80
+              echo '```'
+              echo
+              echo '### Root cause (Spring context failures)'
+              echo '```'
+              grep -nE 'Caused by:|^Description:|^Action:|Error creating bean|UnsatisfiedDependency|No qualifying bean|APPLICATION FAILED|Failed to (load|configure|determine)' /tmp/mvn.log | head -40
+              echo '```'
+              echo
+              echo '### Application log lines at ERROR'
+              echo '```'
+              grep -nE ' ERROR ' /tmp/mvn.log | head -40
+              echo '```'
+              echo
+              echo '### Failsafe test failures with context'
+              echo '```'
+              grep -nA 25 '<<< FAILURE!\|<<< ERROR!' /tmp/mvn.log | head -150
+              echo '```'
+            } > /tmp/body.md
+            if [ -n "$PR_NUMBER" ]; then
+              jq -Rs '{body: .}' < /tmp/body.md \
+                | curl -sS -X POST \
+                    -H "Authorization: Bearer $GH_TOKEN" \
+                    -H "Accept: application/vnd.github+json" \
+                    -H "Content-Type: application/json" \
+                    --data @- \
+                    "https://api.github.com/repos/${{ github.repository }}/issues/$PR_NUMBER/comments" \
+                | head -c 300 || true
+            fi
+          fi
+          tail -n 60 /tmp/mvn.log
+          exit $status
+        # PR_NUMBER is only set for pull_request events; a push to main posts nothing.
+        # Declared here because expressions cannot be used inside the script body above.
+
+      - name: Upload test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surefire-reports
+          path: |
+            backend/target/surefire-reports/**
+            backend/target/failsafe-reports/**
+          retention-days: 7
+          if-no-files-found: ignore
+
+      - name: Upload the runnable jar
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ngo-platform-api
+          path: backend/target/ngo-platform-api.jar
+          retention-days: 7

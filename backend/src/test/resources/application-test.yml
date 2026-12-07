@@ -1,0 +1,69 @@
+# =====================================================================
+# Test profile.
+#
+# Integration tests run against a real PostgreSQL provided by Testcontainers
+# (PostgresIntegrationTestBase), so Flyway migrations, constraints and enum-typed
+# columns behave exactly as in production — an H2 substitute would hide precisely
+# the class of bug this suite exists to catch.
+# =====================================================================
+
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    clean-disabled: false
+
+app:
+  name: Karachi NGO Platform (test)
+  base-url: http://localhost:4200
+  api-url: http://localhost:8080
+  security:
+    jwt:
+      # Deterministic key so a failed token test is reproducible. Never used outside tests.
+      secret: dGVzdC1vbmx5LXNlY3JldC1rZXktZm9yLWludGVncmF0aW9uLXRlc3RzLTEyMzQ1Ng==
+      access-token-ttl-seconds: 900
+      issuer: ngo-platform-test
+    refresh:
+      ttl-seconds: 3600
+      cookie-name: ngo_refresh
+      cookie-domain: ""
+      cookie-secure: false
+      cookie-same-site: Lax
+      csrf-cookie-name: XSRF-TOKEN
+      csrf-header-name: X-XSRF-TOKEN
+    cors:
+      allowed-origins: http://localhost:4200
+    csrf:
+      mode: COOKIE
+    captcha:
+      provider: NOOP
+      turnstile-secret: ""
+    rate-limit:
+      # Disabled so a loop of assertions cannot trip a limit mid-test; the limiter itself is
+      # covered by RateLimiterTest, which drives it directly.
+      enabled: false
+      auth-per-minute: 1000
+      public-forms-per-hour: 1000
+    headers:
+      hsts-enabled: false
+  storage:
+    provider: LOCAL
+    local-root: "target/test-storage"
+    public-base-url: http://localhost:8080/api/v1/files
+    max-upload-bytes: 10485760
+  seed:
+    # Bootstrap seeding is exercised explicitly by the seeder tests, not implicitly at startup.
+    bootstrap-admin-email: ""
+    bootstrap-admin-password: ""
+  mail:
+    from: no-reply@example.invalid
+    enabled: false
+
+logging:
+  level:
+    root: WARN
+    com.ngo.platform: INFO
+    org.flywaydb: INFO

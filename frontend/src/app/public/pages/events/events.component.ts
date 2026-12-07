@@ -1,0 +1,260 @@
+import { DatePipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { catchError, of } from 'rxjs';
+import { PublicContentService } from '../../../core/services/public-content.service';
+import { SeoService } from '../../../core/services/seo.service';
+import { EventItem } from '../../../core/models/content.models';
+import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
+import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
+import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
+
+/** Events index: upcoming and past, using the event's own start time and location. */
+@Component({
+  selector: 'app-events',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [
+    DatePipe,
+    RouterLink,
+    PageHeroComponent,
+    CtaBandComponent,
+    SkeletonComponent,
+    EmptyStateComponent,
+  ],
+  template: `
+    <app-page-hero
+      eyebrow="Events"
+      title="Where to find us"
+      subtitle="Open days, volunteer orientations, fundraisers and community meetings."
+    />
+
+    <div class="container section">
+      @if (loading()) {
+        <div class="event-stack">
+          <app-skeleton height="6rem" radius="var(--radius-lg)" />
+          <app-skeleton height="6rem" radius="var(--radius-lg)" />
+          <app-skeleton height="6rem" radius="var(--radius-lg)" />
+        </div>
+      } @else if (events().length === 0) {
+        <app-empty-state
+          icon="📅"
+          title="No events scheduled"
+          message="There are no public events on the calendar right now. Volunteer orientation days are announced here first."
+        />
+      } @else {
+        @if (upcoming().length) {
+          <h2 class="group-title">Upcoming</h2>
+          <ul class="event-stack">
+            @for (event of upcoming(); track event.id) {
+              <li class="event-card">
+                <div class="event-card__date" aria-hidden="true">
+                  <span class="event-card__day">{{ event.startsAt | date: 'd' }}</span>
+                  <span class="event-card__month">{{ event.startsAt | date: 'MMM' }}</span>
+                </div>
+                <div class="event-card__body">
+                  <h3 class="event-card__title">
+                    <a [routerLink]="['/events', event.slug]">{{ event.title }}</a>
+                  </h3>
+                  <p class="event-card__meta">
+                    <time [attr.datetime]="event.startsAt">
+                      {{ event.startsAt | date: 'EEEE, d MMMM y · h:mm a' }}
+                    </time>
+                    @if (event.locationName) {
+                      <span aria-hidden="true">·</span>
+                      <span>{{ event.locationName }}</span>
+                    }
+                  </p>
+                </div>
+                <a class="event-card__cta" [routerLink]="['/events', event.slug]">
+                  Details <span aria-hidden="true">→</span
+                  ><span class="sr-only"> for {{ event.title }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+
+        @if (past().length) {
+          <h2 class="group-title group-title--muted">Past events</h2>
+          <ul class="event-stack">
+            @for (event of past(); track event.id) {
+              <li class="event-card event-card--past">
+                <div class="event-card__date" aria-hidden="true">
+                  <span class="event-card__day">{{ event.startsAt | date: 'd' }}</span>
+                  <span class="event-card__month">{{ event.startsAt | date: 'MMM' }}</span>
+                </div>
+                <div class="event-card__body">
+                  <h3 class="event-card__title">
+                    <a [routerLink]="['/events', event.slug]">{{ event.title }}</a>
+                  </h3>
+                  <p class="event-card__meta">
+                    <time [attr.datetime]="event.startsAt">{{
+                      event.startsAt | date: 'd MMMM y'
+                    }}</time>
+                    @if (event.locationName) {
+                      <span aria-hidden="true">·</span>
+                      <span>{{ event.locationName }}</span>
+                    }
+                  </p>
+                </div>
+                <a class="event-card__cta" [routerLink]="['/events', event.slug]">
+                  Recap <span aria-hidden="true">→</span
+                  ><span class="sr-only"> for {{ event.title }}</span>
+                </a>
+              </li>
+            }
+          </ul>
+        }
+      }
+    </div>
+
+    <div class="container">
+      <app-cta-band
+        eyebrow="Host with us"
+        title="Bring your team to a school day."
+        body="Corporate volunteering days are one of the most useful things a partner can give. Tell us your availability."
+        primaryLabel="Partner with us"
+        primaryLink="/partner"
+      />
+    </div>
+  `,
+  styles: [
+    `
+      .group-title {
+        margin: var(--space-6) 0 var(--space-4);
+        font-size: 1.3rem;
+      }
+      .group-title:first-child {
+        margin-top: 0;
+      }
+      .group-title--muted {
+        color: var(--ink-500);
+      }
+      .event-stack {
+        display: grid;
+        gap: var(--space-3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+      .event-card {
+        display: flex;
+        align-items: center;
+        gap: var(--space-4);
+        padding: var(--space-4) var(--space-5);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
+        transition:
+          border-color var(--transition),
+          box-shadow var(--transition);
+      }
+      .event-card:hover {
+        border-color: var(--line-300, #d8cfbd);
+        box-shadow: var(--shadow-sm);
+      }
+      .event-card--past {
+        opacity: 0.72;
+      }
+      .event-card__date {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 3.6rem;
+        padding: 0.45rem 0;
+        border-radius: var(--radius-md);
+        background: var(--brand-primary-soft);
+        color: var(--brand-primary-strong);
+        line-height: 1.1;
+      }
+      .event-card__day {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 600;
+      }
+      .event-card__month {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .event-card__body {
+        flex: 1;
+        min-width: 0;
+      }
+      .event-card__title {
+        margin: 0 0 0.2rem;
+        font-family: var(--font-body);
+        font-size: var(--text-md);
+      }
+      .event-card__title a {
+        color: var(--ink-900);
+        text-decoration: none;
+      }
+      .event-card__title a:hover {
+        color: var(--brand-primary);
+      }
+      .event-card__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0;
+        font-size: var(--text-xs);
+        color: var(--ink-500);
+      }
+      .event-card__cta {
+        flex: none;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--brand-primary);
+        text-decoration: none;
+      }
+      .event-card__cta:hover {
+        text-decoration: underline;
+      }
+      @media (max-width: 640px) {
+        .event-card {
+          flex-wrap: wrap;
+        }
+        .event-card__cta {
+          margin-left: calc(3.6rem + var(--space-4));
+        }
+      }
+    `,
+  ],
+})
+export class EventsComponent {
+  private readonly content = inject(PublicContentService);
+  private readonly seo = inject(SeoService);
+
+  protected readonly loading = signal(true);
+  protected readonly events = signal<EventItem[]>([]);
+
+  protected readonly upcoming = computed(() => {
+    const now = Date.now();
+    return this.events().filter((event) => new Date(event.startsAt).getTime() >= now);
+  });
+
+  protected readonly past = computed(() => {
+    const now = Date.now();
+    return this.events()
+      .filter((event) => new Date(event.startsAt).getTime() < now)
+      .reverse();
+  });
+
+  constructor() {
+    this.seo.apply({
+      title: 'Events',
+      description: 'Upcoming and past events, including volunteer orientations and community days.',
+      path: '/events',
+    });
+    this.content
+      .events()
+      .pipe(catchError(() => of([] as EventItem[])))
+      .subscribe((events) => {
+        this.events.set(events);
+        this.loading.set(false);
+      });
+  }
+}

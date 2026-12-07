@@ -1,0 +1,326 @@
+<app-page-header
+  title="My profile & security"
+  subtitle="Your account, your sessions, and the permissions your roles grant."
+  eyebrow="Account"
+/>
+
+@if (forceChange()) {
+  <app-alert tone="warning" title="Change your password to continue">
+    You are signed in with a temporary password. Set a new one below — the rest of the panel stays
+    available, but this is required before your next sign-in.
+  </app-alert>
+}
+
+<div class="profile-grid">
+  <!-- ============================================================ identity -->
+  <section class="card identity" aria-labelledby="identity-heading">
+    <h2 class="card__title" id="identity-heading">Account</h2>
+    <div class="identity__row">
+      <span class="identity__avatar" aria-hidden="true">
+        {{ (user()?.firstName?.charAt(0) ?? '') + (user()?.lastName?.charAt(0) ?? '') }}
+      </span>
+      <div>
+        <p class="identity__name">{{ user()?.firstName }} {{ user()?.lastName }}</p>
+        <p class="identity__email">{{ user()?.email }}</p>
+        @if (user()?.designation) {
+          <p class="identity__designation">{{ user()?.designation }}</p>
+        }
+      </div>
+    </div>
+
+    <dl class="identity__facts">
+      <div>
+        <dt>Roles</dt>
+        <dd class="chips">
+          @for (role of store.roleCodes(); track role) {
+            <span class="chip">{{ role }}</span>
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Permissions</dt>
+        <dd>{{ permissionCount() }} granted</dd>
+      </div>
+      <div>
+        <dt>Two-factor</dt>
+        <dd>
+          @if (user()?.twoFactorEnabled) {
+            <app-badge text="Enabled" tone="success" />
+          } @else {
+            <app-badge text="Not enabled" tone="warning" />
+          }
+        </dd>
+      </div>
+      <div>
+        <dt>Last sign-in</dt>
+        <dd>
+          {{
+            user()?.lastLoginAt ? (user()?.lastLoginAt | date: 'd MMM y, HH:mm') : 'This session'
+          }}
+        </dd>
+      </div>
+    </dl>
+
+    @if (store.hasRole('SUPER_ADMIN') || store.hasRole('ADMIN')) {
+      <a class="card__link" routerLink="/admin/users">Manage staff accounts →</a>
+    }
+  </section>
+
+  <!-- ============================================================ password -->
+  <section class="card" aria-labelledby="password-heading">
+    <h2 class="card__title" id="password-heading">Change password</h2>
+    <p class="card__note">
+      Changing your password ends every other session. You will stay signed in here.
+    </p>
+
+    <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
+      <app-form-field label="Current password" inputId="pw-current" [required]="true">
+        <input
+          id="pw-current"
+          type="password"
+          formControlName="currentPassword"
+          autocomplete="current-password"
+        />
+      </app-form-field>
+
+      <app-form-field
+        label="New password"
+        inputId="pw-new"
+        [required]="true"
+        hint="At least 12 characters with upper and lower case, a number and a symbol."
+      >
+        <input
+          id="pw-new"
+          type="password"
+          formControlName="newPassword"
+          autocomplete="new-password"
+        />
+      </app-form-field>
+
+      <app-form-field label="Confirm new password" inputId="pw-confirm" [required]="true">
+        <input
+          id="pw-confirm"
+          type="password"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+        />
+      </app-form-field>
+
+      <app-button type="submit" [loading]="busy() === 'password'">Update password</app-button>
+    </form>
+  </section>
+
+  <!-- ============================================================ 2FA -->
+  <section class="card" aria-labelledby="twofactor-heading">
+    <h2 class="card__title" id="twofactor-heading">Two-factor authentication</h2>
+
+    @if (recoveryCodes(); as codes) {
+      <app-alert tone="success" title="Two-factor is now enabled">
+        Save these recovery codes. Each works once if you lose your device. They will not be shown
+        again.
+      </app-alert>
+      <ol class="recovery-codes">
+        @for (code of codes; track code) {
+          <li>
+            <code>{{ code }}</code>
+          </li>
+        }
+      </ol>
+      <div class="card__actions">
+        <app-button size="sm" variant="ghost" (pressed)="copyRecoveryCodes()"
+          >Copy codes</app-button
+        >
+        <app-button size="sm" (pressed)="dismissRecoveryCodes()">I have saved them</app-button>
+      </div>
+    } @else if (twoFactorSetup(); as setup) {
+      <p class="card__note">
+        Scan this secret with your authenticator app (Google Authenticator, Microsoft Authenticator,
+        1Password, Authy, or any TOTP app), then enter the six-digit code it shows.
+      </p>
+
+      <div class="totp-secret">
+        <p class="totp-secret__label">Setup key</p>
+        <code class="totp-secret__value">{{ setup.secret }}</code>
+        <p class="totp-secret__uri">{{ setup.otpauthUri }}</p>
+      </div>
+
+      <form [formGroup]="twoFactorForm" (ngSubmit)="confirmTwoFactor()" novalidate>
+        <app-form-field label="Six-digit code" inputId="totp-code" [required]="true">
+          <input
+            id="totp-code"
+            type="text"
+            formControlName="code"
+            inputmode="numeric"
+            autocomplete="one-time-code"
+            maxlength="8"
+            class="otp"
+            placeholder="123 456"
+          />
+        </app-form-field>
+      </form>
+
+      <div class="card__actions">
+        <app-button [loading]="busy() === '2fa-confirm'" (pressed)="confirmTwoFactor()"
+          >Verify and enable</app-button
+        >
+        <app-button variant="ghost" (pressed)="cancelTwoFactorSetup()">Cancel</app-button>
+      </div>
+    } @else if (user()?.twoFactorEnabled) {
+      <app-alert tone="success"> Two-factor authentication is protecting this account. </app-alert>
+      <p class="card__note">
+        To turn it off you must confirm both your password and a current code. If you have lost your
+        device, ask an administrator to reset 2FA after verifying your identity.
+      </p>
+
+      <form [formGroup]="disableForm" (ngSubmit)="disableTwoFactor()" novalidate>
+        <app-form-field label="Password" inputId="disable-password" [required]="true">
+          <input
+            id="disable-password"
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+        </app-form-field>
+        <app-form-field
+          label="Current code or recovery code"
+          inputId="disable-code"
+          [required]="true"
+        >
+          <input
+            id="disable-code"
+            type="text"
+            formControlName="code"
+            autocomplete="one-time-code"
+            maxlength="8"
+          />
+        </app-form-field>
+      </form>
+
+      <app-button
+        variant="danger"
+        [loading]="busy() === '2fa-disable'"
+        (pressed)="disableTwoFactor()"
+      >
+        Disable two-factor
+      </app-button>
+    } @else {
+      <app-alert tone="warning" title="Two-factor is not enabled">
+        A password alone is not enough for an administrative account. Enable a second factor now —
+        it takes about a minute.
+      </app-alert>
+      <app-button [loading]="busy() === '2fa-start'" (pressed)="beginTwoFactor()">
+        Set up two-factor authentication
+      </app-button>
+    }
+  </section>
+
+  <!-- ============================================================ sessions -->
+  <section class="card card--wide" aria-labelledby="sessions-heading">
+    <header class="card__head">
+      <div>
+        <h2 class="card__title" id="sessions-heading">Active sessions</h2>
+        <p class="card__note">Devices currently signed in with your account.</p>
+      </div>
+      @if (sessions().length > 1) {
+        <app-button
+          size="sm"
+          variant="danger"
+          [loading]="busy() === 'revoke-all'"
+          (pressed)="revokeAll()"
+        >
+          Sign out everywhere
+        </app-button>
+      }
+    </header>
+
+    @if (sessionsLoading()) {
+      <app-skeleton height="5rem" radius="var(--radius-md)" />
+    } @else if (sessions().length === 0) {
+      <app-empty-state
+        icon="🔐"
+        title="No other sessions"
+        message="You are signed in on this device only."
+      />
+    } @else {
+      <ul class="session-list">
+        @for (session of sessions(); track session.id) {
+          <li class="session" [class.session--current]="session.current">
+            <div class="session__body">
+              <p class="session__device">
+                {{ session.userAgent ?? 'Unknown device' }}
+                @if (session.current) {
+                  <app-badge text="This device" tone="brand" />
+                }
+              </p>
+              <p class="session__meta">
+                Started {{ session.createdAt | date: 'd MMM y, HH:mm' }}
+                @if (session.ipAddress) {
+                  · {{ session.ipAddress }}
+                }
+                · expires {{ session.expiresAt | date: 'd MMM y' }}
+              </p>
+            </div>
+            <button
+              type="button"
+              class="session__revoke"
+              [disabled]="busy() === 'session-' + session.id"
+              (click)="revokeSession(session)"
+            >
+              {{ session.current ? 'Sign out' : 'Revoke' }}
+            </button>
+          </li>
+        }
+      </ul>
+    }
+  </section>
+
+  <!-- ============================================================ history -->
+  <section class="card card--wide" aria-labelledby="history-heading">
+    <h2 class="card__title" id="history-heading">Recent sign-in activity</h2>
+    <p class="card__note">
+      If you see a sign-in you do not recognise, change your password and contact an administrator.
+    </p>
+
+    @if (historyLoading()) {
+      <app-skeleton height="5rem" radius="var(--radius-md)" />
+    } @else if (history().length === 0) {
+      <app-empty-state
+        icon="📋"
+        title="No sign-in history"
+        message="Sign-in attempts will appear here."
+      />
+    } @else {
+      <div class="table-scroll">
+        <table class="history-table">
+          <caption class="sr-only">
+            Your recent sign-in attempts
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">When</th>
+              <th scope="col">Result</th>
+              <th scope="col">IP address</th>
+              <th scope="col">Device</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (entry of history(); track entry.id) {
+              <tr>
+                <td class="nowrap">{{ entry.createdAt | date: 'd MMM y, HH:mm' }}</td>
+                <td>
+                  @if (entry.success) {
+                    <app-badge text="Success" tone="success" />
+                  } @else {
+                    <app-badge text="Failed" tone="danger" />
+                  }
+                </td>
+                <td class="mono">{{ entry.ipAddress ?? '—' }}</td>
+                <td class="device">{{ entry.userAgent ?? 'Unknown' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</div>

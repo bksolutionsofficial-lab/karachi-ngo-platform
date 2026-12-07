@@ -1,0 +1,165 @@
+import { DecimalPipe } from '@angular/common';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { catchError, of } from 'rxjs';
+import { PublicContentService } from '../../../core/services/public-content.service';
+import { SeoService } from '../../../core/services/seo.service';
+import { ReportDocument } from '../../../core/models/content.models';
+import { CmsPageComponent } from '../cms-page/cms-page.component';
+import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
+import { AlertComponent } from '../../../shared/components/alert/alert.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
+
+/**
+ * Financial transparency.
+ *
+ * Two content layers: the CMS narrative (policies, allocation approach) and the audited documents
+ * themselves. There are no charts or percentages here because the platform does not hold
+ * expenditure ledgers — publishing an invented allocation pie chart would be dishonest. The page
+ * points to the audited statements instead.
+ */
+@Component({
+  selector: 'app-financial-transparency',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [DecimalPipe, CmsPageComponent, PageHeroComponent, AlertComponent, ButtonComponent],
+  template: `
+    <app-page-hero
+      eyebrow="Financial transparency"
+      title="Where the money goes"
+      subtitle="Audited statements, funding policy and the documents behind every figure we publish."
+    />
+
+    <div class="container section">
+      <app-alert tone="info" title="Read the audited source">
+        Summaries on this site are drawn from our published statements. If a summary and a statement
+        ever disagree, the audited statement is authoritative.
+      </app-alert>
+
+      <div class="content-layout">
+        <article class="content-layout__main">
+          <app-cms-page slug="financial-transparency" />
+        </article>
+
+        <aside class="content-layout__aside" aria-labelledby="doc-heading">
+          <h2 class="content-layout__aside-title" id="doc-heading">Financial documents</h2>
+          <ul class="doc-list">
+            @for (doc of financeDocs(); track doc.id) {
+              <li class="doc">
+                <a [href]="downloadUrl(doc.id)" class="doc__link">
+                  <span class="doc__title">{{ doc.title }}</span>
+                  <span class="doc__meta">
+                    @if (doc.periodYear) {
+                      <span>{{ doc.periodYear }}</span>
+                    }
+                    @if (doc.documentSizeBytes) {
+                      <span>{{ doc.documentSizeBytes | number: '1.0-0' }} bytes</span>
+                    }
+                  </span>
+                </a>
+              </li>
+            } @empty {
+              <li class="doc-list__empty">
+                Financial statements will be listed once approved for publication.
+              </li>
+            }
+          </ul>
+          <app-button link="/annual-reports" variant="ghost" block>All reports</app-button>
+        </aside>
+      </div>
+    </div>
+  `,
+  styles: [
+    `
+      .content-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: start;
+        margin-top: var(--space-6);
+      }
+      .content-layout__aside {
+        position: sticky;
+        top: 6.5rem;
+        padding: var(--space-5);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
+      }
+      .content-layout__aside-title {
+        margin: 0 0 var(--space-3);
+        font-size: 1rem;
+      }
+      .doc-list {
+        margin: 0 0 var(--space-4);
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: var(--space-2);
+      }
+      .doc__link {
+        display: grid;
+        gap: 0.15rem;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm);
+        background: var(--surface-sunken);
+        text-decoration: none;
+      }
+      .doc__link:hover {
+        background: var(--brand-primary-soft);
+      }
+      .doc__title {
+        font-size: var(--text-sm);
+        font-weight: 550;
+        color: var(--ink-800);
+      }
+      .doc__meta {
+        display: flex;
+        gap: 0.5rem;
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+      }
+      .doc-list__empty {
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+        font-style: italic;
+      }
+      @media (max-width: 900px) {
+        .content-layout {
+          grid-template-columns: 1fr;
+        }
+        .content-layout__aside {
+          position: static;
+        }
+      }
+    `,
+  ],
+})
+export class FinancialTransparencyComponent {
+  private readonly content = inject(PublicContentService);
+  private readonly seo = inject(SeoService);
+
+  /** Only financial statement and audit documents; not the full library. */
+  protected readonly financeDocs = signal<ReportDocument[]>([]);
+
+  protected readonly count = computed(() => this.financeDocs().length);
+
+  constructor() {
+    this.seo.apply({
+      title: 'Financial transparency',
+      description:
+        'How our funds are allocated, plus audited financial statements and audit reports available for download.',
+      path: '/financial-transparency',
+    });
+    this.content
+      .reports()
+      .pipe(catchError(() => of([] as ReportDocument[])))
+      .subscribe((reports) =>
+        this.financeDocs.set(
+          reports.filter((report) => ['FINANCIAL_STATEMENT', 'AUDIT'].includes(report.reportType)),
+        ),
+      );
+  }
+
+  downloadUrl(id: number): string {
+    return this.content.reportDownloadUrl(id);
+  }
+}
