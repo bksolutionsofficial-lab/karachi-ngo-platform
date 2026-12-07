@@ -49,7 +49,7 @@ Prerequisites: Node 22, JDK 21, Maven, Docker.
 
 ```bash
 # 1. Database and API
-docker compose -f infrastructure/docker/docker-compose.yml up -d
+docker compose -f infrastructure/docker/docker-compose.yml up -d --build
 
 # 2. Frontend (hot reload)
 cd frontend
@@ -57,11 +57,14 @@ npm ci
 npm start           # http://localhost:4200
 ```
 
-The API applies migrations on start. To create the first administrator, set
-`BOOTSTRAP_ADMIN_EMAIL` and `BOOTSTRAP_ADMIN_PASSWORD` before the first run, sign in, then unset them.
+Sign in at <http://localhost:4200/admin/login> with `admin@ngo.local` /
+`ChangeMe-Local-Only-1!` — a local-only seeded administrator you are forced to change on
+first sign-in. The API applies migrations on start.
 
-Full instructions, including the free-tier deployment path, are in
-[`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
+Laptop instructions, both the Docker path and a manual `mvn spring-boot:run` path, plus what
+to click and how to fix the usual failures: [`docs/RUNNING_LOCALLY.md`](docs/RUNNING_LOCALLY.md).
+
+Deployment, including the free-tier path: [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md).
 
 ## Verifying a change
 
@@ -83,6 +86,7 @@ distinction is not academic — 37 template errors once hid behind a green `tsc`
 | [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Modules, layers, request lifecycle, data model |
 | [`docs/RBAC_MATRIX.md`](docs/RBAC_MATRIX.md) | All 51 permissions and what each seeded role holds |
 | [`docs/API_DOCUMENTATION.md`](docs/API_DOCUMENTATION.md) | Every endpoint, authority and error code |
+| [`docs/RUNNING_LOCALLY.md`](docs/RUNNING_LOCALLY.md) | Run it on your laptop: Docker path, manual path, what to click |
 | [`docs/TESTING.md`](docs/TESTING.md) | What each test layer proves and the manual checklist |
 | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) | Deployment topology, environment variables, first run |
 | [`docs/DECISIONS.md`](docs/DECISIONS.md) | Twelve ADRs with the rejected alternatives |

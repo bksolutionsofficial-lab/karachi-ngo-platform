@@ -50,6 +50,13 @@ services:
       # unset value fails loudly rather than silently running on a known key.
       SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-}
       JWT_SECRET: ${JWT_SECRET:-}
+      # Without these the API starts but refuses to create an account, because BootstrapSeeder
+      # only runs when no user exists AND an email is supplied. The stack then has a working
+      # API and no way to sign in to the admin panel it exists to serve.
+      BOOTSTRAP_ADMIN_EMAIL: ${BOOTSTRAP_ADMIN_EMAIL:-admin@ngo.local}
+      BOOTSTRAP_ADMIN_PASSWORD: ${BOOTSTRAP_ADMIN_PASSWORD:-ChangeMe-Local-Only-1!}
+      BOOTSTRAP_ADMIN_FIRST_NAME: ${BOOTSTRAP_ADMIN_FIRST_NAME:-Platform}
+      BOOTSTRAP_ADMIN_LAST_NAME: ${BOOTSTRAP_ADMIN_LAST_NAME:-Administrator}
       CORS_ALLOWED_ORIGINS: http://localhost:4200
       CSRF_MODE: COOKIE
       CAPTCHA_PROVIDER: NOOP
