@@ -1,0 +1,27 @@
+# Normalise line endings in the repository, and check out the platform's native form.
+#
+# Without this, a Windows checkout with core.autocrlf=true rewrites every text file to
+# CRLF and `git status` shows the whole tree as modified on a clean clone. Shell scripts
+# additionally fail in Docker if they arrive with CRLF ("bad interpreter: /bin/sh^M"),
+# which is a confusing error the first time you meet it.
+
+* text=auto eol=lf
+
+# Windows-native files, if any are ever added.
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Never touch these.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+*.ico   binary
+*.jar   binary
+*.woff  binary
+*.woff2 binary
+
+# Lockfiles are generated; diffing them is noise.
+package-lock.json -diff
