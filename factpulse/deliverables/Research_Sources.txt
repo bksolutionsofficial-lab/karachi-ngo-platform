@@ -1,0 +1,270 @@
+================================================================================
+FACT PULSE — RESEARCH SOURCES
+Video: "The Dyatlov Pass Mystery" (1959 Soviet expedition, northern Urals)
+Compiled: 2026-12-07
+================================================================================
+
+HOW TO READ THIS FILE
+Every factual claim in the narration is listed below with its source. Sources
+are graded:
+  [PRIMARY]    original documents / direct participants / official statements
+  [PEER-REV]   peer-reviewed scientific literature
+  [INSTITUTION] research institution or university release
+  [NEWS]       established news organisations
+  [REFERENCE]  encyclopaedic / aggregator (used only for cross-checking dates)
+
+Nothing in the video is sourced to a conspiracy site, a forum, a YouTube video,
+or an unsourced "documentary". Where a detail is disputed, the script says so.
+
+================================================================================
+1. CORE PEER-REVIEWED SCIENCE (the backbone of the video)
+================================================================================
+
+[1.1] [PEER-REV] Gaume, J. & Puzrin, A. M. (2021).
+      "Mechanisms of slab avalanche release and impact in the Dyatlov Pass
+      incident in 1959." Communications Earth & Environment, 2, 10.
+      Published 28 January 2021.
+      https://www.nature.com/articles/s43247-020-00081-8
+      DOI: 10.1038/s43247-020-00081-8
+
+      Used for:
+      - The mechanism: a snow cut made to level the tent platform, combined with
+        katabatic (downslope, gravity-driven) wind deposition of snow above the
+        tent, released a small slab avalanche after a delay.
+      - Modelled delay of 7.5 to 13.5 hours between the cut and the release.
+      - Modelled slab length of about 5 m at tensile failure (the "paanch meter"
+        figure in the narration is explicitly this model output, not a measurement).
+      - Modelled impact capable of severe but non-lethal thorax and skull
+        injuries consistent with the autopsies; hikers slept on their skis on a
+        rigid snow floor, so there was no give.
+      - Why no classic avalanche evidence was found: the slab was small, the
+        runout was 1-2 m and stopped below the tent, and wind-reworked snow
+        covered the release area within hours.
+      - The authors' own explicit limitation: they do not explain other
+        controversial elements such as radioactivity traces on clothing, the
+        behaviour of the group after leaving the tent, or the locations and
+        states of the bodies.
+
+[1.2] [PEER-REV] Gaume, J. & Puzrin, A. M. (2022).
+      "Post-publication careers: follow-up expeditions reveal avalanches at
+      Dyatlov Pass." Communications Earth & Environment, 3, 65.
+      Published 24 March 2022.
+      https://www.nature.com/articles/s43247-022-00393-x
+
+      Used for:
+      - Independent confirmation of the model's snow-property assumptions by
+        Prof. Victor Popovnin (Moscow State University) and Prof. Galina
+        Pigol'tsina (Voeikov Main Geophysical Observatory, St Petersburg).
+      - Pigol'tsina's estimate that snow cover above the tent exceeded 150 cm on
+        the night of 1-2 February 1959, with wind above the tent of 9-12 m/s.
+      - A drone survey producing a high-resolution 3D terrain model showing
+        local slope steps steeper than 28-30 degrees under an averaged 23-degree
+        apparent slope.
+      - The January 2022 expedition by guides Oleg Demyanenko and Dmitriy
+        Borisov, arriving 28 January 2022 (63 years to the day after the group
+        was last seen alive), which photographed traces of two recent snow slab
+        avalanches on an eastern slope less than 3 km from the tent site.
+      - The key observation used in the script: one of those small avalanches
+        was practically invisible within less than an hour, covered by
+        wind-transported snow - explaining why the 1959 search party found no
+        avalanche signs three weeks later.
+
+[1.3] [INSTITUTION] EPFL (Switzerland), infoscience repository record of [1.1].
+      https://infoscience.epfl.ch/entities/publication/cc46c95a-9cd5-4748-ac51-5e4094128089
+
+================================================================================
+2. THE 2020 RUSSIAN OFFICIAL INVESTIGATION
+================================================================================
+
+[2.1] [PRIMARY] Investigative Committee of the Russian Federation (ICRF)
+      re-opened the case in 2015; the Prosecutor General's Office of the Russian
+      Federation opened its own review in 2019. On 11 July 2020 the Urals
+      prosecutor's office (Andrei Kuryakov) presented its conclusion that a snow
+      slab avalanche was the most probable cause.
+      Reported and summarised in:
+      - [PEER-REV] [1.1], introduction and references (cites the ICRF and
+        Prosecutor General conclusions directly).
+      - [NEWS] National Geographic, "Has science solved one of history's greatest
+        adventure mysteries?" (17 May 2023).
+        https://www.nationalgeographic.com/premium/article/has-science-solved-history-greatest-adventure-mystery-dyatlov
+      - [NEWS] Ars Technica, "Confirmed: Avalanche is likeliest explanation for
+        tragic Dyatlov Pass incident" (1 April 2022).
+        https://arstechnica.com/science/2022/03/confirmed-avalanche-is-likelier-explanation-for-tragic-dyatlov-pass-incident/
+
+      NOTE ON WORDING: the video never says the case is "solved". It says a slab
+      avalanche is "the most probable" explanation - which is what the 2020
+      conclusion and both papers actually state.
+
+================================================================================
+3. THE 1959 INVESTIGATION AND "THE UNKNOWN COMPELLING FORCE"
+================================================================================
+
+[3.1] [REFERENCE + PRIMARY-CITED] The 1959 Soviet criminal case was formally
+      closed with the phrase describing "an unknown compelling force of nature"
+      ("неизвестная непреодолимая сила природы") as the cause. The phrase comes
+      from the case file and is quoted in the secondary literature below.
+      The narration renders it in Roman Urdu as
+      "ek qabil-e-tawajjuh qudrat ki taqat" and explicitly attributes it to the
+      Soviet investigation, not to the narrator.
+      - [REFERENCE] Wikipedia, "Dyatlov Pass incident" (case background, document
+        quotations). https://en.wikipedia.org/wiki/Dyatlov_Pass_incident
+      - [NEWS] The Telegraph, obituary of Yuri Yudin (29 April 2013).
+        https://www.telegraph.co.uk/news/obituaries/10026000/Yuri-Yudin.html
+
+[3.2] [REFERENCE] Wikipedia, "Dyatlov Pass incident" - used for the dated
+      timeline that the video relies on:
+        - 23 Jan 1959: group leaves Sverdlovsk by train.
+        - 25 Jan: arrives Ivdel. 26 Jan: lorry to Vizhai.
+        - 27 Jan: trek on skis toward Gora Otorten begins.
+        - 28 Jan: Yuri Yudin turns back (illness).
+        - 1 Feb: camp cut into the slope of Kholat Syakhl.
+        - Expected return/telegram about 12 Feb; no word.
+        - 20 Feb: relatives demand a rescue operation; institute sends volunteers.
+        - 26 Feb: tent found by searcher Mikhail Sharavin.
+        - Late Feb: first five bodies found.
+        - 4-5 May: last four found under about 4 m of snow in a ravine.
+      https://en.wikipedia.org/wiki/Dyatlov_Pass_incident
+      Cross-checked against [NEWS] The Telegraph [3.1] and [NEWS] National
+      Geographic [2.1].
+
+================================================================================
+4. THE CAMPSITE AND THE FIRST FIVE BODIES
+================================================================================
+
+[4.1] [REFERENCE + NEWS] Tent found 26 February 1959, collapsed, partly buried,
+      and cut open from the inside. Skis, food and warm clothing were still in
+      or by the tent. Nine sets of footprints, several of them barefoot or in
+      socks, led downhill toward the treeline about 1.5 km away; after roughly
+      500 m they were covered by snow.
+      - Wikipedia [3.2]; The Telegraph [3.1].
+
+[4.2] [REFERENCE + NEWS] At the forest edge under a large cedar/pine, searchers
+      found the remains of a small fire and the first two bodies (Yuri
+      Doroshenko, Yuri Krivonishenko) in underwear and without footwear.
+      Three more (Igor Dyatlov, Zinaida Kolmogorova, Rustem Slobodin) were found
+      on the slope between the tree and the tent, in postures suggesting they
+      were trying to return. All five were determined to have died of
+      hypothermia.
+      - Wikipedia [3.2]; The Telegraph [3.1];
+        [NEWS] National Geographic [2.1].
+
+================================================================================
+5. THE LAST FOUR BODIES AND THE INJURIES
+================================================================================
+
+[5.1] [REFERENCE + NEWS] Found 4-5 May 1959 in a ravine about 75 m from the
+      cedar, under roughly 4 m of snow: Lyudmila Dubinina, Semyon Zolotaryov,
+      Alexander Kolevatov, Nikolai Thibeaux-Brignolle.
+      Three had severe injuries: Dubinina and Zolotaryov major chest trauma,
+      Thibeaux-Brignolle a severe skull fracture. The video says
+      "teen ke seenay aur khopri buri tarah chooray hue thay, bahar koi zakham
+      nahi" - three of the four with chest or skull injuries and no matching
+      external wounds. That is the documented forensic picture.
+      - Wikipedia [3.2]; The Telegraph [3.1].
+
+[5.2] ON THE GRAPHIC DETAILS DELIBERATELY LEFT OUT OF THE SCRIPT
+      Some published accounts (and [1.1]) mention missing eyes and a missing
+      tongue on some of the ravine bodies. These details are disputed in origin
+      and cause, are frequently sensationalised, and add nothing verifiable to
+      the explanation. The script therefore does not use them. This is a
+      deliberate editorial decision, not an oversight.
+
+================================================================================
+6. THE RADIATION TRACES (stated in the script as UNRESOLVED)
+================================================================================
+
+[6.1] [PEER-REV] Gaume & Puzrin (2021) state explicitly in [1.1] that they
+      "do not explain nor address other controversial elements surrounding the
+      investigation such as traces of radioactivity found on the victims'
+      garments".
+      The narration therefore presents the radiation traces as something still
+      unexplained today - which is precisely the papers' own position.
+      - Also noted in [NEWS] The Telegraph [3.1] and [NEWS] Ars Technica [1.2-era
+        coverage].
+
+      IMPORTANT: the video does NOT suggest the radiation implies a secret
+      weapons test. That inference is not supported by any source used here.
+
+================================================================================
+7. THE MANSI NAME "KHOLAT SYAKHL"
+================================================================================
+
+[7.1] [REFERENCE] Kholat Syakhl is widely translated as "Dead Mountain" (Mansi).
+      The script uses "Murdon ka Pahaar". It is presented as the meaning of a
+      place name - not as evidence of a supernatural cause. The 2021-2022
+      science explicitly explains why locals avoided the area without any
+      supernatural element: avalanche terrain.
+      - Wikipedia [3.2]; [PEER-REV] [1.1], [1.2].
+
+================================================================================
+8. THE 1959 GROUP (names and roles, for fact-checking the script)
+================================================================================
+
+Igor Dyatlov (23, leader), Yuri Doroshenko (21), Yuri Krivonishenko (23),
+Rustem Slobodin (23), Alexander Kolevatov (24), Nikolai Thibeaux-Brignolle (23),
+Zinaida Kolmogorova (22), Lyudmila Dubinina (20), Semyon Zolotaryov (38,
+instructor, WWII veteran). Tenth member Yuri Yudin (21) turned back on 28 Jan
+1959 and survived; he died in 2013.
+  - Wikipedia [3.2]; The Telegraph [3.1].
+
+The script names only Dyatlov, Yudin and the mountain - deliberate, so a
+two-minute video does not turn into a roll call that kills retention. All nine
+names are in the description instead.
+
+================================================================================
+9. CLAIMS THE VIDEO DELIBERATELY DOES NOT MAKE
+================================================================================
+
+  x No aliens, UFOs, yetis, or supernatural agency as a cause.
+  x No secret Soviet weapons test or KGB execution as fact. (The 1959 file's
+    "unknown compelling force" phrasing is quoted as a document, and the video
+    notes that this phrasing fuelled speculation - it does not endorse any
+    specific conspiracy.)
+  x No invented diary entries, dialogue, thoughts or witness statements.
+  x No claim that the case is definitively closed or solved.
+  x No fabricated newspaper front pages, no fake archival photographs. The only
+    period-style image in the video is an AI-generated recreation, and it is
+    labelled on screen as "AI RECREATION OF 1959 EXPEDITION".
+  x No claim that the 2021 model explains every detail. The authors' stated
+    limitations are repeated in the narration's final payoff.
+
+================================================================================
+10. VISUAL ASSET PROVENANCE (important for YouTube compliance)
+================================================================================
+
+ALL imagery in this video is AI-generated for this production. No real
+photographs, no archival film, no stock footage, no third-party footage is used.
+Consequences:
+  - There is no copyright or licensing exposure on visuals.
+  - Every shot that depicts people, camps, documents or terrain is an
+    interpretation, and the video labels them on screen:
+        "AI RECREATION"                          (places, camps, people, weather)
+        "SCHEMATIC MAP"                          (the map plate)
+        "SCIENTIFIC VISUALISATION"               (the slab / snowpack diagram)
+        "ILLUSTRATIVE - NO REAL DOCUMENTS SHOWN" (the archive and file shots)
+  - The archive shots deliberately show no readable text, no signatures, no
+    stamps and no headlines, so nothing can be mistaken for a real document.
+  - Music and sound design are synthesized from scratch for this video
+    (procedural score + SFX). No library track is used, so no Content ID claim
+    risk from music.
+  - Narration is an AI-generated Urdu voice, disclosed in the description.
+
+================================================================================
+11. WHAT REMAINS GENUINELY UNRESOLVED (as stated in the video)
+================================================================================
+
+  - Why the group left the tent with insufficient clothing, and the exact
+    sequence of the evacuation. [1.1] explicitly declines to explain it.
+  - How and where the three fatal injuries were sustained. The 2021 model shows
+    a slab *could* cause them; it does not prove it did. Puzrin has been quoted
+    saying the injuries may also have occurred elsewhere (e.g. in the ravine).
+  - The radioactivity traces on some garments.
+  - Why some clothing was found on other group members (the "layering" of
+    garments among the dead).
+  The video states the avalanche explanation as the strongest evidence-based
+  account available, and states these four points as still unexplained. That is
+  the honest position as of the latest peer-reviewed work.
+
+================================================================================
+END OF SOURCES
+================================================================================

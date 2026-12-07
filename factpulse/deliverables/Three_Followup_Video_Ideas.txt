@@ -1,0 +1,167 @@
+================================================================================
+FACT PULSE — GROWTH STRATEGY & NEXT CONTENT
+Built from the channel's current numbers, not from wishful thinking.
+================================================================================
+
+--------------------------------------------------------------------------------
+WHAT THE CURRENT ANALYTICS ACTUALLY SAY
+--------------------------------------------------------------------------------
+  954 total views       |  27 subscribers  |  one mystery video: 701 views
+  one recent video: 75% average percentage viewed
+  ~90% of views from Browse Features
+--------------------------------------------------------------------------------
+
+Reading this honestly:
+
+1. 701 of 954 views on a single video means Fact Pulse currently has ONE video
+   that works and a rest-of-catalogue that does not carry itself. That is normal
+   at this size, but it means the job right now is not "make more videos" — it
+   is "make more videos that look and feel like the one that worked."
+
+2. 75% average percentage viewed is genuinely strong. It means the people who
+   click stay. Your bottleneck is NOT retention. It is clicks and impressions.
+
+3. ~90% Browse Features is the single most important number here. Browse traffic
+   is the YouTube home feed deciding to show your thumbnail to strangers. It
+   means your thumbnail + title are already being tested by the algorithm, and
+   you are winning some of those tests. It also means you have almost no search
+   traffic and almost no subscriber-driven traffic yet — so every video so far
+   lives or dies on that first impression.
+
+Conclusion: optimise for the thumbnail and the first 5 seconds above everything
+else. Retention is not the problem to solve. Discovery is.
+
+--------------------------------------------------------------------------------
+CAUTION — READ THIS BEFORE SETTING EXPECTATIONS
+--------------------------------------------------------------------------------
+Nothing here guarantees views, subscribers, CTR, watch time or virality, and
+nobody can promise those numbers. With 27 subscribers, a single video's
+performance is dominated by how the Browse feed treats it on days 1-3, which is
+outside anyone's control. Treat everything below as a repeatable process that
+raises your odds, and judge it over 8-10 uploads, not 1.
+
+Also: the mystery video's 701 views is one data point. It is an encouraging
+signal that mystery content fits the channel. It is not proof that any mystery
+topic will perform. Do not chase shock value to try to repeat it.
+
+--------------------------------------------------------------------------------
+THREE RELATED FOLLOW-UP TOPICS (in priority order)
+--------------------------------------------------------------------------------
+
+1. THE YUBA COUNTY FIVE (1978, USA)
+   Five men disappear from a mountain road in California; one man is found
+   alive days later, barefoot and disoriented; the others are never found.
+   Why it follows Dyatlov so well: same story DNA — cold, mountains,
+   unexplained departure, a survivor, real investigative files, no proven
+   answer. Same audience, same tone, zero visual repetition from this video.
+   Research angle: the 1978-79 sheriff's reports, the survivor's account, and
+   the genuinely unresolved status. Do NOT claim a conspiracy.
+
+2. THE MARFA LIGHTS / THE 1959 "ORANGE SPHERES" FILE
+   The Dyatlov witnesses mentioned orange spheres in the sky that night, which
+   fuelled decades of speculation. A video examining "the orange lights of
+   February 1959" in detail — what was actually reported, what the Soviet
+   records say, and what the meteorological explanation is — lets you serve the
+   mystery-hungry audience while staying strictly factual, and it directly
+   feeds off this video's viewers.
+   Research angle: Soviet launch records, atmospheric optics, and the fact that
+   the 2021-2022 avalanche work did not depend on the lights at all.
+
+3. THE SODDER CHILDREN (1945, USA)
+   Five children vanish from a house fire on Christmas night; no remains are
+   ever identified. Same mystery family, warmer visual palette (house, fire,
+   archive, family photographs), and it gives the channel a break from snow
+   without breaking the brand.
+
+WHY THESE THREE: each one is (a) genuinely documented, (b) unresolved without
+requiring fabrication, (c) visually distinct from the Dyatlov video so you are
+not competing with your own thumbnails, and (d) compatible with the same
+audience and the same "we only tell you what sources actually say" positioning.
+
+--------------------------------------------------------------------------------
+ONE COMMUNITY POST IDEA
+--------------------------------------------------------------------------------
+Format: poll, posted 24-48 hours after the Dyatlov video goes live.
+Text: "Dyatlov Pass — aapke hisaab se sab se bari unresolved cheez kaun si hai?"
+Options:
+  A) Unhon ne khaima kyun chhora?
+  B) Teen zakhmein theek kahan lagi thin?
+  C) Kapron par radiation kahan se aaya?
+  D) Sab kuch samajh aa gaya, bas afwahain baqi hain
+
+Why it works: it turns one passive view into an action, it tells you which
+unresolved detail your audience cares most about (which becomes your next
+video's hook), and polls get shown in the feed to people who watched this video
+— cheap impressions on the exact audience you already earned.
+
+--------------------------------------------------------------------------------
+ONE SHORT TEASER IDEA
+--------------------------------------------------------------------------------
+A 20-25 second vertical teaser, cut from the SAME master footage (do not make a
+separate film):
+  - 0-3 s:  the tent in the storm, the line "nau log... nange paon" burnt on.
+  - 3-12 s: three hard cuts — the cut tent, the footprints, the date card
+            "4 MAY 1959".
+  - 12-18 s: "Soviet investigation ne likha: ek qabil-e-tawajjuh qudrat ki
+            taqat" over the archive room plate.
+  - 18-22 s: end card, "Poori kahani YouTube par — Fact Pulse", plus a comment
+            sticker on the last frame.
+Do not publish it as a #Shorts upload of the full video; use it as a Short
+named "Dyatlov Pass: Part 1" that links to the main video in the description and
+pinned comment. Keep the promise honest — the Short is the hook, the video is
+the answer.
+
+--------------------------------------------------------------------------------
+SUGGESTED PLAYLIST NAME
+--------------------------------------------------------------------------------
+"Barf Ke Raaz"  (Secrets of the Ice)
+Use the same name in the thumbnail series typography so the playlist becomes a
+visual brand, not just a folder.
+
+--------------------------------------------------------------------------------
+SUGGESTED END-SCREEN VIDEO
+--------------------------------------------------------------------------------
+Use the existing 701-view mystery video as the end-screen element from this new
+video, and put THIS new video as the end-screen element on the older one.
+Reason: you have exactly one proven-watchable asset. Make the two videos feed
+each other. Do not end-screen to a low-performing upload just to move a click.
+
+If the older video is tonally incompatible with a cold-mountain documentary,
+then end-screen to the playlist "Barf Ke Raaz" instead — a playlist element
+keeps the viewer inside Fact Pulse without forcing a mismatch.
+
+--------------------------------------------------------------------------------
+REPEATABLE PROCESS FOR EVERY FACT PULSE VIDEO
+--------------------------------------------------------------------------------
+1. Pick a topic that has real documents behind it. If you cannot find three
+   credible sources in one sitting, drop the topic. This single rule will
+   separate you from 95% of Urdu mystery channels.
+2. Write the hook last. Find the strangest VERIFIED detail, then say it in
+   under 8 seconds. The first line of this video exists because the tent really
+   was cut from the inside.
+3. Build the script in re-hook blocks of 15-20 seconds, each ending on a
+   question the next block answers.
+4. Label every reinterpreted visual on screen. It costs 4 characters of
+   attention and buys you permanent credibility.
+5. Never say "solved" unless a court, a paper or a body of evidence says
+   solved. Say "sab se mumkin wajah" and then say what is still unknown. The
+   audience rewards this far more than it rewards a fake answer.
+6. One strong thumbnail focal point, maximum four words. Test the thumbnail at
+   phone size before you upload.
+7. Publish, then post the poll within 48 hours. Read the comments for the next
+   video's hook.
+8. Review after 7 days: CTR, average percentage viewed, and the traffic-source
+   split. If Browse is still dominant, the thumbnail is your lever. If average
+   percentage viewed drops below ~50%, the mid-video re-hooks are your lever.
+
+--------------------------------------------------------------------------------
+BRAND
+--------------------------------------------------------------------------------
+Fact Pulse — "Stay Curious. Keep Exploring."
+Positioning: the Urdu mystery channel that cites its sources and admits what
+it does not know. That is a defensible position, it survives fact-checking, and
+it is the only version of this niche that can still be growing in five years.
+
+================================================================================
+END OF GROWTH STRATEGY
+================================================================================

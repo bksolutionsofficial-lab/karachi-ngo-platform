@@ -1,0 +1,12 @@
+# Fact Pulse — large / regenerable build intermediates
+factpulse/build/clips/
+factpulse/build/snow_loop.mp4
+factpulse/build/video_silent.mp4
+factpulse/build/shots.txt
+factpulse/build/thumbs/
+factpulse/audio/*.wav
+factpulse/video/
+
+# Python
+__pycache__/
+*.pyc

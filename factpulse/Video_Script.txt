@@ -1,0 +1,117 @@
+================================================================
+FACT PULSE — "THE DYATLOV PASS MYSTERY"
+FINAL NARRATION SCRIPT (Roman Urdu)
+Target: ~2:00 | 10 narration segments | 30 FPS | 1920x1080
+================================================================
+
+SPEAKING NOTES FOR THE VOICE ARTIST / TTS:
+- Natural Pakistani Urdu, documentary register. Serious, controlled,
+  low and warm. Do not shout. Suspense comes from restraint and pauses.
+- Beat after every full stop. Half-beat at every comma.
+- Rising emphasis on the four "reveal" words marked [REVEAL].
+- Slow down on the final question so it lands like a real question.
+
+----------------------------------------------------------------
+SEG 01  |  0:00–0:09  |  HOOK
+----------------------------------------------------------------
+Burf mein dhaka ek khaima andar se chaqu se kaata gaya.
+Nau log raat ke andheray mein nange paon bahar bhaage.
+Un mein se koi wapas nahi aaya.
+
+----------------------------------------------------------------
+SEG 02  |  0:09–0:20  |  SET-UP
+----------------------------------------------------------------
+Yeh February 1959 ki baat hai.
+Soviet Ural pahaaron mein, Igor Dyatlov ki qiyadat mein,
+nau tajurbakar ski hikers Mount Otorten ja rahe thay.
+27 January ko unhon ne chalna shuru kiya.
+
+----------------------------------------------------------------
+SEG 03  |  0:20–0:32  |  THE GROUP SPLITS
+----------------------------------------------------------------
+Raste mein ek hiker, Yuri Yudin, bimari ki wajah se laut gaya.
+Baqi nau aage barhe.
+1 February ki raat mausam bigar gaya,
+aur woh raasta bhatak kar Kholat Syakhl ki dhalwan par ja pohnche.
+
+----------------------------------------------------------------
+SEG 04  |  0:32–0:45  |  FIRST RE-HOOK — THE CAMP
+----------------------------------------------------------------
+Mansi zaban mein Kholat Syakhl ka matlab hai — [REVEAL] Murdon ka Pahaar.
+Wahan khaima lagaya gaya.
+26 February ko search party pohnchi:
+khaima andar se kata hua tha,
+aur ski, khana, garam kapre — sab andar reh gaye thay.
+
+----------------------------------------------------------------
+SEG 05  |  0:45–0:58  |  THE FOOTPRINTS
+----------------------------------------------------------------
+Bahar sirf nange paon ke naqsh thay, jo jungle ki taraf jaate thay.
+Jungle ke kinare do jism mile —
+sirf underwear mein, bujhti hui aag ke paas.
+Pahaar par teen aur jism thay, khaimay ki taraf lautne ki halat mein.
+
+----------------------------------------------------------------
+SEG 06  |  0:58–1:10  |  SECOND RE-HOOK — THE INJURIES
+----------------------------------------------------------------
+Woh panch thand se mar chuke thay.
+Lekin asli hairat baqi thi.
+Baqi chaar log May mein barf ke neeche se bar-aamad hue —
+teen ke seenay aur khopri buri tarah chooray hue thay,
+bahar koi zakham nahi.
+
+----------------------------------------------------------------
+SEG 07  |  1:10–1:24  |  ESCALATING MYSTERY
+----------------------------------------------------------------
+Yeh zakhmein kisi aam avalanche se mel nahi khati thay.
+Soviet investigation ne likha:
+"ek qabil-e-tawajjuh qudrat ki taqat" — aur case band.
+Saalon tak afwahain chalti rahin.
+2015 mein Russia ne case dobara khola.
+
+----------------------------------------------------------------
+SEG 08  |  1:24–1:37  |  THE SCIENCE
+----------------------------------------------------------------
+2021 mein Johan Gaume aur Alexander Puzrin ne model banaya.
+Hikers ne khaima lagane ke liye dhalwan mein step kaata tha.
+Neeche barf ki ek kamzor teh thi,
+aur katabatic hawaon ne upar se barf jama ki.
+
+----------------------------------------------------------------
+SEG 09  |  1:37–1:50  |  THE SLAB
+----------------------------------------------------------------
+Kai ghante baad ek chhota slab —
+sirf paanch meter lamba — khaimay par gir gaya.
+2022 mein usi jagah asli slab avalanches dekhay gaye,
+jo ek ghante mein barf tale ghayab ho gaye.
+Isi liye 1959 mein kuch nishan nahi mila.
+
+----------------------------------------------------------------
+SEG 10  |  1:50–2:05  |  PAYOFF + CTA
+----------------------------------------------------------------
+Aaj sab se mumkin wajah wahi chhota slab avalanche hai.
+Phir bhi un zakhmon ki tafseel,
+aur kapron par radiation ke asar — aaj tak wazeh nahi.
+Aapke khayal mein asli wajah kya thi?
+Comment mein batayein,
+aur aisi mazeed mysteries ke liye Fact Pulse ko subscribe karein.
+
+================================================================
+FACT DISCIPLINE NOTES
+================================================================
+1. Dates and numbers are taken from documented records: 23 Jan 1959
+   departure from Sverdlovsk; trek on foot/ski from 27 Jan; Yudin turned
+   back on 28 Jan; camp cut on the slope on 1 Feb; tent found 26 Feb;
+   first five bodies recovered late Feb; last four found 4-5 May 1959.
+2. "Murdon ka Pahaar" is the commonly given translation of the Mansi
+   name Kholat Syakhl. It is a name/translation, not a proven cause.
+3. The quoted phrase "ek qabil-e-tawajjuh qudrat ki taqat" translates the
+   wording of the 1959 Soviet case file ("an unknown compelling force of
+   nature"). It is a document quotation, not the narrator's opinion.
+4. The narration never claims the case is "solved". The 2020 Russian
+   investigation concluded a slab avalanche was most probable, and the
+   2021 Gaume & Puzrin modelling supports plausibility — not certainty.
+5. No invented dialogue, no invented witness statements, no claims of
+   aliens, secret weapons or supernatural involvement.
+6. The five-meter slab figure comes from the 2021 model's predicted
+   tensile-failure length (≈5 m). It is a model output, stated as such.

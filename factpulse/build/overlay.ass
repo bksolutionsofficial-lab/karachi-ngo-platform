@@ -1,0 +1,112 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+YCbCr Matrix: TV.709
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Sub,FPInterB,58,&H00FFFFFF,&H000000FF,&H00101014,&HA0000000,0,0,0,0,100,100,0,0,1,5,3,2,140,140,58,1
+Style: Brand,FPInterM,27,&HBBFFFFFF,&H000000FF,&H9A000000,&H00000000,0,0,0,0,100,100,6,0,1,0,0,7,0,0,0,1
+Style: Tag,FPInterM,27,&HBCE8DCC8,&H000000FF,&H8C000000,&H00000000,0,0,0,0,100,100,5,0,1,0,0,9,0,0,0,1
+Style: Big,FPBebas,150,&H00F7FAFD,&H000000FF,&H00101216,&H00000000,0,0,0,0,100,100,5,0,1,0,4,5,0,0,0,1
+Style: Mid,FPBebas,62,&H00E2D2AC,&H000000FF,&H00101216,&H00000000,0,0,0,0,100,100,9,0,1,0,3,5,0,0,0,1
+Style: Small,FPInterM,34,&H00D6DEE8,&H000000FF,&H00101216,&H00000000,0,0,0,0,100,100,2,0,1,2.5,2,5,0,0,0,1
+Style: Date,FPBebas,84,&H00FFFFFF,&H000000FF,&H00101216,&H00000000,0,0,0,0,100,100,10,0,1,0,4,8,0,0,190,1
+Style: Band,FPInterM,20,&H00000000,&H000000FF,&H00000000,&H00000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+Style: End,FPBebas,120,&H00F7FAFD,&H000000FF,&H00101216,&H00000000,0,0,0,0,100,100,14,0,1,0,4,5,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:01.60,0:02:07.66,Brand,,0,0,0,,{\pos(110,70)}{\fad(1200,1000)}F A C T   P U L S E
+Dialogue: 1,0:00:00.95,0:00:04.05,Band,,0,0,0,,{\an7\pos(0,218)\p1\bord0\shad0\1c&H000000&\1a&H58&\fad(450,450)}m 0 0 l 1920 0 1920 184 0 184
+Dialogue: 1,0:00:00.95,0:00:04.05,Big,,0,0,0,,{\pos(960,268)}{\fad(350,350)}POS 1959
+Dialogue: 1,0:00:00.95,0:00:04.05,Small,,0,0,0,,{\pos(960,356)}{\fad(550,350)}NORTHERN URALS  ·  SOVIET UNION
+Dialogue: 1,0:00:04.25,0:00:07.30,Band,,0,0,0,,{\an7\pos(0,214)\p1\bord0\shad0\1c&H000000&\1a&H58&\fad(450,450)}m 0 0 l 1920 0 1920 78 0 78
+Dialogue: 1,0:00:04.25,0:00:07.30,Mid,,0,0,0,,{\pos(960,250)}{\fad(300,300)}NINE PEOPLE.  ONE CUT TENT.
+Dialogue: 1,0:00:09.85,0:00:12.00,Band,,0,0,0,,{\an7\pos(0,350)\p1\bord0\shad0\1c&H000000&\1a&H66&\fad(450,450)}m 0 0 l 1920 0 1920 310 0 310
+Dialogue: 2,0:00:09.85,0:00:12.00,Big,,0,0,0,,{\pos(960,430)}{\fad(450,450)}THE DYATLOV PASS
+Dialogue: 2,0:00:10.05,0:00:12.00,Mid,,0,0,0,,{\pos(960,520)}{\fad(550,450)}MYSTERY
+Dialogue: 2,0:00:10.30,0:00:12.00,Small,,0,0,0,,{\pos(960,610)}{\fad(700,450)}NORTHERN URALS  ·  SOVIET UNION  ·  WINTER 1959
+Dialogue: 1,0:00:12.05,0:00:15.20,Date,,0,0,0,,{\pos(960,232)}{\fad(350,400)}JANUARY  1959
+Dialogue: 1,0:00:27.50,0:00:30.60,Band,,0,0,0,,{\an7\pos(0,252)\p1\bord0\shad0\1c&H000000&\1a&H58&\fad(450,450)}m 0 0 l 1920 0 1920 96 0 96
+Dialogue: 1,0:00:27.50,0:00:30.60,Date,,0,0,0,,{\pos(960,300)}{\fad(350,400)}1  FEBRUARY  1959
+Dialogue: 1,0:00:34.05,0:00:37.20,Band,,0,0,0,,{\an7\pos(0,246)\p1\bord0\shad0\1c&H000000&\1a&H58&\fad(450,450)}m 0 0 l 1920 0 1920 174 0 174
+Dialogue: 1,0:00:34.05,0:00:37.20,Date,,0,0,0,,{\pos(960,300)}{\fad(350,400)}KHOLAT SYAKHL
+Dialogue: 1,0:00:34.35,0:00:37.20,Small,,0,0,0,,{\pos(960,380)}{\fad(550,400)}MANSI FOR  "DEAD MOUNTAIN"
+Dialogue: 1,0:00:40.20,0:00:43.60,Band,,0,0,0,,{\an7\pos(0,246)\p1\bord0\shad0\1c&H000000&\1a&H58&\fad(450,450)}m 0 0 l 1920 0 1920 174 0 174
+Dialogue: 1,0:00:40.20,0:00:43.60,Date,,0,0,0,,{\pos(960,300)}{\fad(350,400)}26  FEBRUARY  1959
+Dialogue: 1,0:00:40.50,0:00:43.60,Small,,0,0,0,,{\pos(960,380)}{\fad(550,400)}THE TENT IS FOUND
+Dialogue: 1,0:01:04.95,0:01:08.10,Date,,0,0,0,,{\pos(960,300)}{\fad(350,400)}4  MAY  1959
+Dialogue: 1,0:01:21.18,0:01:25.40,Date,,0,0,0,,{\pos(960,300)}{\fad(350,400)}1959 — 2015
+Dialogue: 1,0:01:21.48,0:01:25.40,Small,,0,0,0,,{\pos(960,380)}{\fad(550,400)}THE CASE IS CLOSED, THEN REOPENED
+Dialogue: 1,0:01:26.36,0:01:29.50,Date,,0,0,0,,{\pos(960,300)}{\fad(350,400)}2021
+Dialogue: 1,0:01:26.66,0:01:29.50,Small,,0,0,0,,{\pos(960,380)}{\fad(550,400)}GAUME  ·  EPFL     PUZRIN  ·  ETH ZURICH
+Dialogue: 1,0:01:43.42,0:01:47.40,Date,,0,0,0,,{\pos(960,300)}{\fad(350,400)}2022  ·  NEW EXPEDITION
+Dialogue: 1,0:01:43.72,0:01:47.40,Small,,0,0,0,,{\pos(960,380)}{\fad(550,400)}SLAB AVALANCHES FILMED AT THE PASS
+Dialogue: 3,0:00:00.45,0:00:04.02,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:04.62,0:00:07.24,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:07.84,0:00:09.63,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:12.45,0:00:17.50,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION OF 1959 EXPEDITION
+Dialogue: 3,0:00:19.24,0:00:21.79,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:22.39,0:00:27.32,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}SCHEMATIC MAP
+Dialogue: 3,0:00:27.92,0:00:32.97,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:34.48,0:00:38.07,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:38.67,0:00:40.03,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:40.63,0:00:43.85,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:44.45,0:00:47.79,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}ILLUSTRATIVE - NO REAL DOCUMENTS SHOWN
+Dialogue: 3,0:00:48.39,0:00:51.78,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:52.38,0:00:56.23,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:00:56.83,0:01:00.66,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:01:01.26,0:01:04.76,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}ILLUSTRATIVE - NO REAL DOCUMENTS SHOWN
+Dialogue: 3,0:01:05.36,0:01:08.85,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:01:09.45,0:01:12.55,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:01:13.15,0:01:17.05,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:01:17.65,0:01:20.99,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}ILLUSTRATIVE - NO REAL DOCUMENTS SHOWN
+Dialogue: 3,0:01:21.59,0:01:26.17,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:01:26.77,0:01:29.75,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}ILLUSTRATIVE - NO REAL DOCUMENTS SHOWN
+Dialogue: 3,0:01:30.35,0:01:33.38,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}SCIENTIFIC VISUALISATION
+Dialogue: 3,0:01:33.98,0:01:38.32,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:01:38.92,0:01:43.23,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}SCIENTIFIC VISUALISATION
+Dialogue: 3,0:01:43.83,0:01:48.88,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:01:49.68,0:01:52.24,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}SCHEMATIC MAP
+Dialogue: 3,0:01:52.84,0:01:56.25,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:02:00.46,0:02:02.06,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:02:02.66,0:02:06.25,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 3,0:02:06.85,0:02:08.91,Tag,,0,0,0,,{\pos(1462,172)}{\fad(550,450)}AI RECREATION
+Dialogue: 2,0:02:05.86,0:02:08.91,End,,0,0,0,,{\pos(960,470)}{\fad(550,750)}FACT PULSE
+Dialogue: 2,0:02:06.16,0:02:08.91,Mid,,0,0,0,,{\pos(960,570)}{\fad(750,750)}STAY CURIOUS.  KEEP EXPLORING.
+Dialogue: 5,0:00:00.90,0:00:04.17,Sub,,0,0,0,,{\fad(100,100)}Burf mein dhaka ek khaima andar se chaqu\Nse kaata gaya.
+Dialogue: 5,0:00:04.17,0:00:07.39,Sub,,0,0,0,,{\fad(100,100)}Nau log raat ke andheray mein nange paon\Nbahar bhaage.
+Dialogue: 5,0:00:07.39,0:00:09.44,Sub,,0,0,0,,{\fad(100,100)}Un mein se koi wapas nahi aaya.
+Dialogue: 5,0:00:09.78,0:00:12.00,Sub,,0,0,0,,{\fad(100,100)}Yeh February 1959 ki baat hai.
+Dialogue: 5,0:00:12.00,0:00:18.79,Sub,,0,0,0,,{\fad(100,100)}Soviet Ural pahaaron mein, Igor Dyatlov ki\Nqiyadat mein, nau tajurbakar ski hikers\NMount Otorten ja rahe thay.
+Dialogue: 5,0:00:18.79,0:00:21.64,Sub,,0,0,0,,{\fad(100,100)}27 January ko unhon ne chalna shuru kiya.
+Dialogue: 5,0:00:21.94,0:00:25.86,Sub,,0,0,0,,{\fad(100,100)}Raste mein ek hiker, Yuri Yudin, bimari ki\Nwajah se laut gaya.
+Dialogue: 5,0:00:25.86,0:00:27.47,Sub,,0,0,0,,{\fad(100,100)}Baqi nau aage barhe.
+Dialogue: 5,0:00:27.47,0:00:33.71,Sub,,0,0,0,,{\fad(100,100)}1 February ki raat mausam bigar gaya, aur\Nwoh raasta bhatak kar Kholat Syakhl ki\Ndhalwan par ja pohnche.
+Dialogue: 5,0:00:34.03,0:00:38.22,Sub,,0,0,0,,{\fad(100,100)}Mansi zaban mein Kholat Syakhl ka matlab\Nhai — Murdon ka Pahaar.
+Dialogue: 5,0:00:38.22,0:00:40.18,Sub,,0,0,0,,{\fad(100,100)}Wahan khaima lagaya gaya.
+Dialogue: 5,0:00:40.18,0:00:47.64,Sub,,0,0,0,,{\fad(100,100)}26 February ko search party pohnchi:\Nkhaima andar se kata hua tha, aur ski,\Nkhana, garam kapre — sab andar reh gaye\Nthay.
+Dialogue: 5,0:00:47.94,0:00:51.93,Sub,,0,0,0,,{\fad(100,100)}Bahar sirf nange paon ke naqsh thay, jo\Njungle ki taraf jaate thay.
+Dialogue: 5,0:00:51.93,0:00:56.38,Sub,,0,0,0,,{\fad(100,100)}Jungle ke kinare do jism mile — sirf\Nunderwear mein, bujhti hui aag ke paas.
+Dialogue: 5,0:00:56.38,0:01:00.47,Sub,,0,0,0,,{\fad(100,100)}Pahaar par teen aur jism thay, khaimay ki\Ntaraf lautne ki halat mein.
+Dialogue: 5,0:01:00.81,0:01:03.04,Sub,,0,0,0,,{\fad(100,100)}Woh panch thand se mar chuke thay.
+Dialogue: 5,0:01:03.04,0:01:04.91,Sub,,0,0,0,,{\fad(100,100)}Lekin asli hairat baqi thi.
+Dialogue: 5,0:01:04.91,0:01:12.38,Sub,,0,0,0,,{\fad(100,100)}Baqi chaar log May mein barf ke neeche se\Nbar-aamad hue — teen ke seenay aur khopri\Nburi tarah chooray hue thay, bahar koi\Nzakham nahi.
+Dialogue: 5,0:01:12.70,0:01:16.17,Sub,,0,0,0,,{\fad(100,100)}Yeh zakhmein kisi aam avalanche se mel\Nnahi khati thay.
+Dialogue: 5,0:01:16.17,0:01:21.14,Sub,,0,0,0,,{\fad(100,100)}Soviet investigation ne likha: ek\Nqabil-e-tawajjuh qudrat ki taqat — aur\Ncase band.
+Dialogue: 5,0:01:21.14,0:01:23.42,Sub,,0,0,0,,{\fad(100,100)}Saalon tak afwahain chalti rahin.
+Dialogue: 5,0:01:23.42,0:01:25.96,Sub,,0,0,0,,{\fad(100,100)}2015 mein Russia ne case dobara khola.
+Dialogue: 5,0:01:26.32,0:01:29.90,Sub,,0,0,0,,{\fad(100,100)}2021 mein Johan Gaume aur Alexander Puzrin\Nne model banaya.
+Dialogue: 5,0:01:29.90,0:01:33.53,Sub,,0,0,0,,{\fad(100,100)}Hikers ne khaima lagane ke liye dhalwan\Nmein step kaata tha.
+Dialogue: 5,0:01:33.53,0:01:38.16,Sub,,0,0,0,,{\fad(100,100)}Neeche barf ki ek kamzor teh thi, aur\Nkatabatic hawaon ne upar se barf jama ki.
+Dialogue: 5,0:01:38.47,0:01:43.38,Sub,,0,0,0,,{\fad(100,100)}Kai ghante baad ek chhota slab — sirf\Npaanch meter lamba — khaimay par gir gaya.
+Dialogue: 5,0:01:43.38,0:01:49.23,Sub,,0,0,0,,{\fad(100,100)}2022 mein usi jagah asli slab avalanches\Ndekhay gaye, jo ek ghante mein barf tale\Nghayab ho gaye.
+Dialogue: 5,0:01:49.23,0:01:51.99,Sub,,0,0,0,,{\fad(100,100)}Isi liye 1959 mein kuch nishan nahi mila.
+Dialogue: 5,0:01:52.39,0:01:55.45,Sub,,0,0,0,,{\fad(100,100)}Aaj sab se mumkin wajah wahi chhota slab\Navalanche hai.
+Dialogue: 5,0:01:55.45,0:02:00.01,Sub,,0,0,0,,{\fad(100,100)}Phir bhi un zakhmon ki tafseel, aur kapron\Npar radiation ke asar — aaj tak wazeh\Nnahi.
+Dialogue: 5,0:02:00.01,0:02:02.21,Sub,,0,0,0,,{\fad(100,100)}Aapke khayal mein asli wajah kya thi?
+Dialogue: 5,0:02:02.21,0:02:06.86,Sub,,0,0,0,,{\fad(100,100)}Comment mein batayein, aur aisi mazeed\Nmysteries ke liye Fact Pulse ko subscribe\Nkarein.

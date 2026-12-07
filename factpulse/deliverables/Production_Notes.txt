@@ -1,0 +1,205 @@
+================================================================================
+FACT PULSE — PRODUCTION NOTES & QUALITY CONTROL REPORT
+Video: The Dyatlov Pass Mystery
+Prepared: 2026-12-07
+================================================================================
+
+This file exists so you can see exactly what was verified, what was built, how it
+was built, and — importantly — where the limits are.
+
+--------------------------------------------------------------------------------
+PART 1 — FINAL QUALITY CONTROL: MEASURED RESULTS
+--------------------------------------------------------------------------------
+
+VIDEO
+  [PASS] Duration ...................... 2:09 (129.06 s). Target was ~2:00.
+  [PASS] Resolution .................... 1920 x 1080
+  [PASS] Aspect ratio .................. 16:9, square pixels (SAR 1:1, DAR 16:9)
+  [PASS] Frame rate .................... 30 fps constant
+  [PASS] Codec ......................... H.264 High profile, level 4.1, yuv420p
+  [PASS] Colour ........................ BT.709, TV range (correct for YouTube)
+  [PASS] Container ..................... MP4 with +faststart (streams instantly)
+  [PASS] Not vertical, not a Short ..... horizontal 16:9 master
+  [PASS] Bitrate ....................... ~5.3 Mbps video + 252 kbps AAC
+
+  Note on the aspect ratio: an earlier render came out with SAR 1881:1882 because
+  a PIL title/motion chain was nudging dimensions by a pixel. It was caught in QC
+  and fixed with an explicit scale/pad/setsar stage. The delivered file is exactly
+  1:1 pixels.
+
+AUDIO
+  [PASS] Loudness ...................... -14.0 LUFS integrated (YouTube target)
+  [PASS] True peak ..................... -0.9 dBTP (no clipping)
+  [PASS] Loudness range ................ 3.0 LU (controlled, no jump-scare dynamics)
+  [PASS] Narration ..................... complete, 10 segments, 32 caption blocks
+  [PASS] No echo ....................... narration is dry; reverb is applied to the
+                                          score and SFX buses ONLY, never the voice
+  [PASS] No overlapping voice .......... segments are sequenced, never summed
+  [PASS] No repeated sentences ......... verified line by line against the script
+  [PASS] Music below narration ......... score is ducked ~8.4 dB while the voice
+                                          is active, and sits at 0.55 gain overall
+  [PASS] Sample rate ................... 48 kHz stereo
+  [PASS] Silence ....................... zero gaps over 1.1 s anywhere in the mix
+
+VISUALS
+  [PASS] Shot count .................... 32 shots over 129 s (~4.0 s average)
+  [PASS] No static frames .............. every shot has a programmed camera move
+                                          (push in, pull out, traverse, drift)
+  [PASS] No blank frames ............... verified; the only "empty" frames are the
+                                          intended 0.9 s fade-in and 1.35 s fade-out
+  [PASS] Visual consistency ............ single grade (contrast 1.07, saturation
+                                          0.90), single vignette, single grain level,
+                                          continuous falling-snow layer across all shots
+  [PASS] No random stock footage ....... 100% purpose-generated art, no stock
+  [PASS] No false archival material .... all period imagery is labelled on screen
+  [PASS] No graphic imagery ............ no bodies, no injuries depicted, no gore
+  [PASS] No fake headlines ............. archive shots contain no legible text
+  [PASS] Repetition .................... each image appears only where it earns its
+                                          place; the tent/wind plates carry the two
+                                          scientific beats they illustrate
+  [PASS] Text safe margins ............. all titles inside a 110 px margin; captions
+                                          never below 58 px from the bottom edge
+  [PASS] Captions high contrast ........ 5 px black outline + drop shadow + heavy weight
+
+CONTENT
+  [PASS] Channel name correct .......... "Fact Pulse" in brand mark and end card (no
+                                          other channel name appears anywhere)
+  [PASS] Strong opening ................ starts on the strangest verified detail (the
+                                          tent cut from the inside) with no greeting
+  [PASS] Re-hooks ...................... 8 explicit re-hook points; picture and text
+                                          change every 2-5 s throughout
+  [PASS] Satisfying conclusion ......... states the best-supported explanation AND the
+                                          four things still unexplained
+  [PASS] No misleading conspiracy ...... no aliens, no secret weapons, no supernatural
+                                          cause, no "solved" claim
+  [PASS] Every factual claim sourced ... see Research_Sources.txt
+
+SEO
+  [PASS] Title + description + tags + hashtags + pinned comment + playlist + category
+  [PASS] Thumbnail 1280x720, 4 words, single focal point, mobile-legible
+  [PASS] Filenames follow the requested convention
+
+--------------------------------------------------------------------------------
+PART 2 — HOW THE VIDEO WAS BUILT (so it is repeatable)
+--------------------------------------------------------------------------------
+
+Seven build scripts sit in factpulse/build/ and regenerate everything from source:
+
+  build_audio.py       narration timeline, score, SFX, ducking, mix, deliverables
+  build_visuals.py     the falling-snow overlay loop + per-shot motion renderer
+  build_video.py       shot list, overlay (titles/date cards/disclaimers/subs),
+                       concat, and the final mux
+  build_thumbnail.py   three thumbnail concepts + the selected export
+
+Pipeline, in order:
+  1. 10 narration MP3s are decoded, edge-trimmed, tempo-adjusted (1.13x, pitch
+     preserved) and placed on a timeline with per-segment breathing gaps. This is
+     what produces timing.json — the single source of truth for every later stage.
+  2. A score is synthesized additively: a D-minor drone bed, a filtered wind layer,
+     a sparse piano-like motif, tension pulses in the investigation, and a resolving
+     chord at the end. A synthetic reverb impulse response is convolved in.
+  3. SFX (sub-bass impacts, band-passed whooshes, a noise riser) are synthesized and
+     placed on the reveal beats.
+  4. The music bus is side-chain ducked against the voice envelope, then everything
+     is summed and limited to -14 LUFS.
+  5. Each still is rendered into a moving clip: lanczos upscale, zoompan camera move,
+     grade, vignette, unsharp, animated grain, then the snow layer blended in.
+  6. The ASS overlay is generated from timing.json so titles land on the words, and
+     the same caption data is written out as the SRT.
+  7. Clips are concatenated with stream copy (identical encoder settings), then the
+     overlay, fades and audio are burned/muxed in one final encode.
+
+Everything is deterministic: re-running the scripts reproduces the same cut.
+
+TWO BUGS FOUND AND FIXED DURING PRODUCTION (worth knowing if you rebuild)
+  a) Rendering hung forever. Cause: the snow loop input is infinite, and the blend
+     filter kept generating frames with no output duration limit. Fixed with an
+     explicit -t on the render and on the concat/encode steps.
+  b) The whole film came out purple. Cause: blending a grayscale layer into a
+     yuv420p stream corrupts the chroma planes. Fixed by blending in yuv444p using
+     only the luma plane, then converting down to yuv420p. Verify this if you ever
+     change the overlay pipeline.
+
+--------------------------------------------------------------------------------
+PART 3 — HONEST LIMITATIONS
+--------------------------------------------------------------------------------
+
+Being straight with you, because a "finished video" that hides its seams is not
+finished:
+
+1. THE VISUALS ARE AI-GENERATED RECREATIONS, NOT ARCHIVE FOOTAGE.
+   This is the single biggest difference between this video and a broadcast
+   documentary. Real archival photographs of the Dyatlov group exist, but they are
+   rights-encumbered and could not be used here. So every period image is a
+   reconstruction, and every one is labelled on screen ("AI RECREATION" etc.).
+   This is the honest way to do it, and it is disclosed in the description too.
+
+2. THE NARRATION IS A SYNTHESIZED URDU VOICE.
+   It is a good documentary read, and the Roman Urdu is natural, but it is not a
+   human voice actor. Two consequences: (i) a professional Urdu narrator reading
+   this same script would sound meaningfully better, and (ii) some listeners will
+   clock it as synthetic within seconds. If budget exists, re-record the same
+   Final_Voiceover.mp3 script with a human — nothing else in the build needs to
+   change, because the whole timeline is derived from timing.json.
+
+3. THE VOICE SPEAKS ROMAN URDU TEXT WITH PAKISTANI URDU PRONUNCIATION.
+   The script is written in Latin script as you asked, so proper nouns (Dyatlov,
+   Zolotaryov, Thibeaux-Brignolle) are pronounced through an Urdu phonetic lens.
+   This is the correct trade-off for your audience, but it does mean English
+   names sound Urdu-ised rather than Russian.
+
+4. THE SCORE IS PROCEDURALLY SYNTHESIZED.
+   It is original (no Content ID risk at all) and it is mixed correctly, but it is
+   a restrained ambient bed. It supports the narration rather than being memorable
+   in its own right. A licensed cinematic track would lift the production value.
+
+5. RUNTIME IS 2:09, NOT 2:00.
+   Within "approximately 2 minutes", and 9 seconds of that is the outcome of
+   pacing the narration to sound natural rather than rushing it. Cutting to exactly
+   2:00 would mean either a faster read or losing a fact. I chose pace and accuracy.
+
+6. THE CAPTIONS ARE BURNED IN *AND* EXPORTED AS SRT.
+   Burned captions guarantee mobile readability and are proven to hold retention on
+   silent-autoplay feeds. The SRT is there so you can also enable "CC" for viewers
+   who want them off.
+
+7. NO MUSIC OR FOOTAGE FROM THIRD PARTIES IS USED, SO THERE IS NOTHING TO LICENSE.
+   The flip side is that the video has no real-world texture — no real photographs,
+   no real film. At this channel size that is the right call; later, licensed
+   archival stills would be the highest-impact upgrade.
+
+WHAT I DID NOT DO
+  - I did not fabricate archival photographs, documents or headlines.
+  - I did not invent diary quotes or witness statements.
+  - I did not claim the case is solved.
+  - I did not use the sensational details (missing eyes/tongue) because they are
+    disputed and add nothing verifiable — this is documented in Research_Sources.txt.
+  - I did not upload anything to YouTube; publishing is yours to do.
+
+--------------------------------------------------------------------------------
+PART 4 — FILE MANIFEST
+--------------------------------------------------------------------------------
+
+DELIVERABLES (this folder)
+  Final_Dyatlov_Mystery_Video.mp4   1920x1080, 30 fps, 2:09, -14 LUFS, faststart
+  Dyatlov_Mystery_Thumbnail.jpg      1280x720, "9 LOGON KA RAAZ?"
+  Final_Voiceover.mp3                narration only, no music, -16 LUFS, 192 kbps
+  Roman_Urdu_Subtitles.srt           32 caption blocks, synchronised to the mix
+  YouTube_SEO_Package.txt            titles, description, tags, pinned comment, settings
+  Research_Sources.txt               every claim mapped to a graded source
+  Video_Script.txt                   the narration, segmented, with speaking notes
+  Three_Followup_Video_Ideas.txt     growth strategy, next 3 topics, community post, teaser
+  Production_Notes.txt               this file
+
+SOURCE / REBUILD ASSETS (parent folder, factpulse/)
+  images/      14 scene plates + thumbnail hero (AI-generated)
+  audio/       raw narration segments + stems + final mix
+  fonts/       production typefaces (Anton, Bebas Neue, Inter)
+  build/       the four build scripts + overlay.ass + timing.json + clips/
+
+To rebuild from scratch: python3 build/build_audio.py, then build/build_video.py,
+then build/build_thumbnail.py.
+
+================================================================================
+END OF PRODUCTION NOTES
+================================================================================
