@@ -1,0 +1,142 @@
+================================================================================
+FACT PULSE — UPLOAD KIT (copy-paste ready)
+Video: The Dyatlov Pass Mystery
+================================================================================
+Everything in this file is verified against YouTube's actual limits:
+  Title       ... 100 chars max
+  Description ... 5000 chars max
+  Tags        ... 500 chars max TOTAL, counting the commas
+
+  >>> IMPORTANT: in YouTube Studio, type tags as separate entries, each followed
+  >>> by Enter. If you paste the whole comma line as one blob, YouTube treats it
+  >>> as a single tag and usually rejects it for length. The comma list below is
+  >>> for reference / other tools.
+
+--------------------------------------------------------------------------------
+1. TITLE  (copy one line)
+--------------------------------------------------------------------------------
+
+RECOMMENDED
+9 Logon Ka Raaz: Dyatlov Pass Mein Aakhir Hua Kya Tha? | 1959
+
+ALTERNATIVES
+Dyatlov Pass Mystery: 9 Log Bina Kapron Ke Barf Mein Kyun Bhaage?
+Murdon Ka Pahaar: 1959 Ki Sab Se Ajeeb Mystery Ka Asli Sach
+
+(Recommended title = 58 characters. Well under 100, so it will not truncate on
+mobile.)
+
+--------------------------------------------------------------------------------
+2. DESCRIPTION  (copy everything between the lines)
+--------------------------------------------------------------------------------
+
+February 1959. Northern Urals, Soviet Union. Nau tajurbakar ski hikers Mount Otorten ki taraf ja rahe thay — aur un mein se koi wapas nahi aaya.
+
+Unka khaima barf mein dhaka mila, andar se chaqu se kaata hua. Ski, khana aur garam kapre — sab andar hi reh gaye thay. Bahar sirf nange paon ke naqsh thay, jo jungle ki taraf jaate thay.
+
+Jungle ke kinare do jism mile — bujhti hui aag ke paas. Pahaar par teen aur, khaimay ki taraf lautne ki koshish mein. Baqi chaar May mein barf ke neeche se nikle, aur un par aise zakhmein thay jo kisi aam avalanche se mel nahi khati thay.
+
+Soviet investigation ne case band karte waqt likha: "ek qabil-e-tawajjuh qudrat ki taqat." Saalon tak yehi line is mystery ki sab se bari afwah bani rahi.
+
+Phir 2021 mein do scientists — Johan Gaume (EPFL) aur Alexander Puzrin (ETH Zurich) — ne ek model pesh kiya. Hikers ne khaima lagane ke liye dhalwan mein jo step kaata, neeche barf ki kamzor teh, aur upar se katabatic hawaon ne jo barf jama ki — in teen cheezon ne mil kar ek chhota slab avalanche bana diya, kai ghante baad.
+
+Aur 2022 mein usi pahaar par asli slab avalanches filmaye gaye — jo ek ghante ke andar barf tale ghayab ho gaye. Isi liye 1959 mein search party ko kuch nishan nahi mila.
+
+▶ CHAPTERS
+0:00 Woh Raat aur Expedition
+0:22 Raasta Bhatak
+0:34 Murdon Ka Pahaar
+0:48 Naqsh
+1:01 Zakhmein
+1:13 Investigation
+1:26 Science
+1:38 Slab
+1:52 Aaj Tak
+
+💬 Aapke khayal mein asli wajah kya thi? Comment mein batayein.
+
+🔔 Fact Pulse subscribe karein — har hafte ek nayi, achhi tarah research ki gayi mystery.
+
+⚠️ ZAROORI NOTE
+Is video ke tamam visuals AI-generated recreations hain. Koi asli tasveer, asli archival footage ya fake newspaper headline istemal nahi ki gayi. Har scene par on-screen label hai: "AI RECREATION", "SCHEMATIC MAP", "SCIENTIFIC VISUALISATION" ya "ILLUSTRATIVE - NO REAL DOCUMENTS SHOWN". Narration ek AI voice hai. Music is video ke liye khaas tayyar kiya gaya hai.
+
+Case ko "solved" nahi kaha gaya. 2020 ki Russian tehqeeq aur 2021/2022 ke peer-reviewed papers ek slab avalanche ko "sab se mumkin wajah" kehte hain — "yaqeeni wajah" nahi.
+
+📚 SOURCES
+1. Gaume, J. & Puzrin, A. M. (2021). Mechanisms of slab avalanche release and impact in the Dyatlov Pass incident in 1959. Communications Earth & Environment, 2, 10.
+https://www.nature.com/articles/s43247-020-00081-8
+2. Gaume, J. & Puzrin, A. M. (2022). Follow-up expeditions reveal avalanches at Dyatlov Pass. Communications Earth & Environment, 3, 65.
+https://www.nature.com/articles/s43247-022-00393-x
+3. Investigative Committee of the Russian Federation (2015 reopening) and Prosecutor General's Office of the Russian Federation (2020 conclusion).
+4. National Geographic, "Has science solved one of history's greatest adventure mysteries?" (17 May 2023).
+5. Ars Technica, "Confirmed: Avalanche is likeliest explanation for tragic Dyatlov Pass incident" (1 April 2022).
+6. The Telegraph, obituary of Yuri Yudin (29 April 2013).
+
+#DyatlovPass #UrduMystery #FactPulse
+
+--------------------------------------------------------------------------------
+3. TAGS  (26 tags — 477 chars total, under the 500 limit)
+--------------------------------------------------------------------------------
+dyatlov pass, dyatlov pass mystery, dyatlov pass incident, dyatlov pass urdu,
+dyatlov pass hindi, dyatlov pass explained, dyatlov pass 1959, kholat syakhl,
+dead mountain, dyatlov pass avalanche, dyatlov pass documentary, urdu mystery,
+urdu documentary, roman urdu, mystery urdu, unsolved mysteries urdu,
+russian mystery urdu, 9 logon ka raaz, barf mein mystery, fact pulse,
+real mystery urdu, soviet union mystery, ural mountains mystery,
+avalanche explained urdu, unsolved case urdu, true mystery urdu
+
+One-line version for pasting into other tools:
+dyatlov pass,dyatlov pass mystery,dyatlov pass incident,dyatlov pass urdu,dyatlov pass hindi,dyatlov pass explained,dyatlov pass 1959,kholat syakhl,dead mountain,dyatlov pass avalanche,dyatlov pass documentary,urdu mystery,urdu documentary,roman urdu,mystery urdu,unsolved mysteries urdu,russian mystery urdu,9 logon ka raaz,barf mein mystery,fact pulse,real mystery urdu,soviet union mystery,ural mountains mystery,avalanche explained urdu,unsolved case urdu,true mystery urdu
+
+--------------------------------------------------------------------------------
+4. HASHTAGS  (only the first 3 show above the title — use these three)
+--------------------------------------------------------------------------------
+#DyatlovPass #UrduMystery #FactPulse
+
+Optional extras to rotate on future uploads (do NOT pile them all on one video):
+#DyatlovPassMystery #UnsolvedMystery #RomanUrdu #UrduDocumentary
+#RealMystery #Pakistan #India
+
+--------------------------------------------------------------------------------
+5. PINNED COMMENT
+--------------------------------------------------------------------------------
+Is video ki sab se important baat: case "solve" nahi hua. 2021 ki study ne
+sirf yeh dikhaya ke ek chhota slab avalanche mumkin tha — aur us ne un teen
+zakhmon ki wajah samjhai. Lekin logon ne khaima kyun chhora, kapron par
+radiation ke asar kahan se aaye, aur zakhmein theek kahan lagi — yeh aaj bhi
+wazeh nahi.
+
+Aapki theory kya hai? Neeche likhein. 👇
+
+Sources description mein hain — zaroor parhein, kyunki is mystery par 90%
+YouTube videos woh baatein batate hain jo kabhi sabit nahi hui.
+
+--------------------------------------------------------------------------------
+6. UPLOAD SETTINGS
+--------------------------------------------------------------------------------
+Thumbnail file:        Dyatlov_Mystery_Thumbnail.jpg  (1280x720)
+Subtitles file:        Roman_Urdu_Subtitles.srt  -> upload as "Urdu"
+                       (do NOT label it Hindi)
+Category:              Education
+Video language:        Urdu
+Title/description lang: Urdu
+Audience:              Not made for kids
+Age restriction:       No
+Comments:              Allow all
+Playlist:              Barf Ke Raaz
+License:               Standard YouTube licence
+Embedding:             Allowed
+
+--------------------------------------------------------------------------------
+7. WHAT CHANGED FROM THE FIRST DRAFT (so you know why)
+--------------------------------------------------------------------------------
+- The tag list was 502 characters with spaces — 2 over the limit. Trimmed to
+  477 so it actually saves instead of silently dropping tags.
+- The chapter marks in the earlier package were estimates. These are generated
+  from the real narration timeline. The original "0:10 Expedition" chapter sat
+  only 9 seconds after 0:00, which breaks YouTube's 10-second minimum and would
+  have made the chapter list vanish entirely. Chapters 1 and 2 are now merged.
+- The graphic injury details are still left out of the description, same as the
+  video: they are disputed and unverifiable.
+
+================================================================================
