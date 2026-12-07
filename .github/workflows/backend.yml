@@ -124,3 +124,55 @@ jobs:
           name: ngo-platform-api
           path: backend/target/ngo-platform-api.jar
           retention-days: 7
+
+  # The verify job above runs Maven directly on the runner and therefore proves nothing
+  # about the Dockerfile. That is exactly how the build stage shipped for weeks without
+  # Maven installed: CI was green, `docker compose up --build` could not work. Building the
+  # image here closes that gap; it is not pushed anywhere.
+  image:
+    name: Build the container image
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    needs: verify
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build
+        uses: docker/build-push-action@v6
+        with:
+          context: backend
+          file: backend/Dockerfile
+          push: false
+          load: true
+          tags: ngo-platform-api:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      - name: Prove the image actually runs
+        run: |
+          # There is no database here, so the application cannot finish starting. What this
+          # asserts is the part the Dockerfile owns: the jar is where the entrypoint looks,
+          # and the JVM gets far enough to report a Spring banner and a connection failure
+          # rather than "no main manifest attribute" or "file not found".
+          docker run -d --name api-smoke ngo-platform-api:ci
+          sleep 12
+          logs=$(docker logs api-smoke 2>&1 || true)
+          docker rm -f api-smoke >/dev/null
+          echo "$logs" | tail -n 40
+
+          if echo "$logs" | grep -qi "no main manifest attribute\|unable to access jarfile\|not found"; then
+            echo "::error::the image does not start: the jar is missing or not executable"
+            exit 1
+          fi
+          if echo "$logs" | grep -q "Started NgoPlatformApplication"; then
+            echo "::error::the application reported a full start without a database; that should not be possible"
+            exit 1
+          fi
+          if ! echo "$logs" | grep -qi "spring\|HikariPool\|datasource\|Connection refused"; then
+            echo "::error::no recognisable Spring startup output; the image may not be running the application"
+            exit 1
+          fi
+          echo "image starts and the application boots; failure is at the database, as expected"
