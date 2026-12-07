@@ -62,14 +62,22 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
         var tables = jdbc.queryForList(
                 "select table_name from information_schema.tables where table_schema = 'public'",
                 String.class);
+        // Exactly the 33 tables the migrations create. Six names in an earlier draft of this
+        // list never existed (user_session, refresh_token, password_reset_token,
+        // email_invitation, event_registration, report_document); the schema uses
+        // refresh_session, verification_token and transparency_report instead, and keeps
+        // invitations in verification_token. page_revision, project_image and
+        // totp_recovery_code were missing from the list entirely.
         assertThat(tables).contains(
-                "app_user", "role", "permission", "role_permission", "user_role", "user_session",
-                "cms_page", "homepage_section", "navigation_item", "site_setting", "media",
-                "program", "project", "project_category", "campaign", "donor", "donation",
+                "app_user", "role", "permission", "role_permission", "user_role",
+                "refresh_session", "verification_token", "totp_recovery_code", "login_history",
+                "cms_page", "page_revision", "homepage_section", "navigation_item",
+                "site_setting", "media",
+                "program", "project", "project_category", "project_image", "campaign",
+                "donor", "donation",
                 "volunteer", "volunteer_application", "news_article", "news_category",
-                "event", "event_registration", "gallery_album", "gallery_image", "report_document",
-                "inquiry", "notification", "audit_log", "refresh_token", "password_reset_token",
-                "email_invitation", "login_history");
+                "event", "gallery_album", "gallery_image", "transparency_report",
+                "inquiry", "notification", "audit_log");
     }
 
     @Test
