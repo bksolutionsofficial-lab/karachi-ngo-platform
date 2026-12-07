@@ -288,6 +288,14 @@ public class User extends BaseEntity {
         return roles;
     }
 
+    /**
+     * Replaces the role set. Callers own the decision about what is allowed — UserService
+     * refuses to grant a role the acting user does not already hold.
+     */
+    public void setRoles(Set<Role> roles) {
+        this.roles = roles == null ? new HashSet<>() : new HashSet<>(roles);
+    }
+
     public Set<String> roleCodes() {
         return roles.stream().map(Role::getCode).collect(java.util.stream.Collectors.toCollection(java.util.LinkedHashSet::new));
     }

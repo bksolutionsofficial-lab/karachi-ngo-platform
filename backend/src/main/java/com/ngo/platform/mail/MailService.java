@@ -11,6 +11,8 @@ import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
 import org.thymeleaf.context.Context;
 
+import java.util.Locale;
+
 /**
  * Transactional email. Sending is asynchronous and failure is non-fatal: when SMTP is not
  * configured the message content is logged (never secrets — only links that are single-use and
@@ -35,34 +37,33 @@ public class MailService {
 
     @Async
     public void sendPasswordReset(String to, String firstName, String resetLink) {
-        send(to, "Reset your password", "email/password-reset",
-                new Context(java.util.Locale.ENGLISH) {{
-                    setVariable("firstName", firstName);
-                    setVariable("link", resetLink);
-                    setVariable("siteName", properties.name());
-                    setVariable("expiryMinutes", 30);
-                }});
+        // org.thymeleaf.context.Context is final, so it cannot be extended by a double-brace
+        // initialiser; build it and set the variables explicitly.
+        Context context = new Context(Locale.ENGLISH);
+        context.setVariable("firstName", firstName);
+        context.setVariable("link", resetLink);
+        context.setVariable("siteName", properties.name());
+        context.setVariable("expiryMinutes", 30);
+        send(to, "Reset your password", "email/password-reset", context);
     }
 
     @Async
     public void sendInvitation(String to, String firstName, String inviteLink) {
-        send(to, "You have been invited to the admin panel", "email/invitation",
-                new Context(java.util.Locale.ENGLISH) {{
-                    setVariable("firstName", firstName);
-                    setVariable("link", inviteLink);
-                    setVariable("siteName", properties.name());
-                    setVariable("expiryHours", 72);
-                }});
+        Context context = new Context(Locale.ENGLISH);
+        context.setVariable("firstName", firstName);
+        context.setVariable("link", inviteLink);
+        context.setVariable("siteName", properties.name());
+        context.setVariable("expiryHours", 72);
+        send(to, "You have been invited to the admin panel", "email/invitation", context);
     }
 
     @Async
     public void sendInquiryAcknowledgement(String to, String fullName, String subject) {
-        send(to, "We received your message", "email/inquiry-acknowledgement",
-                new Context(java.util.Locale.ENGLISH) {{
-                    setVariable("fullName", fullName);
-                    setVariable("subject", subject);
-                    setVariable("siteName", properties.name());
-                }});
+        Context context = new Context(Locale.ENGLISH);
+        context.setVariable("fullName", fullName);
+        context.setVariable("subject", subject);
+        context.setVariable("siteName", properties.name());
+        send(to, "We received your message", "email/inquiry-acknowledgement", context);
     }
 
     private void send(String to, String subject, String template, Context context) {
