@@ -1,0 +1,57 @@
+name: Debug compile
+
+# TEMPORARY diagnostic workflow. It exists only to surface the first 60 javac
+# errors into the job summary, because run logs are served from blob storage
+# which the development sandbox cannot reach. Delete this file once the backend
+# compiles.
+
+on:
+  workflow_dispatch:
+
+jobs:
+  diagnose:
+    name: Diagnose
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compile and capture errors
+        working-directory: backend
+        run: |
+          set +e
+          mvn -B -ntp -DskipTests compile > /tmp/compile.log 2>&1
+          echo "exit_code=$?" >> "$GITHUB_OUTPUT"
+
+          {
+            echo "## compile exit: $?"
+            echo ""
+            echo "### Total ERROR lines"
+            echo '```'
+            grep -c "ERROR" /tmp/compile.log || echo 0
+            echo '```'
+            echo ""
+            echo "### First 80 lines matching ERROR / symbol / location"
+            echo '```'
+            grep -E "ERROR|symbol:|location:|required:|found:|reason:" /tmp/compile.log | head -80
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          exit 0
+
+      - name: Summarise error count by kind
+        if: always()
+        run: |
+          {
+            echo "### Distinct error messages, ranked"
+            echo '```'
+            grep -E "^\[ERROR\]" /tmp/compile.log | sed 's/^\[ERROR\] //' \
+              | grep -vE '^\s*$' | sort | uniq -c | sort -rn | head -40
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY" || true
