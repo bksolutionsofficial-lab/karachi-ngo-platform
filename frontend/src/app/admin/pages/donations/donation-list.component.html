@@ -4,10 +4,10 @@
   eyebrow="Finance"
 >
   <div header-actions>
-    @if (store.can('EXPORT_DONATION')) {
+    @if (store.can('EXPORT_DONATIONS')) {
       <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()">Export CSV</app-button>
     }
-    @if (store.can('CREATE_DONATION')) {
+    @if (store.can('MANAGE_DONATIONS')) {
       <app-button size="sm" link="/admin/donations/new">Record a donation</app-button>
     }
   </div>

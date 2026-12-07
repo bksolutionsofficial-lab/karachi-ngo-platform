@@ -3,12 +3,12 @@
   subtitle="Invite colleagues, manage roles and control access. Password hashes are never exposed by the API."
   eyebrow="Administration"
 >
-  @if (store.can('EXPORT_USER')) {
+  @if (store.can('EXPORT_USERS')) {
     <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()">
       Export CSV
     </app-button>
   }
-  @if (store.can('CREATE_USER')) {
+  @if (store.can('MANAGE_USERS')) {
     <app-button link="/admin/users/new" size="sm">Invite a user</app-button>
   }
 </app-page-header>
@@ -66,7 +66,7 @@
     title="No accounts match those filters"
     message="Try a different search term, or reset the filters to see every staff account."
   >
-    @if (store.can('CREATE_USER')) {
+    @if (store.can('MANAGE_USERS')) {
       <app-button link="/admin/users/new">Invite a user</app-button>
     }
   </app-empty-state>
@@ -133,7 +133,7 @@
             </td>
             <td class="actions-cell" data-label="Actions">
               <a class="row-action" [routerLink]="['/admin/users', user.id]">Manage</a>
-              @if (user.status === 'PENDING' && store.can('CREATE_USER')) {
+              @if (user.status === 'PENDING' && store.can('MANAGE_USERS')) {
                 <button type="button" class="row-action row-action--button" (click)="resendInvite(user)">
                   Resend invite
                 </button>

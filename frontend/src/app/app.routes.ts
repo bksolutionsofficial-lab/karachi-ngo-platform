@@ -65,7 +65,7 @@ export const routes: Routes = [
       {
         path: 'users/new',
         title: 'Invite user',
-        canActivate: [permissionGuard('CREATE_USER')],
+        canActivate: [permissionGuard('MANAGE_USERS')],
         loadComponent: () => import('./admin/pages/users/user-form.component').then((m) => m.UserFormComponent),
       },
       {
@@ -88,32 +88,32 @@ export const routes: Routes = [
       {
         path: 'cms/pages',
         title: 'CMS pages',
-        canActivate: [permissionGuard('VIEW_CMS_PAGE')],
+        canActivate: [permissionGuard('VIEW_PAGE')],
         loadComponent: () => import('./admin/pages/cms/page-list.component').then((m) => m.CmsPageListComponent),
       },
       {
         path: 'cms/pages/new',
         title: 'New page',
-        canActivate: [permissionGuard('CREATE_CMS_PAGE')],
+        canActivate: [permissionGuard('MANAGE_PAGE')],
         loadComponent: () => import('./admin/pages/cms/page-editor.component').then((m) => m.CmsPageEditorComponent),
       },
       {
         path: 'cms/pages/:id',
         title: 'Edit page',
-        canActivate: [permissionGuard('EDIT_CMS_PAGE')],
+        canActivate: [permissionGuard('MANAGE_PAGE')],
         loadComponent: () => import('./admin/pages/cms/page-editor.component').then((m) => m.CmsPageEditorComponent),
       },
       {
         path: 'cms/homepage',
         title: 'Homepage content',
-        canActivate: [permissionGuard('VIEW_CMS_PAGE')],
+        canActivate: [permissionGuard('VIEW_PAGE')],
         loadComponent: () =>
           import('./admin/pages/cms/homepage-editor.component').then((m) => m.HomepageEditorComponent),
       },
       {
         path: 'cms/navigation',
         title: 'Navigation',
-        canActivate: [permissionGuard('VIEW_CMS_PAGE')],
+        canActivate: [permissionGuard('VIEW_PAGE')],
         loadComponent: () =>
           import('./admin/pages/cms/navigation-editor.component').then((m) => m.NavigationEditorComponent),
       },
@@ -133,14 +133,14 @@ export const routes: Routes = [
       {
         path: 'programs/new',
         title: 'New program',
-        canActivate: [permissionGuard('CREATE_PROGRAM')],
+        canActivate: [permissionGuard('MANAGE_PROGRAM')],
         loadComponent: () =>
           import('./admin/pages/programs/program-form.component').then((m) => m.ProgramFormComponent),
       },
       {
         path: 'programs/:id',
         title: 'Edit program',
-        canActivate: [permissionGuard('EDIT_PROGRAM')],
+        canActivate: [permissionGuard('MANAGE_PROGRAM')],
         loadComponent: () =>
           import('./admin/pages/programs/program-form.component').then((m) => m.ProgramFormComponent),
       },
@@ -154,14 +154,14 @@ export const routes: Routes = [
       {
         path: 'projects/new',
         title: 'New project',
-        canActivate: [permissionGuard('CREATE_PROJECT')],
+        canActivate: [permissionGuard('MANAGE_PROJECT')],
         loadComponent: () =>
           import('./admin/pages/projects/project-form.component').then((m) => m.ProjectFormComponent),
       },
       {
         path: 'projects/:id',
         title: 'Edit project',
-        canActivate: [permissionGuard('EDIT_PROJECT')],
+        canActivate: [permissionGuard('MANAGE_PROJECT')],
         loadComponent: () =>
           import('./admin/pages/projects/project-form.component').then((m) => m.ProjectFormComponent),
       },
@@ -175,14 +175,14 @@ export const routes: Routes = [
       {
         path: 'campaigns/new',
         title: 'New campaign',
-        canActivate: [permissionGuard('CREATE_CAMPAIGN')],
+        canActivate: [permissionGuard('MANAGE_CAMPAIGN')],
         loadComponent: () =>
           import('./admin/pages/campaigns/campaign-form.component').then((m) => m.CampaignFormComponent),
       },
       {
         path: 'campaigns/:id',
         title: 'Edit campaign',
-        canActivate: [permissionGuard('EDIT_CAMPAIGN')],
+        canActivate: [permissionGuard('MANAGE_CAMPAIGN')],
         loadComponent: () =>
           import('./admin/pages/campaigns/campaign-form.component').then((m) => m.CampaignFormComponent),
       },
@@ -196,7 +196,7 @@ export const routes: Routes = [
       {
         path: 'donations/new',
         title: 'Record donation',
-        canActivate: [permissionGuard('CREATE_DONATION')],
+        canActivate: [permissionGuard('MANAGE_DONATIONS')],
         loadComponent: () =>
           import('./admin/pages/donations/donation-form.component').then((m) => m.DonationFormComponent),
       },
@@ -224,19 +224,19 @@ export const routes: Routes = [
       {
         path: 'news',
         title: 'News',
-        canActivate: [permissionGuard('VIEW_NEWS')],
+        canActivate: [permissionGuard('VIEW_ARTICLE')],
         loadComponent: () => import('./admin/pages/news/news-list.component').then((m) => m.NewsListComponent),
       },
       {
         path: 'news/new',
         title: 'New article',
-        canActivate: [permissionGuard('CREATE_NEWS')],
+        canActivate: [permissionGuard('MANAGE_ARTICLE')],
         loadComponent: () => import('./admin/pages/news/news-form.component').then((m) => m.NewsFormComponent),
       },
       {
         path: 'news/:id',
         title: 'Edit article',
-        canActivate: [permissionGuard('EDIT_NEWS')],
+        canActivate: [permissionGuard('MANAGE_ARTICLE')],
         loadComponent: () => import('./admin/pages/news/news-form.component').then((m) => m.NewsFormComponent),
       },
       {
@@ -248,13 +248,13 @@ export const routes: Routes = [
       {
         path: 'events/new',
         title: 'New event',
-        canActivate: [permissionGuard('CREATE_EVENT')],
+        canActivate: [permissionGuard('MANAGE_EVENT')],
         loadComponent: () => import('./admin/pages/events/event-form.component').then((m) => m.EventFormComponent),
       },
       {
         path: 'events/:id',
         title: 'Edit event',
-        canActivate: [permissionGuard('EDIT_EVENT')],
+        canActivate: [permissionGuard('MANAGE_EVENT')],
         loadComponent: () => import('./admin/pages/events/event-form.component').then((m) => m.EventFormComponent),
       },
       {

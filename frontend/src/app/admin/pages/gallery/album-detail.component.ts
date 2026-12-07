@@ -41,7 +41,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
     } @else if (album(); as current) {
       <app-page-header [title]="current.title" [subtitle]="current.description ?? ''" eyebrow="Gallery album">
         <app-button variant="ghost" size="sm" link="/admin/gallery">← All albums</app-button>
-        @if (store.can('EDIT_GALLERY')) {
+        @if (store.can('MANAGE_GALLERY')) {
           <app-button variant="ghost" size="sm" (pressed)="togglePublish()">
             {{ current.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
           </app-button>
@@ -61,7 +61,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
           title="This album has no images"
           message="Add images from the media library. Upload new files there first, with alt text."
         >
-          @if (store.can('EDIT_GALLERY')) {
+          @if (store.can('MANAGE_GALLERY')) {
             <app-button (pressed)="openPicker()">Add images</app-button>
           }
         </app-empty-state>
@@ -76,7 +76,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
                 @if (!image.altText) {
                   <span class="image-card__warn" title="Missing alt text">No alt text</span>
                 }
-                @if (store.can('EDIT_GALLERY')) {
+                @if (store.can('MANAGE_GALLERY')) {
                   <button type="button" class="mini mini--danger" (click)="detach(current, image)" aria-label="Remove from album">
                     Remove
                   </button>

@@ -4,7 +4,7 @@
   eyebrow="Volunteers"
 >
   <div header-actions>
-    @if (store.can('EXPORT_VOLUNTEER')) {
+    @if (store.can('EXPORT_VOLUNTEERS')) {
       <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()">Export volunteers</app-button>
     }
     <app-button variant="ghost" size="sm" link="/admin/volunteers">Volunteer register →</app-button>

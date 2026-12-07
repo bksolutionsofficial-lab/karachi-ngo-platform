@@ -3,6 +3,7 @@ import { CanActivateFn, Router } from '@angular/router';
 import { map } from 'rxjs';
 import { AuthService } from '../auth/auth.service';
 import { AuthStore } from '../auth/auth.store';
+import { PermissionCode } from '../models/permission.model';
 
 /**
  * Requires an authenticated session. On a hard page load the in-memory token is gone, so the
@@ -31,7 +32,7 @@ export const authGuard: CanActivateFn = (route, state) => {
  * Requires at least one permission. This is a UX gate only: the backend enforces the same
  * permission on every endpoint, so bypassing this guard grants no data access.
  */
-export const permissionGuard: (...permissions: string[]) => CanActivateFn =
+export const permissionGuard: (...permissions: PermissionCode[]) => CanActivateFn =
   (...permissions) =>
   () => {
     const store = inject(AuthStore);

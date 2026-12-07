@@ -3,10 +3,10 @@
 } @else if (user(); as account) {
   <app-page-header [title]="account.fullName" [subtitle]="account.email" eyebrow="Staff account">
     <app-button variant="ghost" size="sm" link="/admin/users">← All accounts</app-button>
-    @if (store.can('EDIT_USER')) {
+    @if (store.can('MANAGE_USERS')) {
       <app-button variant="ghost" size="sm" (pressed)="openRoleModal()">Change roles</app-button>
     }
-    @if (store.can('DELETE_USER') && !isSelf()) {
+    @if (store.can('MANAGE_USERS') && !isSelf()) {
       <app-button variant="danger" size="sm" [loading]="busy() === 'delete'" (pressed)="deleteUser()">
         Delete
       </app-button>
@@ -117,7 +117,7 @@
             <input id="ud-designation" type="text" formControlName="designation" placeholder="e.g. Programme Manager" />
           </app-form-field>
         </div>
-        @if (store.can('EDIT_USER')) {
+        @if (store.can('MANAGE_USERS')) {
           <app-button type="submit" [loading]="busy() === 'details'">Save changes</app-button>
         }
       </form>
@@ -144,7 +144,7 @@
             its permissions yourself — the server enforces this.
           </p>
         </div>
-        @if (store.can('EDIT_USER')) {
+        @if (store.can('MANAGE_USERS')) {
           <app-button size="sm" variant="ghost" (pressed)="openRoleModal()">Change roles</app-button>
         }
       </header>

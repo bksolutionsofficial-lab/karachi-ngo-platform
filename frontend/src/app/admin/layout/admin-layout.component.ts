@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, HostListener, computed, inject, sig
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { AuthStore } from '../../core/auth/auth.store';
+import { PermissionCode } from '../../core/models/permission.model';
 import { SettingsService } from '../../core/services/settings.service';
 import { OperationsAdminService } from '../../core/services/content-admin.service';
 import { ConfirmService } from '../../core/services/confirm.service';
@@ -24,7 +25,7 @@ interface NavLink {
   label: string;
   path: string;
   icon: string;
-  permission?: string | string[];
+  permission?: PermissionCode | PermissionCode[];
   exact?: boolean;
 }
 
@@ -72,14 +73,14 @@ export class AdminLayoutComponent {
       {
         label: 'Content',
         items: [
-          { label: 'Pages', path: '/admin/cms/pages', icon: '📄', permission: 'VIEW_CMS_PAGE' },
-          { label: 'Homepage', path: '/admin/cms/homepage', icon: '🏠', permission: 'VIEW_CMS_PAGE' },
-          { label: 'Navigation', path: '/admin/cms/navigation', icon: '🧭', permission: 'VIEW_CMS_PAGE' },
+          { label: 'Pages', path: '/admin/cms/pages', icon: '📄', permission: 'VIEW_PAGE' },
+          { label: 'Homepage', path: '/admin/cms/homepage', icon: '🏠', permission: 'VIEW_PAGE' },
+          { label: 'Navigation', path: '/admin/cms/navigation', icon: '🧭', permission: 'VIEW_PAGE' },
           { label: 'Media library', path: '/admin/media', icon: '🖼', permission: 'VIEW_MEDIA' },
           { label: 'Programs', path: '/admin/programs', icon: '📘', permission: 'VIEW_PROGRAM' },
           { label: 'Projects', path: '/admin/projects', icon: '🧱', permission: 'VIEW_PROJECT' },
           { label: 'Campaigns', path: '/admin/campaigns', icon: '🎯', permission: 'VIEW_CAMPAIGN' },
-          { label: 'News', path: '/admin/news', icon: '📰', permission: 'VIEW_NEWS' },
+          { label: 'News', path: '/admin/news', icon: '📰', permission: 'VIEW_ARTICLE' },
           { label: 'Events', path: '/admin/events', icon: '📅', permission: 'VIEW_EVENT' },
           { label: 'Gallery', path: '/admin/gallery', icon: '📷', permission: 'VIEW_GALLERY' },
         ],
@@ -194,7 +195,7 @@ export class AdminLayoutComponent {
     }
   }
 
-  private allowed(permission?: string | string[]): boolean {
+  private allowed(permission?: PermissionCode | PermissionCode[]): boolean {
     if (!permission) {
       return true;
     }

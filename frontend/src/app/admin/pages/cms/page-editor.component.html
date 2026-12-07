@@ -217,7 +217,7 @@
             }
           </div>
 
-          @if (store.can('DELETE_CMS_PAGE') && page()!.pageType !== 'LEGAL' && page()!.pageType !== 'SYSTEM') {
+          @if (store.can('MANAGE_PAGE') && page()!.pageType !== 'LEGAL' && page()!.pageType !== 'SYSTEM') {
             <div class="side-card side-card--danger">
               <h2 class="side-card__title">Danger zone</h2>
               <p class="side-card__note">

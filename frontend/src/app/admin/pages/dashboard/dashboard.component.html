@@ -6,7 +6,7 @@
   <app-button variant="ghost" size="sm" (pressed)="reload()" [loading]="loading()">
     Refresh
   </app-button>
-  @if (store.can('CREATE_NEWS')) {
+  @if (store.can('MANAGE_ARTICLE')) {
     <app-button link="/admin/news/new" size="sm">Write an update</app-button>
   }
 </app-page-header>

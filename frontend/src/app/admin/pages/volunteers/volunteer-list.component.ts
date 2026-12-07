@@ -83,7 +83,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
               <td class="cell-muted nowrap">{{ volunteer.joinedOn }}</td>
               <td class="hours">{{ volunteer.totalHours }}</td>
               <td class="cell-actions">
-                @if (store.can('EDIT_VOLUNTEER')) {
+                @if (store.can('MANAGE_VOLUNTEERS')) {
                   <button type="button" class="row-link row-link--button" (click)="openEditor(volunteer)">
                     Edit
                   </button>
@@ -121,7 +121,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
       </form>
 
       <div modal-footer>
-        @if (store.can('DELETE_VOLUNTEER')) {
+        @if (store.can('MANAGE_VOLUNTEERS')) {
           <app-button variant="danger" (pressed)="remove()">Remove</app-button>
         }
         <app-button variant="ghost" (pressed)="editorOpen.set(false)">Cancel</app-button>

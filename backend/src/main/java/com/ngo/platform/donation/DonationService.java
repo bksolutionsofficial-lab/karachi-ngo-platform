@@ -317,14 +317,7 @@ public class DonationService {
     // ---- helpers ----
 
     private void validateNoCardData(DonationRequest request) {
-        String text = (request.transactionReference() + " " + request.notes()).toLowerCase();
-        // Reject obvious card data patterns (13-19 consecutive digits) except bank reference lengths.
-        if (text.matches(".*\\b(\\d{16}|\\d{4}[ -]\\d{4}[ -]\\d{4}[ -]\\d{4})\\b.*")) {
-            throw new BusinessRuleException("Do not store card numbers. Use the bank transaction reference only.");
-        }
-        if (text.contains("cvv") || text.contains("cvc")) {
-            throw new BusinessRuleException("Card security codes must never be recorded.");
-        }
+        CardDataGuard.rejectIfPresent(request.transactionReference(), request.notes());
     }
 
     private Donor resolveDonor(DonorRequest request) {

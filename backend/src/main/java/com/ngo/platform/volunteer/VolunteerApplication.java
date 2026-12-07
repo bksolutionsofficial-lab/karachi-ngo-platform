@@ -10,7 +10,34 @@ import java.time.Instant;
 @Table(name = "volunteer_application")
 public class VolunteerApplication extends BaseEntity {
 
-    public enum Status { PENDING, UNDER_REVIEW, APPROVED, REJECTED, WITHDRAWN }
+    /**
+     * Application lifecycle.
+     *
+     * <p>A decision is terminal: once approved or declined the application is closed, and a
+     * withdrawn application cannot be reopened. Only approval creates a {@link Volunteer}.
+     */
+    public enum Status {
+        PENDING,
+        UNDER_REVIEW,
+        APPROVED,
+        REJECTED,
+        WITHDRAWN;
+
+        /** True once the committee has recorded a final decision. */
+        public boolean isDecided() {
+            return this == APPROVED || this == REJECTED;
+        }
+
+        /** True when this status brings a volunteer record into existence. */
+        public boolean createsVolunteer() {
+            return this == APPROVED;
+        }
+
+        /** True while a decision can still be recorded. */
+        public boolean isReviewable() {
+            return this == PENDING || this == UNDER_REVIEW;
+        }
+    }
 
     @Column(name = "full_name", nullable = false, length = 160)
     private String fullName;

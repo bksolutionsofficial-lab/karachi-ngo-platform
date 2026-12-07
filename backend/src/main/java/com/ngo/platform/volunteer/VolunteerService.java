@@ -100,6 +100,13 @@ public class VolunteerService {
     public VolunteerApplicationResponse review(Long id, ReviewApplicationRequest request, UserPrincipal actor) {
         VolunteerApplication application = requireApplication(id);
         VolunteerApplication.Status decision = VolunteerApplication.Status.valueOf(request.decision());
+        if (application.getStatus().isDecided()) {
+            throw new BusinessRuleException("This application has already been "
+                    + application.getStatus().name().toLowerCase() + " and can no longer be changed");
+        }
+        if (application.getStatus() == VolunteerApplication.Status.WITHDRAWN) {
+            throw new BusinessRuleException("Withdrawn applications cannot be reviewed");
+        }
         if (decision == VolunteerApplication.Status.UNDER_REVIEW) {
             application.setStatus(decision);
         } else if (decision == VolunteerApplication.Status.APPROVED) {

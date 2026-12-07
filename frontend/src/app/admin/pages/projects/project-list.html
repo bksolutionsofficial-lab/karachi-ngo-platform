@@ -20,7 +20,7 @@
   (pageChange)="reload($event)"
 >
   <div header-actions>
-    @if (store.can('CREATE_PROJECT')) {
+    @if (store.can('MANAGE_PROJECT')) {
       <app-button size="sm" link="/admin/projects/new">New</app-button>
     }
   </div>
@@ -40,7 +40,7 @@
       @for (item of rows(); track item.id) {
         <tr>
           <td>
-            @if (store.can('EDIT_PROJECT')) {
+            @if (store.can('MANAGE_PROJECT')) {
               <a class="cell-title row-link" [routerLink]="['/admin/projects', item.id]">{{ item.title }}</a>
             } @else {
               <span class="cell-title">{{ item.title }}</span>
@@ -51,18 +51,18 @@
           <td><app-badge [text]="item.status ?? ''" /></td>
           <td class="cell-muted nowrap">{{ item.updatedAt ? (item.updatedAt | date: 'd MMM y') : '—' }}</td>
           <td class="cell-actions">
-            @if (store.can('EDIT_PROJECT')) {
+            @if (store.can('MANAGE_PROJECT')) {
               <a class="row-link" [routerLink]="['/admin/projects', item.id]">Edit</a>
             }
             @if (item.publishStatus === 'PUBLISHED') {
               <a class="row-link row-link--muted" [href]="publicUrl(item.slug)" target="_blank" rel="noopener noreferrer">View ↗</a>
             }
-            @if (store.can('EDIT_PROJECT')) {
+            @if (store.can('MANAGE_PROJECT')) {
               <button type="button" class="row-link row-link--button" (click)="togglePublish(item)">
                 {{ item.publishStatus === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
               </button>
             }
-            @if (store.can('DELETE_PROJECT')) {
+            @if (store.can('MANAGE_PROJECT')) {
               <button type="button" class="row-link row-link--button row-link--danger" (click)="remove(item)">Delete</button>
             }
           </td>

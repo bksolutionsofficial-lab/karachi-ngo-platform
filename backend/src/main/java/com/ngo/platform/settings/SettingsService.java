@@ -108,16 +108,6 @@ public class SettingsService {
     }
 
     private String sanitise(String type, String value) {
-        if (value == null) {
-            return null;
-        }
-        String trimmed = value.trim();
-        return switch (type) {
-            case "BOOLEAN" -> Boolean.parseBoolean(trimmed) ? "true" : "false";
-            case "NUMBER" -> trimmed.replaceAll("[^0-9-]", "");
-            case "URL", "EMAIL" -> trimmed.isEmpty() ? "" : trimmed;
-            case "COLOR" -> trimmed.matches("^#[0-9a-fA-F]{3,8}$") ? trimmed : "";
-            default -> trimmed;
-        };
+        return SettingValueSanitizer.sanitize(type, value);
     }
 }

@@ -56,7 +56,7 @@ import { ApiError } from '../../../core/models/api.models';
       <div header-actions>
         <app-button variant="ghost" size="sm" link="/admin/cms/homepage">Homepage sections</app-button>
         <app-button variant="ghost" size="sm" link="/admin/cms/navigation">Navigation</app-button>
-        @if (store.can('CREATE_CMS_PAGE')) {
+        @if (store.can('MANAGE_PAGE')) {
           <app-button size="sm" link="/admin/cms/pages/new">New page</app-button>
         }
       </div>
@@ -96,7 +96,7 @@ import { ApiError } from '../../../core/models/api.models';
                     View ↗
                   </a>
                 }
-                @if (canDelete(item) && store.can('DELETE_CMS_PAGE')) {
+                @if (canDelete(item) && store.can('MANAGE_PAGE')) {
                   <button type="button" class="row-link row-link--button" (click)="remove(item)">Delete</button>
                 }
               </td>

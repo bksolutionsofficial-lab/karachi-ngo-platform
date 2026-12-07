@@ -1,5 +1,6 @@
 import { computed, Injectable, signal } from '@angular/core';
 import { AuthUser } from '../models/api.models';
+import { PermissionCode, RoleCode } from '../models/permission.model';
 
 /**
  * Authentication state as signals.
@@ -33,17 +34,23 @@ export class AuthStore {
   /** True when an administrator or the system requires a password change before proceeding. */
   readonly mustChangePassword = computed(() => this.userSignal()?.forcePasswordChange ?? false);
 
-  /** True when the signed-in user holds the given permission code. */
-  can(permission: string): boolean {
+  /**
+   * True when the signed-in user holds the given permission.
+   *
+   * <p>Typed as {@link PermissionCode} on purpose: a code that does not exist on the server cannot
+   * be passed here without a compile error, which stops the UI from quietly hiding an action from
+   * every user (or offering one the API will always reject).
+   */
+  can(permission: PermissionCode): boolean {
     return this.permissionCodes().includes(permission);
   }
 
-  canAny(...permissions: string[]): boolean {
+  canAny(...permissions: PermissionCode[]): boolean {
     const held = this.permissionCodes();
     return permissions.some((permission) => held.includes(permission));
   }
 
-  hasRole(role: string): boolean {
+  hasRole(role: RoleCode): boolean {
     return this.roleCodes().includes(role);
   }
 

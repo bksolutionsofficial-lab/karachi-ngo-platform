@@ -37,7 +37,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
       subtitle="Photo albums published to the public gallery. Publish only with consent from the people photographed."
       eyebrow="Content"
     >
-      @if (store.can('CREATE_GALLERY')) {
+      @if (store.can('MANAGE_GALLERY')) {
         <app-button size="sm" (pressed)="openCreate()">New album</app-button>
       }
     </app-page-header>
@@ -78,12 +78,12 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
               }
               <div class="album-card__actions">
                 <a class="row-link" [routerLink]="['/admin/gallery', album.id]">Manage images</a>
-                @if (store.can('EDIT_GALLERY')) {
+                @if (store.can('MANAGE_GALLERY')) {
                   <button type="button" class="row-link row-link--button" (click)="togglePublish(album)">
                     {{ album.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
                   </button>
                 }
-                @if (store.can('DELETE_GALLERY')) {
+                @if (store.can('MANAGE_GALLERY')) {
                   <button
                     type="button"
                     class="row-link row-link--button row-link--danger"

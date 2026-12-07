@@ -53,6 +53,11 @@ export class RoleListComponent {
   protected readonly editorOpen = signal(false);
   protected readonly editing = signal<Role | null>(null);
   protected readonly saving = signal(false);
+  /**
+   * Selections are held as plain strings because they originate from server data (a role's granted
+   * codes) rather than from source literals. Narrowing happens at the point of comparison with the
+   * signed-in user's own permissions.
+   */
   protected readonly selectedPermissions = signal<string[]>([]);
   protected readonly escalationError = signal<string | null>(null);
 
@@ -126,7 +131,8 @@ export class RoleListComponent {
     }
 
     // Privilege escalation check, mirroring the server rule.
-    const missing = this.selectedPermissions().filter((permission) => !this.store.can(permission));
+    const held = new Set(this.store.permissionCodes());
+    const missing = this.selectedPermissions().filter((permission) => !held.has(permission));
     if (missing.length > 0 && !this.store.hasRole('SUPER_ADMIN')) {
       this.escalationError.set(
         `You cannot grant permissions you do not hold: ${missing.slice(0, 4).join(', ')}${missing.length > 4 ? ` and ${missing.length - 4} more` : ''}.`,
