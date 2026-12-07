@@ -71,8 +71,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
      * <p>CodeQL reports {@code parsed.permissions()} being compared against fresh database
      * state as "a sensitive method executed depending on a user-controlled condition". That is
      * the intended design: the token supplies a claim, the database is the authority, and the
-     * comparison can only ever deny access.
+     * comparison can only ever deny access. The suppression below records that judgement at the
+     * finding rather than in a document nobody reads when the alert fires again.
      */
+    // lgtm[java/user-controlled-bypass] — the condition denies access, it never grants it:
+    // currentPermissions comes from the database and must be a superset of the token's claim.
     private void authenticate(HttpServletRequest request, JwtService.ParsedToken parsed) {
         Optional<RefreshSession> session = sessionRepository.findById(parsed.sessionId());
         if (session.isEmpty() || !session.get().isActive()) {
