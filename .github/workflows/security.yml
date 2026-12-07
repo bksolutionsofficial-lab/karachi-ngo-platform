@@ -139,6 +139,7 @@ jobs:
           } > /tmp/body.md
 
           tail -n 30 /tmp/gl.log
+          echo "::warning::gitleaks exit=$status pr_number=[$PR_NUMBER] body_lines=$(wc -l < /tmp/body.md)"
 
           if [ $status -ne 0 ] && [ -n "$PR_NUMBER" ]; then
             jq -Rs '{body: .}' /tmp/body.md > /tmp/payload.json
