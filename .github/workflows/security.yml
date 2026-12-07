@@ -127,16 +127,17 @@ jobs:
           fi
 
           {
-            echo 'Gitleaks reported a match.'
+            echo "gitleaks exit=$status pr=$PR_NUMBER"
             echo ''
             echo '```'
             if [ -s gitleaks-report.json ]; then
               jq -r '.[] | "\(.RuleID) | \(.File):\(.StartLine) | \(.Match)"' \
                 gitleaks-report.json 2>/dev/null | head -40
             else
-              echo '(no JSON report produced; see the log tail below)'
-              tail -n 25 /tmp/gl.log
+              echo '(no JSON report produced)'
             fi
+            echo '--- log tail ---'
+            tail -n 30 /tmp/gl.log
             echo '```'
           } > /tmp/body.md
 
