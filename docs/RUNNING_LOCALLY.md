@@ -13,9 +13,14 @@ backend path — JDK 21 and Maven.
 PostgreSQL and the API run in containers. The Angular dev server runs on the host so it keeps its
 fast rebuild loop.
 
+Every command below runs **from the repository root** — the folder that contains
+`backend/`, `frontend/` and `infrastructure/`. The `-f` flag points Docker at the compose
+file; it does not change the directory the command runs in, so `infrastructure/docker/...`
+must be a path relative to the root.
+
 ```bash
 git clone https://github.com/bksolutionsofficial-lab/karachi-ngo-platform.git
-cd karachi-ngo-platform
+cd karachi-ngo-platform          # ← repository root, not infrastructure/docker
 
 # 1. Start PostgreSQL and the API.
 docker compose -f infrastructure/docker/docker-compose.yml up -d --build
@@ -159,6 +164,7 @@ in-memory database would not validate.
 | Symptom | Cause |
 |---|---|
 | API exits with `JWT_SECRET must be provided when running the staging or production profile` | The container defaults to `prod`. Compose sets `SPRING_PROFILES_ACTIVE: local`; if you run the Dockerfile directly, pass `-e SPRING_PROFILES_ACTIVE=local` or supply a real secret. |
+| `no such file or directory: infrastructure/docker/docker-compose.yml` | You are not in the repository root. `cd` to the folder containing `backend/` and `frontend/`, or run `docker compose -f docker-compose.yml up` from inside `infrastructure/docker/`. |
 | `curl /actuator/health` never answers | First build resolves every Maven dependency. `docker compose logs -f api` to watch it. |
 | Login says invalid credentials | The seed only runs on an empty `app_user` table. Change the values, then `docker compose down -v` (deletes the database) and start again. |
 | `npm start` loads but every request 404s | The backend is not up, or is on a different port than `src/proxy.conf.json` expects. |
