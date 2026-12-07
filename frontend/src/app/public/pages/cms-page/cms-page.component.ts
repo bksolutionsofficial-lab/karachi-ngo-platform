@@ -1,6 +1,5 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -79,7 +78,6 @@ import { NotFoundComponent } from '../not-found/not-found.component';
 export class CmsPageComponent {
   private readonly content = inject(PublicContentService);
   private readonly seo = inject(SeoService);
-  private readonly route = inject(ActivatedRoute);
 
   /** Bound from the route via withComponentInputBinding. */
   readonly slug = input<string>('');
@@ -89,9 +87,12 @@ export class CmsPageComponent {
   protected readonly page = signal<PublicPage | null>(null);
 
   constructor() {
+    // `withComponentInputBinding()` pushes the :slug parameter (or the `data.slug` an explicit
+    // route declares) into the `slug` input, and it does so again on every navigation — including
+    // /pages/a → /pages/b, which would otherwise show the first page's content. Reading the input
+    // signal is therefore both simpler and more correct than reading route snapshots in an effect.
     effect(() => {
-      const fromRoute = this.route.snapshot.data['slug'] as string | undefined;
-      const slug = fromRoute ?? this.slug();
+      const slug = this.slug();
       if (!slug) {
         this.loading.set(false);
         this.missing.set(true);
