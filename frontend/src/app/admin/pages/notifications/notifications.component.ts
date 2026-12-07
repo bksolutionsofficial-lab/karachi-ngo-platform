@@ -35,7 +35,9 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
       eyebrow="Overview"
     >
       @if (unread() > 0) {
-        <app-button size="sm" variant="ghost" (pressed)="markAllRead()">Mark all as read</app-button>
+        <app-button size="sm" variant="ghost" (pressed)="markAllRead()"
+          >Mark all as read</app-button
+        >
       }
     </app-page-header>
 
@@ -69,7 +71,9 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
               <p class="notification__message">{{ item.message }}</p>
               <div class="notification__actions">
                 @if (item.link) {
-                  <a class="notification__link" [href]="item.link" (click)="markRead(item)">Open →</a>
+                  <a class="notification__link" [href]="item.link" (click)="markRead(item)"
+                    >Open →</a
+                  >
                 }
                 @if (!item.read) {
                   <button type="button" class="notification__button" (click)="markRead(item)">
@@ -93,27 +97,80 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
   `,
   styles: [
     `
-      .notification-stack { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+      .notification-stack {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: var(--space-2);
+      }
       .notification {
-        display: flex; gap: var(--space-3);
-        padding: var(--space-4); background: var(--surface);
-        border: 1px solid var(--line-200); border-radius: var(--radius-md);
+        display: flex;
+        gap: var(--space-3);
+        padding: var(--space-4);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-md);
       }
-      .notification--unread { border-left: 3px solid var(--brand-secondary); background: #fffdf8; }
-      .notification__marker { flex: none; width: 0.4rem; }
-      .notification__body { flex: 1; min-width: 0; }
-      .notification__head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
-      .notification__title { margin: 0; font-size: var(--text-sm); font-weight: 650; color: var(--ink-900); }
-      .notification__time { font-size: var(--text-xs); color: var(--ink-400); white-space: nowrap; }
-      .notification__message { margin: .2rem 0 var(--space-2); font-size: var(--text-sm); color: var(--ink-500); line-height: 1.55; }
-      .notification__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-      .notification__link { font-size: var(--text-xs); font-weight: 600; text-decoration: none; }
+      .notification--unread {
+        border-left: 3px solid var(--brand-secondary);
+        background: #fffdf8;
+      }
+      .notification__marker {
+        flex: none;
+        width: 0.4rem;
+      }
+      .notification__body {
+        flex: 1;
+        min-width: 0;
+      }
+      .notification__head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: var(--space-3);
+      }
+      .notification__title {
+        margin: 0;
+        font-size: var(--text-sm);
+        font-weight: 650;
+        color: var(--ink-900);
+      }
+      .notification__time {
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+        white-space: nowrap;
+      }
+      .notification__message {
+        margin: 0.2rem 0 var(--space-2);
+        font-size: var(--text-sm);
+        color: var(--ink-500);
+        line-height: 1.55;
+      }
+      .notification__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+      }
+      .notification__link {
+        font-size: var(--text-xs);
+        font-weight: 600;
+        text-decoration: none;
+      }
       .notification__button {
-        border: 0; background: transparent; padding: 0;
-        font-family: inherit; font-size: var(--text-xs); font-weight: 600;
-        color: var(--ink-400); cursor: pointer;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        font-family: inherit;
+        font-size: var(--text-xs);
+        font-weight: 600;
+        color: var(--ink-400);
+        cursor: pointer;
       }
-      .notification__button:hover { color: var(--ink-800); text-decoration: underline; }
+      .notification__button:hover {
+        color: var(--ink-800);
+        text-decoration: underline;
+      }
     `,
   ],
 })

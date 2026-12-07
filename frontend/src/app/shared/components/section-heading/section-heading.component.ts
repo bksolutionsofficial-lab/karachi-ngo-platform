@@ -28,7 +28,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         gap: var(--space-4);
         margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
       }
-      .section-heading__text { max-width: 62ch; }
+      .section-heading__text {
+        max-width: 62ch;
+      }
       .section-heading__title {
         margin: 0;
         font-size: clamp(1.6rem, 3vw, 2.2rem);
@@ -39,15 +41,24 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         font-size: var(--text-md);
         line-height: 1.6;
       }
-      .section-heading__action:empty { display: none; }
+      .section-heading__action:empty {
+        display: none;
+      }
       .section-heading--center {
         justify-content: center;
         text-align: center;
       }
-      .section-heading--center .section-heading__text { margin-inline: auto; }
+      .section-heading--center .section-heading__text {
+        margin-inline: auto;
+      }
       @media (max-width: 640px) {
-        .section-heading { flex-direction: column; align-items: flex-start; }
-        .section-heading--center { align-items: center; }
+        .section-heading {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+        .section-heading--center {
+          align-items: center;
+        }
       }
     `,
   ],

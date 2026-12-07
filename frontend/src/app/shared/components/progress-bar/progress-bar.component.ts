@@ -34,11 +34,17 @@ import { LoadingService } from '../../../core/services/loading.service';
         animation: indeterminate 1.1s ease-in-out infinite;
       }
       @keyframes indeterminate {
-        0% { transform: translateX(-100%); }
-        100% { transform: translateX(350%); }
+        0% {
+          transform: translateX(-100%);
+        }
+        100% {
+          transform: translateX(350%);
+        }
       }
       @media (prefers-reduced-motion: reduce) {
-        .progress__bar { animation-duration: 2.4s; }
+        .progress__bar {
+          animation-duration: 2.4s;
+        }
       }
     `,
   ],

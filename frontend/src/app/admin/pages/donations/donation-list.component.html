@@ -5,7 +5,9 @@
 >
   <div header-actions>
     @if (store.can('EXPORT_DONATIONS')) {
-      <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()">Export CSV</app-button>
+      <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()"
+        >Export CSV</app-button
+      >
     }
     @if (store.can('MANAGE_DONATIONS')) {
       <app-button size="sm" link="/admin/donations/new">Record a donation</app-button>
@@ -35,8 +37,8 @@
 }
 
 <app-alert tone="info" title="Verification is a control, not a formality">
-  A donation is money pledged or transferred; a <strong>verified</strong> donation is money confirmed
-  against the bank statement. The public site only ever reports the second kind.
+  A donation is money pledged or transferred; a <strong>verified</strong> donation is money
+  confirmed against the bank statement. The public site only ever reports the second kind.
 </app-alert>
 
 <app-content-list-shell
@@ -61,7 +63,9 @@
   (pageChange)="reload($event)"
 >
   <table class="data-table">
-    <caption class="sr-only">Donations</caption>
+    <caption class="sr-only">
+      Donations
+    </caption>
     <thead>
       <tr>
         <th scope="col">Donor</th>
@@ -90,11 +94,29 @@
           <td class="cell-actions">
             <a class="row-link" [routerLink]="['/admin/donations', donation.id]">Open</a>
             @if (canVerify() && donation.status === 'PENDING') {
-              <button type="button" class="row-link row-link--button verify" (click)="verify(donation)">Verify</button>
-              <button type="button" class="row-link row-link--button reject" (click)="reject(donation)">Reject</button>
+              <button
+                type="button"
+                class="row-link row-link--button verify"
+                (click)="verify(donation)"
+              >
+                Verify
+              </button>
+              <button
+                type="button"
+                class="row-link row-link--button reject"
+                (click)="reject(donation)"
+              >
+                Reject
+              </button>
             }
             @if (canVerify() && donation.status === 'VERIFIED' && !donation.receiptNumber) {
-              <button type="button" class="row-link row-link--button" (click)="issueReceipt(donation)">Issue receipt</button>
+              <button
+                type="button"
+                class="row-link row-link--button"
+                (click)="issueReceipt(donation)"
+              >
+                Issue receipt
+              </button>
             }
           </td>
         </tr>

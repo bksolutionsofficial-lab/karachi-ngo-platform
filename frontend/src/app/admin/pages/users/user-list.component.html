@@ -73,7 +73,16 @@
 } @else {
   <div class="table-card">
     <table class="data-table">
-      <caption class="sr-only">Staff accounts, page {{ currentPage() + 1 }} of {{ totalPages() }}</caption>
+      <caption class="sr-only">
+        Staff accounts, page
+        {{
+          currentPage() + 1
+        }}
+        of
+        {{
+          totalPages()
+        }}
+      </caption>
       <thead>
         <tr>
           <th scope="col">Name</th>
@@ -89,9 +98,13 @@
           <tr>
             <td data-label="Name">
               <div class="identity">
-                <span class="identity__avatar" aria-hidden="true">{{ user.fullName.charAt(0) }}</span>
+                <span class="identity__avatar" aria-hidden="true">{{
+                  user.fullName.charAt(0)
+                }}</span>
                 <div class="identity__text">
-                  <a class="identity__name" [routerLink]="['/admin/users', user.id]">{{ user.fullName }}</a>
+                  <a class="identity__name" [routerLink]="['/admin/users', user.id]">{{
+                    user.fullName
+                  }}</a>
                   <span class="identity__email">{{ user.email }}</span>
                 </div>
               </div>
@@ -134,7 +147,11 @@
             <td class="actions-cell" data-label="Actions">
               <a class="row-action" [routerLink]="['/admin/users', user.id]">Manage</a>
               @if (user.status === 'PENDING' && store.can('MANAGE_USERS')) {
-                <button type="button" class="row-action row-action--button" (click)="resendInvite(user)">
+                <button
+                  type="button"
+                  class="row-action row-action--button"
+                  (click)="resendInvite(user)"
+                >
                   Resend invite
                 </button>
               }

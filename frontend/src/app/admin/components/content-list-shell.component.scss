@@ -1,4 +1,6 @@
-:host { display: block; }
+:host {
+  display: block;
+}
 
 .filter-bar {
   display: grid;
@@ -11,7 +13,9 @@
   border-radius: var(--radius-lg);
   margin-bottom: var(--space-5);
 
-  app-form-field { margin-bottom: var(--space-4); }
+  app-form-field {
+    margin-bottom: var(--space-4);
+  }
 }
 
 .filter-bar__actions {
@@ -33,7 +37,10 @@
   padding: 0;
 }
 
-app-alert { display: block; margin-bottom: var(--space-4); }
+app-alert {
+  display: block;
+  margin-bottom: var(--space-4);
+}
 
 /* Shared table styling available to projected content. */
 :host ::ng-deep .data-table {
@@ -61,8 +68,12 @@ app-alert { display: block; margin-bottom: var(--space-4); }
     color: var(--ink-600);
   }
 
-  tbody tr:last-child td { border-bottom: 0; }
-  tbody tr:hover { background: var(--surface-sunken); }
+  tbody tr:last-child td {
+    border-bottom: 0;
+  }
+  tbody tr:hover {
+    background: var(--surface-sunken);
+  }
 
   .cell-title {
     font-weight: 600;
@@ -85,16 +96,27 @@ app-alert { display: block; margin-bottom: var(--space-4); }
     color: var(--brand-primary);
     text-decoration: none;
 
-    &:hover { text-decoration: underline; }
+    &:hover {
+      text-decoration: underline;
+    }
   }
 }
 
 @media (max-width: 760px) {
-  .filter-bar { grid-template-columns: 1fr 1fr; }
-  .filter-bar__actions { padding-top: 0; grid-column: span 2; }
+  .filter-bar {
+    grid-template-columns: 1fr 1fr;
+  }
+  .filter-bar__actions {
+    padding-top: 0;
+    grid-column: span 2;
+  }
 }
 
 @media (max-width: 520px) {
-  .filter-bar { grid-template-columns: 1fr; }
-  .filter-bar__actions { grid-column: auto; }
+  .filter-bar {
+    grid-template-columns: 1fr;
+  }
+  .filter-bar__actions {
+    grid-column: auto;
+  }
 }

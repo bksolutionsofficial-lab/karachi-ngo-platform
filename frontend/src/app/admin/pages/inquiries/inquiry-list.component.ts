@@ -7,7 +7,10 @@ import { ApiError, PageResponse } from '../../../core/models/api.models';
 import { OperationsAdminService } from '../../../core/services/content-admin.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
-import { ContentListShellComponent, FilterSelect } from '../../components/content-list-shell.component';
+import {
+  ContentListShellComponent,
+  FilterSelect,
+} from '../../components/content-list-shell.component';
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
@@ -62,7 +65,9 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
       (pageChange)="reload($event)"
     >
       <table class="data-table">
-        <caption class="sr-only">Inquiries</caption>
+        <caption class="sr-only">
+          Inquiries
+        </caption>
         <thead>
           <tr>
             <th scope="col">From</th>
@@ -85,7 +90,9 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
               <td><app-badge [status]="inquiry.status" /></td>
               <td class="cell-muted nowrap">{{ inquiry.createdAt | date: 'd MMM y, HH:mm' }}</td>
               <td class="cell-actions">
-                <button type="button" class="row-link row-link--button" (click)="open(inquiry)">Open</button>
+                <button type="button" class="row-link row-link--button" (click)="open(inquiry)">
+                  Open
+                </button>
               </td>
             </tr>
           }
@@ -102,11 +109,26 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
     >
       @if (selected(); as inquiry) {
         <dl class="facts">
-          <div><dt>Phone</dt><dd>{{ inquiry.phone ?? '—' }}</dd></div>
-          <div><dt>Organisation</dt><dd>{{ inquiry.organization ?? '—' }}</dd></div>
-          <div><dt>Type</dt><dd>{{ inquiry.inquiryType }}</dd></div>
-          <div><dt>Received</dt><dd>{{ inquiry.createdAt | date: 'd MMM y, HH:mm' }}</dd></div>
-          <div><dt>Source IP</dt><dd class="mono">{{ inquiry.ipAddress ?? '—' }}</dd></div>
+          <div>
+            <dt>Phone</dt>
+            <dd>{{ inquiry.phone ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Organisation</dt>
+            <dd>{{ inquiry.organization ?? '—' }}</dd>
+          </div>
+          <div>
+            <dt>Type</dt>
+            <dd>{{ inquiry.inquiryType }}</dd>
+          </div>
+          <div>
+            <dt>Received</dt>
+            <dd>{{ inquiry.createdAt | date: 'd MMM y, HH:mm' }}</dd>
+          </div>
+          <div>
+            <dt>Source IP</dt>
+            <dd class="mono">{{ inquiry.ipAddress ?? '—' }}</dd>
+          </div>
         </dl>
 
         <section class="message">
@@ -133,14 +155,21 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
               </select>
             </app-form-field>
           </div>
-          <app-form-field label="Internal notes" inputId="inq-notes" hint="Staff only. Never paste card details." [maxLength]="2000">
+          <app-form-field
+            label="Internal notes"
+            inputId="inq-notes"
+            hint="Staff only. Never paste card details."
+            [maxLength]="2000"
+          >
             <textarea id="inq-notes" formControlName="internalNotes" rows="3"></textarea>
           </app-form-field>
         </form>
 
         <div class="reply-hint">
           Reply by email from your mailbox — this system does not send outbound mail on your behalf.
-          <a [href]="'mailto:' + inquiry.email + '?subject=Re: ' + inquiry.subject">Open in mail client ↗</a>
+          <a [href]="'mailto:' + inquiry.email + '?subject=Re: ' + inquiry.subject"
+            >Open in mail client ↗</a
+          >
         </div>
       }
 
@@ -152,28 +181,74 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
   `,
   styles: [
     `
-      .nowrap { white-space: nowrap; }
-      .subject { font-weight: 550; color: var(--ink-800); max-width: 22rem; }
+      .nowrap {
+        white-space: nowrap;
+      }
+      .subject {
+        font-weight: 550;
+        color: var(--ink-800);
+        max-width: 22rem;
+      }
       .facts {
-        margin: 0 0 var(--space-4); display: grid;
+        margin: 0 0 var(--space-4);
+        display: grid;
         grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-        gap: var(--space-3); padding: var(--space-4);
-        background: var(--surface-sunken); border-radius: var(--radius-md);
+        gap: var(--space-3);
+        padding: var(--space-4);
+        background: var(--surface-sunken);
+        border-radius: var(--radius-md);
       }
-      .facts > div { display: grid; gap: 0.1rem; }
-      .facts dt { font-size: var(--text-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-400); }
-      .facts dd { margin: 0; font-size: var(--text-sm); color: var(--ink-800); }
-      .mono { font-family: var(--font-mono); font-size: .7rem; }
-      .message { margin-bottom: var(--space-4); }
-      .message h3 { margin: 0 0 var(--space-2); font-family: var(--font-body); font-size: var(--text-sm); }
-      .message p { margin: 0; font-size: var(--text-sm); line-height: 1.7; color: var(--ink-600); white-space: pre-wrap; }
-      .row { display: grid; grid-template-columns: 1fr; }
+      .facts > div {
+        display: grid;
+        gap: 0.1rem;
+      }
+      .facts dt {
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-400);
+      }
+      .facts dd {
+        margin: 0;
+        font-size: var(--text-sm);
+        color: var(--ink-800);
+      }
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+      }
+      .message {
+        margin-bottom: var(--space-4);
+      }
+      .message h3 {
+        margin: 0 0 var(--space-2);
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+      }
+      .message p {
+        margin: 0;
+        font-size: var(--text-sm);
+        line-height: 1.7;
+        color: var(--ink-600);
+        white-space: pre-wrap;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr;
+      }
       .reply-hint {
-        margin-top: var(--space-3); padding: var(--space-3);
-        background: var(--info-soft); border-radius: var(--radius-sm);
-        font-size: var(--text-xs); color: #164966; line-height: 1.6;
+        margin-top: var(--space-3);
+        padding: var(--space-3);
+        background: var(--info-soft);
+        border-radius: var(--radius-sm);
+        font-size: var(--text-xs);
+        color: #164966;
+        line-height: 1.6;
       }
-      .reply-hint a { font-weight: 600; }
+      .reply-hint a {
+        font-weight: 600;
+      }
     `,
   ],
 })
@@ -242,18 +317,20 @@ export class InquiryListComponent {
     }
     this.saving.set(true);
     const { status, internalNotes } = this.form.getRawValue();
-    this.operations.updateInquiry(inquiry.id, { status, internalNotes: internalNotes || undefined }).subscribe({
-      next: () => {
-        this.saving.set(false);
-        this.detailOpen.set(false);
-        this.toast.success('Inquiry updated');
-        this.load(this.currentPage());
-      },
-      error: (error: ApiError) => {
-        this.saving.set(false);
-        this.toast.error('Update failed', error.message);
-      },
-    });
+    this.operations
+      .updateInquiry(inquiry.id, { status, internalNotes: internalNotes || undefined })
+      .subscribe({
+        next: () => {
+          this.saving.set(false);
+          this.detailOpen.set(false);
+          this.toast.success('Inquiry updated');
+          this.load(this.currentPage());
+        },
+        error: (error: ApiError) => {
+          this.saving.set(false);
+          this.toast.error('Update failed', error.message);
+        },
+      });
   }
 
   private load(page: number): void {

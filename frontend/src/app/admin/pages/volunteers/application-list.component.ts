@@ -8,7 +8,10 @@ import { OperationsAdminService } from '../../../core/services/content-admin.ser
 import { AuthStore } from '../../../core/auth/auth.store';
 import { ToastService } from '../../../core/services/toast.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
-import { ContentListShellComponent, FilterSelect } from '../../components/content-list-shell.component';
+import {
+  ContentListShellComponent,
+  FilterSelect,
+} from '../../components/content-list-shell.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';

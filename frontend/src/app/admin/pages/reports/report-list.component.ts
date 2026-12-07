@@ -14,7 +14,7 @@ import {
   ContentListShellComponent,
   FilterSelect,
 } from '../../components/content-list-shell.component';
-import { } from '../../../shared/components/button/button.component';
+import {} from '../../../shared/components/button/button.component';
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 
 /**
@@ -26,13 +26,7 @@ import { BadgeComponent } from '../../../shared/components/badge/badge.component
 @Component({
   selector: 'app-report-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DatePipe,
-    ReactiveFormsModule,
-    RouterLink,
-    ContentListShellComponent,
-    BadgeComponent,
-  ],
+  imports: [DatePipe, ReactiveFormsModule, RouterLink, ContentListShellComponent, BadgeComponent],
   templateUrl: './report-list.html',
   styleUrl: '../../components/content-list-shell.component.scss',
 })
@@ -56,7 +50,12 @@ export class ReportListComponent {
     {
       key: 'status',
       label: 'Status',
-      options: [{ value: '', label: 'All statuses' }, { value: 'PUBLISHED', label: 'Published' }, { value: 'DRAFT', label: 'Draft' }, { value: 'ARCHIVED', label: 'Archived' }],
+      options: [
+        { value: '', label: 'All statuses' },
+        { value: 'PUBLISHED', label: 'Published' },
+        { value: 'DRAFT', label: 'Draft' },
+        { value: 'ARCHIVED', label: 'Archived' },
+      ],
     },
   ];
 

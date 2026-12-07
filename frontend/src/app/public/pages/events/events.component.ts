@@ -67,7 +67,8 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
                   </p>
                 </div>
                 <a class="event-card__cta" [routerLink]="['/events', event.slug]">
-                  Details <span aria-hidden="true">→</span><span class="sr-only"> for {{ event.title }}</span>
+                  Details <span aria-hidden="true">→</span
+                  ><span class="sr-only"> for {{ event.title }}</span>
                 </a>
               </li>
             }
@@ -88,7 +89,9 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
                     <a [routerLink]="['/events', event.slug]">{{ event.title }}</a>
                   </h3>
                   <p class="event-card__meta">
-                    <time [attr.datetime]="event.startsAt">{{ event.startsAt | date: 'd MMMM y' }}</time>
+                    <time [attr.datetime]="event.startsAt">{{
+                      event.startsAt | date: 'd MMMM y'
+                    }}</time>
                     @if (event.locationName) {
                       <span aria-hidden="true">·</span>
                       <span>{{ event.locationName }}</span>
@@ -96,7 +99,8 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
                   </p>
                 </div>
                 <a class="event-card__cta" [routerLink]="['/events', event.slug]">
-                  Recap <span aria-hidden="true">→</span><span class="sr-only"> for {{ event.title }}</span>
+                  Recap <span aria-hidden="true">→</span
+                  ><span class="sr-only"> for {{ event.title }}</span>
                 </a>
               </li>
             }
@@ -121,8 +125,12 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         margin: var(--space-6) 0 var(--space-4);
         font-size: 1.3rem;
       }
-      .group-title:first-child { margin-top: 0; }
-      .group-title--muted { color: var(--ink-500); }
+      .group-title:first-child {
+        margin-top: 0;
+      }
+      .group-title--muted {
+        color: var(--ink-500);
+      }
       .event-stack {
         display: grid;
         gap: var(--space-3);
@@ -138,13 +146,17 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         background: var(--surface);
         border: 1px solid var(--line-200);
         border-radius: var(--radius-lg);
-        transition: border-color var(--transition), box-shadow var(--transition);
+        transition:
+          border-color var(--transition),
+          box-shadow var(--transition);
       }
       .event-card:hover {
         border-color: var(--line-300, #d8cfbd);
         box-shadow: var(--shadow-sm);
       }
-      .event-card--past { opacity: 0.72; }
+      .event-card--past {
+        opacity: 0.72;
+      }
       .event-card__date {
         display: grid;
         place-items: center;
@@ -156,21 +168,58 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         color: var(--brand-primary-strong);
         line-height: 1.1;
       }
-      .event-card__day { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; }
-      .event-card__month { font-size: 0.65rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-      .event-card__body { flex: 1; min-width: 0; }
-      .event-card__title { margin: 0 0 .2rem; font-family: var(--font-body); font-size: var(--text-md); }
-      .event-card__title a { color: var(--ink-900); text-decoration: none; }
-      .event-card__title a:hover { color: var(--brand-primary); }
-      .event-card__meta {
-        display: flex; flex-wrap: wrap; gap: .4rem; margin: 0;
-        font-size: var(--text-xs); color: var(--ink-500);
+      .event-card__day {
+        font-family: var(--font-display);
+        font-size: 1.35rem;
+        font-weight: 600;
       }
-      .event-card__cta { flex: none; font-size: var(--text-sm); font-weight: 600; color: var(--brand-primary); text-decoration: none; }
-      .event-card__cta:hover { text-decoration: underline; }
+      .event-card__month {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .event-card__body {
+        flex: 1;
+        min-width: 0;
+      }
+      .event-card__title {
+        margin: 0 0 0.2rem;
+        font-family: var(--font-body);
+        font-size: var(--text-md);
+      }
+      .event-card__title a {
+        color: var(--ink-900);
+        text-decoration: none;
+      }
+      .event-card__title a:hover {
+        color: var(--brand-primary);
+      }
+      .event-card__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 0;
+        font-size: var(--text-xs);
+        color: var(--ink-500);
+      }
+      .event-card__cta {
+        flex: none;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--brand-primary);
+        text-decoration: none;
+      }
+      .event-card__cta:hover {
+        text-decoration: underline;
+      }
       @media (max-width: 640px) {
-        .event-card { flex-wrap: wrap; }
-        .event-card__cta { margin-left: calc(3.6rem + var(--space-4)); }
+        .event-card {
+          flex-wrap: wrap;
+        }
+        .event-card__cta {
+          margin-left: calc(3.6rem + var(--space-4));
+        }
       }
     `,
   ],
@@ -189,7 +238,9 @@ export class EventsComponent {
 
   protected readonly past = computed(() => {
     const now = Date.now();
-    return this.events().filter((event) => new Date(event.startsAt).getTime() < now).reverse();
+    return this.events()
+      .filter((event) => new Date(event.startsAt).getTime() < now)
+      .reverse();
   });
 
   constructor() {

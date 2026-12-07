@@ -26,9 +26,15 @@
   }
 }
 
-.modal--sm { max-width: 26rem; }
-.modal--md { max-width: 36rem; }
-.modal--lg { max-width: 52rem; }
+.modal--sm {
+  max-width: 26rem;
+}
+.modal--md {
+  max-width: 36rem;
+}
+.modal--lg {
+  max-width: 52rem;
+}
 
 .modal__header {
   display: flex;
@@ -89,17 +95,30 @@
 }
 
 @keyframes fade-in {
-  from { opacity: 0; }
-  to { opacity: 1; }
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 @keyframes rise {
-  from { opacity: 0; transform: translateY(8px) scale(0.99); }
-  to { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 @media (max-width: 540px) {
-  .modal-backdrop { padding: 0; place-items: end center; }
+  .modal-backdrop {
+    padding: 0;
+    place-items: end center;
+  }
   .modal {
     max-width: none;
     max-height: 92vh;

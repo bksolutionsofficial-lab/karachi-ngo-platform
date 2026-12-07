@@ -53,24 +53,63 @@ import { ToastService } from '../../../core/services/toast.service';
         pointer-events: auto;
         animation: toast-in 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
       }
-      .toast--success { border-left-color: var(--success); }
-      .toast--error { border-left-color: var(--danger); }
-      .toast--warning { border-left-color: var(--warning); }
-      .toast--info { border-left-color: var(--info); }
-      .toast__body { flex: 1; min-width: 0; }
-      .toast__title { margin: 0; font-weight: 600; font-size: var(--text-sm); color: var(--ink-900); }
-      .toast__message { margin: 0.15rem 0 0; font-size: var(--text-xs); color: var(--ink-500); line-height: 1.5; }
-      .toast__close {
-        background: transparent; border: 0; cursor: pointer; color: var(--ink-400);
-        font-size: 1.15rem; line-height: 1; padding: 0;
+      .toast--success {
+        border-left-color: var(--success);
       }
-      .toast__close:hover { color: var(--ink-800); }
+      .toast--error {
+        border-left-color: var(--danger);
+      }
+      .toast--warning {
+        border-left-color: var(--warning);
+      }
+      .toast--info {
+        border-left-color: var(--info);
+      }
+      .toast__body {
+        flex: 1;
+        min-width: 0;
+      }
+      .toast__title {
+        margin: 0;
+        font-weight: 600;
+        font-size: var(--text-sm);
+        color: var(--ink-900);
+      }
+      .toast__message {
+        margin: 0.15rem 0 0;
+        font-size: var(--text-xs);
+        color: var(--ink-500);
+        line-height: 1.5;
+      }
+      .toast__close {
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        color: var(--ink-400);
+        font-size: 1.15rem;
+        line-height: 1;
+        padding: 0;
+      }
+      .toast__close:hover {
+        color: var(--ink-800);
+      }
       @keyframes toast-in {
-        from { opacity: 0; transform: translateY(6px); }
-        to { opacity: 1; transform: none; }
+        from {
+          opacity: 0;
+          transform: translateY(6px);
+        }
+        to {
+          opacity: 1;
+          transform: none;
+        }
       }
       @media (max-width: 540px) {
-        .toast-stack { left: var(--space-3); right: var(--space-3); bottom: var(--space-3); width: auto; }
+        .toast-stack {
+          left: var(--space-3);
+          right: var(--space-3);
+          bottom: var(--space-3);
+          width: auto;
+        }
       }
     `,
   ],

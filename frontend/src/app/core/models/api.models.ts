@@ -37,12 +37,7 @@ export type PublishStatus = 'DRAFT' | 'PUBLISHED' | 'ARCHIVED';
 export type UserStatus = 'PENDING' | 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
 export type DonationStatus = 'PENDING' | 'VERIFIED' | 'REJECTED' | 'REFUNDED';
 export type PaymentMethod =
-  | 'BANK_TRANSFER'
-  | 'CASH'
-  | 'CHEQUE'
-  | 'MOBILE_WALLET'
-  | 'ONLINE_GATEWAY'
-  | 'OTHER';
+  'BANK_TRANSFER' | 'CASH' | 'CHEQUE' | 'MOBILE_WALLET' | 'ONLINE_GATEWAY' | 'OTHER';
 
 export interface MediaItem {
   id: number;

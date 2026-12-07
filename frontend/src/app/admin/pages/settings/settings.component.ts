@@ -20,20 +20,41 @@ const GROUP_META: Record<string, { title: string; description: string; icon: str
     description: 'Name, logo, colours and the tagline used across the site and in metadata.',
     icon: '🎨',
   },
-  GENERAL: { title: 'General', description: 'Announcement bar and general site behaviour.', icon: '⚙️' },
+  GENERAL: {
+    title: 'General',
+    description: 'Announcement bar and general site behaviour.',
+    icon: '⚙️',
+  },
   CONTACT: { title: 'Contact', description: 'Address, phone, email and office hours.', icon: '📍' },
-  SOCIAL: { title: 'Social', description: 'Profile links shown in the header and footer.', icon: '🔗' },
+  SOCIAL: {
+    title: 'Social',
+    description: 'Profile links shown in the header and footer.',
+    icon: '🔗',
+  },
   DONATION: {
     title: 'Donations',
     description: 'Bank transfer details and giving instructions shown on the donate page.',
     icon: '💚',
   },
-  SEO: { title: 'Search & analytics', description: 'Default titles, descriptions and analytics.', icon: '🔍' },
+  SEO: {
+    title: 'Search & analytics',
+    description: 'Default titles, descriptions and analytics.',
+    icon: '🔍',
+  },
   FOOTER: { title: 'Footer', description: 'About text and copyright line.', icon: '📄' },
   LEGAL: { title: 'Legal', description: 'Registration numbers and legal identifiers.', icon: '⚖️' },
 };
 
-const GROUP_ORDER = ['BRANDING', 'GENERAL', 'CONTACT', 'SOCIAL', 'DONATION', 'SEO', 'FOOTER', 'LEGAL'];
+const GROUP_ORDER = [
+  'BRANDING',
+  'GENERAL',
+  'CONTACT',
+  'SOCIAL',
+  'DONATION',
+  'SEO',
+  'FOOTER',
+  'LEGAL',
+];
 
 type FieldValidator = ValidatorFn;
 
@@ -54,7 +75,9 @@ function validatorsFor(item: SettingItem): FieldValidator[] {
       }
       return /^(https?:\/\/|\/)/i.test(value)
         ? null
-        : ({ invalidUrl: { message: 'Enter a full https:// URL, or a path beginning with /.' } } satisfies ValidationErrors);
+        : ({
+            invalidUrl: { message: 'Enter a full https:// URL, or a path beginning with /.' },
+          } satisfies ValidationErrors);
     });
   }
   if (item.type === 'EMAIL') {
@@ -65,7 +88,9 @@ function validatorsFor(item: SettingItem): FieldValidator[] {
       }
       return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)
         ? null
-        : ({ invalidEmail: { message: 'Enter a valid email address.' } } satisfies ValidationErrors);
+        : ({
+            invalidEmail: { message: 'Enter a valid email address.' },
+          } satisfies ValidationErrors);
     });
   }
   if (item.type === 'COLOR') {
@@ -76,7 +101,9 @@ function validatorsFor(item: SettingItem): FieldValidator[] {
       }
       return /^#[0-9a-f]{6}$/i.test(value)
         ? null
-        : ({ invalidColor: { message: 'Use a six-digit hex colour, for example #0f5c4e.' } } satisfies ValidationErrors);
+        : ({
+            invalidColor: { message: 'Use a six-digit hex colour, for example #0f5c4e.' },
+          } satisfies ValidationErrors);
     });
   }
   if (item.type === 'NUMBER') {
@@ -249,7 +276,9 @@ export class SettingsComponent {
       .subscribe((items) => {
         this.loading.set(false);
         if (!items) {
-          this.error.set('Settings could not be loaded. Check that your role includes VIEW_SETTINGS.');
+          this.error.set(
+            'Settings could not be loaded. Check that your role includes VIEW_SETTINGS.',
+          );
           return;
         }
         this.items.set(items);

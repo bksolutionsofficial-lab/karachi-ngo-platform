@@ -5,7 +5,10 @@ import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { EventItem } from '../../../core/models/content.models';
-import { OperationsAdminService, MediaAdminService } from '../../../core/services/content-admin.service';
+import {
+  OperationsAdminService,
+  MediaAdminService,
+} from '../../../core/services/content-admin.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
@@ -62,7 +65,14 @@ export class EventFormComponent {
 
   protected readonly form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(200)]],
-    slug: ['', [Validators.required, Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), Validators.maxLength(160)]],
+    slug: [
+      '',
+      [
+        Validators.required,
+        Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+        Validators.maxLength(160),
+      ],
+    ],
     shortDescription: ['', [Validators.maxLength(600)]],
     descriptionHtml: [''],
     coverImageId: [null as number | null],
@@ -165,17 +175,19 @@ export class EventFormComponent {
 
   protected uploadImage(file: File): void {
     this.uploading.set(true);
-    this.media.upload(file, { category: 'EVENT', altText: this.form.controls.title.value }).subscribe({
-      next: (media) => {
-        this.uploading.set(false);
-        this.form.patchValue({ coverImageId: media.id, coverImageUrl: media.url } as never);
-        this.toast.success('Image uploaded');
-      },
-      error: (error: ApiError) => {
-        this.uploading.set(false);
-        this.toast.error('Upload failed', error.message);
-      },
-    });
+    this.media
+      .upload(file, { category: 'EVENT', altText: this.form.controls.title.value })
+      .subscribe({
+        next: (media) => {
+          this.uploading.set(false);
+          this.form.patchValue({ coverImageId: media.id, coverImageUrl: media.url } as never);
+          this.toast.success('Image uploaded');
+        },
+        error: (error: ApiError) => {
+          this.uploading.set(false);
+          this.toast.error('Upload failed', error.message);
+        },
+      });
   }
 
   protected clearImage(): void {

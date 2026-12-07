@@ -20,7 +20,7 @@ export class RichTextComponent {
 
   readonly content = input<string | null>(null);
 
-  readonly html = computed<SafeHtml>(() =>
-    this.sanitizer.sanitize(1 /* SecurityContext.HTML */, this.content() ?? '') ?? '',
+  readonly html = computed<SafeHtml>(
+    () => this.sanitizer.sanitize(1 /* SecurityContext.HTML */, this.content() ?? '') ?? '',
   );
 }

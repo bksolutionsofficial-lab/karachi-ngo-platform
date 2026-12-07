@@ -30,7 +30,9 @@ import { SettingItem } from '../../../core/models/admin.models';
               [checked]="isOn()"
               (change)="onToggle($event)"
             />
-            <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+            <span class="toggle__track" aria-hidden="true"
+              ><span class="toggle__thumb"></span
+            ></span>
             <span class="toggle__state">{{ isOn() ? 'On' : 'Off' }}</span>
           </label>
         } @else {
@@ -57,9 +59,17 @@ import { SettingItem } from '../../../core/models/admin.models';
         padding: var(--space-3) 0;
         border-bottom: 1px solid var(--line-100);
       }
-      .row:last-of-type { border-bottom: 0; }
-      .row__text { min-width: 0; }
-      .row__label { font-size: var(--text-sm); font-weight: 600; color: var(--ink-800); }
+      .row:last-of-type {
+        border-bottom: 0;
+      }
+      .row__text {
+        min-width: 0;
+      }
+      .row__label {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--ink-800);
+      }
       .row__hint {
         margin: 0.15rem 0 0;
         font-size: var(--text-xs);
@@ -73,7 +83,12 @@ import { SettingItem } from '../../../core/models/admin.models';
         font-size: 0.58rem;
         color: var(--ink-300);
       }
-      .row__control { flex: none; display: flex; align-items: center; gap: var(--space-2); }
+      .row__control {
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
       .row__number {
         width: 5.5rem;
         text-align: right;
@@ -83,9 +98,23 @@ import { SettingItem } from '../../../core/models/admin.models';
         font-family: inherit;
         font-size: var(--text-sm);
       }
-      .row__unit { font-size: var(--text-xs); color: var(--ink-400); min-width: 3.5rem; }
-      .toggle { display: inline-flex; align-items: center; gap: var(--space-2); cursor: pointer; }
-      .toggle input { position: absolute; opacity: 0; width: 0; height: 0; }
+      .row__unit {
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+        min-width: 3.5rem;
+      }
+      .toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        cursor: pointer;
+      }
+      .toggle input {
+        position: absolute;
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
       .toggle__track {
         position: relative;
         width: 2.1rem;
@@ -105,13 +134,22 @@ import { SettingItem } from '../../../core/models/admin.models';
         box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
         transition: transform 160ms ease;
       }
-      .toggle input:checked + .toggle__track { background: var(--brand-primary); }
-      .toggle input:checked + .toggle__track .toggle__thumb { transform: translateX(0.95rem); }
+      .toggle input:checked + .toggle__track {
+        background: var(--brand-primary);
+      }
+      .toggle input:checked + .toggle__track .toggle__thumb {
+        transform: translateX(0.95rem);
+      }
       .toggle input:focus-visible + .toggle__track {
         outline: 2px solid var(--brand-secondary);
         outline-offset: 2px;
       }
-      .toggle__state { font-size: var(--text-xs); font-weight: 600; color: var(--ink-500); min-width: 1.6rem; }
+      .toggle__state {
+        font-size: var(--text-xs);
+        font-weight: 600;
+        color: var(--ink-500);
+        min-width: 1.6rem;
+      }
     `,
   ],
 })

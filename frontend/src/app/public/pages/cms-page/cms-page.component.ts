@@ -46,7 +46,9 @@ import { NotFoundComponent } from '../not-found/not-found.component';
           @if (page()!.updatedAt) {
             <footer class="cms-body__footer">
               Last updated
-              <time [attr.datetime]="page()!.updatedAt">{{ page()!.updatedAt | date: 'd MMMM y' }}</time>
+              <time [attr.datetime]="page()!.updatedAt">{{
+                page()!.updatedAt | date: 'd MMMM y'
+              }}</time>
             </footer>
           }
         </article>

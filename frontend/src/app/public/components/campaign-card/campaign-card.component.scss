@@ -6,7 +6,9 @@
   border: 1px solid var(--line-200);
   border-radius: var(--radius-lg);
   overflow: hidden;
-  transition: box-shadow var(--transition-slow), transform var(--transition-slow);
+  transition:
+    box-shadow var(--transition-slow),
+    transform var(--transition-slow);
 
   &:hover {
     transform: translateY(-3px);

@@ -54,7 +54,9 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         flex-wrap: wrap;
         gap: var(--space-2);
       }
-      .page-header__actions:empty { display: none; }
+      .page-header__actions:empty {
+        display: none;
+      }
     `,
   ],
 })

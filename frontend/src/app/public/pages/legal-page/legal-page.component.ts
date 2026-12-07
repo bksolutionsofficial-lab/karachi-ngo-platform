@@ -19,8 +19,12 @@ import { CmsPageComponent } from '../cms-page/cms-page.component';
   `,
   styles: [
     `
-      :host { display: block; }
-      .legal { display: block; }
+      :host {
+        display: block;
+      }
+      .legal {
+        display: block;
+      }
     `,
   ],
 })

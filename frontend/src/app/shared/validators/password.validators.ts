@@ -69,7 +69,9 @@ export function passwordMatchValidator(passwordKey: string, confirmKey: string):
     if (confirmControl) {
       const existing = { ...(confirmControl.errors ?? {}) };
       delete existing['passwordMismatch'];
-      confirmControl.setErrors(errors ? { ...existing, ...errors } : (Object.keys(existing).length ? existing : null));
+      confirmControl.setErrors(
+        errors ? { ...existing, ...errors } : Object.keys(existing).length ? existing : null,
+      );
     }
     return errors;
   };

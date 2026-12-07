@@ -1,0 +1,9 @@
+target/
+.mvn/
+.git/
+*.log
+.env
+.env.*
+!.env.example
+storage/
+src/test/

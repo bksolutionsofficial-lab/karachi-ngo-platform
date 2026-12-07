@@ -13,8 +13,8 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       <p class="not-found__code" aria-hidden="true">404</p>
       <h1 class="not-found__title">We could not find that page</h1>
       <p class="not-found__body">
-        The link may be out of date, or the page may have been unpublished. Here are a few places that
-        definitely exist:
+        The link may be out of date, or the page may have been unpublished. Here are a few places
+        that definitely exist:
       </p>
       <ul class="not-found__links">
         <li><a routerLink="/">Home</a></li>
@@ -43,13 +43,30 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         color: var(--brand-primary);
         opacity: 0.18;
       }
-      .not-found__title { margin: 0; font-size: clamp(1.5rem, 3.4vw, 2.1rem); }
-      .not-found__body { margin: 0; max-width: 48ch; color: var(--ink-500); line-height: 1.65; }
-      .not-found__links {
-        display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-4);
-        margin: var(--space-4) 0; padding: 0; list-style: none;
+      .not-found__title {
+        margin: 0;
+        font-size: clamp(1.5rem, 3.4vw, 2.1rem);
       }
-      .not-found__links a { font-size: var(--text-sm); font-weight: 550; text-decoration: none; }
+      .not-found__body {
+        margin: 0;
+        max-width: 48ch;
+        color: var(--ink-500);
+        line-height: 1.65;
+      }
+      .not-found__links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-4);
+        margin: var(--space-4) 0;
+        padding: 0;
+        list-style: none;
+      }
+      .not-found__links a {
+        font-size: var(--text-sm);
+        font-weight: 550;
+        text-decoration: none;
+      }
     `,
   ],
 })

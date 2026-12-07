@@ -67,7 +67,15 @@ import { ApiError } from '../../../core/models/api.models';
                   />
                   <span>{{ section.enabled ? 'Visible' : 'Hidden' }}</span>
                 </label>
-                <button type="button" class="move" [disabled]="index === 0" (click)="move(index, -1)" aria-label="Move section up">↑</button>
+                <button
+                  type="button"
+                  class="move"
+                  [disabled]="index === 0"
+                  (click)="move(index, -1)"
+                  aria-label="Move section up"
+                >
+                  ↑
+                </button>
                 <button
                   type="button"
                   class="move"
@@ -91,8 +99,16 @@ import { ApiError } from '../../../core/models/api.models';
                   </app-form-field>
                 </div>
 
-                <app-form-field label="Body copy" [inputId]="'sec-body-' + section.id" hint="Plain text. Rich formatting belongs on CMS pages.">
-                  <textarea [id]="'sec-body-' + section.id" formControlName="body" rows="3"></textarea>
+                <app-form-field
+                  label="Body copy"
+                  [inputId]="'sec-body-' + section.id"
+                  hint="Plain text. Rich formatting belongs on CMS pages."
+                >
+                  <textarea
+                    [id]="'sec-body-' + section.id"
+                    formControlName="body"
+                    rows="3"
+                  ></textarea>
                 </app-form-field>
 
                 <div class="row row--three">
@@ -100,10 +116,19 @@ import { ApiError } from '../../../core/models/api.models';
                     <input [id]="'sec-cta-' + section.id" type="text" formControlName="ctaLabel" />
                   </app-form-field>
                   <app-form-field label="Primary button URL" [inputId]="'sec-ctaurl-' + section.id">
-                    <input [id]="'sec-ctaurl-' + section.id" type="text" formControlName="ctaUrl" placeholder="/donation-information" />
+                    <input
+                      [id]="'sec-ctaurl-' + section.id"
+                      type="text"
+                      formControlName="ctaUrl"
+                      placeholder="/donation-information"
+                    />
                   </app-form-field>
                   <app-form-field label="Secondary URL" [inputId]="'sec-cta2-' + section.id">
-                    <input [id]="'sec-cta2-' + section.id" type="text" formControlName="secondaryCtaUrl" />
+                    <input
+                      [id]="'sec-cta2-' + section.id"
+                      type="text"
+                      formControlName="secondaryCtaUrl"
+                    />
                   </app-form-field>
                 </div>
 
@@ -115,7 +140,9 @@ import { ApiError } from '../../../core/models/api.models';
                   />
                 }
 
-                <app-button type="submit" size="sm" [loading]="saving() === section.id">Save section</app-button>
+                <app-button type="submit" size="sm" [loading]="saving() === section.id"
+                  >Save section</app-button
+                >
               </form>
             }
           </article>
@@ -125,46 +152,98 @@ import { ApiError } from '../../../core/models/api.models';
   `,
   styles: [
     `
-      .stack { display: grid; gap: var(--space-4); }
+      .stack {
+        display: grid;
+        gap: var(--space-4);
+      }
       .section-card {
         padding: var(--space-5);
         background: var(--surface);
         border: 1px solid var(--line-200);
         border-radius: var(--radius-lg);
       }
-      .section-card--off { opacity: 0.66; background: var(--surface-sunken); }
+      .section-card--off {
+        opacity: 0.66;
+        background: var(--surface-sunken);
+      }
       .section-card__head {
-        display: flex; flex-wrap: wrap; align-items: center;
-        justify-content: space-between; gap: var(--space-3);
-        margin-bottom: var(--space-4); padding-bottom: var(--space-3);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        margin-bottom: var(--space-4);
+        padding-bottom: var(--space-3);
         border-bottom: 1px solid var(--line-100);
       }
-      .section-card__identity { display: flex; align-items: center; gap: var(--space-2); }
+      .section-card__identity {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
       .section-card__key {
-        font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700;
-        background: var(--brand-primary-soft); color: var(--brand-primary-strong);
-        padding: 0.15rem 0.45rem; border-radius: var(--radius-sm);
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+        font-weight: 700;
+        background: var(--brand-primary-soft);
+        color: var(--brand-primary-strong);
+        padding: 0.15rem 0.45rem;
+        border-radius: var(--radius-sm);
       }
       .section-card__type {
-        font-size: 0.62rem; font-weight: 700; letter-spacing: 0.06em;
-        text-transform: uppercase; color: var(--ink-400);
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--ink-400);
       }
-      .section-card__controls { display: flex; align-items: center; gap: var(--space-2); }
+      .section-card__controls {
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+      }
       .switch {
-        display: inline-flex; align-items: center; gap: var(--space-2);
-        font-size: var(--text-xs); font-weight: 600; color: var(--ink-600); cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        color: var(--ink-600);
+        cursor: pointer;
       }
-      .switch input { accent-color: var(--brand-primary); }
+      .switch input {
+        accent-color: var(--brand-primary);
+      }
       .move {
-        width: 1.9rem; height: 1.9rem; border: 1px solid var(--line-200);
-        border-radius: var(--radius-sm); background: var(--surface); cursor: pointer; color: var(--ink-600);
+        width: 1.9rem;
+        height: 1.9rem;
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-sm);
+        background: var(--surface);
+        cursor: pointer;
+        color: var(--ink-600);
       }
-      .move:hover:not(:disabled) { border-color: var(--brand-primary); color: var(--brand-primary); }
-      .move:disabled { opacity: 0.35; cursor: not-allowed; }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
-      .row--three { grid-template-columns: 1fr 1fr 1fr; }
+      .move:hover:not(:disabled) {
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
+      }
+      .move:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+      }
+      .row--three {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
       @media (max-width: 760px) {
-        .row, .row--three { grid-template-columns: 1fr; }
+        .row,
+        .row--three {
+          grid-template-columns: 1fr;
+        }
       }
     `,
   ],
@@ -257,7 +336,8 @@ export class HomepageEditorComponent {
               );
               this.toast.success('Image updated');
             },
-            error: (error: ApiError) => this.toast.error('Could not attach the image', error.message),
+            error: (error: ApiError) =>
+              this.toast.error('Could not attach the image', error.message),
           });
         },
         error: (error: ApiError) => this.toast.error('Upload failed', error.message),

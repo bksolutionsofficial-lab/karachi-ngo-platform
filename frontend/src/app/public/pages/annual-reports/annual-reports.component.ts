@@ -25,13 +25,7 @@ interface ReportGroup {
 @Component({
   selector: 'app-annual-reports',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DecimalPipe,
-    PageHeroComponent,
-    SkeletonComponent,
-    EmptyStateComponent,
-    AlertComponent,
-  ],
+  imports: [DecimalPipe, PageHeroComponent, SkeletonComponent, EmptyStateComponent, AlertComponent],
   template: `
     <app-page-hero
       eyebrow="Accountability"
@@ -102,37 +96,94 @@ interface ReportGroup {
   `,
   styles: [
     `
-      .report-stack { display: grid; gap: var(--space-3); margin-top: var(--space-5); }
-      .report-group { margin-top: var(--space-7); }
-      .report-group:first-of-type { margin-top: var(--space-6); }
-      .report-group__title { margin: 0 0 var(--space-3); font-size: 1.25rem; }
-      .report-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); }
+      .report-stack {
+        display: grid;
+        gap: var(--space-3);
+        margin-top: var(--space-5);
+      }
+      .report-group {
+        margin-top: var(--space-7);
+      }
+      .report-group:first-of-type {
+        margin-top: var(--space-6);
+      }
+      .report-group__title {
+        margin: 0 0 var(--space-3);
+        font-size: 1.25rem;
+      }
+      .report-list {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: var(--space-3);
+      }
       .report-row {
-        display: flex; align-items: flex-start; gap: var(--space-4);
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-4);
         padding: var(--space-4) var(--space-5);
-        background: var(--surface); border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
       }
       .report-row__icon {
-        display: grid; place-items: center; flex: none; width: 2.5rem; height: 2.5rem;
-        border-radius: var(--radius-md); background: var(--surface-sunken); font-size: 1.1rem;
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: var(--radius-md);
+        background: var(--surface-sunken);
+        font-size: 1.1rem;
       }
-      .report-row__body { flex: 1; min-width: 0; }
-      .report-row__title { margin: 0; font-family: var(--font-body); font-size: var(--text-md); }
-      .report-row__description { margin: .2rem 0 0; font-size: var(--text-sm); color: var(--ink-500); }
+      .report-row__body {
+        flex: 1;
+        min-width: 0;
+      }
+      .report-row__title {
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: var(--text-md);
+      }
+      .report-row__description {
+        margin: 0.2rem 0 0;
+        font-size: var(--text-sm);
+        color: var(--ink-500);
+      }
       .report-row__meta {
-        display: flex; flex-wrap: wrap; gap: .35rem; margin: var(--space-2) 0 0;
-        font-size: var(--text-xs); color: var(--ink-400);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem;
+        margin: var(--space-2) 0 0;
+        font-size: var(--text-xs);
+        color: var(--ink-400);
       }
       .report-row__download {
-        flex: none; display: inline-flex; align-items: center; gap: .3em;
-        align-self: center; padding: .45rem 1rem; border-radius: var(--radius-pill);
-        background: var(--brand-primary-soft); color: var(--brand-primary-strong);
-        font-size: var(--text-sm); font-weight: 600; text-decoration: none;
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
+        align-self: center;
+        padding: 0.45rem 1rem;
+        border-radius: var(--radius-pill);
+        background: var(--brand-primary-soft);
+        color: var(--brand-primary-strong);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        text-decoration: none;
       }
-      .report-row__download:hover { background: var(--brand-primary); color: #fff; }
+      .report-row__download:hover {
+        background: var(--brand-primary);
+        color: #fff;
+      }
       @media (max-width: 640px) {
-        .report-row { flex-wrap: wrap; }
-        .report-row__download { margin-left: calc(2.5rem + var(--space-4)); }
+        .report-row {
+          flex-wrap: wrap;
+        }
+        .report-row__download {
+          margin-left: calc(2.5rem + var(--space-4));
+        }
       }
     `,
   ],

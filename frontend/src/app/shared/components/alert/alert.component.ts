@@ -38,21 +38,59 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
         font-size: var(--text-sm);
         line-height: 1.55;
       }
-      .alert__icon { line-height: 1.4; }
-      .alert__body { flex: 1; min-width: 0; }
-      .alert__title { margin: 0 0 var(--space-1); font-weight: 650; }
-      .alert__content:empty { display: none; }
-      .alert__content ::ng-deep p { margin: 0; }
-      .alert__content ::ng-deep ul { margin: var(--space-2) 0 0; }
-      .alert__close {
-        background: transparent; border: 0; cursor: pointer; padding: 0;
-        font-size: 1.25rem; line-height: 1; color: inherit; opacity: 0.7;
+      .alert__icon {
+        line-height: 1.4;
       }
-      .alert__close:hover { opacity: 1; }
-      .alert--info { background: var(--info-soft); border-color: #cfe2f0; color: #164966; }
-      .alert--success { background: var(--success-soft); border-color: #cbe8d7; color: #145c37; }
-      .alert--warning { background: var(--warning-soft); border-color: #f0dfb8; color: #7d5308; }
-      .alert--danger { background: var(--danger-soft); border-color: #f0cfcd; color: #8b1d17; }
+      .alert__body {
+        flex: 1;
+        min-width: 0;
+      }
+      .alert__title {
+        margin: 0 0 var(--space-1);
+        font-weight: 650;
+      }
+      .alert__content:empty {
+        display: none;
+      }
+      .alert__content ::ng-deep p {
+        margin: 0;
+      }
+      .alert__content ::ng-deep ul {
+        margin: var(--space-2) 0 0;
+      }
+      .alert__close {
+        background: transparent;
+        border: 0;
+        cursor: pointer;
+        padding: 0;
+        font-size: 1.25rem;
+        line-height: 1;
+        color: inherit;
+        opacity: 0.7;
+      }
+      .alert__close:hover {
+        opacity: 1;
+      }
+      .alert--info {
+        background: var(--info-soft);
+        border-color: #cfe2f0;
+        color: #164966;
+      }
+      .alert--success {
+        background: var(--success-soft);
+        border-color: #cbe8d7;
+        color: #145c37;
+      }
+      .alert--warning {
+        background: var(--warning-soft);
+        border-color: #f0dfb8;
+        color: #7d5308;
+      }
+      .alert--danger {
+        background: var(--danger-soft);
+        border-color: #f0cfcd;
+        color: #8b1d17;
+      }
     `,
   ],
 })
@@ -62,6 +100,5 @@ export class AlertComponent {
   readonly dismissible = input(false);
   readonly dismiss = output<void>();
 
-  readonly icon = () =>
-    ({ info: 'ℹ️', success: '✅', warning: '⚠️', danger: '⛔' })[this.tone()];
+  readonly icon = () => ({ info: 'ℹ️', success: '✅', warning: '⚠️', danger: '⛔' })[this.tone()];
 }

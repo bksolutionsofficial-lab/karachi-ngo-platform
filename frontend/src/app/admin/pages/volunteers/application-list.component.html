@@ -5,7 +5,9 @@
 >
   <div header-actions>
     @if (store.can('EXPORT_VOLUNTEERS')) {
-      <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()">Export volunteers</app-button>
+      <app-button variant="ghost" size="sm" [loading]="exporting()" (pressed)="exportCsv()"
+        >Export volunteers</app-button
+      >
     }
     <app-button variant="ghost" size="sm" link="/admin/volunteers">Volunteer register →</app-button>
   </div>
@@ -33,7 +35,9 @@
   (pageChange)="reload($event)"
 >
   <table class="data-table">
-    <caption class="sr-only">Volunteer applications</caption>
+    <caption class="sr-only">
+      Volunteer applications
+    </caption>
     <thead>
       <tr>
         <th scope="col">Applicant</th>
@@ -56,8 +60,16 @@
           <td><app-badge [status]="application.status" /></td>
           <td class="cell-muted nowrap">{{ application.createdAt | date: 'd MMM y' }}</td>
           <td class="cell-actions">
-            <button type="button" class="row-link row-link--button" (click)="openApplication(application)">
-              {{ application.status === 'PENDING' || application.status === 'UNDER_REVIEW' ? 'Review' : 'View' }}
+            <button
+              type="button"
+              class="row-link row-link--button"
+              (click)="openApplication(application)"
+            >
+              {{
+                application.status === 'PENDING' || application.status === 'UNDER_REVIEW'
+                  ? 'Review'
+                  : 'View'
+              }}
             </button>
           </td>
         </tr>
@@ -75,12 +87,30 @@
 >
   @if (selected(); as application) {
     <dl class="application-facts">
-      <div><dt>Phone</dt><dd>{{ application.phone }}</dd></div>
-      <div><dt>City</dt><dd>{{ application.city ?? '—' }}</dd></div>
-      <div><dt>Occupation</dt><dd>{{ application.occupation ?? '—' }}</dd></div>
-      <div><dt>Availability</dt><dd>{{ application.availability ?? '—' }}</dd></div>
-      <div><dt>Area of interest</dt><dd>{{ application.areaOfInterest ?? '—' }}</dd></div>
-      <div><dt>Received</dt><dd>{{ application.createdAt | date: 'd MMM y, HH:mm' }}</dd></div>
+      <div>
+        <dt>Phone</dt>
+        <dd>{{ application.phone }}</dd>
+      </div>
+      <div>
+        <dt>City</dt>
+        <dd>{{ application.city ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt>Occupation</dt>
+        <dd>{{ application.occupation ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt>Availability</dt>
+        <dd>{{ application.availability ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt>Area of interest</dt>
+        <dd>{{ application.areaOfInterest ?? '—' }}</dd>
+      </div>
+      <div>
+        <dt>Received</dt>
+        <dd>{{ application.createdAt | date: 'd MMM y, HH:mm' }}</dd>
+      </div>
     </dl>
 
     <section class="free-text">
@@ -97,7 +127,9 @@
 
     @if (application.status === 'APPROVED' || application.status === 'REJECTED') {
       <app-alert [tone]="application.status === 'APPROVED' ? 'success' : 'info'">
-        Decided{{ application.reviewedAt ? ' on ' + (application.reviewedAt | date: 'd MMM y') : '' }}.
+        Decided{{
+          application.reviewedAt ? ' on ' + (application.reviewedAt | date: 'd MMM y') : ''
+        }}.
         {{ application.reviewNotes || '' }}
       </app-alert>
     } @else {

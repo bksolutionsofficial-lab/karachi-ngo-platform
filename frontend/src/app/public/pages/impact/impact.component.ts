@@ -5,7 +5,7 @@ import { PublicContentService } from '../../../core/services/public-content.serv
 import { ReportDocument } from '../../../core/models/content.models';
 import { CmsPageComponent } from '../cms-page/cms-page.component';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
-import { } from '../../components/rich-text/rich-text.component';
+import {} from '../../components/rich-text/rich-text.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 
@@ -19,13 +19,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 @Component({
   selector: 'app-impact',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    RouterLink,
-    CmsPageComponent,
-    PageHeroComponent,
-    CtaBandComponent,
-    ButtonComponent,
-  ],
+  imports: [RouterLink, CmsPageComponent, PageHeroComponent, CtaBandComponent, ButtonComponent],
   template: `
     <app-page-hero
       eyebrow="Our impact"
@@ -60,7 +54,9 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
               </li>
             }
           </ul>
-          <app-button link="/annual-reports" variant="ghost" block>Browse the report library</app-button>
+          <app-button link="/annual-reports" variant="ghost" block
+            >Browse the report library</app-button
+          >
         </aside>
       </div>
     </div>

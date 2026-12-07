@@ -21,7 +21,12 @@ const INTEREST_AREAS = [
   'Monitoring & evaluation',
 ] as const;
 
-const AVAILABILITY = ['Weekday mornings', 'Weekday afternoons', 'Weekends', 'Remote / flexible'] as const;
+const AVAILABILITY = [
+  'Weekday mornings',
+  'Weekday afternoons',
+  'Weekends',
+  'Remote / flexible',
+] as const;
 
 /**
  * Volunteer application.
@@ -62,7 +67,10 @@ export class VolunteerComponent {
   protected readonly form = this.fb.nonNullable.group({
     fullName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(160)]],
-    phone: ['', [Validators.required, Validators.maxLength(30), Validators.pattern(/^[0-9+()\-\s]*$/)]],
+    phone: [
+      '',
+      [Validators.required, Validators.maxLength(30), Validators.pattern(/^[0-9+()\-\s]*$/)],
+    ],
     city: ['', [Validators.required, Validators.maxLength(80)]],
     occupation: ['', [Validators.maxLength(120)]],
     availability: ['', [Validators.required]],
@@ -126,7 +134,9 @@ export class VolunteerComponent {
 
   private focusFirstInvalid(): void {
     setTimeout(() => {
-      const invalid = document.querySelector<HTMLElement>('.field--invalid input, .field--invalid textarea, .field--invalid select');
+      const invalid = document.querySelector<HTMLElement>(
+        '.field--invalid input, .field--invalid textarea, .field--invalid select',
+      );
       invalid?.focus();
     });
   }

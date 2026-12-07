@@ -88,16 +88,28 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         border: 1px solid var(--line-200);
         border-radius: var(--radius-lg);
       }
-      .aside-card__title { margin: 0; font-size: 1.05rem; }
-      .aside-card__body { margin: 0 0 var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--ink-500); }
+      .aside-card__title {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      .aside-card__body {
+        margin: 0 0 var(--space-2);
+        font-size: var(--text-xs);
+        line-height: 1.6;
+        color: var(--ink-500);
+      }
       .aside-links {
         display: grid;
         gap: var(--space-2);
         font-size: var(--text-sm);
       }
       @media (max-width: 900px) {
-        .layout { grid-template-columns: 1fr; }
-        .layout__aside { position: static; }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .layout__aside {
+          position: static;
+        }
       }
     `,
   ],

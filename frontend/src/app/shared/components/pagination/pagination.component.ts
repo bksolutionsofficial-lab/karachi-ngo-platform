@@ -69,8 +69,12 @@ import { ButtonComponent } from '../button/button.component';
         padding-inline: var(--space-2);
       }
       @media (max-width: 520px) {
-        .pager { justify-content: center; }
-        .pager__page { display: none; }
+        .pager {
+          justify-content: center;
+        }
+        .pager__page {
+          display: none;
+        }
       }
     `,
   ],

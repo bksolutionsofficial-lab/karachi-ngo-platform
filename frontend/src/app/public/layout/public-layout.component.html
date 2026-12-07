@@ -65,9 +65,7 @@
 
       <div class="header-bar__actions">
         <a routerLink="/volunteer" class="header-bar__secondary">Volunteer</a>
-        <app-button link="/donation-information" variant="secondary" size="sm">
-          Donate
-        </app-button>
+        <app-button link="/donation-information" variant="secondary" size="sm"> Donate </app-button>
         <button
           type="button"
           class="menu-toggle"
@@ -108,13 +106,23 @@
           <app-button link="/volunteer" variant="ghost" block (pressed)="closeMenu()">
             Volunteer with us
           </app-button>
-          <app-button link="/donation-information" variant="secondary" block (pressed)="closeMenu()">
+          <app-button
+            link="/donation-information"
+            variant="secondary"
+            block
+            (pressed)="closeMenu()"
+          >
             Donate
           </app-button>
         </div>
       </nav>
     </div>
-    <button class="mobile-nav__scrim" type="button" aria-label="Close menu" (click)="closeMenu()"></button>
+    <button
+      class="mobile-nav__scrim"
+      type="button"
+      aria-label="Close menu"
+      (click)="closeMenu()"
+    ></button>
   }
 </header>
 
@@ -134,7 +142,12 @@
           <ul class="footer-social" aria-label="Social media">
             @for (social of settings().social; track social.url) {
               <li>
-                <a [href]="social.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="social.label">
+                <a
+                  [href]="social.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  [attr.aria-label]="social.label"
+                >
                   {{ social.label }}
                 </a>
               </li>
@@ -147,7 +160,9 @@
         <h2 class="footer-col__title" id="footer-explore">Explore</h2>
         <ul>
           @for (link of footerItems(); track link.id + link.url) {
-            <li><a [routerLink]="link.url">{{ link.label }}</a></li>
+            <li>
+              <a [routerLink]="link.url">{{ link.label }}</a>
+            </li>
           }
         </ul>
       </nav>
@@ -170,7 +185,10 @@
               <span>{{ line }}</span>
             }
             @if (settings().city || settings().country) {
-              <span>{{ settings().city }}{{ settings().city && settings().country ? ', ' : '' }}{{ settings().country }}</span>
+              <span
+                >{{ settings().city }}{{ settings().city && settings().country ? ', ' : ''
+                }}{{ settings().country }}</span
+              >
             }
           } @else {
             <span class="footer-contact__empty">Address to be published in Settings</span>

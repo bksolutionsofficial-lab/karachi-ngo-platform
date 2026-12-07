@@ -1,0 +1,64 @@
+name: Frontend
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend.yml'
+  pull_request:
+    paths:
+      - 'frontend/**'
+      - '.github/workflows/frontend.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: frontend-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build, test and check formatting
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        working-directory: frontend
+        # `npm ci` rather than `npm install`: the lockfile is the contract, and a build that
+        # silently resolves a different version is not reproducible.
+        run: npm ci
+
+      - name: Check formatting
+        working-directory: frontend
+        run: npx prettier --check "src/**/*.{ts,html,scss}"
+
+      - name: Production build
+        working-directory: frontend
+        # This is the real compile gate: TypeScript alone does not type-check Angular templates or
+        # verify that styleUrl files exist.
+        run: npx ng build
+
+      - name: Unit tests
+        working-directory: frontend
+        run: npx ng test --watch=false
+
+      - name: Upload build output
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-dist
+          path: frontend/dist/frontend
+          retention-days: 7

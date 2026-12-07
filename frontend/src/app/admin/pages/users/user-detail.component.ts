@@ -77,8 +77,8 @@ export class UserDetailComponent {
 
   protected readonly isSelf = computed(() => this.user()?.id === this.store.user()?.id);
   /** Shown in the summary; deleting/editing the last Super Admin is blocked by the API. */
-  protected readonly isSuperAdmin = computed(() =>
-    this.user()?.roles.some((role) => role.code === 'SUPER_ADMIN') ?? false,
+  protected readonly isSuperAdmin = computed(
+    () => this.user()?.roles.some((role) => role.code === 'SUPER_ADMIN') ?? false,
   );
 
   protected readonly tabs: { id: Tab; label: string }[] = [
@@ -178,17 +178,22 @@ export class UserDetailComponent {
     }
 
     this.busy.set(`status-${status}`);
-    this.users.updateStatus(user.id, status, this.statusForm.getRawValue().reason || undefined).subscribe({
-      next: (updated) => {
-        this.busy.set(null);
-        this.user.set(updated);
-        this.toast.success('Status updated', `The account is now ${humanise(status).toLowerCase()}.`);
-      },
-      error: (error: ApiError) => {
-        this.busy.set(null);
-        this.toast.error('Status change failed', this.explain(error));
-      },
-    });
+    this.users
+      .updateStatus(user.id, status, this.statusForm.getRawValue().reason || undefined)
+      .subscribe({
+        next: (updated) => {
+          this.busy.set(null);
+          this.user.set(updated);
+          this.toast.success(
+            'Status updated',
+            `The account is now ${humanise(status).toLowerCase()}.`,
+          );
+        },
+        error: (error: ApiError) => {
+          this.busy.set(null);
+          this.toast.error('Status change failed', this.explain(error));
+        },
+      });
   }
 
   protected unlock(): void {
@@ -444,7 +449,9 @@ export class UserDetailComponent {
       return error.message || 'That change conflicts with the current state of the system.';
     }
     if (error.status === 403) {
-      return error.message || 'You do not have permission, or this would remove the last Super Admin.';
+      return (
+        error.message || 'You do not have permission, or this would remove the last Super Admin.'
+      );
     }
     return error.message || 'The operation failed.';
   }

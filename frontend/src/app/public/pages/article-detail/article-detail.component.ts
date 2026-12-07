@@ -60,7 +60,9 @@ import { NotFoundComponent } from '../not-found/not-found.component';
           @if (tags().length) {
             <ul class="article__tags" aria-label="Article tags">
               @for (tag of tags(); track tag) {
-                <li><a [routerLink]="['/news']" [queryParams]="{ tag }">{{ tag }}</a></li>
+                <li>
+                  <a [routerLink]="['/news']" [queryParams]="{ tag }">{{ tag }}</a>
+                </li>
               }
             </ul>
           }
@@ -86,36 +88,80 @@ import { NotFoundComponent } from '../not-found/not-found.component';
   `,
   styles: [
     `
-      .article { max-width: 44rem; margin-inline: auto; }
+      .article {
+        max-width: 44rem;
+        margin-inline: auto;
+      }
       .article__meta {
-        display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
-        margin-bottom: var(--space-5); padding-bottom: var(--space-3);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        align-items: center;
+        margin-bottom: var(--space-5);
+        padding-bottom: var(--space-3);
         border-bottom: 1px solid var(--line-200);
-        font-size: var(--text-sm); color: var(--ink-500);
+        font-size: var(--text-sm);
+        color: var(--ink-500);
       }
       .article__tags {
-        display: flex; flex-wrap: wrap; gap: var(--space-2);
-        margin: var(--space-6) 0 0; padding: 0; list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-2);
+        margin: var(--space-6) 0 0;
+        padding: 0;
+        list-style: none;
       }
       .article__tags a {
-        display: inline-block; padding: .2rem .6rem;
-        border-radius: var(--radius-pill); background: var(--surface-sunken);
-        font-size: var(--text-xs); font-weight: 600; color: var(--ink-600); text-decoration: none;
+        display: inline-block;
+        padding: 0.2rem 0.6rem;
+        border-radius: var(--radius-pill);
+        background: var(--surface-sunken);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        color: var(--ink-600);
+        text-decoration: none;
       }
-      .article__tags a:hover { background: var(--brand-primary-soft); color: var(--brand-primary-strong); }
+      .article__tags a:hover {
+        background: var(--brand-primary-soft);
+        color: var(--brand-primary-strong);
+      }
       .article__nav {
-        display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-        gap: var(--space-3); margin-top: var(--space-7); padding-top: var(--space-4);
-        border-top: 1px solid var(--line-200); font-size: var(--text-sm);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        margin-top: var(--space-7);
+        padding-top: var(--space-4);
+        border-top: 1px solid var(--line-200);
+        font-size: var(--text-sm);
       }
-      .article__nav a { color: var(--ink-500); text-decoration: none; }
-      .article__nav a:hover { color: var(--brand-primary); }
+      .article__nav a {
+        color: var(--ink-500);
+        text-decoration: none;
+      }
+      .article__nav a:hover {
+        color: var(--brand-primary);
+      }
       .share {
-        border: 1px solid var(--line-200); background: var(--surface); border-radius: var(--radius-pill);
-        padding: .4rem 1rem; font-size: var(--text-sm); font-weight: 600; color: var(--brand-primary); cursor: pointer;
+        border: 1px solid var(--line-200);
+        background: var(--surface);
+        border-radius: var(--radius-pill);
+        padding: 0.4rem 1rem;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--brand-primary);
+        cursor: pointer;
       }
-      .share:hover { border-color: var(--brand-primary); background: var(--brand-primary-soft); }
-      .article__note { font-size: var(--text-xs); color: var(--success); margin-top: var(--space-2); }
+      .share:hover {
+        border-color: var(--brand-primary);
+        background: var(--brand-primary-soft);
+      }
+      .article__note {
+        font-size: var(--text-xs);
+        color: var(--success);
+        margin-top: var(--space-2);
+      }
     `,
   ],
 })
@@ -133,7 +179,12 @@ export class ArticleDetailComponent {
 
   protected readonly tags = () => {
     const raw = this.article()?.tags;
-    return raw ? raw.split(',').map((tag) => tag.trim()).filter(Boolean) : [];
+    return raw
+      ? raw
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean)
+      : [];
   };
 
   constructor() {

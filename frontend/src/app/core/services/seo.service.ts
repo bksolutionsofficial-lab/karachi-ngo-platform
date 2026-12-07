@@ -28,7 +28,9 @@ export class SeoService {
 
   apply(config: SeoConfig): void {
     const siteName = config.siteName ?? environment.siteName;
-    const fullTitle = config.title.includes(siteName) ? config.title : `${config.title} · ${siteName}`;
+    const fullTitle = config.title.includes(siteName)
+      ? config.title
+      : `${config.title} · ${siteName}`;
     this.title.setTitle(fullTitle);
     const description = config.description ?? environment.defaultDescription;
 

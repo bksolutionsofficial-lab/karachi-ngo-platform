@@ -20,11 +20,15 @@
       </app-button>
     }
     <app-button size="sm" [loading]="saving()" (pressed)="save()">Save</app-button>
-    <app-button size="sm" variant="secondary" [loading]="saving()" (pressed)="save(true)">Save &amp; publish</app-button>
+    <app-button size="sm" variant="secondary" [loading]="saving()" (pressed)="save(true)"
+      >Save &amp; publish</app-button
+    >
   </app-page-header>
 
   @if (isEdit() && entity()!.status === 'PUBLISHED') {
-    <app-alert tone="success" title="Published">Changes take effect immediately after saving.</app-alert>
+    <app-alert tone="success" title="Published"
+      >Changes take effect immediately after saving.</app-alert
+    >
   }
   @if (error()) {
     <app-alert tone="danger" title="Could not save">{{ error() }}</app-alert>
@@ -39,7 +43,12 @@
           </app-form-field>
 
           <div class="row">
-            <app-form-field label="URL slug" inputId="ent-slug" [required]="true" hint="Lowercase, hyphen separated.">
+            <app-form-field
+              label="URL slug"
+              inputId="ent-slug"
+              [required]="true"
+              hint="Lowercase, hyphen separated."
+            >
               <input id="ent-slug" type="text" formControlName="slug" />
             </app-form-field>
             <app-form-field label="Sort order" inputId="ent-sort">
@@ -47,7 +56,12 @@
             </app-form-field>
           </div>
 
-          <app-form-field label="Short summary" inputId="ent-short" hint="One or two sentences for listings and search results." [maxLength]="600">
+          <app-form-field
+            label="Short summary"
+            inputId="ent-short"
+            hint="One or two sentences for listings and search results."
+            [maxLength]="600"
+          >
             <textarea id="ent-short" formControlName="shortDescription" rows="3"></textarea>
           </app-form-field>
 
@@ -87,12 +101,26 @@
           </label>
           @if (isEdit()) {
             <dl class="side-facts">
-              <div><dt>Status</dt><dd><app-badge [status]="entity()!.status" /></dd></div>
-              <div><dt>Slug</dt><dd class="mono">/{{ entity()!.slug }}</dd></div>
-              <div><dt>Updated</dt><dd>{{ entity()!.updatedAt | date: 'd MMM y' }}</dd></div>
+              <div>
+                <dt>Status</dt>
+                <dd><app-badge [status]="entity()!.status" /></dd>
+              </div>
+              <div>
+                <dt>Slug</dt>
+                <dd class="mono">/{{ entity()!.slug }}</dd>
+              </div>
+              <div>
+                <dt>Updated</dt>
+                <dd>{{ entity()!.updatedAt | date: 'd MMM y' }}</dd>
+              </div>
             </dl>
             @if (entity()!.status === 'PUBLISHED') {
-              <a class="side-link" [href]="'campaigns/' + entity()!.slug" target="_blank" rel="noopener noreferrer">
+              <a
+                class="side-link"
+                [href]="'campaigns/' + entity()!.slug"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 View on the public site ↗
               </a>
             }

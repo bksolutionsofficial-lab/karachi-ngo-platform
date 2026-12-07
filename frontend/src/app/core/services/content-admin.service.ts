@@ -101,9 +101,12 @@ export class CmsAdminService {
 export class MediaAdminService {
   private readonly api = inject(ApiService);
 
-  list(query: { q?: string; category?: string; page?: number; size?: number }): Observable<
-    PageResponse<MediaItem>
-  > {
+  list(query: {
+    q?: string;
+    category?: string;
+    page?: number;
+    size?: number;
+  }): Observable<PageResponse<MediaItem>> {
     return this.api.get<PageResponse<MediaItem>>('/admin/media', {
       q: query.q,
       category: query.category,
@@ -481,7 +484,9 @@ export class OperationsAdminService {
   }
 
   publishReport(id: number, publish: boolean): Observable<ReportDocument> {
-    return this.api.post<ReportDocument>(`/admin/reports/${id}/${publish ? 'publish' : 'unpublish'}`);
+    return this.api.post<ReportDocument>(
+      `/admin/reports/${id}/${publish ? 'publish' : 'unpublish'}`,
+    );
   }
 
   deleteReport(id: number): Observable<{ message: string }> {
@@ -519,7 +524,9 @@ export class OperationsAdminService {
     unread: number;
     items: NotificationItem[];
   }> {
-    return this.api.get<{ unread: number; items: NotificationItem[] }>('/admin/notifications/recent');
+    return this.api.get<{ unread: number; items: NotificationItem[] }>(
+      '/admin/notifications/recent',
+    );
   }
 
   markNotificationRead(id: number): Observable<{ message: string }> {

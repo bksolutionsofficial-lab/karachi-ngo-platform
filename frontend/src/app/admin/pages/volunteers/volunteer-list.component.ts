@@ -8,7 +8,10 @@ import { AuthStore } from '../../../core/auth/auth.store';
 import { ToastService } from '../../../core/services/toast.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
-import { ContentListShellComponent, FilterSelect } from '../../components/content-list-shell.component';
+import {
+  ContentListShellComponent,
+  FilterSelect,
+} from '../../components/content-list-shell.component';
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
@@ -60,7 +63,9 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
       (pageChange)="reload($event)"
     >
       <table class="data-table">
-        <caption class="sr-only">Volunteers</caption>
+        <caption class="sr-only">
+          Volunteers
+        </caption>
         <thead>
           <tr>
             <th scope="col">Volunteer</th>
@@ -84,7 +89,11 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
               <td class="hours">{{ volunteer.totalHours }}</td>
               <td class="cell-actions">
                 @if (store.can('MANAGE_VOLUNTEERS')) {
-                  <button type="button" class="row-link row-link--button" (click)="openEditor(volunteer)">
+                  <button
+                    type="button"
+                    class="row-link row-link--button"
+                    (click)="openEditor(volunteer)"
+                  >
                     Edit
                   </button>
                 }
@@ -112,7 +121,11 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         <app-form-field label="Area of interest" inputId="vol-area">
           <input id="vol-area" type="text" formControlName="areaOfInterest" />
         </app-form-field>
-        <app-form-field label="Total hours" inputId="vol-hours" hint="Logged from attendance sheets.">
+        <app-form-field
+          label="Total hours"
+          inputId="vol-hours"
+          hint="Logged from attendance sheets."
+        >
           <input id="vol-hours" type="number" formControlName="totalHours" min="0" />
         </app-form-field>
         <app-form-field label="Notes" inputId="vol-notes" [maxLength]="1000">
@@ -131,8 +144,13 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
   `,
   styles: [
     `
-      .nowrap { white-space: nowrap; }
-      .hours { font-variant-numeric: tabular-nums; font-weight: 600; }
+      .nowrap {
+        white-space: nowrap;
+      }
+      .hours {
+        font-variant-numeric: tabular-nums;
+        font-weight: 600;
+      }
     `,
   ],
 })

@@ -45,7 +45,9 @@ export interface ContentCardData {
             <span class="card__eyebrow">{{ data().eyebrow }}</span>
           }
           @if (data().date) {
-            <time class="card__date" [attr.datetime]="data().date">{{ data().date | date: 'd MMM y' }}</time>
+            <time class="card__date" [attr.datetime]="data().date">{{
+              data().date | date: 'd MMM y'
+            }}</time>
           }
           @if (data().status) {
             <app-badge [status]="data().status!" />

@@ -33,7 +33,9 @@ describe('ApiService', () => {
   });
 
   it('omits null, undefined and empty-string query parameters', () => {
-    service.get('/admin/donations', { page: 0, size: 20, q: '', status: null, campaignId: undefined }).subscribe();
+    service
+      .get('/admin/donations', { page: 0, size: 20, q: '', status: null, campaignId: undefined })
+      .subscribe();
     const request = http.expectOne((req) => req.url === `${base}/admin/donations`);
     expect(request.request.params.get('page')).toBe('0');
     expect(request.request.params.get('size')).toBe('20');

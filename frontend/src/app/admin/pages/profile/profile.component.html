@@ -53,7 +53,11 @@
       </div>
       <div>
         <dt>Last sign-in</dt>
-        <dd>{{ user()?.lastLoginAt ? (user()?.lastLoginAt | date: 'd MMM y, HH:mm') : 'This session' }}</dd>
+        <dd>
+          {{
+            user()?.lastLoginAt ? (user()?.lastLoginAt | date: 'd MMM y, HH:mm') : 'This session'
+          }}
+        </dd>
       </div>
     </dl>
 
@@ -71,7 +75,12 @@
 
     <form [formGroup]="passwordForm" (ngSubmit)="changePassword()" novalidate>
       <app-form-field label="Current password" inputId="pw-current" [required]="true">
-        <input id="pw-current" type="password" formControlName="currentPassword" autocomplete="current-password" />
+        <input
+          id="pw-current"
+          type="password"
+          formControlName="currentPassword"
+          autocomplete="current-password"
+        />
       </app-form-field>
 
       <app-form-field
@@ -80,11 +89,21 @@
         [required]="true"
         hint="At least 12 characters with upper and lower case, a number and a symbol."
       >
-        <input id="pw-new" type="password" formControlName="newPassword" autocomplete="new-password" />
+        <input
+          id="pw-new"
+          type="password"
+          formControlName="newPassword"
+          autocomplete="new-password"
+        />
       </app-form-field>
 
       <app-form-field label="Confirm new password" inputId="pw-confirm" [required]="true">
-        <input id="pw-confirm" type="password" formControlName="confirmPassword" autocomplete="new-password" />
+        <input
+          id="pw-confirm"
+          type="password"
+          formControlName="confirmPassword"
+          autocomplete="new-password"
+        />
       </app-form-field>
 
       <app-button type="submit" [loading]="busy() === 'password'">Update password</app-button>
@@ -102,11 +121,15 @@
       </app-alert>
       <ol class="recovery-codes">
         @for (code of codes; track code) {
-          <li><code>{{ code }}</code></li>
+          <li>
+            <code>{{ code }}</code>
+          </li>
         }
       </ol>
       <div class="card__actions">
-        <app-button size="sm" variant="ghost" (pressed)="copyRecoveryCodes()">Copy codes</app-button>
+        <app-button size="sm" variant="ghost" (pressed)="copyRecoveryCodes()"
+          >Copy codes</app-button
+        >
         <app-button size="sm" (pressed)="dismissRecoveryCodes()">I have saved them</app-button>
       </div>
     } @else if (twoFactorSetup(); as setup) {
@@ -137,13 +160,13 @@
       </form>
 
       <div class="card__actions">
-        <app-button [loading]="busy() === '2fa-confirm'" (pressed)="confirmTwoFactor()">Verify and enable</app-button>
+        <app-button [loading]="busy() === '2fa-confirm'" (pressed)="confirmTwoFactor()"
+          >Verify and enable</app-button
+        >
         <app-button variant="ghost" (pressed)="cancelTwoFactorSetup()">Cancel</app-button>
       </div>
     } @else if (user()?.twoFactorEnabled) {
-      <app-alert tone="success">
-        Two-factor authentication is protecting this account.
-      </app-alert>
+      <app-alert tone="success"> Two-factor authentication is protecting this account. </app-alert>
       <p class="card__note">
         To turn it off you must confirm both your password and a current code. If you have lost your
         device, ask an administrator to reset 2FA after verifying your identity.
@@ -151,14 +174,33 @@
 
       <form [formGroup]="disableForm" (ngSubmit)="disableTwoFactor()" novalidate>
         <app-form-field label="Password" inputId="disable-password" [required]="true">
-          <input id="disable-password" type="password" formControlName="password" autocomplete="current-password" />
+          <input
+            id="disable-password"
+            type="password"
+            formControlName="password"
+            autocomplete="current-password"
+          />
         </app-form-field>
-        <app-form-field label="Current code or recovery code" inputId="disable-code" [required]="true">
-          <input id="disable-code" type="text" formControlName="code" autocomplete="one-time-code" maxlength="8" />
+        <app-form-field
+          label="Current code or recovery code"
+          inputId="disable-code"
+          [required]="true"
+        >
+          <input
+            id="disable-code"
+            type="text"
+            formControlName="code"
+            autocomplete="one-time-code"
+            maxlength="8"
+          />
         </app-form-field>
       </form>
 
-      <app-button variant="danger" [loading]="busy() === '2fa-disable'" (pressed)="disableTwoFactor()">
+      <app-button
+        variant="danger"
+        [loading]="busy() === '2fa-disable'"
+        (pressed)="disableTwoFactor()"
+      >
         Disable two-factor
       </app-button>
     } @else {
@@ -180,7 +222,12 @@
         <p class="card__note">Devices currently signed in with your account.</p>
       </div>
       @if (sessions().length > 1) {
-        <app-button size="sm" variant="danger" [loading]="busy() === 'revoke-all'" (pressed)="revokeAll()">
+        <app-button
+          size="sm"
+          variant="danger"
+          [loading]="busy() === 'revoke-all'"
+          (pressed)="revokeAll()"
+        >
           Sign out everywhere
         </app-button>
       }
@@ -189,7 +236,11 @@
     @if (sessionsLoading()) {
       <app-skeleton height="5rem" radius="var(--radius-md)" />
     } @else if (sessions().length === 0) {
-      <app-empty-state icon="🔐" title="No other sessions" message="You are signed in on this device only." />
+      <app-empty-state
+        icon="🔐"
+        title="No other sessions"
+        message="You are signed in on this device only."
+      />
     } @else {
       <ul class="session-list">
         @for (session of sessions(); track session.id) {
@@ -226,16 +277,24 @@
   <!-- ============================================================ history -->
   <section class="card card--wide" aria-labelledby="history-heading">
     <h2 class="card__title" id="history-heading">Recent sign-in activity</h2>
-    <p class="card__note">If you see a sign-in you do not recognise, change your password and contact an administrator.</p>
+    <p class="card__note">
+      If you see a sign-in you do not recognise, change your password and contact an administrator.
+    </p>
 
     @if (historyLoading()) {
       <app-skeleton height="5rem" radius="var(--radius-md)" />
     } @else if (history().length === 0) {
-      <app-empty-state icon="📋" title="No sign-in history" message="Sign-in attempts will appear here." />
+      <app-empty-state
+        icon="📋"
+        title="No sign-in history"
+        message="Sign-in attempts will appear here."
+      />
     } @else {
       <div class="table-scroll">
         <table class="history-table">
-          <caption class="sr-only">Your recent sign-in attempts</caption>
+          <caption class="sr-only">
+            Your recent sign-in attempts
+          </caption>
           <thead>
             <tr>
               <th scope="col">When</th>

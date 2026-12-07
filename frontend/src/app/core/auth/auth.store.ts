@@ -23,14 +23,18 @@ export class AuthStore {
   readonly restoring = this.restoringSignal.asReadonly();
   readonly twoFactorChallenge = this.twoFactorChallengeSignal.asReadonly();
 
-  readonly isAuthenticated = computed(() => this.accessTokenSignal() !== null && this.userSignal() !== null);
+  readonly isAuthenticated = computed(
+    () => this.accessTokenSignal() !== null && this.userSignal() !== null,
+  );
   readonly roleCodes = computed(() => this.userSignal()?.roles ?? []);
   readonly permissionCodes = computed(() => this.userSignal()?.permissions ?? []);
   readonly displayName = computed(() => {
     const user = this.userSignal();
     return user ? `${user.firstName} ${user.lastName}`.trim() : '';
   });
-  readonly requiresTwoFactorEnrolment = computed(() => this.userSignal()?.twoFactorRequired ?? false);
+  readonly requiresTwoFactorEnrolment = computed(
+    () => this.userSignal()?.twoFactorRequired ?? false,
+  );
   /** True when an administrator or the system requires a password change before proceeding. */
   readonly mustChangePassword = computed(() => this.userSignal()?.forcePasswordChange ?? false);
 

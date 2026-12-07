@@ -96,7 +96,11 @@ export class UserAdminService {
     return this.api.delete<{ message: string }>(`/admin/users/${id}`);
   }
 
-  loginHistory(id: number, page: number, size: number): Observable<PageResponse<LoginHistoryEntry>> {
+  loginHistory(
+    id: number,
+    page: number,
+    size: number,
+  ): Observable<PageResponse<LoginHistoryEntry>> {
     return this.api.get<PageResponse<LoginHistoryEntry>>(`/admin/users/${id}/login-history`, {
       page,
       size,

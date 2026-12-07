@@ -91,10 +91,35 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
                     <span class="nav-item__badge">New tab</span>
                   }
                   <div class="nav-item__actions">
-                    <button type="button" class="mini" [disabled]="index === 0" (click)="move(index, -1)" aria-label="Move up">↑</button>
-                    <button type="button" class="mini" [disabled]="index === items().length - 1" (click)="move(index, 1)" aria-label="Move down">↓</button>
-                    <button type="button" class="mini" (click)="edit(item)" aria-label="Edit item">Edit</button>
-                    <button type="button" class="mini mini--danger" (click)="remove(item)" aria-label="Delete item">Delete</button>
+                    <button
+                      type="button"
+                      class="mini"
+                      [disabled]="index === 0"
+                      (click)="move(index, -1)"
+                      aria-label="Move up"
+                    >
+                      ↑
+                    </button>
+                    <button
+                      type="button"
+                      class="mini"
+                      [disabled]="index === items().length - 1"
+                      (click)="move(index, 1)"
+                      aria-label="Move down"
+                    >
+                      ↓
+                    </button>
+                    <button type="button" class="mini" (click)="edit(item)" aria-label="Edit item">
+                      Edit
+                    </button>
+                    <button
+                      type="button"
+                      class="mini mini--danger"
+                      (click)="remove(item)"
+                      aria-label="Delete item"
+                    >
+                      Delete
+                    </button>
                   </div>
                 </div>
               </li>
@@ -107,7 +132,12 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
         <h2 class="nav-form-card__title">{{ editing() ? 'Edit item' : 'Add an item' }}</h2>
         <form [formGroup]="form" (ngSubmit)="save()" novalidate>
           <app-form-field label="Label" inputId="nav-label" [required]="true">
-            <input id="nav-label" type="text" formControlName="label" placeholder="e.g. Our programmes" />
+            <input
+              id="nav-label"
+              type="text"
+              formControlName="label"
+              placeholder="e.g. Our programmes"
+            />
           </app-form-field>
 
           <app-form-field
@@ -119,7 +149,11 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
             <input id="nav-url" type="text" formControlName="url" placeholder="/programs" />
           </app-form-field>
 
-          <app-form-field label="Parent item" inputId="nav-parent" hint="Nest one level under an existing top-level item.">
+          <app-form-field
+            label="Parent item"
+            inputId="nav-parent"
+            hint="Nest one level under an existing top-level item."
+          >
             <select id="nav-parent" formControlName="parentId">
               <option value="">Top level</option>
               @for (item of topLevel(); track item.id) {
@@ -156,68 +190,179 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
   styles: [
     `
       .location-tabs {
-        display: flex; flex-wrap: wrap; gap: 0.25rem; padding: 0.3rem;
-        background: var(--surface-sunken); border-radius: var(--radius-md);
-        margin-bottom: var(--space-5); width: fit-content;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+        padding: 0.3rem;
+        background: var(--surface-sunken);
+        border-radius: var(--radius-md);
+        margin-bottom: var(--space-5);
+        width: fit-content;
       }
       .tab {
-        padding: 0.45rem 0.9rem; border: 0; border-radius: var(--radius-sm);
-        background: transparent; font-family: inherit; font-size: var(--text-sm);
-        font-weight: 550; color: var(--ink-500); cursor: pointer;
+        padding: 0.45rem 0.9rem;
+        border: 0;
+        border-radius: var(--radius-sm);
+        background: transparent;
+        font-family: inherit;
+        font-size: var(--text-sm);
+        font-weight: 550;
+        color: var(--ink-500);
+        cursor: pointer;
       }
-      .tab:hover { color: var(--ink-900); }
-      .tab--active { background: var(--surface); color: var(--brand-primary-strong); font-weight: 650; box-shadow: var(--shadow-xs); }
-      app-alert { display: block; margin-bottom: var(--space-4); }
-      .nav-layout { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--space-5); align-items: start; }
-      .nav-list-card, .nav-form-card {
-        padding: var(--space-4); background: var(--surface);
-        border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+      .tab:hover {
+        color: var(--ink-900);
       }
-      .nav-form-card { position: sticky; top: 5.5rem; }
-      .nav-form-card__title { margin: 0 0 var(--space-4); font-size: 1.05rem; }
-      .nav-items { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-2); }
-      .nav-item--child { margin-left: var(--space-6); }
+      .tab--active {
+        background: var(--surface);
+        color: var(--brand-primary-strong);
+        font-weight: 650;
+        box-shadow: var(--shadow-xs);
+      }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
+      .nav-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 22rem;
+        gap: var(--space-5);
+        align-items: start;
+      }
+      .nav-list-card,
+      .nav-form-card {
+        padding: var(--space-4);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
+      }
+      .nav-form-card {
+        position: sticky;
+        top: 5.5rem;
+      }
+      .nav-form-card__title {
+        margin: 0 0 var(--space-4);
+        font-size: 1.05rem;
+      }
+      .nav-items {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: var(--space-2);
+      }
+      .nav-item--child {
+        margin-left: var(--space-6);
+      }
       .nav-item__main {
-        display: flex; align-items: center; gap: var(--space-3);
-        padding: var(--space-2) var(--space-3); border-radius: var(--radius-md);
-        background: var(--surface-sunken); border: 1px solid transparent;
+        display: flex;
+        align-items: center;
+        gap: var(--space-3);
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-md);
+        background: var(--surface-sunken);
+        border: 1px solid transparent;
       }
-      .nav-item__main:hover { border-color: var(--line-200); }
+      .nav-item__main:hover {
+        border-color: var(--line-200);
+      }
       .nav-item__order {
-        font-size: 0.65rem; font-weight: 700; color: var(--ink-400);
-        min-width: 1.2rem; font-variant-numeric: tabular-nums;
+        font-size: 0.65rem;
+        font-weight: 700;
+        color: var(--ink-400);
+        min-width: 1.2rem;
+        font-variant-numeric: tabular-nums;
       }
-      .nav-item__body { flex: 1; min-width: 0; display: grid; }
-      .nav-item__label { font-size: var(--text-sm); font-weight: 600; color: var(--ink-800); }
-      .nav-item__url { font-family: var(--font-mono); font-size: 0.66rem; color: var(--ink-400); }
-      .nav-item__hidden, .nav-item__badge {
-        font-size: 0.58rem; font-weight: 700; text-transform: uppercase;
-        padding: 0.1rem 0.35rem; border-radius: var(--radius-sm);
+      .nav-item__body {
+        flex: 1;
+        min-width: 0;
+        display: grid;
       }
-      .nav-item__hidden { background: var(--warning-soft); color: #7d5308; }
-      .nav-item__badge { background: var(--info-soft); color: #164966; }
-      .nav-item__actions { display: flex; gap: 0.2rem; }
+      .nav-item__label {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--ink-800);
+      }
+      .nav-item__url {
+        font-family: var(--font-mono);
+        font-size: 0.66rem;
+        color: var(--ink-400);
+      }
+      .nav-item__hidden,
+      .nav-item__badge {
+        font-size: 0.58rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 0.1rem 0.35rem;
+        border-radius: var(--radius-sm);
+      }
+      .nav-item__hidden {
+        background: var(--warning-soft);
+        color: #7d5308;
+      }
+      .nav-item__badge {
+        background: var(--info-soft);
+        color: #164966;
+      }
+      .nav-item__actions {
+        display: flex;
+        gap: 0.2rem;
+      }
       .mini {
-        border: 1px solid var(--line-200); background: var(--surface);
-        border-radius: var(--radius-sm); padding: 0.15rem 0.4rem;
-        font-size: 0.65rem; font-weight: 600; color: var(--ink-500); cursor: pointer;
+        border: 1px solid var(--line-200);
+        background: var(--surface);
+        border-radius: var(--radius-sm);
+        padding: 0.15rem 0.4rem;
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: var(--ink-500);
+        cursor: pointer;
       }
-      .mini:hover:not(:disabled) { border-color: var(--brand-primary); color: var(--brand-primary); }
-      .mini:disabled { opacity: 0.35; cursor: not-allowed; }
-      .mini--danger:hover { border-color: var(--danger); color: var(--danger); }
+      .mini:hover:not(:disabled) {
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
+      }
+      .mini:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .mini--danger:hover {
+        border-color: var(--danger);
+        color: var(--danger);
+      }
       .check {
-        display: flex; align-items: center; gap: var(--space-2);
-        font-size: var(--text-sm); color: var(--ink-600); cursor: pointer; margin-bottom: var(--space-3);
+        display: flex;
+        align-items: center;
+        gap: var(--space-2);
+        font-size: var(--text-sm);
+        color: var(--ink-600);
+        cursor: pointer;
+        margin-bottom: var(--space-3);
       }
-      .check input { accent-color: var(--brand-primary); }
-      .form-actions { display: flex; gap: var(--space-2); margin-top: var(--space-4); }
+      .check input {
+        accent-color: var(--brand-primary);
+      }
+      .form-actions {
+        display: flex;
+        gap: var(--space-2);
+        margin-top: var(--space-4);
+      }
       @media (max-width: 1024px) {
-        .nav-layout { grid-template-columns: 1fr; }
-        .nav-form-card { position: static; }
+        .nav-layout {
+          grid-template-columns: 1fr;
+        }
+        .nav-form-card {
+          position: static;
+        }
       }
       @media (max-width: 620px) {
-        .nav-item__main { flex-wrap: wrap; }
-        .nav-item__actions { width: 100%; justify-content: flex-end; }
+        .nav-item__main {
+          flex-wrap: wrap;
+        }
+        .nav-item__actions {
+          width: 100%;
+          justify-content: flex-end;
+        }
       }
     `,
   ],
@@ -286,7 +431,14 @@ export class NavigationEditorComponent {
 
   protected cancelEdit(): void {
     this.editing.set(null);
-    this.form.reset({ label: '', url: '', parentId: '', sortOrder: 0, visible: true, openNewTab: false });
+    this.form.reset({
+      label: '',
+      url: '',
+      parentId: '',
+      sortOrder: 0,
+      visible: true,
+      openNewTab: false,
+    });
   }
 
   protected save(): void {
@@ -307,7 +459,9 @@ export class NavigationEditorComponent {
 
     this.saving.set(true);
     const editing = this.editing();
-    const request = editing ? this.cms.updateNavigation(editing.id, payload) : this.cms.createNavigation(payload);
+    const request = editing
+      ? this.cms.updateNavigation(editing.id, payload)
+      : this.cms.createNavigation(payload);
     request.subscribe({
       next: () => {
         this.saving.set(false);

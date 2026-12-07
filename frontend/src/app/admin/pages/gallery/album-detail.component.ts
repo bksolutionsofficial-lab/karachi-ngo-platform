@@ -5,7 +5,10 @@ import { catchError, of } from 'rxjs';
 import { GalleryAlbum, GalleryImage } from '../../../core/models/content.models';
 import { MediaItem } from '../../../core/models/api.models';
 import { ApiError } from '../../../core/models/api.models';
-import { MediaAdminService, OperationsAdminService } from '../../../core/services/content-admin.service';
+import {
+  MediaAdminService,
+  OperationsAdminService,
+} from '../../../core/services/content-admin.service';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { ToastService } from '../../../core/services/toast.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
@@ -39,7 +42,11 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
       <app-skeleton height="2.5rem" width="18rem" />
       <div style="margin-top:1.5rem"><app-skeleton height="16rem" radius="var(--radius-lg)" /></div>
     } @else if (album(); as current) {
-      <app-page-header [title]="current.title" [subtitle]="current.description ?? ''" eyebrow="Gallery album">
+      <app-page-header
+        [title]="current.title"
+        [subtitle]="current.description ?? ''"
+        eyebrow="Gallery album"
+      >
         <app-button variant="ghost" size="sm" link="/admin/gallery">← All albums</app-button>
         @if (store.can('MANAGE_GALLERY')) {
           <app-button variant="ghost" size="sm" (pressed)="togglePublish()">
@@ -71,13 +78,34 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
             <li class="image-card">
               <img [src]="image.url" [alt]="image.altText || ''" loading="lazy" />
               <div class="image-card__bar">
-                <button type="button" class="mini" [disabled]="index === 0" (click)="move(current, index, -1)" aria-label="Move left">←</button>
-                <button type="button" class="mini" [disabled]="index === current.images.length - 1" (click)="move(current, index, 1)" aria-label="Move right">→</button>
+                <button
+                  type="button"
+                  class="mini"
+                  [disabled]="index === 0"
+                  (click)="move(current, index, -1)"
+                  aria-label="Move left"
+                >
+                  ←
+                </button>
+                <button
+                  type="button"
+                  class="mini"
+                  [disabled]="index === current.images.length - 1"
+                  (click)="move(current, index, 1)"
+                  aria-label="Move right"
+                >
+                  →
+                </button>
                 @if (!image.altText) {
                   <span class="image-card__warn" title="Missing alt text">No alt text</span>
                 }
                 @if (store.can('MANAGE_GALLERY')) {
-                  <button type="button" class="mini mini--danger" (click)="detach(current, image)" aria-label="Remove from album">
+                  <button
+                    type="button"
+                    class="mini mini--danger"
+                    (click)="detach(current, image)"
+                    aria-label="Remove from album"
+                  >
                     Remove
                   </button>
                 }
@@ -120,7 +148,11 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
 
         <div modal-footer>
           <app-button variant="ghost" (pressed)="pickerOpen.set(false)">Cancel</app-button>
-          <app-button [disabled]="selectedIds().length === 0" [loading]="attaching()" (pressed)="attachSelected()">
+          <app-button
+            [disabled]="selectedIds().length === 0"
+            [loading]="attaching()"
+            (pressed)="attachSelected()"
+          >
             Add {{ selectedIds().length }} image{{ selectedIds().length === 1 ? '' : 's' }}
           </app-button>
         </div>
@@ -130,54 +162,120 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
   styles: [
     `
       .album-meta {
-        display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3);
-        margin-bottom: var(--space-4); font-size: var(--text-sm); color: var(--ink-500);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: var(--space-3);
+        margin-bottom: var(--space-4);
+        font-size: var(--text-sm);
+        color: var(--ink-500);
       }
-      .mono { font-family: var(--font-mono); font-size: 0.7rem; }
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.7rem;
+      }
       .image-grid {
-        display: grid; grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-        gap: var(--space-3); margin: 0; padding: 0; list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+        gap: var(--space-3);
+        margin: 0;
+        padding: 0;
+        list-style: none;
       }
       .image-card {
-        background: var(--surface); border: 1px solid var(--line-200);
-        border-radius: var(--radius-md); overflow: hidden;
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-md);
+        overflow: hidden;
       }
-      .image-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+      .image-card img {
+        width: 100%;
+        aspect-ratio: 4 / 3;
+        object-fit: cover;
+        display: block;
+      }
       .image-card__bar {
-        display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem;
         padding: var(--space-2);
       }
       .image-card__warn {
-        margin-left: auto; font-size: 0.6rem; font-weight: 700;
-        color: #7d5308; background: var(--warning-soft);
-        padding: 0.1rem 0.35rem; border-radius: var(--radius-sm);
+        margin-left: auto;
+        font-size: 0.6rem;
+        font-weight: 700;
+        color: #7d5308;
+        background: var(--warning-soft);
+        padding: 0.1rem 0.35rem;
+        border-radius: var(--radius-sm);
       }
       .mini {
-        border: 1px solid var(--line-200); background: var(--surface);
-        border-radius: var(--radius-sm); padding: 0.1rem 0.4rem;
-        font-size: 0.65rem; font-weight: 600; color: var(--ink-500); cursor: pointer;
+        border: 1px solid var(--line-200);
+        background: var(--surface);
+        border-radius: var(--radius-sm);
+        padding: 0.1rem 0.4rem;
+        font-size: 0.65rem;
+        font-weight: 600;
+        color: var(--ink-500);
+        cursor: pointer;
       }
-      .mini:hover:not(:disabled) { border-color: var(--brand-primary); color: var(--brand-primary); }
-      .mini:disabled { opacity: 0.35; cursor: not-allowed; }
-      .mini--danger { margin-left: auto; }
-      .mini--danger:hover { border-color: var(--danger) !important; color: var(--danger) !important; }
+      .mini:hover:not(:disabled) {
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
+      }
+      .mini:disabled {
+        opacity: 0.35;
+        cursor: not-allowed;
+      }
+      .mini--danger {
+        margin-left: auto;
+      }
+      .mini--danger:hover {
+        border-color: var(--danger) !important;
+        color: var(--danger) !important;
+      }
       .picker-grid {
-        display: grid; grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
-        gap: var(--space-2); margin: 0; padding: 0; list-style: none;
-        max-height: 26rem; overflow-y: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+        gap: var(--space-2);
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        max-height: 26rem;
+        overflow-y: auto;
       }
       .picker-item {
-        display: grid; width: 100%; padding: 0; border: 2px solid transparent;
-        border-radius: var(--radius-md); background: var(--surface-sunken);
-        cursor: pointer; overflow: hidden; text-align: left;
+        display: grid;
+        width: 100%;
+        padding: 0;
+        border: 2px solid transparent;
+        border-radius: var(--radius-md);
+        background: var(--surface-sunken);
+        cursor: pointer;
+        overflow: hidden;
+        text-align: left;
       }
-      .picker-item img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+      .picker-item img {
+        width: 100%;
+        aspect-ratio: 1;
+        object-fit: cover;
+      }
       .picker-item__name {
-        padding: 0.2rem 0.3rem; font-size: 0.58rem; color: var(--ink-500);
-        overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        padding: 0.2rem 0.3rem;
+        font-size: 0.58rem;
+        color: var(--ink-500);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
-      .picker-item--selected { border-color: var(--brand-primary); }
-      .picker-empty { font-size: var(--text-sm); color: var(--ink-500); }
+      .picker-item--selected {
+        border-color: var(--brand-primary);
+      }
+      .picker-empty {
+        font-size: var(--text-sm);
+        color: var(--ink-500);
+      }
     `,
   ],
 })

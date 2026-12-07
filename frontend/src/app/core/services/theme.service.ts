@@ -89,9 +89,7 @@ function tint(hex: string, amount: number): string {
 function mix(hex: string, target: number, amount: number): string {
   const { r, g, b } = parseHex(hex);
   const blend = (channel: number) => Math.round(channel + (target - channel) * amount);
-  return `#${[blend(r), blend(g), blend(b)]
-    .map((c) => c.toString(16).padStart(2, '0'))
-    .join('')}`;
+  return `#${[blend(r), blend(g), blend(b)].map((c) => c.toString(16).padStart(2, '0')).join('')}`;
 }
 
 function parseHex(hex: string): { r: number; g: number; b: number } {

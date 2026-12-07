@@ -99,10 +99,14 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         color: var(--ink-500);
       }
       @media (max-width: 980px) {
-        .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       @media (max-width: 640px) {
-        .grid-3 { grid-template-columns: 1fr; }
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
       }
     `,
   ],

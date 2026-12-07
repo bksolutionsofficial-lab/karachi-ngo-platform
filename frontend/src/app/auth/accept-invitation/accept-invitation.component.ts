@@ -8,7 +8,10 @@ import { AuthShellComponent } from '../shared/auth-shell.component';
 import { FormFieldComponent } from '../../shared/components/form-field/form-field.component';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
-import { passwordMatchValidator, strongPasswordValidator } from '../../shared/validators/password.validators';
+import {
+  passwordMatchValidator,
+  strongPasswordValidator,
+} from '../../shared/validators/password.validators';
 
 /**
  * Invitation acceptance: the invitee sets their name and password, activating the account created
@@ -44,10 +47,20 @@ import { passwordMatchValidator, strongPasswordValidator } from '../../shared/va
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
           <div class="row">
             <app-form-field label="First name" inputId="invite-first" [required]="true">
-              <input id="invite-first" type="text" formControlName="firstName" autocomplete="given-name" />
+              <input
+                id="invite-first"
+                type="text"
+                formControlName="firstName"
+                autocomplete="given-name"
+              />
             </app-form-field>
             <app-form-field label="Last name" inputId="invite-last" [required]="true">
-              <input id="invite-last" type="text" formControlName="lastName" autocomplete="family-name" />
+              <input
+                id="invite-last"
+                type="text"
+                formControlName="lastName"
+                autocomplete="family-name"
+              />
             </app-form-field>
           </div>
 
@@ -74,17 +87,34 @@ import { passwordMatchValidator, strongPasswordValidator } from '../../shared/va
             />
           </app-form-field>
 
-          <app-button type="submit" size="lg" block [loading]="submitting()">Activate account</app-button>
+          <app-button type="submit" size="lg" block [loading]="submitting()"
+            >Activate account</app-button
+          >
         </form>
       }
     </app-auth-shell>
   `,
   styles: [
     `
-      app-alert { display: block; margin-bottom: var(--space-4); }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-      .hint { font-size: var(--text-xs); color: var(--ink-500); line-height: 1.6; }
-      @media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-3);
+      }
+      .hint {
+        font-size: var(--text-xs);
+        color: var(--ink-500);
+        line-height: 1.6;
+      }
+      @media (max-width: 480px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
     `,
   ],
 })
@@ -116,19 +146,23 @@ export class AcceptInvitationComponent {
     }
     const { firstName, lastName, password } = this.form.getRawValue();
     this.submitting.set(true);
-    this.auth.acceptInvitation({ token: this.token(), newPassword: password, firstName, lastName }).subscribe({
-      next: () => {
-        this.submitting.set(false);
-        void this.router.navigate(['/admin/login'], { queryParams: { reason: 'password-reset' } });
-      },
-      error: (error: ApiError) => {
-        this.submitting.set(false);
-        this.error.set(
-          error.status === 400 || error.status === 410
-            ? 'This invitation has expired or was already accepted.'
-            : error.message || 'Activation failed. Please try again.',
-        );
-      },
-    });
+    this.auth
+      .acceptInvitation({ token: this.token(), newPassword: password, firstName, lastName })
+      .subscribe({
+        next: () => {
+          this.submitting.set(false);
+          void this.router.navigate(['/admin/login'], {
+            queryParams: { reason: 'password-reset' },
+          });
+        },
+        error: (error: ApiError) => {
+          this.submitting.set(false);
+          this.error.set(
+            error.status === 400 || error.status === 410
+              ? 'This invitation has expired or was already accepted.'
+              : error.message || 'Activation failed. Please try again.',
+          );
+        },
+      });
   }
 }

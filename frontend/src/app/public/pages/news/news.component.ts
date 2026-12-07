@@ -4,7 +4,10 @@ import { PublicContentService } from '../../../core/services/public-content.serv
 import { SeoService } from '../../../core/services/seo.service';
 import { NewsArticle, NewsCategory } from '../../../core/models/content.models';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
-import { ContentCardComponent, ContentCardData } from '../../components/content-card/content-card.component';
+import {
+  ContentCardComponent,
+  ContentCardData,
+} from '../../components/content-card/content-card.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
@@ -121,19 +124,32 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
         cursor: pointer;
         transition: all var(--transition);
       }
-      .chip:hover { border-color: var(--brand-primary); color: var(--brand-primary); }
-      .chip--active { background: var(--brand-primary); border-color: var(--brand-primary); color: #fff; }
-      .lead { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+      .chip:hover {
+        border-color: var(--brand-primary);
+        color: var(--brand-primary);
+      }
+      .chip--active {
+        background: var(--brand-primary);
+        border-color: var(--brand-primary);
+        color: #fff;
+      }
+      .lead {
+        margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+      }
       .grid-3 {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(1rem, 2.5vw, 1.75rem);
       }
       @media (max-width: 980px) {
-        .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       @media (max-width: 640px) {
-        .grid-3 { grid-template-columns: 1fr; }
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
       }
     `,
   ],
@@ -174,12 +190,16 @@ export class NewsComponent {
   constructor() {
     this.seo.apply({
       title: 'News',
-      description: 'Latest news, fieldwork updates and announcements from our education programmes.',
+      description:
+        'Latest news, fieldwork updates and announcements from our education programmes.',
       path: '/news',
     });
-    this.content.newsCategories().pipe(catchError(() => of([] as NewsCategory[]))).subscribe({
-      next: (categories) => this.categories.set(categories),
-    });
+    this.content
+      .newsCategories()
+      .pipe(catchError(() => of([] as NewsCategory[])))
+      .subscribe({
+        next: (categories) => this.categories.set(categories),
+      });
     this.fetch(null);
   }
 
@@ -212,6 +232,11 @@ function toCard(article: NewsArticle): ContentCardData {
     link: `/news/${article.slug}`,
     eyebrow: article.categoryName,
     date: article.publishedAt,
-    tags: article.tags ? article.tags.split(',').map((tag) => tag.trim()).filter(Boolean) : null,
+    tags: article.tags
+      ? article.tags
+          .split(',')
+          .map((tag) => tag.trim())
+          .filter(Boolean)
+      : null,
   };
 }

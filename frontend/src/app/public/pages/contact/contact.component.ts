@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
-import { } from '@angular/common';
+import {} from '@angular/common';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SettingsService } from '../../../core/services/settings.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -60,7 +60,8 @@ export class ContactComponent {
   constructor() {
     this.seo.apply({
       title: 'Contact us',
-      description: 'Contact our team about programmes, partnerships, volunteering, donations or complaints.',
+      description:
+        'Contact our team about programmes, partnerships, volunteering, donations or complaints.',
       path: '/contact',
     });
   }
@@ -123,7 +124,9 @@ export class ContactComponent {
 
   private focusFirstInvalid(): void {
     setTimeout(() => {
-      const invalid = document.querySelector<HTMLElement>('.field--invalid input, .field--invalid textarea');
+      const invalid = document.querySelector<HTMLElement>(
+        '.field--invalid input, .field--invalid textarea',
+      );
       invalid?.focus();
     });
   }

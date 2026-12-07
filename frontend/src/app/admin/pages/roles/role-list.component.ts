@@ -115,7 +115,9 @@ export class RoleListComponent {
     const codes = this.permissionsForModule(moduleKey).map((permission) => permission.code);
     const allSelected = codes.every((code) => this.hasPermission(code));
     this.selectedPermissions.update((current) =>
-      allSelected ? current.filter((code) => !codes.includes(code)) : [...new Set([...current, ...codes])],
+      allSelected
+        ? current.filter((code) => !codes.includes(code))
+        : [...new Set([...current, ...codes])],
     );
   }
 
@@ -170,7 +172,10 @@ export class RoleListComponent {
 
   protected async deleteRole(role: Role): Promise<void> {
     if (role.systemRole) {
-      this.toast.warning('System roles cannot be deleted', 'You can edit their permissions instead.');
+      this.toast.warning(
+        'System roles cannot be deleted',
+        'You can edit their permissions instead.',
+      );
       return;
     }
     const confirmed = await this.confirm.ask({

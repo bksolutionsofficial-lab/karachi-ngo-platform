@@ -22,7 +22,9 @@
       {{ isEdit() ? 'Save changes' : 'Create draft' }}
     </app-button>
     @if (!isEdit()) {
-      <app-button size="sm" variant="secondary" [loading]="saving()" (pressed)="save(true)">Save &amp; publish</app-button>
+      <app-button size="sm" variant="secondary" [loading]="saving()" (pressed)="save(true)"
+        >Save &amp; publish</app-button
+      >
     }
   </app-page-header>
 
@@ -80,7 +82,13 @@
         @if (activeTab() === 'content') {
           <div class="panel" role="tabpanel">
             <app-form-field label="Page title" inputId="cms-title" [required]="true">
-              <input id="cms-title" type="text" formControlName="title" (blur)="onTitleBlur()" placeholder="e.g. Our approach to literacy" />
+              <input
+                id="cms-title"
+                type="text"
+                formControlName="title"
+                (blur)="onTitleBlur()"
+                placeholder="e.g. Our approach to literacy"
+              />
             </app-form-field>
 
             <div class="row">
@@ -90,14 +98,27 @@
                 [required]="true"
                 hint="Lowercase words separated by hyphens. Changing this breaks existing links."
               >
-                <input id="cms-slug" type="text" formControlName="slug" placeholder="our-approach" />
+                <input
+                  id="cms-slug"
+                  type="text"
+                  formControlName="slug"
+                  placeholder="our-approach"
+                />
               </app-form-field>
-              <app-form-field label="Sort order" inputId="cms-sort" hint="Used when pages are listed.">
+              <app-form-field
+                label="Sort order"
+                inputId="cms-sort"
+                hint="Used when pages are listed."
+              >
                 <input id="cms-sort" type="number" formControlName="sortOrder" min="0" max="9999" />
               </app-form-field>
             </div>
 
-            <app-form-field label="Subtitle" inputId="cms-subtitle" hint="Shown below the title in the page hero.">
+            <app-form-field
+              label="Subtitle"
+              inputId="cms-subtitle"
+              hint="Shown below the title in the page hero."
+            >
               <input id="cms-subtitle" type="text" formControlName="subtitle" />
             </app-form-field>
 
@@ -163,7 +184,11 @@
         <!-- ==================================== settings -->
         @if (activeTab() === 'settings') {
           <div class="panel" role="tabpanel">
-            <app-form-field label="Template" inputId="cms-template" hint="Controls the page layout.">
+            <app-form-field
+              label="Template"
+              inputId="cms-template"
+              hint="Controls the page layout."
+            >
               <select id="cms-template" formControlName="template">
                 <option value="STANDARD">Standard article</option>
                 <option value="LANDING">Landing page</option>
@@ -200,30 +225,60 @@
           <div class="side-card">
             <h2 class="side-card__title">Details</h2>
             <dl class="side-facts">
-              <div><dt>Status</dt><dd><app-badge [status]="page()!.status" /></dd></div>
-              <div><dt>Type</dt><dd>{{ page()!.pageType }}</dd></div>
-              <div><dt>Slug</dt><dd class="mono">/{{ page()!.slug }}</dd></div>
-              <div><dt>Created</dt><dd>{{ page()!.createdAt | date: 'd MMM y' }}</dd></div>
-              <div><dt>Updated</dt><dd>{{ page()!.updatedAt | date: 'd MMM y, HH:mm' }}</dd></div>
+              <div>
+                <dt>Status</dt>
+                <dd><app-badge [status]="page()!.status" /></dd>
+              </div>
+              <div>
+                <dt>Type</dt>
+                <dd>{{ page()!.pageType }}</dd>
+              </div>
+              <div>
+                <dt>Slug</dt>
+                <dd class="mono">/{{ page()!.slug }}</dd>
+              </div>
+              <div>
+                <dt>Created</dt>
+                <dd>{{ page()!.createdAt | date: 'd MMM y' }}</dd>
+              </div>
+              <div>
+                <dt>Updated</dt>
+                <dd>{{ page()!.updatedAt | date: 'd MMM y, HH:mm' }}</dd>
+              </div>
               @if (page()!.publishedAt) {
-                <div><dt>Published</dt><dd>{{ page()!.publishedAt | date: 'd MMM y' }}</dd></div>
+                <div>
+                  <dt>Published</dt>
+                  <dd>{{ page()!.publishedAt | date: 'd MMM y' }}</dd>
+                </div>
               }
             </dl>
 
             @if (page()!.status === 'PUBLISHED') {
-              <a class="side-link" [href]="'/pages/' + page()!.slug" target="_blank" rel="noopener noreferrer">
+              <a
+                class="side-link"
+                [href]="'/pages/' + page()!.slug"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 View on the public site ↗
               </a>
             }
           </div>
 
-          @if (store.can('MANAGE_PAGE') && page()!.pageType !== 'LEGAL' && page()!.pageType !== 'SYSTEM') {
+          @if (
+            store.can('MANAGE_PAGE') &&
+            page()!.pageType !== 'LEGAL' &&
+            page()!.pageType !== 'SYSTEM'
+          ) {
             <div class="side-card side-card--danger">
               <h2 class="side-card__title">Danger zone</h2>
               <p class="side-card__note">
-                Legal and system pages cannot be deleted. This page is neither, so it can be removed.
+                Legal and system pages cannot be deleted. This page is neither, so it can be
+                removed.
               </p>
-              <app-button variant="danger" size="sm" (pressed)="deletePage()">Delete this page</app-button>
+              <app-button variant="danger" size="sm" (pressed)="deletePage()"
+                >Delete this page</app-button
+              >
             </div>
           }
         }

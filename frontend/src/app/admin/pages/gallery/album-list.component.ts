@@ -79,7 +79,11 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
               <div class="album-card__actions">
                 <a class="row-link" [routerLink]="['/admin/gallery', album.id]">Manage images</a>
                 @if (store.can('MANAGE_GALLERY')) {
-                  <button type="button" class="row-link row-link--button" (click)="togglePublish(album)">
+                  <button
+                    type="button"
+                    class="row-link row-link--button"
+                    (click)="togglePublish(album)"
+                  >
                     {{ album.status === 'PUBLISHED' ? 'Unpublish' : 'Publish' }}
                   </button>
                 }
@@ -107,9 +111,19 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
     >
       <form [formGroup]="form" (ngSubmit)="create()">
         <app-form-field label="Album title" inputId="album-title" [required]="true">
-          <input id="album-title" type="text" formControlName="title" placeholder="e.g. Reading circles, 2026" />
+          <input
+            id="album-title"
+            type="text"
+            formControlName="title"
+            placeholder="e.g. Reading circles, 2026"
+          />
         </app-form-field>
-        <app-form-field label="Slug" inputId="album-slug" [required]="true" hint="Lowercase, hyphen separated.">
+        <app-form-field
+          label="Slug"
+          inputId="album-slug"
+          [required]="true"
+          hint="Lowercase, hyphen separated."
+        >
           <input id="album-slug" type="text" formControlName="slug" />
         </app-form-field>
         <app-form-field label="Description" inputId="album-desc" [maxLength]="600">
@@ -129,36 +143,90 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
   styles: [
     `
       .album-grid {
-        display: grid; grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-        gap: var(--space-4); margin: 0; padding: 0; list-style: none;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+        gap: var(--space-4);
+        margin: 0;
+        padding: 0;
+        list-style: none;
       }
       .album-card {
-        background: var(--surface); border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
       }
       .album-card__cover {
-        position: relative; display: block; aspect-ratio: 16 / 10;
-        background: var(--surface-sunken); overflow: hidden;
+        position: relative;
+        display: block;
+        aspect-ratio: 16 / 10;
+        background: var(--surface-sunken);
+        overflow: hidden;
       }
-      .album-card__cover img { width: 100%; height: 100%; object-fit: cover; }
+      .album-card__cover img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
       .album-card__placeholder {
-        display: grid; place-items: center; height: 100%; font-size: 2rem;
+        display: grid;
+        place-items: center;
+        height: 100%;
+        font-size: 2rem;
         background: linear-gradient(135deg, var(--brand-primary-soft), var(--surface-sunken));
       }
       .album-card__count {
-        position: absolute; bottom: .5rem; right: .5rem;
-        padding: .15rem .5rem; border-radius: var(--radius-pill);
-        background: rgb(16 31 28 / 72%); color: #fff;
-        font-size: 0.62rem; font-weight: 700;
+        position: absolute;
+        bottom: 0.5rem;
+        right: 0.5rem;
+        padding: 0.15rem 0.5rem;
+        border-radius: var(--radius-pill);
+        background: rgb(16 31 28 / 72%);
+        color: #fff;
+        font-size: 0.62rem;
+        font-weight: 700;
       }
-      .album-card__body { padding: var(--space-4); display: grid; gap: var(--space-2); flex: 1; }
-      .album-card__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-2); }
-      .album-card__title { margin: 0; font-size: 1rem; }
-      .album-card__title a { color: var(--ink-900); text-decoration: none; }
-      .album-card__title a:hover { color: var(--brand-primary); }
-      .album-card__description { margin: 0; font-size: var(--text-xs); line-height: 1.6; color: var(--ink-500); }
-      .album-card__actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: auto; padding-top: var(--space-2); }
-      .row-link--danger { color: var(--danger); }
+      .album-card__body {
+        padding: var(--space-4);
+        display: grid;
+        gap: var(--space-2);
+        flex: 1;
+      }
+      .album-card__head {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: var(--space-2);
+      }
+      .album-card__title {
+        margin: 0;
+        font-size: 1rem;
+      }
+      .album-card__title a {
+        color: var(--ink-900);
+        text-decoration: none;
+      }
+      .album-card__title a:hover {
+        color: var(--brand-primary);
+      }
+      .album-card__description {
+        margin: 0;
+        font-size: var(--text-xs);
+        line-height: 1.6;
+        color: var(--ink-500);
+      }
+      .album-card__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        margin-top: auto;
+        padding-top: var(--space-2);
+      }
+      .row-link--danger {
+        color: var(--danger);
+      }
     `,
   ],
 })
@@ -224,7 +292,8 @@ export class AlbumListComponent {
   protected async remove(album: GalleryAlbum): Promise<void> {
     const confirmed = await this.confirm.ask({
       title: `Delete “${album.title}”?`,
-      message: 'The album and its image associations are removed. The image files stay in the media library.',
+      message:
+        'The album and its image associations are removed. The image files stay in the media library.',
       confirmLabel: 'Delete album',
       tone: 'danger',
     });

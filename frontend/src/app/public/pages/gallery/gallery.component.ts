@@ -56,7 +56,9 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
                     <p class="album__description">{{ album.description }}</p>
                   }
                 </div>
-                <span class="album__count">{{ album.imageCount }} image{{ album.imageCount === 1 ? '' : 's' }}</span>
+                <span class="album__count"
+                  >{{ album.imageCount }} image{{ album.imageCount === 1 ? '' : 's' }}</span
+                >
               </header>
 
               @if (album.images.length) {
@@ -110,39 +112,86 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
   `,
   styles: [
     `
-      .album-list { display: grid; gap: clamp(2rem, 5vw, 3.5rem); }
+      .album-list {
+        display: grid;
+        gap: clamp(2rem, 5vw, 3.5rem);
+      }
       .album__header {
-        display: flex; flex-wrap: wrap; align-items: flex-end;
-        justify-content: space-between; gap: var(--space-3);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: var(--space-3);
         margin-bottom: var(--space-4);
         padding-bottom: var(--space-3);
         border-bottom: 1px solid var(--line-200);
       }
-      .album__title { margin: 0; font-size: 1.3rem; }
-      .album__description { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--ink-500); max-width: 60ch; }
+      .album__title {
+        margin: 0;
+        font-size: 1.3rem;
+      }
+      .album__description {
+        margin: var(--space-1) 0 0;
+        font-size: var(--text-sm);
+        color: var(--ink-500);
+        max-width: 60ch;
+      }
       .album__count {
-        font-size: var(--text-xs); font-weight: 600; color: var(--ink-400);
-        background: var(--surface-sunken); padding: .2rem .6rem; border-radius: var(--radius-pill);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        color: var(--ink-400);
+        background: var(--surface-sunken);
+        padding: 0.2rem 0.6rem;
+        border-radius: var(--radius-pill);
       }
       .album__grid {
         display: grid;
         grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
         gap: var(--space-3);
-        margin: 0; padding: 0; list-style: none;
+        margin: 0;
+        padding: 0;
+        list-style: none;
       }
       .thumb {
-        display: block; width: 100%; padding: 0; border: 0; cursor: zoom-in;
-        border-radius: var(--radius-md); overflow: hidden; background: var(--surface-sunken);
+        display: block;
+        width: 100%;
+        padding: 0;
+        border: 0;
+        cursor: zoom-in;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--surface-sunken);
         aspect-ratio: 4 / 3;
       }
-      .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 350ms ease; }
-      .thumb:hover img { transform: scale(1.04); }
-      .thumb:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 2px; }
-      .lightbox { margin: 0; display: grid; gap: var(--space-3); }
-      .lightbox img { width: 100%; border-radius: var(--radius-md); }
-      .lightbox figcaption { font-size: var(--text-sm); color: var(--ink-500); }
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 350ms ease;
+      }
+      .thumb:hover img {
+        transform: scale(1.04);
+      }
+      .thumb:focus-visible {
+        outline: 3px solid var(--focus-ring);
+        outline-offset: 2px;
+      }
+      .lightbox {
+        margin: 0;
+        display: grid;
+        gap: var(--space-3);
+      }
+      .lightbox img {
+        width: 100%;
+        border-radius: var(--radius-md);
+      }
+      .lightbox figcaption {
+        font-size: var(--text-sm);
+        color: var(--ink-500);
+      }
       .album-grid {
-        display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(1rem, 2.5vw, 1.75rem);
       }
     `,
@@ -159,7 +208,8 @@ export class GalleryComponent {
   constructor() {
     this.seo.apply({
       title: 'Gallery',
-      description: 'Photographs from our education programmes, training sessions and community events.',
+      description:
+        'Photographs from our education programmes, training sessions and community events.',
       path: '/gallery',
     });
     this.content

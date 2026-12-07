@@ -59,7 +59,9 @@ export interface UploadedImage {
           (change)="onFileSelected($event)"
         />
         @if (!previewUrl()) {
-          <p class="uploader__hint">Drag an image here, or use the button. JPG, PNG, WebP, GIF or AVIF, up to 10 MB.</p>
+          <p class="uploader__hint">
+            Drag an image here, or use the button. JPG, PNG, WebP, GIF or AVIF, up to 10 MB.
+          </p>
         }
       </div>
 

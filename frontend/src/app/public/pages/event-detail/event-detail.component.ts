@@ -47,22 +47,39 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
             <dl class="details__list">
               <div>
                 <dt>Starts</dt>
-                <dd>{{ event()!.startsAt | date: 'EEEE, d MMMM y' }}<br />{{ event()!.startsAt | date: 'h:mm a' }}</dd>
+                <dd>
+                  {{ event()!.startsAt | date: 'EEEE, d MMMM y' }}<br />{{
+                    event()!.startsAt | date: 'h:mm a'
+                  }}
+                </dd>
               </div>
               @if (event()!.endsAt) {
                 <div>
                   <dt>Ends</dt>
-                  <dd>{{ event()!.endsAt | date: 'EEEE, d MMMM y' }}<br />{{ event()!.endsAt | date: 'h:mm a' }}</dd>
+                  <dd>
+                    {{ event()!.endsAt | date: 'EEEE, d MMMM y' }}<br />{{
+                      event()!.endsAt | date: 'h:mm a'
+                    }}
+                  </dd>
                 </div>
               }
               @if (event()!.locationName) {
-                <div><dt>Venue</dt><dd>{{ event()!.locationName }}</dd></div>
+                <div>
+                  <dt>Venue</dt>
+                  <dd>{{ event()!.locationName }}</dd>
+                </div>
               }
               @if (event()!.address) {
-                <div><dt>Address</dt><dd>{{ event()!.address }}</dd></div>
+                <div>
+                  <dt>Address</dt>
+                  <dd>{{ event()!.address }}</dd>
+                </div>
               }
               @if (event()!.capacity) {
-                <div><dt>Capacity</dt><dd>{{ event()!.capacity }} attendees</dd></div>
+                <div>
+                  <dt>Capacity</dt>
+                  <dd>{{ event()!.capacity }} attendees</dd>
+                </div>
               }
             </dl>
             @if (event()!.registrationUrl) {
@@ -79,27 +96,64 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   styles: [
     `
       .layout {
-        display: grid; grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: clamp(2rem, 5vw, 4rem); align-items: start;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: start;
       }
-      .layout__aside { position: sticky; top: 6.5rem; }
+      .layout__aside {
+        position: sticky;
+        top: 6.5rem;
+      }
       .details {
-        display: grid; gap: var(--space-4); padding: var(--space-5);
-        background: var(--surface); border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+        display: grid;
+        gap: var(--space-4);
+        padding: var(--space-5);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
       }
-      .details__title { margin: 0; font-size: 1.05rem; }
-      .details__list { margin: 0; display: grid; gap: var(--space-3); }
-      .details__list > div { display: grid; gap: .1rem; }
+      .details__title {
+        margin: 0;
+        font-size: 1.05rem;
+      }
+      .details__list {
+        margin: 0;
+        display: grid;
+        gap: var(--space-3);
+      }
+      .details__list > div {
+        display: grid;
+        gap: 0.1rem;
+      }
       .details__list dt {
-        font-size: var(--text-xs); font-weight: 700; letter-spacing: .08em;
-        text-transform: uppercase; color: var(--ink-400);
+        font-size: var(--text-xs);
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--ink-400);
       }
-      .details__list dd { margin: 0; font-size: var(--text-sm); color: var(--ink-800); line-height: 1.5; }
-      .back { font-size: var(--text-sm); color: var(--ink-500); text-decoration: none; }
-      .back:hover { color: var(--brand-primary); }
+      .details__list dd {
+        margin: 0;
+        font-size: var(--text-sm);
+        color: var(--ink-800);
+        line-height: 1.5;
+      }
+      .back {
+        font-size: var(--text-sm);
+        color: var(--ink-500);
+        text-decoration: none;
+      }
+      .back:hover {
+        color: var(--brand-primary);
+      }
       @media (max-width: 900px) {
-        .layout { grid-template-columns: 1fr; }
-        .layout__aside { position: static; }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .layout__aside {
+          position: static;
+        }
       }
     `,
   ],

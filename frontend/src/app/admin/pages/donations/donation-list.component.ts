@@ -10,7 +10,10 @@ import { AuthStore } from '../../../core/auth/auth.store';
 import { ToastService } from '../../../core/services/toast.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
-import { ContentListShellComponent, FilterSelect } from '../../components/content-list-shell.component';
+import {
+  ContentListShellComponent,
+  FilterSelect,
+} from '../../components/content-list-shell.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
@@ -109,7 +112,10 @@ export class DonationListComponent {
     }
     this.donations.verify(donation.id).subscribe({
       next: () => {
-        this.toast.success('Donation verified', 'The campaign total now includes this contribution.');
+        this.toast.success(
+          'Donation verified',
+          'The campaign total now includes this contribution.',
+        );
         this.load(this.currentPage());
         this.loadSummary();
       },
@@ -118,7 +124,9 @@ export class DonationListComponent {
   }
 
   protected async reject(donation: Donation): Promise<void> {
-    const reason = window.prompt('Why is this donation being rejected? This is recorded in the audit log.');
+    const reason = window.prompt(
+      'Why is this donation being rejected? This is recorded in the audit log.',
+    );
     if (!reason || reason.trim().length < 4) {
       return;
     }
@@ -144,17 +152,19 @@ export class DonationListComponent {
   protected exportCsv(): void {
     const { from, to, status } = this.filters.getRawValue();
     this.exporting.set(true);
-    this.donations.exportCsv({ from: from || undefined, to: to || undefined, status: status || undefined }).subscribe({
-      next: (csv) => {
-        this.exporting.set(false);
-        downloadCsv(csv, `donations-${new Date().toISOString().slice(0, 10)}.csv`);
-        this.toast.success('Export ready', 'The filtered register has been downloaded.');
-      },
-      error: (error: ApiError) => {
-        this.exporting.set(false);
-        this.toast.error('Export failed', error.message);
-      },
-    });
+    this.donations
+      .exportCsv({ from: from || undefined, to: to || undefined, status: status || undefined })
+      .subscribe({
+        next: (csv) => {
+          this.exporting.set(false);
+          downloadCsv(csv, `donations-${new Date().toISOString().slice(0, 10)}.csv`);
+          this.toast.success('Export ready', 'The filtered register has been downloaded.');
+        },
+        error: (error: ApiError) => {
+          this.exporting.set(false);
+          this.toast.error('Export failed', error.message);
+        },
+      });
   }
 
   protected humanise = humanise;
@@ -183,10 +193,16 @@ export class DonationListComponent {
   }
 
   private loadSummary(): void {
-    this.donations.summary().pipe(catchError(() => of(null))).subscribe((summary) => this.summary.set(summary));
+    this.donations
+      .summary()
+      .pipe(catchError(() => of(null)))
+      .subscribe((summary) => this.summary.set(summary));
   }
 }
 
 function humanise(value: string): string {
-  return value.toLowerCase().replace(/_/g, ' ').replace(/\b\w/g, (character) => character.toUpperCase());
+  return value
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (character) => character.toUpperCase());
 }

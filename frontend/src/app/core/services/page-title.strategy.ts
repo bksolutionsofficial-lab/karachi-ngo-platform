@@ -16,7 +16,9 @@ export class PageTitleStrategy extends TitleStrategy {
     const routeTitle = this.buildTitle(snapshot);
     const siteName = this.settings.siteName();
     if (routeTitle) {
-      this.title.setTitle(routeTitle.includes(siteName) ? routeTitle : `${routeTitle} · ${siteName}`);
+      this.title.setTitle(
+        routeTitle.includes(siteName) ? routeTitle : `${routeTitle} · ${siteName}`,
+      );
       return;
     }
     const seoTitle = this.settings.settings().seoTitle;

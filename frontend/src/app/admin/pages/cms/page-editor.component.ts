@@ -69,7 +69,14 @@ export class CmsPageEditorComponent {
 
   protected readonly form = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(200)]],
-    slug: ['', [Validators.required, Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/), Validators.maxLength(160)]],
+    slug: [
+      '',
+      [
+        Validators.required,
+        Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
+        Validators.maxLength(160),
+      ],
+    ],
     subtitle: ['', [Validators.maxLength(300)]],
     excerpt: ['', [Validators.maxLength(600)]],
     contentHtml: [''],
@@ -136,7 +143,9 @@ export class CmsPageEditorComponent {
     };
 
     const existing = this.page();
-    const request = existing ? this.cms.updatePage(existing.id, payload) : this.cms.createPage(payload);
+    const request = existing
+      ? this.cms.updatePage(existing.id, payload)
+      : this.cms.createPage(payload);
 
     request.subscribe({
       next: (saved) => {
@@ -176,7 +185,8 @@ export class CmsPageEditorComponent {
       return;
     }
     this.saving.set(true);
-    const request = action === 'publish' ? this.cms.publishPage(page.id) : this.cms.unpublishPage(page.id);
+    const request =
+      action === 'publish' ? this.cms.publishPage(page.id) : this.cms.unpublishPage(page.id);
     request.subscribe({
       next: (updated) => {
         this.saving.set(false);
@@ -197,7 +207,8 @@ export class CmsPageEditorComponent {
     }
     const confirmed = await this.confirm.ask({
       title: `Delete “${page.title}”?`,
-      message: 'The page is removed from the public site. Revision history is retained in the database.',
+      message:
+        'The page is removed from the public site. Revision history is retained in the database.',
       confirmLabel: 'Delete page',
       tone: 'danger',
     });
@@ -216,17 +227,19 @@ export class CmsPageEditorComponent {
 
   protected uploadImage(file: File): void {
     this.uploading.set(true);
-    this.media.upload(file, { category: 'CMS', altText: this.form.controls.title.value }).subscribe({
-      next: (media) => {
-        this.uploading.set(false);
-        this.form.patchValue({ heroImageId: media.id, heroImageUrl: media.url });
-        this.toast.success('Image uploaded');
-      },
-      error: (error: ApiError) => {
-        this.uploading.set(false);
-        this.toast.error('Upload failed', error.message);
-      },
-    });
+    this.media
+      .upload(file, { category: 'CMS', altText: this.form.controls.title.value })
+      .subscribe({
+        next: (media) => {
+          this.uploading.set(false);
+          this.form.patchValue({ heroImageId: media.id, heroImageUrl: media.url });
+          this.toast.success('Image uploaded');
+        },
+        error: (error: ApiError) => {
+          this.uploading.set(false);
+          this.toast.error('Upload failed', error.message);
+        },
+      });
   }
 
   protected removeImage(): void {
@@ -292,7 +305,9 @@ export class CmsPageEditorComponent {
       this.form.get(detail.field)?.setErrors({ server: detail.message });
     }
     this.error.set(
-      fieldErrors.length ? 'Please correct the highlighted fields.' : error.message || 'The page could not be saved.',
+      fieldErrors.length
+        ? 'Please correct the highlighted fields.'
+        : error.message || 'The page could not be saved.',
     );
   }
 }

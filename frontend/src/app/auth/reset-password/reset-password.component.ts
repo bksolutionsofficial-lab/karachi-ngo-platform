@@ -8,7 +8,10 @@ import { AuthShellComponent } from '../shared/auth-shell.component';
 import { FormFieldComponent } from '../../shared/components/form-field/form-field.component';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
-import { passwordMatchValidator, strongPasswordValidator } from '../../shared/validators/password.validators';
+import {
+  passwordMatchValidator,
+  strongPasswordValidator,
+} from '../../shared/validators/password.validators';
 
 /**
  * Completes a password reset.
@@ -41,8 +44,8 @@ import { passwordMatchValidator, strongPasswordValidator } from '../../shared/va
         </app-alert>
       } @else if (done()) {
         <app-alert tone="success" title="Password updated">
-          Your password has been changed and all other sessions were signed out. Sign in with your new
-          password.
+          Your password has been changed and all other sessions were signed out. Sign in with your
+          new password.
         </app-alert>
         <app-button link="/admin/login" size="lg" block>Go to sign in</app-button>
       } @else {
@@ -75,12 +78,16 @@ import { passwordMatchValidator, strongPasswordValidator } from '../../shared/va
             />
           </app-form-field>
 
-          <app-button type="submit" size="lg" block [loading]="submitting()">Set new password</app-button>
+          <app-button type="submit" size="lg" block [loading]="submitting()"
+            >Set new password</app-button
+          >
         </form>
       }
     </app-auth-shell>
   `,
-  styles: [':host { display: block; } app-alert { display: block; margin-bottom: var(--space-4); }'],
+  styles: [
+    ':host { display: block; } app-alert { display: block; margin-bottom: var(--space-4); }',
+  ],
 })
 export class ResetPasswordComponent {
   private readonly auth = inject(AuthService);

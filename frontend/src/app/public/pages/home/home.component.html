@@ -27,7 +27,9 @@
           <span class="hero__shape hero__shape--two"></span>
           <div class="hero__card">
             <p class="hero__card-eyebrow">Our commitment</p>
-            <p class="hero__card-title">Safe, free, quality schooling for underserved neighbourhoods</p>
+            <p class="hero__card-title">
+              Safe, free, quality schooling for underserved neighbourhoods
+            </p>
             <p class="hero__card-note">Content managed in the administration panel</p>
           </div>
         </div>
@@ -84,8 +86,8 @@
           <p class="eyebrow">How we work</p>
           <h2 class="story__title">Partnership, not charity.</h2>
           <p class="story__body">
-            We build with the community, not around it — teachers, parents and local leadership shape
-            every school we support.
+            We build with the community, not around it — teachers, parents and local leadership
+            shape every school we support.
           </p>
           <app-button link="/mission-vision" variant="ghost">Our mission &amp; vision</app-button>
         </div>
@@ -150,8 +152,8 @@
         <p class="eyebrow">Accountability</p>
         <h2 class="impact-strip__title">We publish what we spend and what we learn.</h2>
         <p>
-          Our annual reports and financial statements are public. If a number is not yet available, we
-          say so rather than estimate.
+          Our annual reports and financial statements are public. If a number is not yet available,
+          we say so rather than estimate.
         </p>
       </div>
       <ul class="impact-strip__links">
@@ -220,7 +222,9 @@
                   <a [routerLink]="['/events', event.slug]">{{ event.title }}</a>
                 </h3>
                 <p class="event-row__meta">
-                  <time [attr.datetime]="event.startsAt">{{ event.startsAt | date: 'EEEE, d MMMM y · h:mm a' }}</time>
+                  <time [attr.datetime]="event.startsAt">{{
+                    event.startsAt | date: 'EEEE, d MMMM y · h:mm a'
+                  }}</time>
                   @if (event.locationName) {
                     <span aria-hidden="true">·</span>
                     <span>{{ event.locationName }}</span>

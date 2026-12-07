@@ -14,7 +14,9 @@ describe('strongPasswordValidator', () => {
   });
 
   it('rejects anything shorter than twelve characters', () => {
-    expect(validate('Ab1!efghijk')).toMatchObject({ weakPassword: expect.stringContaining('12 characters') });
+    expect(validate('Ab1!efghijk')).toMatchObject({
+      weakPassword: expect.stringContaining('12 characters'),
+    });
   });
 
   it('requires lower, upper, digit and symbol', () => {

@@ -8,18 +8,32 @@
   <div class="volunteer-layout">
     <div class="volunteer-layout__main">
       @if (succeeded()) {
-        <div class="success-panel" id="volunteer-success" tabindex="-1" role="status" aria-live="polite">
+        <div
+          class="success-panel"
+          id="volunteer-success"
+          tabindex="-1"
+          role="status"
+          aria-live="polite"
+        >
           <span class="success-panel__icon" aria-hidden="true">✅</span>
           <h2 class="success-panel__title">Application received</h2>
           <p class="success-panel__body">
-            Thank you. Our volunteer coordinator reviews applications within five working days and will
-            contact you to arrange a short conversation. We may ask for references for roles that involve
-            direct work with children — this is standard safeguarding practice, not a reflection on you.
+            Thank you. Our volunteer coordinator reviews applications within five working days and
+            will contact you to arrange a short conversation. We may ask for references for roles
+            that involve direct work with children — this is standard safeguarding practice, not a
+            reflection on you.
           </p>
-          <app-button variant="ghost" (pressed)="succeeded.set(false)">Submit another application</app-button>
+          <app-button variant="ghost" (pressed)="succeeded.set(false)"
+            >Submit another application</app-button
+          >
         </div>
       } @else {
-        <form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="volunteer-heading">
+        <form
+          [formGroup]="form"
+          (ngSubmit)="submit()"
+          novalidate
+          aria-labelledby="volunteer-heading"
+        >
           <h2 class="form-heading" id="volunteer-heading">Volunteer application</h2>
           <p class="form-intro">
             Takes about three minutes. Fields marked <span aria-hidden="true">*</span> are required.
@@ -36,7 +50,13 @@
 
             <div class="form-row">
               <app-form-field label="Full name" inputId="vol-name" [required]="true">
-                <input id="vol-name" type="text" formControlName="fullName" autocomplete="name" placeholder="Your name" />
+                <input
+                  id="vol-name"
+                  type="text"
+                  formControlName="fullName"
+                  autocomplete="name"
+                  placeholder="Your name"
+                />
               </app-form-field>
 
               <app-form-field label="Email address" inputId="vol-email" [required]="true">
@@ -52,7 +72,12 @@
             </div>
 
             <div class="form-row">
-              <app-form-field label="Phone number" inputId="vol-phone" [required]="true" hint="We use this to arrange a first call.">
+              <app-form-field
+                label="Phone number"
+                inputId="vol-phone"
+                [required]="true"
+                hint="We use this to arrange a first call."
+              >
                 <input
                   id="vol-phone"
                   type="tel"
@@ -64,7 +89,13 @@
               </app-form-field>
 
               <app-form-field label="City" inputId="vol-city" [required]="true">
-                <input id="vol-city" type="text" formControlName="city" autocomplete="address-level2" placeholder="Karachi" />
+                <input
+                  id="vol-city"
+                  type="text"
+                  formControlName="city"
+                  autocomplete="address-level2"
+                  placeholder="Karachi"
+                />
               </app-form-field>
             </div>
 
@@ -87,7 +118,11 @@
             <legend class="form-section__legend">Your availability</legend>
 
             <div class="form-row">
-              <app-form-field label="When are you available?" inputId="vol-availability" [required]="true">
+              <app-form-field
+                label="When are you available?"
+                inputId="vol-availability"
+                [required]="true"
+              >
                 <select id="vol-availability" formControlName="availability">
                   <option value="" disabled>Choose an option</option>
                   @for (option of availabilityOptions; track option) {
@@ -139,11 +174,16 @@
               ></textarea>
             </app-form-field>
 
-            <div class="consent" [class.consent--invalid]="form.controls.consent.touched && form.controls.consent.invalid">
+            <div
+              class="consent"
+              [class.consent--invalid]="
+                form.controls.consent.touched && form.controls.consent.invalid
+              "
+            >
               <input id="vol-consent" type="checkbox" formControlName="consent" />
               <label for="vol-consent">
-                I confirm the information above is accurate and consent to it being used to process my
-                volunteer application, in line with the
+                I confirm the information above is accurate and consent to it being used to process
+                my volunteer application, in line with the
                 <a routerLink="/privacy-policy">privacy policy</a>.
                 <span class="consent__required" aria-hidden="true">*</span>
               </label>
@@ -153,7 +193,9 @@
           <app-captcha (tokenChange)="onCaptchaToken($event)" />
 
           <div class="form-actions">
-            <app-button type="submit" size="lg" [loading]="submitting()">Submit application</app-button>
+            <app-button type="submit" size="lg" [loading]="submitting()"
+              >Submit application</app-button
+            >
           </div>
         </form>
       }
@@ -167,7 +209,9 @@
             <span class="timeline__num" aria-hidden="true">1</span>
             <div>
               <h3>Review</h3>
-              <p>A coordinator reads your application and checks availability against current needs.</p>
+              <p>
+                A coordinator reads your application and checks availability against current needs.
+              </p>
             </div>
           </li>
           <li>
@@ -205,8 +249,8 @@
       <div class="info-card info-card--muted">
         <h2 class="info-card__title">Questions first?</h2>
         <p class="info-card__body">
-          If you would rather ask something before applying, send us a message and mention volunteering
-          in the subject.
+          If you would rather ask something before applying, send us a message and mention
+          volunteering in the subject.
         </p>
         <app-button link="/contact" variant="ghost" block>Contact us</app-button>
       </div>

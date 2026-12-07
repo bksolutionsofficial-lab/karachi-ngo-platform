@@ -67,15 +67,17 @@ import { AlertComponent } from '../../shared/components/alert/alert.component';
             />
           </app-form-field>
 
-          <app-button type="submit" size="lg" block [loading]="submitting()">Verify and continue</app-button>
+          <app-button type="submit" size="lg" block [loading]="submitting()"
+            >Verify and continue</app-button
+          >
         </form>
 
         <div class="recovery-help">
           <h2 class="recovery-help__title">Lost your device?</h2>
           <p>
-            Enter one of the recovery codes you saved when you set up two-factor authentication. Each
-            code works once. If you have none left, ask an administrator to reset your 2FA — you will
-            need to prove your identity in person or by a verified channel.
+            Enter one of the recovery codes you saved when you set up two-factor authentication.
+            Each code works once. If you have none left, ask an administrator to reset your 2FA —
+            you will need to prove your identity in person or by a verified channel.
           </p>
           <a class="back" routerLink="/admin/login">← Use a different account</a>
         </div>
@@ -84,7 +86,10 @@ import { AlertComponent } from '../../shared/components/alert/alert.component';
   `,
   styles: [
     `
-      app-alert { display: block; margin-bottom: var(--space-4); }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
       .otp-input {
         font-family: var(--font-mono);
         font-size: 1.3rem;
@@ -99,9 +104,18 @@ import { AlertComponent } from '../../shared/components/alert/alert.component';
         line-height: 1.7;
         color: var(--ink-500);
       }
-      .recovery-help__title { margin: 0 0 var(--space-2); font-family: var(--font-body); font-size: var(--text-sm); }
-      .recovery-help p { margin: 0 0 var(--space-3); }
-      .back { font-weight: 550; text-decoration: none; }
+      .recovery-help__title {
+        margin: 0 0 var(--space-2);
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+      }
+      .recovery-help p {
+        margin: 0 0 var(--space-3);
+      }
+      .back {
+        font-weight: 550;
+        text-decoration: none;
+      }
     `,
   ],
 })
@@ -144,7 +158,9 @@ export class TwoFactorComponent {
             return;
           }
           const returnTarget = this.route.snapshot.queryParamMap.get('returnUrl') ?? '/admin';
-          void this.router.navigateByUrl(returnTarget.startsWith('/admin') ? returnTarget : '/admin');
+          void this.router.navigateByUrl(
+            returnTarget.startsWith('/admin') ? returnTarget : '/admin',
+          );
         },
         error: (error: ApiError) => {
           this.submitting.set(false);

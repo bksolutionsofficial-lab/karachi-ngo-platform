@@ -72,7 +72,9 @@ export class PublicContentService {
   }
 
   projectCategories(): Observable<ProjectCategory[]> {
-    return this.cache('project-categories', () => this.api.get<ProjectCategory[]>('/public/projects/categories'));
+    return this.cache('project-categories', () =>
+      this.api.get<ProjectCategory[]>('/public/projects/categories'),
+    );
   }
 
   campaigns(): Observable<Campaign[]> {
@@ -94,7 +96,9 @@ export class PublicContentService {
   }
 
   newsCategories(): Observable<NewsCategory[]> {
-    return this.cache('news-categories', () => this.api.get<NewsCategory[]>('/public/news/categories'));
+    return this.cache('news-categories', () =>
+      this.api.get<NewsCategory[]>('/public/news/categories'),
+    );
   }
 
   events(): Observable<EventItem[]> {

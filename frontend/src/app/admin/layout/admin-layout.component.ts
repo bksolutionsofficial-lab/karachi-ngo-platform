@@ -1,4 +1,11 @@
-import { ChangeDetectionStrategy, Component, HostListener, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  HostListener,
+  computed,
+  inject,
+  signal,
+} from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
 import { AuthStore } from '../../core/auth/auth.store';
@@ -75,7 +82,12 @@ export class AdminLayoutComponent {
         items: [
           { label: 'Pages', path: '/admin/cms/pages', icon: '📄', permission: 'VIEW_PAGE' },
           { label: 'Homepage', path: '/admin/cms/homepage', icon: '🏠', permission: 'VIEW_PAGE' },
-          { label: 'Navigation', path: '/admin/cms/navigation', icon: '🧭', permission: 'VIEW_PAGE' },
+          {
+            label: 'Navigation',
+            path: '/admin/cms/navigation',
+            icon: '🧭',
+            permission: 'VIEW_PAGE',
+          },
           { label: 'Media library', path: '/admin/media', icon: '🖼', permission: 'VIEW_MEDIA' },
           { label: 'Programs', path: '/admin/programs', icon: '📘', permission: 'VIEW_PROGRAM' },
           { label: 'Projects', path: '/admin/projects', icon: '🧱', permission: 'VIEW_PROJECT' },
@@ -94,7 +106,12 @@ export class AdminLayoutComponent {
             icon: '💚',
             permission: ['VIEW_DONATION', 'VIEW_FINANCIALS'],
           },
-          { label: 'Volunteers', path: '/admin/volunteers', icon: '🤝', permission: 'VIEW_VOLUNTEER' },
+          {
+            label: 'Volunteers',
+            path: '/admin/volunteers',
+            icon: '🤝',
+            permission: 'VIEW_VOLUNTEER',
+          },
           {
             label: 'Applications',
             path: '/admin/volunteers/applications',
@@ -115,7 +132,12 @@ export class AdminLayoutComponent {
             icon: '🔑',
             permission: ['MANAGE_ROLES', 'MANAGE_PERMISSIONS'],
           },
-          { label: 'Audit log', path: '/admin/audit-logs', icon: '📜', permission: 'VIEW_AUDIT_LOG' },
+          {
+            label: 'Audit log',
+            path: '/admin/audit-logs',
+            icon: '📜',
+            permission: 'VIEW_AUDIT_LOG',
+          },
           { label: 'Settings', path: '/admin/settings', icon: '⚙️', permission: 'MANAGE_SETTINGS' },
           {
             label: 'Security',

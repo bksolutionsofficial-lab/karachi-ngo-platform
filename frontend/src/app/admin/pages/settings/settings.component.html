@@ -39,7 +39,9 @@
         <header class="settings-card__head">
           <span class="settings-card__icon" aria-hidden="true">{{ section.meta.icon }}</span>
           <div>
-            <h2 class="settings-card__title" [id]="'group-' + section.group">{{ section.meta.title }}</h2>
+            <h2 class="settings-card__title" [id]="'group-' + section.group">
+              {{ section.meta.title }}
+            </h2>
             <p class="settings-card__description">{{ section.meta.description }}</p>
           </div>
         </header>
@@ -81,7 +83,9 @@
                     [formControl]="control(item.key)"
                     [attr.aria-describedby]="item.description ? 'desc-' + item.key : null"
                   />
-                  <span class="toggle__track" aria-hidden="true"><span class="toggle__thumb"></span></span>
+                  <span class="toggle__track" aria-hidden="true"
+                    ><span class="toggle__thumb"></span
+                  ></span>
                   <span class="toggle__label">{{ item.label }}</span>
                 </label>
                 @if (item.description) {
@@ -96,7 +100,11 @@
                 [hint]="item.description ?? ''"
                 [maxLength]="4000"
               >
-                <textarea [id]="'set-' + item.key" rows="3" [formControl]="control(item.key)"></textarea>
+                <textarea
+                  [id]="'set-' + item.key"
+                  rows="3"
+                  [formControl]="control(item.key)"
+                ></textarea>
               </app-form-field>
             } @else if (item.type === 'COLOR') {
               <app-form-field
@@ -106,8 +114,17 @@
                 [hint]="item.description ?? ''"
               >
                 <div class="color-row">
-                  <span class="color-swatch" [style.background]="control(item.key).value" aria-hidden="true"></span>
-                  <input [id]="'set-' + item.key" type="text" [formControl]="control(item.key)" placeholder="#0f5c4e" />
+                  <span
+                    class="color-swatch"
+                    [style.background]="control(item.key).value"
+                    aria-hidden="true"
+                  ></span>
+                  <input
+                    [id]="'set-' + item.key"
+                    type="text"
+                    [formControl]="control(item.key)"
+                    placeholder="#0f5c4e"
+                  />
                 </div>
               </app-form-field>
             } @else {
@@ -119,7 +136,9 @@
               >
                 <input
                   [id]="'set-' + item.key"
-                  [type]="item.type === 'EMAIL' ? 'email' : item.type === 'NUMBER' ? 'number' : 'text'"
+                  [type]="
+                    item.type === 'EMAIL' ? 'email' : item.type === 'NUMBER' ? 'number' : 'text'
+                  "
                   [formControl]="control(item.key)"
                 />
               </app-form-field>
@@ -139,7 +158,9 @@
           All settings are saved.
         }
       </p>
-      <app-button [disabled]="!dirty()" [loading]="saving()" (pressed)="save()">Save changes</app-button>
+      <app-button [disabled]="!dirty()" [loading]="saving()" (pressed)="save()"
+        >Save changes</app-button
+      >
     </div>
   }
 }

@@ -47,10 +47,20 @@ import { downloadCsv } from '../users/user-list.component';
 
     <form [formGroup]="filters" class="filters" (ngSubmit)="reload(0)" role="search">
       <app-form-field label="Module" inputId="audit-module">
-        <input id="audit-module" type="text" formControlName="module" placeholder="e.g. USER, DONATION" />
+        <input
+          id="audit-module"
+          type="text"
+          formControlName="module"
+          placeholder="e.g. USER, DONATION"
+        />
       </app-form-field>
       <app-form-field label="Action" inputId="audit-action">
-        <input id="audit-action" type="text" formControlName="action" placeholder="e.g. USER_SUSPENDED" />
+        <input
+          id="audit-action"
+          type="text"
+          formControlName="action"
+          placeholder="e.g. USER_SUSPENDED"
+        />
       </app-form-field>
       <app-form-field label="Actor user id" inputId="audit-actor">
         <input id="audit-actor" type="number" formControlName="actorUserId" min="1" />
@@ -82,7 +92,9 @@ import { downloadCsv } from '../users/user-list.component';
       (pageChange)="reload($event)"
     >
       <table class="data-table">
-        <caption class="sr-only">Audit entries</caption>
+        <caption class="sr-only">
+          Audit entries
+        </caption>
         <thead>
           <tr>
             <th scope="col">When</th>
@@ -98,7 +110,9 @@ import { downloadCsv } from '../users/user-list.component';
             <tr>
               <td class="nowrap time">{{ entry.createdAt | date: 'd MMM y, HH:mm:ss' }}</td>
               <td class="cell-muted">{{ entry.actorEmail ?? 'System' }}</td>
-              <td><span class="module-chip">{{ entry.module }}</span></td>
+              <td>
+                <span class="module-chip">{{ entry.module }}</span>
+              </td>
               <td class="mono">{{ entry.action }}</td>
               <td class="summary">{{ entry.summary }}</td>
               <td class="mono cell-muted">{{ entry.ipAddress ?? '—' }}</td>
@@ -121,25 +135,60 @@ import { downloadCsv } from '../users/user-list.component';
         border-radius: var(--radius-lg);
         margin-bottom: var(--space-5);
       }
-      .filters app-form-field { margin-bottom: var(--space-4); }
-      .filters__actions { display: flex; gap: var(--space-2); padding-top: 1.65rem; }
-      app-alert { display: block; margin-bottom: var(--space-4); }
-      .nowrap { white-space: nowrap; }
-      .time { font-variant-numeric: tabular-nums; color: var(--ink-500); font-size: var(--text-xs); }
-      .mono { font-family: var(--font-mono); font-size: 0.68rem; }
-      .module-chip {
-        font-size: 0.62rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-        background: var(--surface-sunken); color: var(--ink-500);
-        padding: .1rem .4rem; border-radius: var(--radius-sm);
+      .filters app-form-field {
+        margin-bottom: var(--space-4);
       }
-      .summary { min-width: 18rem; max-width: 34rem; }
+      .filters__actions {
+        display: flex;
+        gap: var(--space-2);
+        padding-top: 1.65rem;
+      }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
+      .nowrap {
+        white-space: nowrap;
+      }
+      .time {
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-500);
+        font-size: var(--text-xs);
+      }
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+      }
+      .module-chip {
+        font-size: 0.62rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        background: var(--surface-sunken);
+        color: var(--ink-500);
+        padding: 0.1rem 0.4rem;
+        border-radius: var(--radius-sm);
+      }
+      .summary {
+        min-width: 18rem;
+        max-width: 34rem;
+      }
       @media (max-width: 1100px) {
-        .filters { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .filters__actions { grid-column: span 3; padding-top: 0; }
+        .filters {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+        .filters__actions {
+          grid-column: span 3;
+          padding-top: 0;
+        }
       }
       @media (max-width: 640px) {
-        .filters { grid-template-columns: 1fr 1fr; }
-        .filters__actions { grid-column: span 2; }
+        .filters {
+          grid-template-columns: 1fr 1fr;
+        }
+        .filters__actions {
+          grid-column: span 2;
+        }
       }
     `,
   ],
@@ -201,7 +250,16 @@ export class AuditLogComponent {
 
   protected exportCsv(): void {
     const rows = this.rows();
-    const header = ['id', 'createdAt', 'actorUserId', 'actorEmail', 'module', 'action', 'summary', 'ipAddress'];
+    const header = [
+      'id',
+      'createdAt',
+      'actorUserId',
+      'actorEmail',
+      'module',
+      'action',
+      'summary',
+      'ipAddress',
+    ];
     const body = rows.map((entry) =>
       [
         entry.id,
@@ -216,6 +274,9 @@ export class AuditLogComponent {
         .map((value) => `"${String(value).replace(/"/g, '""')}"`)
         .join(','),
     );
-    downloadCsv([header.join(','), ...body].join('\n'), `audit-${new Date().toISOString().slice(0, 10)}.csv`);
+    downloadCsv(
+      [header.join(','), ...body].join('\n'),
+      `audit-${new Date().toISOString().slice(0, 10)}.csv`,
+    );
   }
 }

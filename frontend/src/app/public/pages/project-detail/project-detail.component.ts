@@ -124,8 +124,14 @@ import { BadgeComponent } from '../../../shared/components/badge/badge.component
         border: 1px solid var(--line-200);
         border-radius: var(--radius-lg);
       }
-      .facts__title { margin: 0 0 var(--space-3); font-size: 1rem; }
-      .facts__list { margin: 0; display: grid; }
+      .facts__title {
+        margin: 0 0 var(--space-3);
+        font-size: 1rem;
+      }
+      .facts__list {
+        margin: 0;
+        display: grid;
+      }
       .facts__row {
         display: flex;
         align-items: baseline;
@@ -135,14 +141,33 @@ import { BadgeComponent } from '../../../shared/components/badge/badge.component
         border-bottom: 1px solid var(--line-100);
         font-size: var(--text-sm);
       }
-      .facts__row:last-child { border-bottom: 0; }
-      .facts__row dt { color: var(--ink-500); }
-      .facts__row dd { margin: 0; font-weight: 550; color: var(--ink-800); text-align: right; }
-      .back-link { font-size: var(--text-sm); color: var(--ink-500); text-decoration: none; }
-      .back-link:hover { color: var(--brand-primary); }
+      .facts__row:last-child {
+        border-bottom: 0;
+      }
+      .facts__row dt {
+        color: var(--ink-500);
+      }
+      .facts__row dd {
+        margin: 0;
+        font-weight: 550;
+        color: var(--ink-800);
+        text-align: right;
+      }
+      .back-link {
+        font-size: var(--text-sm);
+        color: var(--ink-500);
+        text-decoration: none;
+      }
+      .back-link:hover {
+        color: var(--brand-primary);
+      }
       @media (max-width: 900px) {
-        .layout { grid-template-columns: 1fr; }
-        .layout__aside { position: static; }
+        .layout {
+          grid-template-columns: 1fr;
+        }
+        .layout__aside {
+          position: static;
+        }
       }
     `,
   ],

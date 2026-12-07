@@ -24,12 +24,30 @@ export type BadgeTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 
         line-height: 1.6;
         white-space: nowrap;
       }
-      .badge--neutral { background: var(--surface-sunken); color: var(--ink-600); }
-      .badge--success { background: var(--success-soft); color: #145c37; }
-      .badge--warning { background: var(--warning-soft); color: #7d5308; }
-      .badge--danger { background: var(--danger-soft); color: #8b1d17; }
-      .badge--info { background: var(--info-soft); color: #164966; }
-      .badge--brand { background: var(--brand-primary-soft); color: var(--brand-primary-strong); }
+      .badge--neutral {
+        background: var(--surface-sunken);
+        color: var(--ink-600);
+      }
+      .badge--success {
+        background: var(--success-soft);
+        color: #145c37;
+      }
+      .badge--warning {
+        background: var(--warning-soft);
+        color: #7d5308;
+      }
+      .badge--danger {
+        background: var(--danger-soft);
+        color: #8b1d17;
+      }
+      .badge--info {
+        background: var(--info-soft);
+        color: #164966;
+      }
+      .badge--brand {
+        background: var(--brand-primary-soft);
+        color: var(--brand-primary-strong);
+      }
     `,
   ],
 })
@@ -45,13 +63,30 @@ export class BadgeComponent {
       return this.toneInput() as BadgeTone;
     }
     const status = this.status().toUpperCase();
-    if (['PUBLISHED', 'ACTIVE', 'VERIFIED', 'APPROVED', 'RESPONDED', 'COMPLETED'].includes(status)) {
+    if (
+      ['PUBLISHED', 'ACTIVE', 'VERIFIED', 'APPROVED', 'RESPONDED', 'COMPLETED'].includes(status)
+    ) {
       return 'success';
     }
-    if (['DRAFT', 'PENDING', 'UNDER_REVIEW', 'NEW', 'ON_HOLD', 'PLANNED', 'IN_PROGRESS', 'INACTIVE'].includes(status)) {
+    if (
+      [
+        'DRAFT',
+        'PENDING',
+        'UNDER_REVIEW',
+        'NEW',
+        'ON_HOLD',
+        'PLANNED',
+        'IN_PROGRESS',
+        'INACTIVE',
+      ].includes(status)
+    ) {
       return 'warning';
     }
-    if (['REJECTED', 'SUSPENDED', 'CANCELLED', 'REFUNDED', 'SPAM', 'ARCHIVED', 'WITHDRAWN'].includes(status)) {
+    if (
+      ['REJECTED', 'SUSPENDED', 'CANCELLED', 'REFUNDED', 'SPAM', 'ARCHIVED', 'WITHDRAWN'].includes(
+        status,
+      )
+    ) {
       return 'danger';
     }
     if (['ADMIN', 'SUPER_ADMIN', 'FINANCE_MANAGER'].includes(status)) {

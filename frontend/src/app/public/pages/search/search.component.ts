@@ -4,9 +4,18 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, forkJoin, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
-import { Campaign, EventItem, NewsArticle, Program, Project } from '../../../core/models/content.models';
+import {
+  Campaign,
+  EventItem,
+  NewsArticle,
+  Program,
+  Project,
+} from '../../../core/models/content.models';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
-import { ContentCardComponent, ContentCardData } from '../../components/content-card/content-card.component';
+import {
+  ContentCardComponent,
+  ContentCardData,
+} from '../../components/content-card/content-card.component';
 import { FormFieldComponent } from '../../../shared/components/form-field/form-field.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
@@ -92,19 +101,38 @@ interface SearchResult extends ContentCardData {
         gap: var(--space-3);
         margin-bottom: var(--space-6);
       }
-      .search-form app-form-field { flex: 1; }
-      .search-form app-button { margin-top: 1.65rem; }
-      .results-count { margin: 0 0 var(--space-5); font-size: var(--text-sm); color: var(--ink-500); }
+      .search-form app-form-field {
+        flex: 1;
+      }
+      .search-form app-button {
+        margin-top: 1.65rem;
+      }
+      .results-count {
+        margin: 0 0 var(--space-5);
+        font-size: var(--text-sm);
+        color: var(--ink-500);
+      }
       .results-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: clamp(1rem, 2.5vw, 1.75rem);
       }
-      @media (max-width: 980px) { .results-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 980px) {
+        .results-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
       @media (max-width: 700px) {
-        .results-grid { grid-template-columns: 1fr; }
-        .search-form { flex-direction: column; }
-        .search-form app-button { margin-top: 0; width: 100%; }
+        .results-grid {
+          grid-template-columns: 1fr;
+        }
+        .search-form {
+          flex-direction: column;
+        }
+        .search-form app-button {
+          margin-top: 0;
+          width: 100%;
+        }
       }
     `,
   ],
@@ -207,18 +235,21 @@ export class SearchComponent {
   private match(term: string): SearchResult[] {
     const needle = term.toLowerCase();
     const terms = needle.split(/\s+/).filter(Boolean);
-    return this.corpus
-      .map((item) => ({
-        item,
-        haystack: `${item.title} ${item.summary ?? ''} ${item.eyebrow ?? ''} ${item.kind}`.toLowerCase(),
-      }))
-      .filter(({ haystack }) => terms.every((token) => haystack.includes(token)))
-      // Title matches rank above body matches.
-      .sort((a, b) => {
-        const aTitle = a.item.title.toLowerCase().includes(needle) ? 0 : 1;
-        const bTitle = b.item.title.toLowerCase().includes(needle) ? 0 : 1;
-        return aTitle - bTitle;
-      })
-      .map(({ item }) => item);
+    return (
+      this.corpus
+        .map((item) => ({
+          item,
+          haystack:
+            `${item.title} ${item.summary ?? ''} ${item.eyebrow ?? ''} ${item.kind}`.toLowerCase(),
+        }))
+        .filter(({ haystack }) => terms.every((token) => haystack.includes(token)))
+        // Title matches rank above body matches.
+        .sort((a, b) => {
+          const aTitle = a.item.title.toLowerCase().includes(needle) ? 0 : 1;
+          const bTitle = b.item.title.toLowerCase().includes(needle) ? 0 : 1;
+          return aTitle - bTitle;
+        })
+        .map(({ item }) => item)
+    );
   }
 }

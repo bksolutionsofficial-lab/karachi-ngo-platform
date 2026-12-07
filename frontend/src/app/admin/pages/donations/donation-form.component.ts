@@ -4,7 +4,10 @@ import { Router } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { Campaign } from '../../../core/models/content.models';
 import { ApiError, PaymentMethod } from '../../../core/models/api.models';
-import { DonationAdminService, ProgrammeAdminService } from '../../../core/services/content-admin.service';
+import {
+  DonationAdminService,
+  ProgrammeAdminService,
+} from '../../../core/services/content-admin.service';
 import { ToastService } from '../../../core/services/toast.service';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { FormFieldComponent } from '../../../shared/components/form-field/form-field.component';
@@ -68,7 +71,9 @@ const PAYMENT_METHODS: PaymentMethod[] = [
               <input type="checkbox" formControlName="anonymous" />
               <span>
                 <strong>Anonymous donation</strong>
-                <span class="check__note">The name is not published. It is still stored for audit.</span>
+                <span class="check__note"
+                  >The name is not published. It is still stored for audit.</span
+                >
               </span>
             </label>
 
@@ -77,8 +82,17 @@ const PAYMENT_METHODS: PaymentMethod[] = [
             </app-form-field>
 
             <div class="row">
-              <app-form-field label="Email (optional)" inputId="don-email" hint="Used to send the receipt.">
-                <input id="don-email" type="email" formControlName="donorEmail" autocomplete="email" />
+              <app-form-field
+                label="Email (optional)"
+                inputId="don-email"
+                hint="Used to send the receipt."
+              >
+                <input
+                  id="don-email"
+                  type="email"
+                  formControlName="donorEmail"
+                  autocomplete="email"
+                />
               </app-form-field>
               <app-form-field label="Phone (optional)" inputId="don-phone">
                 <input id="don-phone" type="tel" formControlName="donorPhone" autocomplete="tel" />
@@ -116,7 +130,12 @@ const PAYMENT_METHODS: PaymentMethod[] = [
                   }
                 </select>
               </app-form-field>
-              <app-form-field label="Date received" inputId="don-date" [required]="true" hint="Not today's date unless it is.">
+              <app-form-field
+                label="Date received"
+                inputId="don-date"
+                [required]="true"
+                hint="Not today's date unless it is."
+              >
                 <input id="don-date" type="date" formControlName="donationDate" />
               </app-form-field>
             </div>
@@ -130,7 +149,11 @@ const PAYMENT_METHODS: PaymentMethod[] = [
               <input id="don-ref" type="text" formControlName="transactionReference" />
             </app-form-field>
 
-            <app-form-field label="Campaign (optional)" inputId="don-campaign" hint="Leave blank for general funds.">
+            <app-form-field
+              label="Campaign (optional)"
+              inputId="don-campaign"
+              hint="Leave blank for general funds."
+            >
               <select id="don-campaign" formControlName="campaignId">
                 <option value="">General fund</option>
                 @for (campaign of campaigns(); track campaign.id) {
@@ -163,8 +186,8 @@ const PAYMENT_METHODS: PaymentMethod[] = [
           <div class="aside-card">
             <h2 class="aside-card__title">Card safety</h2>
             <p class="aside-card__note">
-              If a donor gives you card details, do not store them here. Ask them to transfer, or use
-              the official channel and record only the resulting reference.
+              If a donor gives you card details, do not store them here. Ask them to transfer, or
+              use the official channel and record only the resulting reference.
             </p>
           </div>
         </aside>
@@ -178,42 +201,116 @@ const PAYMENT_METHODS: PaymentMethod[] = [
   `,
   styles: [
     `
-      app-alert { display: block; margin-bottom: var(--space-5); }
-      .form-layout { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: var(--space-5); align-items: start; }
-      .form-main { display: grid; gap: var(--space-4); }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-5);
+      }
+      .form-layout {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 19rem;
+        gap: var(--space-5);
+        align-items: start;
+      }
+      .form-main {
+        display: grid;
+        gap: var(--space-4);
+      }
       .panel {
-        margin: 0; padding: var(--space-5);
-        background: var(--surface); border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+        margin: 0;
+        padding: var(--space-5);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
       }
       .panel__legend {
         padding: 0 var(--space-2);
-        font-family: var(--font-display); font-size: 1.05rem; font-weight: 600;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
       }
-      .row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--space-4);
+      }
       .check {
-        display: flex; gap: var(--space-2); align-items: flex-start;
-        padding: var(--space-3); margin-bottom: var(--space-4);
-        border: 1px solid var(--line-200); border-radius: var(--radius-md);
-        font-size: var(--text-sm); cursor: pointer;
+        display: flex;
+        gap: var(--space-2);
+        align-items: flex-start;
+        padding: var(--space-3);
+        margin-bottom: var(--space-4);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-md);
+        font-size: var(--text-sm);
+        cursor: pointer;
       }
-      .check input { margin-top: 0.2rem; accent-color: var(--brand-primary); flex: none; }
-      .check strong { display: block; color: var(--ink-900); font-weight: 600; }
-      .check__note { display: block; font-size: var(--text-xs); color: var(--ink-400); margin-top: 0.1rem; }
-      .form-aside { display: grid; gap: var(--space-4); position: sticky; top: 5.5rem; }
+      .check input {
+        margin-top: 0.2rem;
+        accent-color: var(--brand-primary);
+        flex: none;
+      }
+      .check strong {
+        display: block;
+        color: var(--ink-900);
+        font-weight: 600;
+      }
+      .check__note {
+        display: block;
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+        margin-top: 0.1rem;
+      }
+      .form-aside {
+        display: grid;
+        gap: var(--space-4);
+        position: sticky;
+        top: 5.5rem;
+      }
       .aside-card {
-        padding: var(--space-4); background: var(--surface);
-        border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+        padding: var(--space-4);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
       }
-      .aside-card__title { margin: 0 0 var(--space-3); font-family: var(--font-body); font-size: var(--text-sm); font-weight: 650; }
-      .aside-card__note { margin: 0; font-size: var(--text-xs); line-height: 1.6; color: var(--ink-500); }
-      .steps { margin: 0; padding-left: 1.1rem; display: grid; gap: var(--space-2); font-size: var(--text-xs); line-height: 1.6; color: var(--ink-500); }
-      .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-top: var(--space-5); }
+      .aside-card__title {
+        margin: 0 0 var(--space-3);
+        font-family: var(--font-body);
+        font-size: var(--text-sm);
+        font-weight: 650;
+      }
+      .aside-card__note {
+        margin: 0;
+        font-size: var(--text-xs);
+        line-height: 1.6;
+        color: var(--ink-500);
+      }
+      .steps {
+        margin: 0;
+        padding-left: 1.1rem;
+        display: grid;
+        gap: var(--space-2);
+        font-size: var(--text-xs);
+        line-height: 1.6;
+        color: var(--ink-500);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        margin-top: var(--space-5);
+      }
       @media (max-width: 1024px) {
-        .form-layout { grid-template-columns: 1fr; }
-        .form-aside { position: static; }
+        .form-layout {
+          grid-template-columns: 1fr;
+        }
+        .form-aside {
+          position: static;
+        }
       }
       @media (max-width: 560px) {
-        .row { grid-template-columns: 1fr; }
+        .row {
+          grid-template-columns: 1fr;
+        }
       }
     `,
   ],
@@ -318,5 +415,8 @@ function looksLikeCardNumber(value: string | null | undefined): boolean {
 }
 
 export function humanise(value: string): string {
-  return value.toLowerCase().replace(/_/g, ' ').replace(/\b\w/g, (character) => character.toUpperCase());
+  return value
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (character) => character.toUpperCase());
 }

@@ -85,8 +85,7 @@
   height: clamp(20rem, 32vw, 27rem);
   padding: var(--space-6);
   border-radius: var(--radius-xl);
-  background:
-    linear-gradient(150deg, var(--brand-primary), var(--brand-accent) 65%, #0a2b26);
+  background: linear-gradient(150deg, var(--brand-primary), var(--brand-accent) 65%, #0a2b26);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
 }

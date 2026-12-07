@@ -55,14 +55,22 @@ export class ProjectListComponent {
 
   protected readonly categoryOptions = computed(() => [
     { value: '', label: 'All categories' },
-    ...this.categoryList().map((category) => ({ value: String(category.id), label: category.name })),
+    ...this.categoryList().map((category) => ({
+      value: String(category.id),
+      label: category.name,
+    })),
   ]);
 
   protected readonly selects: () => FilterSelect[] = () => [
     {
       key: 'status',
       label: 'Status',
-      options: [{ value: '', label: 'All statuses' }, { value: 'PUBLISHED', label: 'Published' }, { value: 'DRAFT', label: 'Draft' }, { value: 'ARCHIVED', label: 'Archived' }],
+      options: [
+        { value: '', label: 'All statuses' },
+        { value: 'PUBLISHED', label: 'Published' },
+        { value: 'DRAFT', label: 'Draft' },
+        { value: 'ARCHIVED', label: 'Archived' },
+      ],
     },
     {
       key: 'category',

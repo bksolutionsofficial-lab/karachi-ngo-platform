@@ -18,17 +18,19 @@
           <span class="success-panel__icon" aria-hidden="true">✅</span>
           <h2 class="success-panel__title">Message sent</h2>
           <p class="success-panel__body">
-            Thank you for getting in touch. Our team replies to enquiries within two working days. If
-            your matter is urgent, please call the office number listed on this page.
+            Thank you for getting in touch. Our team replies to enquiries within two working days.
+            If your matter is urgent, please call the office number listed on this page.
           </p>
-          <app-button variant="ghost" (pressed)="succeeded.set(false)">Send another message</app-button>
+          <app-button variant="ghost" (pressed)="succeeded.set(false)"
+            >Send another message</app-button
+          >
         </div>
       } @else {
         <form [formGroup]="form" (ngSubmit)="submit()" novalidate aria-labelledby="form-heading">
           <h2 class="form-heading" id="form-heading">Send us a message</h2>
           <p class="form-intro">
-            Fields marked <span aria-hidden="true">*</span> are required. We will only use your details
-            to reply to this enquiry.
+            Fields marked <span aria-hidden="true">*</span> are required. We will only use your
+            details to reply to this enquiry.
           </p>
 
           @if (failure()) {
@@ -135,7 +137,10 @@
               <span>{{ line }}</span>
             }
             @if (settings().city) {
-              <span>{{ settings().city }}{{ settings().country ? ', ' + settings().country : '' }}</span>
+              <span
+                >{{ settings().city
+                }}{{ settings().country ? ', ' + settings().country : '' }}</span
+              >
             }
           </address>
         } @else {
@@ -148,13 +153,17 @@
           @if (settings().contactPhone) {
             <div>
               <dt>Phone</dt>
-              <dd><a [href]="'tel:' + settings().contactPhone">{{ settings().contactPhone }}</a></dd>
+              <dd>
+                <a [href]="'tel:' + settings().contactPhone">{{ settings().contactPhone }}</a>
+              </dd>
             </div>
           }
           @if (settings().contactEmail) {
             <div>
               <dt>Email</dt>
-              <dd><a [href]="'mailto:' + settings().contactEmail">{{ settings().contactEmail }}</a></dd>
+              <dd>
+                <a [href]="'mailto:' + settings().contactEmail">{{ settings().contactEmail }}</a>
+              </dd>
             </div>
           }
           @if (settings().officeHours) {
@@ -171,11 +180,15 @@
         <ul class="routing-list">
           <li>
             <span class="routing-list__label">Donations & finance</span>
-            <span class="routing-list__note">For transfers, receipts and verification queries.</span>
+            <span class="routing-list__note"
+              >For transfers, receipts and verification queries.</span
+            >
           </li>
           <li>
             <span class="routing-list__label">Partnerships</span>
-            <span class="routing-list__note">Corporate, institutional and school partnerships.</span>
+            <span class="routing-list__note"
+              >Corporate, institutional and school partnerships.</span
+            >
           </li>
           <li>
             <span class="routing-list__label">Complaints</span>

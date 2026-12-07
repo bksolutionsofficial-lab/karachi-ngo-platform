@@ -4,7 +4,10 @@ import { PublicContentService } from '../../../core/services/public-content.serv
 import { SeoService } from '../../../core/services/seo.service';
 import { Project, ProjectCategory } from '../../../core/models/content.models';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
-import { ContentCardComponent, ContentCardData } from '../../components/content-card/content-card.component';
+import {
+  ContentCardComponent,
+  ContentCardData,
+} from '../../components/content-card/content-card.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
@@ -118,10 +121,14 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         gap: clamp(1rem, 2.5vw, 1.75rem);
       }
       @media (max-width: 980px) {
-        .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
       @media (max-width: 640px) {
-        .grid-3 { grid-template-columns: 1fr; }
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
       }
     `,
   ],
@@ -153,9 +160,12 @@ export class ProjectsComponent {
         'Active and completed education projects — where they are, what they cost and whether they are on track.',
       path: '/projects',
     });
-    this.content.projectCategories().pipe(catchError(() => of([] as ProjectCategory[]))).subscribe({
-      next: (categories) => this.categories.set(categories),
-    });
+    this.content
+      .projectCategories()
+      .pipe(catchError(() => of([] as ProjectCategory[])))
+      .subscribe({
+        next: (categories) => this.categories.set(categories),
+      });
     this.fetch(null);
   }
 

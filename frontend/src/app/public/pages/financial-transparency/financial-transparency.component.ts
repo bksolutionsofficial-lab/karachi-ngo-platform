@@ -20,13 +20,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 @Component({
   selector: 'app-financial-transparency',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    DecimalPipe,
-    CmsPageComponent,
-    PageHeroComponent,
-    AlertComponent,
-    ButtonComponent,
-  ],
+  imports: [DecimalPipe, CmsPageComponent, PageHeroComponent, AlertComponent, ButtonComponent],
   template: `
     <app-page-hero
       eyebrow="Financial transparency"
@@ -76,26 +70,65 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   styles: [
     `
       .content-layout {
-        display: grid; grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: clamp(2rem, 5vw, 4rem); align-items: start; margin-top: var(--space-6);
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 20rem;
+        gap: clamp(2rem, 5vw, 4rem);
+        align-items: start;
+        margin-top: var(--space-6);
       }
       .content-layout__aside {
-        position: sticky; top: 6.5rem; padding: var(--space-5);
-        background: var(--surface); border: 1px solid var(--line-200); border-radius: var(--radius-lg);
+        position: sticky;
+        top: 6.5rem;
+        padding: var(--space-5);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
       }
-      .content-layout__aside-title { margin: 0 0 var(--space-3); font-size: 1rem; }
-      .doc-list { margin: 0 0 var(--space-4); padding: 0; list-style: none; display: grid; gap: var(--space-2); }
+      .content-layout__aside-title {
+        margin: 0 0 var(--space-3);
+        font-size: 1rem;
+      }
+      .doc-list {
+        margin: 0 0 var(--space-4);
+        padding: 0;
+        list-style: none;
+        display: grid;
+        gap: var(--space-2);
+      }
       .doc__link {
-        display: grid; gap: .15rem; padding: var(--space-2) var(--space-3);
-        border-radius: var(--radius-sm); background: var(--surface-sunken); text-decoration: none;
+        display: grid;
+        gap: 0.15rem;
+        padding: var(--space-2) var(--space-3);
+        border-radius: var(--radius-sm);
+        background: var(--surface-sunken);
+        text-decoration: none;
       }
-      .doc__link:hover { background: var(--brand-primary-soft); }
-      .doc__title { font-size: var(--text-sm); font-weight: 550; color: var(--ink-800); }
-      .doc__meta { display: flex; gap: .5rem; font-size: var(--text-xs); color: var(--ink-400); }
-      .doc-list__empty { font-size: var(--text-xs); color: var(--ink-400); font-style: italic; }
+      .doc__link:hover {
+        background: var(--brand-primary-soft);
+      }
+      .doc__title {
+        font-size: var(--text-sm);
+        font-weight: 550;
+        color: var(--ink-800);
+      }
+      .doc__meta {
+        display: flex;
+        gap: 0.5rem;
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+      }
+      .doc-list__empty {
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+        font-style: italic;
+      }
       @media (max-width: 900px) {
-        .content-layout { grid-template-columns: 1fr; }
-        .content-layout__aside { position: static; }
+        .content-layout {
+          grid-template-columns: 1fr;
+        }
+        .content-layout__aside {
+          position: static;
+        }
       }
     `,
   ],
@@ -121,9 +154,7 @@ export class FinancialTransparencyComponent {
       .pipe(catchError(() => of([] as ReportDocument[])))
       .subscribe((reports) =>
         this.financeDocs.set(
-          reports.filter((report) =>
-            ['FINANCIAL_STATEMENT', 'AUDIT'].includes(report.reportType),
-          ),
+          reports.filter((report) => ['FINANCIAL_STATEMENT', 'AUDIT'].includes(report.reportType)),
         ),
       );
   }

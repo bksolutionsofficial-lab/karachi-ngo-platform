@@ -94,7 +94,9 @@ export class CaptchaComponent implements OnDestroy {
   private async render(): Promise<void> {
     try {
       await this.loadScript();
-      const container = this.host.nativeElement.querySelector('.captcha__widget') as HTMLElement | null;
+      const container = this.host.nativeElement.querySelector(
+        '.captcha__widget',
+      ) as HTMLElement | null;
       if (!container || !window.turnstile) {
         this.failed.set(true);
         return;
@@ -135,7 +137,9 @@ export class CaptchaComponent implements OnDestroy {
       const existing = document.querySelector<HTMLScriptElement>('script[data-turnstile]');
       if (existing) {
         existing.addEventListener('load', () => resolve(), { once: true });
-        existing.addEventListener('error', () => reject(new Error('Turnstile failed')), { once: true });
+        existing.addEventListener('error', () => reject(new Error('Turnstile failed')), {
+          once: true,
+        });
         return;
       }
       const script = document.createElement('script');

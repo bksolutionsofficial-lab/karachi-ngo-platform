@@ -21,11 +21,17 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
         animation: shimmer 1.4s infinite;
       }
       @keyframes shimmer {
-        from { transform: translateX(-100%); }
-        to { transform: translateX(100%); }
+        from {
+          transform: translateX(-100%);
+        }
+        to {
+          transform: translateX(100%);
+        }
       }
       @media (prefers-reduced-motion: reduce) {
-        .skeleton::after { animation: none; }
+        .skeleton::after {
+          animation: none;
+        }
       }
     `,
   ],

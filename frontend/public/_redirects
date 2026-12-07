@@ -1,0 +1,9 @@
+# Cloudflare Pages SPA fallback.
+#
+# Every unmatched path is answered with index.html and a 200, so the Angular router can resolve
+# /admin/donations/41 or /pages/privacy-policy on a hard refresh. A 404 status here would break
+# deep links even though index.html was served.
+#
+# NOTE: the order matters — a more specific rule must come before the catch-all.
+/api/*  https://api.example.org/api/:splat  200
+/*       /index.html                        200

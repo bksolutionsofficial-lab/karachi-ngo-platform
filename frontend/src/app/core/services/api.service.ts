@@ -18,7 +18,10 @@ export class ApiService {
   private readonly base = environment.apiBaseUrl.replace(/\/$/, '');
 
   get<T>(path: string, params?: Params): Observable<T> {
-    return this.http.get<T>(this.url(path), { params: this.toParams(params), withCredentials: true });
+    return this.http.get<T>(this.url(path), {
+      params: this.toParams(params),
+      withCredentials: true,
+    });
   }
 
   /** GET returning the raw body as text (CSV exports). */

@@ -37,8 +37,8 @@ import { CaptchaComponent } from '../../shared/components/captcha/captcha.compon
     >
       @if (sent()) {
         <app-alert tone="success" title="Check your inbox">
-          If an account exists for that address, a reset link is on its way. The link expires in
-          60 minutes and can be used once.
+          If an account exists for that address, a reset link is on its way. The link expires in 60
+          minutes and can be used once.
         </app-alert>
         <p class="hint">
           Nothing arrived? Check your spam folder, or ask an administrator to send a new invitation.
@@ -60,7 +60,9 @@ import { CaptchaComponent } from '../../shared/components/captcha/captcha.compon
             />
           </app-form-field>
           <app-captcha (tokenChange)="onCaptchaToken($event)" />
-          <app-button type="submit" size="lg" block [loading]="submitting()">Send reset link</app-button>
+          <app-button type="submit" size="lg" block [loading]="submitting()"
+            >Send reset link</app-button
+          >
         </form>
         <p class="hint">
           <a routerLink="/admin/login">← Back to sign in</a>
@@ -70,9 +72,20 @@ import { CaptchaComponent } from '../../shared/components/captcha/captcha.compon
   `,
   styles: [
     `
-      app-alert { display: block; margin-bottom: var(--space-4); }
-      .hint { margin: var(--space-4) 0 0; font-size: var(--text-xs); color: var(--ink-500); line-height: 1.6; }
-      .hint a { font-weight: 550; text-decoration: none; }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
+      .hint {
+        margin: var(--space-4) 0 0;
+        font-size: var(--text-xs);
+        color: var(--ink-500);
+        line-height: 1.6;
+      }
+      .hint a {
+        font-weight: 550;
+        text-decoration: none;
+      }
     `,
   ],
 })

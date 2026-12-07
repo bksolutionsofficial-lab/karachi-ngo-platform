@@ -35,7 +35,12 @@ import {
         >
           <header class="modal__header">
             <h2 class="modal__title" [id]="titleId">{{ title() }}</h2>
-            <button type="button" class="modal__close" aria-label="Close dialog" (click)="closed.emit()">
+            <button
+              type="button"
+              class="modal__close"
+              aria-label="Close dialog"
+              (click)="closed.emit()"
+            >
               <span aria-hidden="true">×</span>
             </button>
           </header>

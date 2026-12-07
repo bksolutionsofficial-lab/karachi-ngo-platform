@@ -16,9 +16,21 @@ import { Campaign } from '../../../core/models/content.models';
   imports: [RouterLink, DecimalPipe],
   template: `
     <article class="campaign-card">
-      <a class="campaign-card__media" [routerLink]="['/campaigns', campaign().slug]" tabindex="-1" aria-hidden="true">
+      <a
+        class="campaign-card__media"
+        [routerLink]="['/campaigns', campaign().slug]"
+        tabindex="-1"
+        aria-hidden="true"
+      >
         @if (campaign().coverImageUrl) {
-          <img [src]="campaign().coverImageUrl!" alt="" loading="lazy" decoding="async" width="640" height="400" />
+          <img
+            [src]="campaign().coverImageUrl!"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            width="640"
+            height="400"
+          />
         } @else {
           <span class="campaign-card__placeholder"><span aria-hidden="true">🎯</span></span>
         }
@@ -68,5 +80,7 @@ import { Campaign } from '../../../core/models/content.models';
 export class CampaignCardComponent {
   readonly campaign = input.required<Campaign>();
 
-  readonly percent = computed(() => Math.max(0, Math.min(100, Math.round(this.campaign().progressPercent ?? 0))));
+  readonly percent = computed(() =>
+    Math.max(0, Math.min(100, Math.round(this.campaign().progressPercent ?? 0))),
+  );
 }

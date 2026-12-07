@@ -37,7 +37,12 @@
 
 <form [formGroup]="filters" class="filters" (ngSubmit)="onSearch()" role="search">
   <app-form-field label="Search" inputId="media-search">
-    <input id="media-search" type="search" formControlName="q" placeholder="Filename or alt text…" />
+    <input
+      id="media-search"
+      type="search"
+      formControlName="q"
+      placeholder="Filename or alt text…"
+    />
   </app-form-field>
   <app-form-field label="Category" inputId="media-category">
     <select id="media-category" formControlName="category" (change)="onSearch()">
@@ -79,7 +84,9 @@
           }
         </button>
         <div class="media-card__body">
-          <p class="media-card__name" [title]="item.originalFilename">{{ item.originalFilename }}</p>
+          <p class="media-card__name" [title]="item.originalFilename">
+            {{ item.originalFilename }}
+          </p>
           <p class="media-card__meta">
             {{ formatSize(item.sizeBytes) }}
             @if (item.width && item.height) {
@@ -118,10 +125,18 @@
     </div>
 
     <form [formGroup]="editForm" (ngSubmit)="saveDetail()">
-      <app-form-field label="Alt text" inputId="media-alt" hint="Required for meaningful images. Leave empty only for decorative images.">
+      <app-form-field
+        label="Alt text"
+        inputId="media-alt"
+        hint="Required for meaningful images. Leave empty only for decorative images."
+      >
         <input id="media-alt" type="text" formControlName="altText" maxlength="250" />
       </app-form-field>
-      <app-form-field label="Caption" inputId="media-caption" hint="Optional. Shown under the image in galleries.">
+      <app-form-field
+        label="Caption"
+        inputId="media-caption"
+        hint="Optional. Shown under the image in galleries."
+      >
         <input id="media-caption" type="text" formControlName="caption" maxlength="300" />
       </app-form-field>
       <app-form-field label="Category" inputId="media-cat-edit">
@@ -135,10 +150,22 @@
       </app-form-field>
 
       <dl class="detail-facts">
-        <div><dt>Type</dt><dd>{{ item.contentType }}</dd></div>
-        <div><dt>Size</dt><dd>{{ formatSize(item.sizeBytes) }}</dd></div>
-        <div><dt>Uploaded</dt><dd>{{ item.createdAt }}</dd></div>
-        <div><dt>URL</dt><dd class="mono">{{ item.url }}</dd></div>
+        <div>
+          <dt>Type</dt>
+          <dd>{{ item.contentType }}</dd>
+        </div>
+        <div>
+          <dt>Size</dt>
+          <dd>{{ formatSize(item.sizeBytes) }}</dd>
+        </div>
+        <div>
+          <dt>Uploaded</dt>
+          <dd>{{ item.createdAt }}</dd>
+        </div>
+        <div>
+          <dt>URL</dt>
+          <dd class="mono">{{ item.url }}</dd>
+        </div>
       </dl>
     </form>
   }

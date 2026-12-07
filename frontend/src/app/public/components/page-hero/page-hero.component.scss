@@ -23,7 +23,12 @@
 .page-hero__wash {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgb(10 34 30 / 88%) 8%, rgb(10 34 30 / 35%) 62%, rgb(10 34 30 / 12%));
+  background: linear-gradient(
+    to top,
+    rgb(10 34 30 / 88%) 8%,
+    rgb(10 34 30 / 35%) 62%,
+    rgb(10 34 30 / 12%)
+  );
 }
 
 .page-hero__inner {

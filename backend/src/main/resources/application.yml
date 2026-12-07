@@ -160,20 +160,6 @@ logging:
   level:
     org.hibernate.SQL: DEBUG
     com.ngo.platform: DEBUG
-
----
-spring:
-  config:
-    activate:
-      on-profile: test
-  jpa:
-    hibernate:
-      ddl-auto: validate
-app:
-  storage:
-    provider: LOCAL
-    local-root: ${java.io.tmpdir}/ngo-platform-test-uploads
-
 ---
 spring:
   config:

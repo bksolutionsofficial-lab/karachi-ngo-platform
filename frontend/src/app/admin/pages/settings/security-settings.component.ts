@@ -51,8 +51,8 @@ import { SecurityFieldRowComponent } from './security-field-row.component';
       <app-alert tone="danger" title="Could not load the policy">{{ error() }}</app-alert>
     } @else {
       <app-alert tone="warning" title="These settings affect everyone">
-        Loosening a policy applies immediately to every account, including administrators. Tightening
-        one can sign people out. Record why you changed a value in the deployment notes.
+        Loosening a policy applies immediately to every account, including administrators.
+        Tightening one can sign people out. Record why you changed a value in the deployment notes.
       </app-alert>
 
       <!-- login protection -->
@@ -60,8 +60,9 @@ import { SecurityFieldRowComponent } from './security-field-row.component';
         <header class="card__head">
           <h2 class="card__title" id="sec-login">Sign-in protection</h2>
           <p class="card__description">
-            Brute-force resistance. Changing the threshold or lockout window applies to failed attempts
-            from the next request onward; accounts already locked stay locked for their remaining term.
+            Brute-force resistance. Changing the threshold or lockout window applies to failed
+            attempts from the next request onward; accounts already locked stay locked for their
+            remaining term.
           </p>
         </header>
         <div class="card__body">
@@ -92,8 +93,8 @@ import { SecurityFieldRowComponent } from './security-field-row.component';
         <header class="card__head">
           <h2 class="card__title" id="sec-session">Sessions and privilege</h2>
           <p class="card__description">
-            The idle timeout applies to refresh sessions. Access tokens are short-lived by design and
-            are not configurable here.
+            The idle timeout applies to refresh sessions. Access tokens are short-lived by design
+            and are not configurable here.
           </p>
         </header>
         <div class="card__body">
@@ -112,37 +113,67 @@ import { SecurityFieldRowComponent } from './security-field-row.component';
               Policy is saved.
             }
           </p>
-          <app-button [disabled]="!dirty()" [loading]="saving()" (pressed)="save()">Save policy</app-button>
+          <app-button [disabled]="!dirty()" [loading]="saving()" (pressed)="save()"
+            >Save policy</app-button
+          >
         </div>
       }
     }
   `,
   styles: [
     `
-      :host { display: block; }
-      app-alert { display: block; margin-bottom: var(--space-4); }
+      :host {
+        display: block;
+      }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
       .card {
-        background: var(--surface); border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg); overflow: hidden; margin-bottom: var(--space-4);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        margin-bottom: var(--space-4);
       }
       .card__head {
         padding: var(--space-4) var(--space-5);
-        background: var(--surface-sunken); border-bottom: 1px solid var(--line-200);
+        background: var(--surface-sunken);
+        border-bottom: 1px solid var(--line-200);
       }
-      .card__title { margin: 0; font-size: 0.95rem; }
+      .card__title {
+        margin: 0;
+        font-size: 0.95rem;
+      }
       .card__description {
-        margin: .2rem 0 0; max-width: 62ch;
-        font-size: var(--text-xs); line-height: 1.6; color: var(--ink-500);
+        margin: 0.2rem 0 0;
+        max-width: 62ch;
+        font-size: var(--text-xs);
+        line-height: 1.6;
+        color: var(--ink-500);
       }
-      .card__body { padding: var(--space-2) var(--space-5) var(--space-3); }
+      .card__body {
+        padding: var(--space-2) var(--space-5) var(--space-3);
+      }
       .save-bar {
-        position: sticky; bottom: 0; display: flex; align-items: center;
-        justify-content: space-between; gap: var(--space-3);
-        margin-top: var(--space-5); padding: var(--space-3) var(--space-5);
-        background: var(--surface); border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg); box-shadow: var(--shadow-md);
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--space-3);
+        margin-top: var(--space-5);
+        padding: var(--space-3) var(--space-5);
+        background: var(--surface);
+        border: 1px solid var(--line-200);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
       }
-      .save-bar__text { margin: 0; font-size: var(--text-xs); color: var(--ink-400); }
+      .save-bar__text {
+        margin: 0;
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+      }
     `,
   ],
 })
@@ -167,9 +198,11 @@ export class SecuritySettingsComponent {
   );
   protected readonly botItems = computed(() =>
     this.items().filter((item) =>
-      ['security.captcha_enabled', 'security.captcha_always_on', 'security.public_forms_rate_limit'].includes(
-        item.key,
-      ),
+      [
+        'security.captcha_enabled',
+        'security.captcha_always_on',
+        'security.public_forms_rate_limit',
+      ].includes(item.key),
     ),
   );
   protected readonly sessionItems = computed(() =>
@@ -257,4 +290,3 @@ export class SecuritySettingsComponent {
     this.dirty.set([...this.controls.values()].some((control) => control.dirty));
   }
 }
-

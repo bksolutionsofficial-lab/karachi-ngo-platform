@@ -111,12 +111,20 @@
     </div>
 
     <app-form-field label="Description" inputId="role-description">
-      <input id="role-description" type="text" formControlName="description" placeholder="What this role is for" />
+      <input
+        id="role-description"
+        type="text"
+        formControlName="description"
+        placeholder="What this role is for"
+      />
     </app-form-field>
 
     <div class="picker">
       <p class="picker__count">
-        {{ selectedPermissions().length }} permission{{ selectedPermissions().length === 1 ? '' : 's' }} selected
+        {{ selectedPermissions().length }} permission{{
+          selectedPermissions().length === 1 ? '' : 's'
+        }}
+        selected
       </p>
       @for (moduleKey of moduleKeys(); track moduleKey) {
         <details class="picker__module">
@@ -132,7 +140,10 @@
           </summary>
           <div class="picker__permissions">
             @for (permission of permissionsForModule(moduleKey); track permission.id) {
-              <label class="permission-option" [class.permission-option--on]="hasPermission(permission.code)">
+              <label
+                class="permission-option"
+                [class.permission-option--on]="hasPermission(permission.code)"
+              >
                 <input
                   type="checkbox"
                   [checked]="hasPermission(permission.code)"

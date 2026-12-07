@@ -54,7 +54,11 @@ export interface FilterSelect {
 
         @for (select of selects(); track select.key) {
           <app-form-field [label]="select.label" [inputId]="searchId() + '-' + select.key">
-            <select [id]="searchId() + '-' + select.key" [formControlName]="select.key" (change)="applyFilters.emit()">
+            <select
+              [id]="searchId() + '-' + select.key"
+              [formControlName]="select.key"
+              (change)="applyFilters.emit()"
+            >
               @for (option of select.options; track option.value) {
                 <option [value]="option.value">{{ option.label }}</option>
               }

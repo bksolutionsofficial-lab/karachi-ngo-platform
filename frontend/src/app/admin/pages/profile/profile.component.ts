@@ -17,7 +17,10 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
-import { passwordMatchValidator, strongPasswordValidator } from '../../../shared/validators/password.validators';
+import {
+  passwordMatchValidator,
+  strongPasswordValidator,
+} from '../../../shared/validators/password.validators';
 
 /**
  * Self-service profile and account security.
@@ -106,7 +109,10 @@ export class ProfileComponent {
         this.busy.set(null);
         this.passwordForm.reset();
         this.forceChange.set(false);
-        this.toast.success('Password changed', 'Other sessions were signed out. Sign in again on your other devices.');
+        this.toast.success(
+          'Password changed',
+          'Other sessions were signed out. Sign in again on your other devices.',
+        );
         this.loadSessions();
         this.auth.me().subscribe({ error: () => undefined });
       },
@@ -159,7 +165,8 @@ export class ProfileComponent {
       error: (error: ApiError) => {
         this.busy.set(null);
         this.twoFactorForm.controls.code.setErrors({
-          server: error.message || 'That code was not accepted. Check your device clock and try again.',
+          server:
+            error.message || 'That code was not accepted. Check your device clock and try again.',
         });
       },
     });

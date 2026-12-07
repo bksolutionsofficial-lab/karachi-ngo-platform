@@ -111,14 +111,18 @@
               <div class="dropdown__head">
                 <span>Notifications</span>
                 @if (unreadCount() > 0) {
-                  <button type="button" class="link-button" (click)="markAllRead()">Mark all read</button>
+                  <button type="button" class="link-button" (click)="markAllRead()">
+                    Mark all read
+                  </button>
                 }
               </div>
               <ul class="notification-list">
                 @for (item of notifications(); track item.id) {
                   <li class="notification">
                     @if (item.link) {
-                      <a [routerLink]="item.link" (click)="notificationsOpen.set(false)">{{ item.title }}</a>
+                      <a [routerLink]="item.link" (click)="notificationsOpen.set(false)">{{
+                        item.title
+                      }}</a>
                     } @else {
                       <span class="notification__title">{{ item.title }}</span>
                     }
@@ -128,7 +132,11 @@
                   <li class="notification__empty">Nothing new right now.</li>
                 }
               </ul>
-              <a class="dropdown__footer" routerLink="/admin/notifications" (click)="notificationsOpen.set(false)">
+              <a
+                class="dropdown__footer"
+                routerLink="/admin/notifications"
+                (click)="notificationsOpen.set(false)"
+              >
                 View all notifications
               </a>
             </div>
@@ -158,15 +166,27 @@
                 <p class="dropdown__name">{{ store.displayName() }}</p>
                 <p class="dropdown__email">{{ store.user()?.email }}</p>
               </div>
-              <a class="dropdown__item" routerLink="/admin/profile" (click)="userMenuOpen.set(false)">
+              <a
+                class="dropdown__item"
+                routerLink="/admin/profile"
+                (click)="userMenuOpen.set(false)"
+              >
                 My profile & security
               </a>
               @if (store.can('MANAGE_SETTINGS')) {
-                <a class="dropdown__item" routerLink="/admin/settings" (click)="userMenuOpen.set(false)">
+                <a
+                  class="dropdown__item"
+                  routerLink="/admin/settings"
+                  (click)="userMenuOpen.set(false)"
+                >
                   Settings
                 </a>
               }
-              <button type="button" class="dropdown__item dropdown__item--danger" (click)="signOut()">
+              <button
+                type="button"
+                class="dropdown__item dropdown__item--danger"
+                (click)="signOut()"
+              >
                 Sign out
               </button>
             </div>

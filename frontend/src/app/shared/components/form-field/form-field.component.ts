@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, computed, contentChild, input, effect, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  contentChild,
+  input,
+  effect,
+  signal,
+} from '@angular/core';
 import { NgControl, Validators } from '@angular/forms';
 
 /**

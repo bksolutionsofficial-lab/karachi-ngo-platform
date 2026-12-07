@@ -57,7 +57,12 @@ export class CampaignListComponent {
     {
       key: 'status',
       label: 'Status',
-      options: [{ value: '', label: 'All statuses' }, { value: 'PUBLISHED', label: 'Published' }, { value: 'DRAFT', label: 'Draft' }, { value: 'ARCHIVED', label: 'Archived' }],
+      options: [
+        { value: '', label: 'All statuses' },
+        { value: 'PUBLISHED', label: 'Published' },
+        { value: 'DRAFT', label: 'Draft' },
+        { value: 'ARCHIVED', label: 'Archived' },
+      ],
     },
   ];
 

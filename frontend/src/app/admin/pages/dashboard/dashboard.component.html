@@ -32,9 +32,9 @@
     <div class="notice">
       <span aria-hidden="true">🔔</span>
       <p>
-        You have <strong>{{ data()!.stats.unreadNotifications }}</strong> unread
-        notification{{ data()!.stats.unreadNotifications === 1 ? '' : 's' }}.
-        <a routerLink="/admin/notifications">Review them</a>.
+        You have <strong>{{ data()!.stats.unreadNotifications }}</strong> unread notification{{
+          data()!.stats.unreadNotifications === 1 ? '' : 's'
+        }}. <a routerLink="/admin/notifications">Review them</a>.
       </p>
     </div>
   }
@@ -114,7 +114,9 @@
           @for (item of pendingWork(); track item.type) {
             <li class="work">
               <a [routerLink]="item.link" class="work__link">
-                <span class="work__count" [class.work__count--zero]="item.count === 0">{{ item.count }}</span>
+                <span class="work__count" [class.work__count--zero]="item.count === 0">{{
+                  item.count
+                }}</span>
                 <span class="work__label">{{ item.label }}</span>
                 <span class="work__arrow" aria-hidden="true">→</span>
               </a>
@@ -175,7 +177,9 @@
       } @else {
         <div class="table-scroll">
           <table class="activity-table">
-            <caption class="sr-only">Recent audit log entries</caption>
+            <caption class="sr-only">
+              Recent audit log entries
+            </caption>
             <thead>
               <tr>
                 <th scope="col">When</th>

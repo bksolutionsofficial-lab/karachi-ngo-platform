@@ -76,7 +76,11 @@ export class MediaLibraryComponent {
   protected readonly currentPage = computed(() => this.page()?.page ?? 0);
   protected readonly totalPages = computed(() => this.page()?.totalPages ?? 1);
   protected readonly categories = computed(() => {
-    const found = new Set(this.items().map((item) => item.category).filter(Boolean));
+    const found = new Set(
+      this.items()
+        .map((item) => item.category)
+        .filter(Boolean),
+    );
     return [...found].sort();
   });
 

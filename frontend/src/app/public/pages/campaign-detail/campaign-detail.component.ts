@@ -1,5 +1,13 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
@@ -85,19 +93,31 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
               @if (campaign()!.endDate) {
                 <p class="progress-card__dates">
                   Runs until
-                  <time [attr.datetime]="campaign()!.endDate">{{ campaign()!.endDate | date: 'd MMMM y' }}</time>
+                  <time [attr.datetime]="campaign()!.endDate">{{
+                    campaign()!.endDate | date: 'd MMMM y'
+                  }}</time>
                 </p>
               }
 
               <app-alert tone="info">
-                We record donations manually after verification — this page never accepts card details.
+                We record donations manually after verification — this page never accepts card
+                details.
               </app-alert>
 
               @if (bank()) {
                 <dl class="bank">
-                  <div><dt>Bank</dt><dd>{{ bank()!.bankName }}</dd></div>
-                  <div><dt>Account title</dt><dd>{{ bank()!.accountTitle }}</dd></div>
-                  <div><dt>Account number</dt><dd class="bank__number">{{ bank()!.accountNumber }}</dd></div>
+                  <div>
+                    <dt>Bank</dt>
+                    <dd>{{ bank()!.bankName }}</dd>
+                  </div>
+                  <div>
+                    <dt>Account title</dt>
+                    <dd>{{ bank()!.accountTitle }}</dd>
+                  </div>
+                  <div>
+                    <dt>Account number</dt>
+                    <dd class="bank__number">{{ bank()!.accountNumber }}</dd>
+                  </div>
                 </dl>
               }
 
@@ -133,7 +153,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         margin: 0;
         font-size: var(--text-xs);
         font-weight: 700;
-        letter-spacing: .1em;
+        letter-spacing: 0.1em;
         text-transform: uppercase;
         color: var(--brand-secondary-strong);
       }
@@ -145,30 +165,85 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         color: var(--ink-900);
         font-variant-numeric: tabular-nums;
       }
-      .progress-card__goal { margin: 0; font-size: var(--text-sm); color: var(--ink-400); }
+      .progress-card__goal {
+        margin: 0;
+        font-size: var(--text-sm);
+        color: var(--ink-400);
+      }
       .progress-card__meter {
-        height: .6rem; margin-top: var(--space-3);
-        border-radius: var(--radius-pill); background: var(--surface-sunken); overflow: hidden;
+        height: 0.6rem;
+        margin-top: var(--space-3);
+        border-radius: var(--radius-pill);
+        background: var(--surface-sunken);
+        overflow: hidden;
       }
       .progress-card__fill {
-        display: block; height: 100%; border-radius: inherit;
+        display: block;
+        height: 100%;
+        border-radius: inherit;
         background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
-        transition: width 700ms cubic-bezier(.2,.7,.3,1);
+        transition: width 700ms cubic-bezier(0.2, 0.7, 0.3, 1);
       }
-      .progress-card__percent { margin: 0; font-size: var(--text-xs); font-weight: 600; color: var(--ink-600); }
-      .progress-card__dates { margin: var(--space-2) 0 0; font-size: var(--text-xs); color: var(--ink-400); }
-      .progress-card app-alert { margin-top: var(--space-3); }
-      .bank { margin: var(--space-3) 0 0; display: grid; gap: var(--space-2); }
-      .bank > div { display: flex; justify-content: space-between; gap: var(--space-2); font-size: var(--text-sm); }
-      .bank dt { color: var(--ink-500); }
-      .bank dd { margin: 0; font-weight: 550; text-align: right; color: var(--ink-800); }
-      .bank__number { font-family: var(--font-mono); letter-spacing: .02em; }
-      .progress-card__contact { font-size: var(--text-sm); font-weight: 600; text-decoration: none; margin-top: var(--space-2); }
-      .give { margin-top: var(--space-8); padding-top: var(--space-6); border-top: 1px solid var(--line-200); }
-      .give__title { margin: 0 0 var(--space-4); font-size: 1.4rem; }
+      .progress-card__percent {
+        margin: 0;
+        font-size: var(--text-xs);
+        font-weight: 600;
+        color: var(--ink-600);
+      }
+      .progress-card__dates {
+        margin: var(--space-2) 0 0;
+        font-size: var(--text-xs);
+        color: var(--ink-400);
+      }
+      .progress-card app-alert {
+        margin-top: var(--space-3);
+      }
+      .bank {
+        margin: var(--space-3) 0 0;
+        display: grid;
+        gap: var(--space-2);
+      }
+      .bank > div {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-2);
+        font-size: var(--text-sm);
+      }
+      .bank dt {
+        color: var(--ink-500);
+      }
+      .bank dd {
+        margin: 0;
+        font-weight: 550;
+        text-align: right;
+        color: var(--ink-800);
+      }
+      .bank__number {
+        font-family: var(--font-mono);
+        letter-spacing: 0.02em;
+      }
+      .progress-card__contact {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        text-decoration: none;
+        margin-top: var(--space-2);
+      }
+      .give {
+        margin-top: var(--space-8);
+        padding-top: var(--space-6);
+        border-top: 1px solid var(--line-200);
+      }
+      .give__title {
+        margin: 0 0 var(--space-4);
+        font-size: 1.4rem;
+      }
       @media (max-width: 940px) {
-        .campaign-layout { grid-template-columns: 1fr; }
-        .campaign-layout__aside { position: static; }
+        .campaign-layout {
+          grid-template-columns: 1fr;
+        }
+        .campaign-layout__aside {
+          position: static;
+        }
       }
     `,
   ],

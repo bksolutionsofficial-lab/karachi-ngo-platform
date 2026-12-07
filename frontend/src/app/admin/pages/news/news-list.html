@@ -26,7 +26,9 @@
   </div>
 
   <table class="data-table">
-    <caption class="sr-only">News</caption>
+    <caption class="sr-only">
+      News
+    </caption>
     <thead>
       <tr>
         <th scope="col">Title</th>
@@ -41,21 +43,33 @@
         <tr>
           <td>
             @if (store.can('MANAGE_ARTICLE')) {
-              <a class="cell-title row-link" [routerLink]="['/admin/news', item.id]">{{ item.title }}</a>
+              <a class="cell-title row-link" [routerLink]="['/admin/news', item.id]">{{
+                item.title
+              }}</a>
             } @else {
               <span class="cell-title">{{ item.title }}</span>
             }
             <div class="cell-muted">{{ item.slug }}</div>
           </td>
           <td><app-badge [status]="item.status" /></td>
-          <td class="cell-muted nowrap">{{ item.publishedAt ? (item.publishedAt | date: 'd MMM y') : '—' }}</td>
-          <td class="cell-muted nowrap">{{ item.updatedAt ? (item.updatedAt | date: 'd MMM y') : '—' }}</td>
+          <td class="cell-muted nowrap">
+            {{ item.publishedAt ? (item.publishedAt | date: 'd MMM y') : '—' }}
+          </td>
+          <td class="cell-muted nowrap">
+            {{ item.updatedAt ? (item.updatedAt | date: 'd MMM y') : '—' }}
+          </td>
           <td class="cell-actions">
             @if (store.can('MANAGE_ARTICLE')) {
               <a class="row-link" [routerLink]="['/admin/news', item.id]">Edit</a>
             }
             @if (item.status === 'PUBLISHED') {
-              <a class="row-link row-link--muted" [href]="publicUrl(item.slug)" target="_blank" rel="noopener noreferrer">View ↗</a>
+              <a
+                class="row-link row-link--muted"
+                [href]="publicUrl(item.slug)"
+                target="_blank"
+                rel="noopener noreferrer"
+                >View ↗</a
+              >
             }
             @if (store.can('MANAGE_ARTICLE')) {
               <button type="button" class="row-link row-link--button" (click)="togglePublish(item)">
@@ -63,7 +77,13 @@
               </button>
             }
             @if (store.can('MANAGE_ARTICLE')) {
-              <button type="button" class="row-link row-link--button row-link--danger" (click)="remove(item)">Delete</button>
+              <button
+                type="button"
+                class="row-link row-link--button row-link--danger"
+                (click)="remove(item)"
+              >
+                Delete
+              </button>
             }
           </td>
         </tr>

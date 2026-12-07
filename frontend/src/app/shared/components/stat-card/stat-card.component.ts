@@ -43,7 +43,9 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
         box-shadow: var(--shadow-xs);
         height: 100%;
       }
-      .stat--muted { opacity: 0.6; }
+      .stat--muted {
+        opacity: 0.6;
+      }
       .stat__top {
         display: flex;
         align-items: center;

@@ -112,14 +112,19 @@ const REASON_MESSAGES: Record<string, string> = {
   `,
   styles: [
     `
-      app-alert { display: block; margin-bottom: var(--space-4); }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
 
       .password-wrap {
         position: relative;
         display: flex;
         align-items: center;
       }
-      .password-wrap input { padding-right: 4rem; }
+      .password-wrap input {
+        padding-right: 4rem;
+      }
       .password-toggle {
         position: absolute;
         right: 0.4rem;
@@ -132,7 +137,9 @@ const REASON_MESSAGES: Record<string, string> = {
         padding: 0.4rem 0.6rem;
         border-radius: var(--radius-sm);
       }
-      .password-toggle:hover { background: var(--brand-primary-soft); }
+      .password-toggle:hover {
+        background: var(--brand-primary-soft);
+      }
 
       .form-row {
         display: flex;
@@ -150,9 +157,18 @@ const REASON_MESSAGES: Record<string, string> = {
         color: var(--ink-600);
         cursor: pointer;
       }
-      .remember input { accent-color: var(--brand-primary); width: 1rem; height: 1rem; }
-      .forgot { font-weight: 550; text-decoration: none; }
-      .forgot:hover { text-decoration: underline; }
+      .remember input {
+        accent-color: var(--brand-primary);
+        width: 1rem;
+        height: 1rem;
+      }
+      .forgot {
+        font-weight: 550;
+        text-decoration: none;
+      }
+      .forgot:hover {
+        text-decoration: underline;
+      }
 
       .security-note {
         display: flex;

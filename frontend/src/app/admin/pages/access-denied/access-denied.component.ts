@@ -35,9 +35,18 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         max-width: 40rem;
         margin-inline: auto;
       }
-      .denied__icon { font-size: 2.5rem; }
-      .denied__title { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); }
-      .denied__body { margin: 0; color: var(--ink-600); line-height: 1.65; }
+      .denied__icon {
+        font-size: 2.5rem;
+      }
+      .denied__title {
+        margin: 0;
+        font-size: clamp(1.4rem, 3vw, 1.9rem);
+      }
+      .denied__body {
+        margin: 0;
+        color: var(--ink-600);
+        line-height: 1.65;
+      }
       .denied__note {
         margin: 0;
         font-size: var(--text-xs);
@@ -45,7 +54,13 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         line-height: 1.6;
         max-width: 44ch;
       }
-      .denied__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-3); margin-top: var(--space-4); }
+      .denied__actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: var(--space-3);
+        margin-top: var(--space-4);
+      }
     `,
   ],
 })

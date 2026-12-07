@@ -37,7 +37,9 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
   template: `
     @if (loading()) {
       <app-skeleton height="3rem" width="18rem" />
-      <div style="margin-top: 1.5rem"><app-skeleton height="18rem" radius="var(--radius-lg)" /></div>
+      <div style="margin-top: 1.5rem">
+        <app-skeleton height="18rem" radius="var(--radius-lg)" />
+      </div>
     } @else if (donation(); as entry) {
       <app-page-header
         [title]="entry.currency + ' ' + (entry.amount | number: '1.0-2')"
@@ -51,10 +53,14 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
             <app-button size="sm" (pressed)="verify(entry)">Verify donation</app-button>
           }
           @if (entry.status === 'VERIFIED' && !entry.receiptNumber) {
-            <app-button size="sm" variant="secondary" (pressed)="issueReceipt(entry)">Issue receipt</app-button>
+            <app-button size="sm" variant="secondary" (pressed)="issueReceipt(entry)"
+              >Issue receipt</app-button
+            >
           }
           @if (entry.status === 'VERIFIED') {
-            <app-button variant="ghost" size="sm" (pressed)="refund(entry)">Record a refund</app-button>
+            <app-button variant="ghost" size="sm" (pressed)="refund(entry)"
+              >Record a refund</app-button
+            >
           }
         }
       </app-page-header>
@@ -72,8 +78,8 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
       }
       @if (entry.status === 'VERIFIED') {
         <app-alert tone="success" title="Verified">
-          Confirmed{{ entry.verifiedAt ? ' on ' + (entry.verifiedAt | date: 'd MMMM y') : '' }}. This
-          record is now immutable — corrections must be made through a refund and a new record.
+          Confirmed{{ entry.verifiedAt ? ' on ' + (entry.verifiedAt | date: 'd MMMM y') : '' }}.
+          This record is now immutable — corrections must be made through a refund and a new record.
         </app-alert>
       }
 
@@ -81,33 +87,78 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
         <section class="card">
           <h2 class="card__title">Donor</h2>
           <dl class="facts">
-            <div><dt>Name</dt><dd>{{ entry.donor.anonymous ? 'Anonymous donor' : entry.donor.fullName }}</dd></div>
-            <div><dt>Email</dt><dd>{{ entry.donor.email ?? '—' }}</dd></div>
-            <div><dt>Phone</dt><dd>{{ entry.donor.phone ?? '—' }}</dd></div>
-            <div><dt>Address</dt><dd>{{ entry.donor.address ?? '—' }}</dd></div>
-            <div><dt>Published as</dt><dd>{{ entry.donor.anonymous ? 'Anonymous' : 'Named' }}</dd></div>
+            <div>
+              <dt>Name</dt>
+              <dd>{{ entry.donor.anonymous ? 'Anonymous donor' : entry.donor.fullName }}</dd>
+            </div>
+            <div>
+              <dt>Email</dt>
+              <dd>{{ entry.donor.email ?? '—' }}</dd>
+            </div>
+            <div>
+              <dt>Phone</dt>
+              <dd>{{ entry.donor.phone ?? '—' }}</dd>
+            </div>
+            <div>
+              <dt>Address</dt>
+              <dd>{{ entry.donor.address ?? '—' }}</dd>
+            </div>
+            <div>
+              <dt>Published as</dt>
+              <dd>{{ entry.donor.anonymous ? 'Anonymous' : 'Named' }}</dd>
+            </div>
           </dl>
         </section>
 
         <section class="card">
           <h2 class="card__title">Contribution</h2>
           <dl class="facts">
-            <div><dt>Amount</dt><dd class="strong">{{ entry.currency }} {{ entry.amount | number: '1.0-2' }}</dd></div>
-            <div><dt>Method</dt><dd>{{ humanise(entry.paymentMethod) }}</dd></div>
-            <div><dt>Reference</dt><dd class="mono">{{ entry.transactionReference ?? '—' }}</dd></div>
-            <div><dt>Date received</dt><dd>{{ entry.donationDate | date: 'd MMM y' }}</dd></div>
-            <div><dt>Campaign</dt><dd>{{ entry.campaignTitle ?? 'General fund' }}</dd></div>
+            <div>
+              <dt>Amount</dt>
+              <dd class="strong">{{ entry.currency }} {{ entry.amount | number: '1.0-2' }}</dd>
+            </div>
+            <div>
+              <dt>Method</dt>
+              <dd>{{ humanise(entry.paymentMethod) }}</dd>
+            </div>
+            <div>
+              <dt>Reference</dt>
+              <dd class="mono">{{ entry.transactionReference ?? '—' }}</dd>
+            </div>
+            <div>
+              <dt>Date received</dt>
+              <dd>{{ entry.donationDate | date: 'd MMM y' }}</dd>
+            </div>
+            <div>
+              <dt>Campaign</dt>
+              <dd>{{ entry.campaignTitle ?? 'General fund' }}</dd>
+            </div>
           </dl>
         </section>
 
         <section class="card">
           <h2 class="card__title">Status</h2>
           <dl class="facts">
-            <div><dt>Status</dt><dd><app-badge [status]="entry.status" /></dd></div>
-            <div><dt>Verified on</dt><dd>{{ entry.verifiedAt ? (entry.verifiedAt | date: 'd MMM y, HH:mm') : '—' }}</dd></div>
-            <div><dt>Receipt number</dt><dd class="mono">{{ entry.receiptNumber ?? 'Not issued' }}</dd></div>
-            <div><dt>Receipt issued</dt><dd>{{ entry.receiptIssuedAt ? (entry.receiptIssuedAt | date: 'd MMM y') : '—' }}</dd></div>
-            <div><dt>Recorded</dt><dd>{{ entry.createdAt | date: 'd MMM y, HH:mm' }}</dd></div>
+            <div>
+              <dt>Status</dt>
+              <dd><app-badge [status]="entry.status" /></dd>
+            </div>
+            <div>
+              <dt>Verified on</dt>
+              <dd>{{ entry.verifiedAt ? (entry.verifiedAt | date: 'd MMM y, HH:mm') : '—' }}</dd>
+            </div>
+            <div>
+              <dt>Receipt number</dt>
+              <dd class="mono">{{ entry.receiptNumber ?? 'Not issued' }}</dd>
+            </div>
+            <div>
+              <dt>Receipt issued</dt>
+              <dd>{{ entry.receiptIssuedAt ? (entry.receiptIssuedAt | date: 'd MMM y') : '—' }}</dd>
+            </div>
+            <div>
+              <dt>Recorded</dt>
+              <dd>{{ entry.createdAt | date: 'd MMM y, HH:mm' }}</dd>
+            </div>
           </dl>
         </section>
 
@@ -122,7 +173,10 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
   `,
   styles: [
     `
-      app-alert { display: block; margin-bottom: var(--space-4); }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
       .detail-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
@@ -135,15 +189,50 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
         border: 1px solid var(--line-200);
         border-radius: var(--radius-lg);
       }
-      .card--wide { grid-column: 1 / -1; }
-      .card__title { margin: 0 0 var(--space-3); font-size: 1rem; }
-      .facts { margin: 0; display: grid; gap: var(--space-2); }
-      .facts > div { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--text-sm); }
-      .facts dt { color: var(--ink-400); font-size: var(--text-xs); flex: none; }
-      .facts dd { margin: 0; text-align: right; color: var(--ink-700); overflow-wrap: anywhere; }
-      .strong { font-weight: 650; color: var(--ink-900); }
-      .mono { font-family: var(--font-mono); font-size: 0.72rem; }
-      .notes { margin: 0; font-size: var(--text-sm); line-height: 1.65; color: var(--ink-600); white-space: pre-wrap; }
+      .card--wide {
+        grid-column: 1 / -1;
+      }
+      .card__title {
+        margin: 0 0 var(--space-3);
+        font-size: 1rem;
+      }
+      .facts {
+        margin: 0;
+        display: grid;
+        gap: var(--space-2);
+      }
+      .facts > div {
+        display: flex;
+        justify-content: space-between;
+        gap: var(--space-3);
+        font-size: var(--text-sm);
+      }
+      .facts dt {
+        color: var(--ink-400);
+        font-size: var(--text-xs);
+        flex: none;
+      }
+      .facts dd {
+        margin: 0;
+        text-align: right;
+        color: var(--ink-700);
+        overflow-wrap: anywhere;
+      }
+      .strong {
+        font-weight: 650;
+        color: var(--ink-900);
+      }
+      .mono {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+      }
+      .notes {
+        margin: 0;
+        font-size: var(--text-sm);
+        line-height: 1.65;
+        color: var(--ink-600);
+        white-space: pre-wrap;
+      }
     `,
   ],
 })
@@ -252,5 +341,8 @@ export class DonationDetailComponent {
 }
 
 function humanise(value: string): string {
-  return value.toLowerCase().replace(/_/g, ' ').replace(/\b\w/g, (character) => character.toUpperCase());
+  return value
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, (character) => character.toUpperCase());
 }

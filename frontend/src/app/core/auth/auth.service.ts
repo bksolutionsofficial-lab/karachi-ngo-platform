@@ -40,15 +40,15 @@ export class AuthService {
   }
 
   login(payload: LoginPayload): Observable<LoginResponse> {
-    return this.api.post<LoginResponse>('/auth/login', payload).pipe(
-      tap((response) => this.handleLoginResponse(response)),
-    );
+    return this.api
+      .post<LoginResponse>('/auth/login', payload)
+      .pipe(tap((response) => this.handleLoginResponse(response)));
   }
 
   verifyTwoFactor(payload: TwoFactorPayload): Observable<LoginResponse> {
-    return this.api.post<LoginResponse>('/auth/2fa/login-verify', payload).pipe(
-      tap((response) => this.handleLoginResponse(response)),
-    );
+    return this.api
+      .post<LoginResponse>('/auth/2fa/login-verify', payload)
+      .pipe(tap((response) => this.handleLoginResponse(response)));
   }
 
   /**

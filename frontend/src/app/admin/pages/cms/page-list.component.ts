@@ -9,7 +9,10 @@ import { CmsAdminService } from '../../../core/services/content-admin.service';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { ToastService } from '../../../core/services/toast.service';
 import { ConfirmService } from '../../../core/services/confirm.service';
-import { ContentListShellComponent, FilterSelect } from '../../components/content-list-shell.component';
+import {
+  ContentListShellComponent,
+  FilterSelect,
+} from '../../components/content-list-shell.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 import { ApiError } from '../../../core/models/api.models';
@@ -54,7 +57,9 @@ import { ApiError } from '../../../core/models/api.models';
       (pageChange)="reload($event)"
     >
       <div header-actions>
-        <app-button variant="ghost" size="sm" link="/admin/cms/homepage">Homepage sections</app-button>
+        <app-button variant="ghost" size="sm" link="/admin/cms/homepage"
+          >Homepage sections</app-button
+        >
         <app-button variant="ghost" size="sm" link="/admin/cms/navigation">Navigation</app-button>
         @if (store.can('MANAGE_PAGE')) {
           <app-button size="sm" link="/admin/cms/pages/new">New page</app-button>
@@ -62,7 +67,9 @@ import { ApiError } from '../../../core/models/api.models';
       </div>
 
       <table class="data-table">
-        <caption class="sr-only">CMS pages</caption>
+        <caption class="sr-only">
+          CMS pages
+        </caption>
         <thead>
           <tr>
             <th scope="col">Title</th>
@@ -76,7 +83,9 @@ import { ApiError } from '../../../core/models/api.models';
           @for (item of rows(); track item.id) {
             <tr>
               <td>
-                <a class="cell-title row-link" [routerLink]="['/admin/cms/pages', item.id]">{{ item.title }}</a>
+                <a class="cell-title row-link" [routerLink]="['/admin/cms/pages', item.id]">{{
+                  item.title
+                }}</a>
                 <div class="cell-muted">/{{ item.slug }}</div>
               </td>
               <td>
@@ -97,7 +106,9 @@ import { ApiError } from '../../../core/models/api.models';
                   </a>
                 }
                 @if (canDelete(item) && store.can('MANAGE_PAGE')) {
-                  <button type="button" class="row-link row-link--button" (click)="remove(item)">Delete</button>
+                  <button type="button" class="row-link row-link--button" (click)="remove(item)">
+                    Delete
+                  </button>
                 }
               </td>
             </tr>
@@ -118,8 +129,13 @@ import { ApiError } from '../../../core/models/api.models';
         padding: 0.1rem 0.4rem;
         border-radius: var(--radius-sm);
       }
-      .nowrap { white-space: nowrap; }
-      .view-link { margin-left: var(--space-3); color: var(--ink-400); }
+      .nowrap {
+        white-space: nowrap;
+      }
+      .view-link {
+        margin-left: var(--space-3);
+        color: var(--ink-400);
+      }
       .row-link--button {
         margin-left: var(--space-3);
         border: 0;
@@ -199,7 +215,8 @@ export class CmsPageListComponent {
   protected async remove(page: CmsPage): Promise<void> {
     const confirmed = await this.confirm.ask({
       title: `Delete “${page.title}”?`,
-      message: 'The page is removed from the public site. Its revision history is retained in the database.',
+      message:
+        'The page is removed from the public site. Its revision history is retained in the database.',
       confirmLabel: 'Delete page',
       tone: 'danger',
     });

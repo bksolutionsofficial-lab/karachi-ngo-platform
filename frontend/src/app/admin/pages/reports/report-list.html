@@ -19,10 +19,10 @@
   (resetFilters)="reset()"
   (pageChange)="reload($event)"
 >
-
-
   <table class="data-table">
-    <caption class="sr-only">Reports & publications</caption>
+    <caption class="sr-only">
+      Reports & publications
+    </caption>
     <thead>
       <tr>
         <th scope="col">Title</th>
@@ -37,7 +37,9 @@
         <tr>
           <td>
             @if (store.can('MANAGE_REPORT')) {
-              <a class="cell-title row-link" [routerLink]="['/admin/reports', item.id]">{{ item.title }}</a>
+              <a class="cell-title row-link" [routerLink]="['/admin/reports', item.id]">{{
+                item.title
+              }}</a>
             } @else {
               <span class="cell-title">{{ item.title }}</span>
             }
@@ -45,9 +47,13 @@
               {{ item.documentFilename || item.reportType.replaceAll('_', ' ').toLowerCase() }}
             </div>
           </td>
-          <td><span class="cell-muted">{{ item.reportType.replaceAll('_', ' ') }}</span></td>
+          <td>
+            <span class="cell-muted">{{ item.reportType.replaceAll('_', ' ') }}</span>
+          </td>
           <td><app-badge [status]="item.status" /></td>
-          <td class="cell-muted nowrap">{{ item.updatedAt ? (item.updatedAt | date: 'd MMM y') : '—' }}</td>
+          <td class="cell-muted nowrap">
+            {{ item.updatedAt ? (item.updatedAt | date: 'd MMM y') : '—' }}
+          </td>
           <td class="cell-actions">
             @if (store.can('MANAGE_REPORT')) {
               <a class="row-link" [routerLink]="['/admin/reports', item.id]">Edit</a>
@@ -67,7 +73,13 @@
               </button>
             }
             @if (store.can('MANAGE_REPORT')) {
-              <button type="button" class="row-link row-link--button row-link--danger" (click)="remove(item)">Delete</button>
+              <button
+                type="button"
+                class="row-link row-link--button row-link--danger"
+                (click)="remove(item)"
+              >
+                Delete
+              </button>
             }
           </td>
         </tr>

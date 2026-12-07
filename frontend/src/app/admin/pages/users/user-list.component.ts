@@ -123,7 +123,10 @@ export class UserListComponent {
       },
       error: (error: ApiError) => {
         this.exporting.set(false);
-        this.toast.error('Export failed', error.message || 'You may not have permission to export.');
+        this.toast.error(
+          'Export failed',
+          error.message || 'You may not have permission to export.',
+        );
       },
     });
   }
@@ -136,16 +139,18 @@ export class UserListComponent {
     this.loading.set(true);
     this.error.set(null);
     const { q, role, status } = this.filters.getRawValue();
-    this.users.list({ q: q || undefined, role: role || undefined, status: status || undefined, page }).subscribe({
-      next: (response) => {
-        this.page.set(response);
-        this.loading.set(false);
-      },
-      error: (error: ApiError) => {
-        this.loading.set(false);
-        this.error.set(error.message || 'The account list could not be loaded.');
-      },
-    });
+    this.users
+      .list({ q: q || undefined, role: role || undefined, status: status || undefined, page })
+      .subscribe({
+        next: (response) => {
+          this.page.set(response);
+          this.loading.set(false);
+        },
+        error: (error: ApiError) => {
+          this.loading.set(false);
+          this.error.set(error.message || 'The account list could not be loaded.');
+        },
+      });
   }
 }
 

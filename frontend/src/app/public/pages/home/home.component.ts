@@ -17,7 +17,10 @@ import {
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { SectionHeadingComponent } from '../../../shared/components/section-heading/section-heading.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
-import { ContentCardComponent, ContentCardData } from '../../components/content-card/content-card.component';
+import {
+  ContentCardComponent,
+  ContentCardData,
+} from '../../components/content-card/content-card.component';
 import { CampaignCardComponent } from '../../components/campaign-card/campaign-card.component';
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
@@ -91,7 +94,9 @@ export class HomeComponent {
   /** Narrative blocks an editor adds in the CMS (e.g. "our approach", "how we work"). */
   protected readonly storySections = computed(() =>
     this.sections()
-      .filter((section) => section.enabled && ['story', 'approach', 'text'].includes(section.sectionType))
+      .filter(
+        (section) => section.enabled && ['story', 'approach', 'text'].includes(section.sectionType),
+      )
       .sort((a, b) => a.sortOrder - b.sortOrder),
   );
 
@@ -148,7 +153,9 @@ export class HomeComponent {
   constructor() {
     this.seo.apply({
       title: this.settingsService.siteName(),
-      description: this.settingsService.settings().seoDescription || this.settingsService.settings().description,
+      description:
+        this.settingsService.settings().seoDescription ||
+        this.settingsService.settings().description,
       image: this.settingsService.settings().ogImageUrl || null,
       path: '/',
     });

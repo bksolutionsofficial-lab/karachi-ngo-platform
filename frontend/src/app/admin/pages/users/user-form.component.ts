@@ -46,7 +46,12 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         <legend class="section__legend">Person</legend>
         <div class="row">
           <app-form-field label="First name" inputId="nu-first" [required]="true">
-            <input id="nu-first" type="text" formControlName="firstName" autocomplete="given-name" />
+            <input
+              id="nu-first"
+              type="text"
+              formControlName="firstName"
+              autocomplete="given-name"
+            />
           </app-form-field>
           <app-form-field label="Last name" inputId="nu-last" [required]="true">
             <input id="nu-last" type="text" formControlName="lastName" autocomplete="family-name" />
@@ -58,14 +63,25 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
           [required]="true"
           hint="The invitation is sent here. Check the domain before inviting."
         >
-          <input id="nu-email" type="email" formControlName="email" autocomplete="email" inputmode="email" />
+          <input
+            id="nu-email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            inputmode="email"
+          />
         </app-form-field>
         <div class="row">
           <app-form-field label="Phone (optional)" inputId="nu-phone">
             <input id="nu-phone" type="tel" formControlName="phone" autocomplete="tel" />
           </app-form-field>
           <app-form-field label="Designation (optional)" inputId="nu-designation">
-            <input id="nu-designation" type="text" formControlName="designation" placeholder="e.g. Finance Officer" />
+            <input
+              id="nu-designation"
+              type="text"
+              formControlName="designation"
+              placeholder="e.g. Finance Officer"
+            />
           </app-form-field>
         </div>
       </fieldset>
@@ -100,8 +116,8 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
           <span>Send the invitation email now</span>
         </label>
         <p class="section__hint">
-          If you uncheck this, the account is created in PENDING state and you can resend the invitation
-          from the account list.
+          If you uncheck this, the account is created in PENDING state and you can resend the
+          invitation from the account list.
         </p>
       </fieldset>
 
@@ -113,7 +129,9 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
   `,
   styles: [
     `
-      .form-card { max-width: 52rem; }
+      .form-card {
+        max-width: 52rem;
+      }
       .section {
         margin: 0 0 var(--space-5);
         padding: var(--space-5);
@@ -127,13 +145,16 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         font-size: 1.05rem;
         font-weight: 600;
       }
-      .section__note, .section__hint {
+      .section__note,
+      .section__hint {
         margin: 0 0 var(--space-4);
         font-size: var(--text-xs);
         color: var(--ink-500);
         line-height: 1.6;
       }
-      .section__hint { margin: var(--space-2) 0 0; }
+      .section__hint {
+        margin: var(--space-2) 0 0;
+      }
       .row {
         display: grid;
         grid-template-columns: 1fr 1fr;
@@ -153,22 +174,62 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         border-radius: var(--radius-md);
         cursor: pointer;
       }
-      .role-card:hover { border-color: var(--brand-primary); }
-      .role-card--selected { border-color: var(--brand-primary); background: var(--brand-primary-soft); }
-      .role-card input { margin-top: 0.2rem; accent-color: var(--brand-primary); flex: none; }
-      .role-card__body { display: grid; gap: 0.1rem; }
-      .role-card__name { font-size: var(--text-sm); font-weight: 600; color: var(--ink-900); }
-      .role-card__code { font-family: var(--font-mono); font-size: 0.62rem; color: var(--ink-400); }
-      .role-card__description { font-size: var(--text-xs); color: var(--ink-500); line-height: 1.5; }
-      .checkbox {
-        display: flex; align-items: flex-start; gap: var(--space-2);
-        font-size: var(--text-sm); color: var(--ink-600); cursor: pointer;
+      .role-card:hover {
+        border-color: var(--brand-primary);
       }
-      .checkbox input { margin-top: 0.15rem; accent-color: var(--brand-primary); }
-      .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-      app-alert { display: block; margin-bottom: var(--space-4); }
+      .role-card--selected {
+        border-color: var(--brand-primary);
+        background: var(--brand-primary-soft);
+      }
+      .role-card input {
+        margin-top: 0.2rem;
+        accent-color: var(--brand-primary);
+        flex: none;
+      }
+      .role-card__body {
+        display: grid;
+        gap: 0.1rem;
+      }
+      .role-card__name {
+        font-size: var(--text-sm);
+        font-weight: 600;
+        color: var(--ink-900);
+      }
+      .role-card__code {
+        font-family: var(--font-mono);
+        font-size: 0.62rem;
+        color: var(--ink-400);
+      }
+      .role-card__description {
+        font-size: var(--text-xs);
+        color: var(--ink-500);
+        line-height: 1.5;
+      }
+      .checkbox {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--space-2);
+        font-size: var(--text-sm);
+        color: var(--ink-600);
+        cursor: pointer;
+      }
+      .checkbox input {
+        margin-top: 0.15rem;
+        accent-color: var(--brand-primary);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+      }
+      app-alert {
+        display: block;
+        margin-bottom: var(--space-4);
+      }
       @media (max-width: 620px) {
-        .row { grid-template-columns: 1fr; }
+        .row {
+          grid-template-columns: 1fr;
+        }
       }
     `,
   ],
@@ -197,7 +258,10 @@ export class UserFormComponent {
 
   constructor() {
     this.rolesService.roles().subscribe({
-      next: (roles) => this.roles.set(roles.filter((role) => role.code !== 'SUPER_ADMIN' || this.store.hasRole('SUPER_ADMIN'))),
+      next: (roles) =>
+        this.roles.set(
+          roles.filter((role) => role.code !== 'SUPER_ADMIN' || this.store.hasRole('SUPER_ADMIN')),
+        ),
       error: () => this.error.set('Roles could not be loaded. Reload the page and try again.'),
     });
   }
