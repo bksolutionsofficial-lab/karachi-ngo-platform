@@ -104,44 +104,43 @@ jobs:
           fetch-depth: 0
 
       - name: Gitleaks
-        # Runs the pinned binary directly instead of the action wrapper, so the finding is
-        # printed rather than buried in a step summary and a SARIF artifact that some
-        # environments cannot reach.
+        # Downloads the release binary and runs it directly rather than through the action
+        # wrapper. The wrapper files findings into a step summary and a SARIF artifact, and
+        # neither can be read from every environment, which made a failing scan impossible
+        # to diagnose. A direct run prints the finding and can post it.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           set +e
-          docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.21.2 \
-            detect --source=/repo --config=/repo/.gitleaks.toml --redact --verbose \
-            --report-format=json --report-path=/repo/gitleaks-report.json --exit-code=2 \
+          VERSION=8.21.2
+          curl -sSL -o /tmp/gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${VERSION}/gitleaks_${VERSION}_linux_x64.tar.gz"
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks || { echo "::error::could not obtain gitleaks"; exit 1; }
+
+          /tmp/gitleaks detect --source=. --config=.gitleaks.toml --redact --verbose \
+            --report-format=json --report-path=/tmp/gitleaks-report.json --exit-code=2 \
             > /tmp/gl.log 2>&1
           status=$?
-          echo "gitleaks exit=$status"
-          tail -n 40 /tmp/gl.log
-
-          if [ $status -eq 0 ]; then
-            exit 0
-          fi
 
           {
-            echo "gitleaks exit=$status pr=$PR_NUMBER"
+            echo "gitleaks exit=$status"
             echo ''
             echo '```'
-            if [ -s gitleaks-report.json ]; then
+            if [ -s /tmp/gitleaks-report.json ]; then
               jq -r '.[] | "\(.RuleID) | \(.File):\(.StartLine) | \(.Match)"' \
-                gitleaks-report.json 2>/dev/null | head -40
+                /tmp/gitleaks-report.json 2>/dev/null | head -40
             else
-              echo '(no JSON report produced)'
+              echo '(no JSON report)'
             fi
             echo '--- log tail ---'
-            tail -n 30 /tmp/gl.log
+            tail -n 25 /tmp/gl.log
             echo '```'
           } > /tmp/body.md
 
-          if [ -n "$PR_NUMBER" ]; then
+          tail -n 30 /tmp/gl.log
+
+          if [ $status -ne 0 ] && [ -n "$PR_NUMBER" ]; then
             jq -Rs '{body: .}' /tmp/body.md > /tmp/payload.json
             curl -sS -X POST \
               -H "Authorization: Bearer $GH_TOKEN" \
@@ -150,4 +149,5 @@ jobs:
               --data-binary @/tmp/payload.json \
               "https://api.github.com/repos/${{ github.repository }}/issues/$PR_NUMBER/comments" | head -c 300 || true
           fi
-          exit 1
+
+          exit $status
