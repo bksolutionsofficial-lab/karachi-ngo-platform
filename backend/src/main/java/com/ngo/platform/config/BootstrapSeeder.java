@@ -72,8 +72,14 @@ public class BootstrapSeeder implements ApplicationRunner {
         admin.setRoles(Set.of(superAdmin));
         userRepository.save(admin);
         if (generated) {
-            log.warn("Created the first super administrator {} with a generated password: {} "
-                    + "(this is shown once and must be changed at first sign-in)", email, rawPassword);
+            // The password is never logged: application logs are aggregated, shipped and
+            // retained far beyond the machine that printed them, so a credential written
+            // here outlives the single moment it was meant to be visible. Operators supply
+            // the password through BOOTSTRAP_ADMIN_PASSWORD, and the admin is forced to
+            // change it at first sign-in regardless.
+            log.warn("Created the first super administrator {} with a generated password. "
+                    + "Set BOOTSTRAP_ADMIN_PASSWORD to choose it yourself; it must be changed "
+                    + "at first sign-in either way.", email);
         } else {
             log.info("Created the first super administrator {}", email);
         }

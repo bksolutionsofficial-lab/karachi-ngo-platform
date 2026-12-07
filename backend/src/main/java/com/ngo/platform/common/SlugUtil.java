@@ -13,12 +13,25 @@ public final class SlugUtil {
         if (input == null || input.isBlank()) {
             return "item";
         }
-        String normalised = Normalizer.normalize(input, Normalizer.Form.NFD)
+        // Bound the input before any regex runs. "[^a-z0-9]+" and the trailing trim are
+        // linear, but an unbounded attacker-supplied string still costs time proportional to
+        // its length on every keystroke that re-derives a slug, so cap it first.
+        String bounded = input.length() > 500 ? input.substring(0, 500) : input;
+        String normalised = Normalizer.normalize(bounded, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .toLowerCase(Locale.ROOT)
-                .replaceAll("[^a-z0-9]+", "-")
-                .replaceAll("^-+|-+$", "");
-        return normalised.isBlank() ? "item" : normalised.substring(0, Math.min(normalised.length(), 150));
+                .replaceAll("[^a-z0-9]+", "-");
+        // Manual trim: avoids a second regex over a string that may be mostly dashes.
+        int start = 0;
+        int end = normalised.length();
+        while (start < end && normalised.charAt(start) == '-') {
+            start++;
+        }
+        while (end > start && normalised.charAt(end - 1) == '-') {
+            end--;
+        }
+        normalised = normalised.substring(start, end);
+        return normalised.isEmpty() ? "item" : normalised.substring(0, Math.min(normalised.length(), 150));
     }
 
     /** Ensures uniqueness by appending -2, -3, ... when the base already exists. */

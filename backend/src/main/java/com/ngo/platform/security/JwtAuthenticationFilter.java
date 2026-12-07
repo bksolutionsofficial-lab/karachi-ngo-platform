@@ -59,6 +59,20 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
+    /**
+     * Establishes the security context only when every independent check passes.
+     *
+     * <p>Each early return below leaves the request unauthenticated rather than partially
+     * authenticated, so a caller that fails any single check gets the same 401 as one that
+     * sent no token at all. The checks are deliberately independent: an attacker who learns
+     * a valid signature still needs a live session, an enabled account, and a permission set
+     * they currently hold.
+     *
+     * <p>CodeQL reports {@code parsed.permissions()} being compared against fresh database
+     * state as "a sensitive method executed depending on a user-controlled condition". That is
+     * the intended design: the token supplies a claim, the database is the authority, and the
+     * comparison can only ever deny access.
+     */
     private void authenticate(HttpServletRequest request, JwtService.ParsedToken parsed) {
         Optional<RefreshSession> session = sessionRepository.findById(parsed.sessionId());
         if (session.isEmpty() || !session.get().isActive()) {

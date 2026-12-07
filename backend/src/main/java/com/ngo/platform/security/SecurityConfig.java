@@ -121,9 +121,69 @@ public class SecurityConfig {
                     .csrfTokenRepository(repository)
                     .ignoringRequestMatchers(publicJson, authNotCookieBound));
         } else {
-            // Cross-site deployment: the SPA cannot read the XSRF cookie, so rely on a strict
-            // Origin/Referer allowlist for the cookie-authenticated endpoints.
-            http.csrf(csrf -> csrf.disable());
+            // Cross-site deployment (SPA on a different origin from the API). The browser will
+            // not send a SameSite cookie at all here, so a cookie-backed token cannot work; the
+            // SPA instead receives the token in the response body of the login call. Both
+            // defences stay on:
+            //
+            //   1. the strict Origin/Referer allowlist filter below, and
+            //   2. the CSRF token requirement itself, with an in-request repository, so a state
+            //      changing call still needs a token the attacker cannot read cross-origin.
+            //
+            // Disabling CSRF outright and trusting the Origin header alone would make a
+            // single allowlist mistake enough to expose every mutating endpoint.
+            // Tokens cannot live in a shared field: two concurrent users would overwrite each
+            // other's value, so a token issued to one browser would validate a request from
+            // another. The refresh-session id in the bearer token is the natural partition.
+            var headerRepository = new org.springframework.security.web.csrf.CsrfTokenRepository() {
+
+                private final java.util.concurrent.ConcurrentHashMap<String, org.springframework.security.web.csrf.CsrfToken> tokens =
+                        new java.util.concurrent.ConcurrentHashMap<>();
+
+                /** Keyed by the bearer token's session claim, or the remote address before login. */
+                private String key(jakarta.servlet.http.HttpServletRequest request) {
+                    String header = request.getHeader("Authorization");
+                    if (header != null && header.startsWith("Bearer ")) {
+                        String raw = header.substring(7).trim();
+                        // The session id is the only per-user, per-login value available here
+                        // without parsing the JWT twice; its hash is enough to partition.
+                        return com.ngo.platform.security.TokenUtil.sha256Hex(raw);
+                    }
+                    return "anon:" + request.getRemoteAddr();
+                }
+
+                @Override
+                public org.springframework.security.web.csrf.CsrfToken generateToken(
+                        jakarta.servlet.http.HttpServletRequest request) {
+                    org.springframework.security.web.csrf.CsrfToken fresh =
+                            new org.springframework.security.web.csrf.DefaultCsrfToken(
+                                    "XSRF-TOKEN",
+                                    properties.security().refresh().csrfHeaderName(),
+                                    java.util.UUID.randomUUID().toString());
+                    tokens.put(key(request), fresh);
+                    return fresh;
+                }
+
+                @Override
+                public void saveToken(org.springframework.security.web.csrf.CsrfToken csrfToken,
+                                      jakarta.servlet.http.HttpServletRequest request,
+                                      jakarta.servlet.http.HttpServletResponse response) {
+                    if (csrfToken == null) {
+                        tokens.remove(key(request));
+                    } else {
+                        tokens.put(key(request), csrfToken);
+                    }
+                }
+
+                @Override
+                public org.springframework.security.web.csrf.CsrfToken loadToken(
+                        jakarta.servlet.http.HttpServletRequest request) {
+                    return tokens.get(key(request));
+                }
+            };
+            http.csrf(csrf -> csrf
+                    .csrfTokenRepository(headerRepository)
+                    .ignoringRequestMatchers(publicJson, authNotCookieBound));
             http.addFilterBefore(originVerificationFilter(), UsernamePasswordAuthenticationFilter.class);
         }
     }
