@@ -142,15 +142,13 @@ jobs:
 
       - name: Build
         id: build
-        uses: docker/build-push-action@v6
-        with:
-          context: backend
-          file: backend/Dockerfile
-          push: false
-          load: true
-          tags: ngo-platform-api:ci
-          cache-from: type=gha
-          cache-to: type=gha,mode=max
+        run: |
+          # Plain `docker build`, not buildx: buildx collapses a failing RUN into one
+          # "process ... did not complete successfully" line with the trace discarded.
+          # The trace is the only part that says which command failed.
+          docker build --progress=plain -f backend/Dockerfile -t ngo-platform-api:ci backend \
+            2>&1 | tee /tmp/build.log
+          test "${PIPESTATUS[0]}" -eq 0
 
       - name: Report a build failure where it can be read
         if: failure() && steps.build.outcome == 'failure'
