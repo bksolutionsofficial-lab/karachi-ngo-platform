@@ -90,9 +90,16 @@ handful of stories; insufficient if the organisation wants fifty.
 
 ### KI-10 — Seeded content is placeholder copy
 
-The four sample CMS pages, eight homepage sections and the seeded gallery album are labelled
-`[Sample]`. They exist so the design can be reviewed, not to describe a real organisation. Every
-value must be replaced before launch — the first-run checklist in `DEPLOYMENT.md` says so.
+The sample CMS pages, eight homepage sections, sample programmes/projects/campaigns, sample news and
+events, and the seeded gallery album are all labelled `[Sample]`. They exist so the design can be
+reviewed, not to describe a real organisation. Every value must be replaced before launch — the
+first-run checklist in `DEPLOYMENT.md` says so.
+
+The organisation's *identity* is deliberately not seeded at all. `site.name`, `site.short_name`,
+`seo.default_title` and `donation.receipt_prefix` ship empty, because inventing a registered NGO
+name, a short name and a receipt prefix would be the most misleading thing the seed could do. Until
+an administrator fills them in, the site shows the neutral `NGO Platform` fallback, receipts use
+`NGO-<year>-<id>`, and the JSON-LD `Organization` block is omitted entirely.
 
 ### KI-11 — No data-import path
 

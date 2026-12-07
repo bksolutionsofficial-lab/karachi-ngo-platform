@@ -186,7 +186,8 @@ expected to fill them, and an empty state says so.
 ## ADR-012 — Placeholder-friendly configuration
 
 **Decision.** Organisation name, colours, contact details, bank details and legal identifiers are all
-settings, not constants in source. Nothing in the codebase assumes "Karachi Education Foundation".
+settings, not constants in source. The name ships **empty** rather than as an invented placeholder,
+so nothing anywhere in the codebase or the database asserts an identity the client never supplied.
 
 **Why.** The platform is a reusable template. A fork should be a settings change and a logo upload,
 not a find-and-replace across two codebases.

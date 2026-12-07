@@ -46,6 +46,13 @@ cd frontend && npx prettier --check "src/**/*.{ts,html,scss}"
   → All matched files use Prettier code style!
 
 # Java structural verification (no JDK available)
+# Seed re-applied to a real PostgreSQL 16 after the identity change
+V1..V4 apply clean, exit 0
+  → 33 tables, 8 roles, 51 permissions, 40 settings (33 public)
+  → 11 CMS pages, 8 homepage sections
+  → SchemaValidationIT's assertions satisfied: site.name / contact.email /
+    site.color_primary are public; security.max_failed_logins is not
+
 tree-sitter-java parse of all 246 files
   → 0 syntax errors
   → every capitalised identifier in code resolves to a declared or imported type

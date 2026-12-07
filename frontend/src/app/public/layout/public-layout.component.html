@@ -208,7 +208,9 @@
 
     <div class="footer-bottom">
       <p>
-        © {{ year }} {{ settings().siteName }}.
+        @if (settings().siteName) {
+          © {{ year }} {{ settings().siteName }}.
+        }
         {{ settings().footerCopyright }}
       </p>
       <ul class="footer-bottom__links">

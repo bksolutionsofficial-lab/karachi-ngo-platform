@@ -31,6 +31,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ### Fixed
 
+- **Footer printed the copyright twice.** The template rendered
+  `© <year> <site name>.` and then appended the whole `footer.copyright` setting,
+  which itself began with `© Karachi Education Foundation. All rights reserved.` —
+  producing two © symbols and two organisation names. The year/name prefix now
+  renders only when a name exists, and the seed value is just the rights sentence.
+- **The seed invented an organisation identity.** `site.name`, `site.short_name`,
+  `seo.default_title` and `donation.receipt_prefix` were seeded as
+  "Karachi Education Foundation" / "KEF". No real organisation was ever supplied, and
+  every other client-specific field (email, phone, bank details, registration
+  numbers) was deliberately left empty — so seeding a name was inconsistent with the
+  stated anti-fabrication rule and would have shipped a fabricated NGO identity.
+  They now ship empty; the site falls back to `NGO Platform`, receipts to
+  `NGO-<year>-<id>`, and the JSON-LD Organization block is omitted until a real name
+  is entered.
 - Frontend gated 31 admin actions on permission codes that do not exist on the server; every such
   check silently failed. Aligned with the real authorities and typed `AuthStore.can` so an unknown
   code is now a compile error.
@@ -55,3 +69,8 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 ## [0.1.0] — unreleased
 
 Initial build. Not yet deployed; see `PROGRESS.md` for what has been verified.
+
+### Verified
+- Migrations V1–V4 re-applied to a real PostgreSQL 16 after the seed change:
+  33 tables, 8 roles, 51 permissions, 40 settings (33 public), 11 CMS pages,
+  8 homepage sections — the exact values `SchemaValidationIT` asserts.

@@ -122,8 +122,8 @@ WHERE r.code = 'VIEWER';
 -- Website settings (placeholder branding — replace from Admin ▸ Settings)
 -- ---------------------------------------------------------------------
 INSERT INTO site_setting (setting_key, setting_value, value_type, setting_group, label, description, is_public, sort_order) VALUES
-  ('site.name',              'Karachi Education Foundation', 'TEXT',     'BRANDING', 'NGO name', 'Displayed in the header, footer and SEO metadata.', TRUE, 10),
-  ('site.short_name',        'KEF',                          'TEXT',     'BRANDING', 'Short name', 'Used where space is limited.', TRUE, 20),
+  ('site.name',              '',                             'TEXT',     'BRANDING', 'NGO name', 'Leave empty until the client supplies the registered name. The site falls back to a neutral placeholder until then.', TRUE, 10),
+  ('site.short_name',        '',                             'TEXT',     'BRANDING', 'Short name', 'Used where space is limited.', TRUE, 20),
   ('site.tagline',           'Opening doors to learning for every child', 'TEXT', 'BRANDING', 'Tagline', 'Short line shown under the logo.', TRUE, 30),
   ('site.description',       'A configurable education NGO platform for Karachi. Replace this description from the admin panel before launch.', 'TEXTAREA', 'BRANDING', 'Organisation description', 'Used as the default SEO description.', TRUE, 40),
   ('site.logo_url',          '',                             'IMAGE',    'BRANDING', 'Logo', 'Upload a logo in the media library and paste its URL.', TRUE, 50),
@@ -146,7 +146,7 @@ INSERT INTO site_setting (setting_key, setting_value, value_type, setting_group,
   ('social.youtube',         '',                             'URL',      'SOCIAL', 'YouTube URL', 'Full URL.', TRUE, 40),
   ('social.x',               '',                             'URL',      'SOCIAL', 'X (Twitter) URL', 'Full URL.', TRUE, 50),
 
-  ('seo.default_title',      'Karachi Education Foundation', 'TEXT',     'SEO',      'Default page title', 'Used when a page has no specific title.', TRUE, 10),
+  ('seo.default_title',      '',                             'TEXT',     'SEO',      'Default page title', 'Used when a page has no specific title.', TRUE, 10),
   ('seo.default_description','Education NGO platform. Replace this with the organisation summary.', 'TEXTAREA', 'SEO', 'Default meta description', 'Keep under 160 characters.', TRUE, 20),
   ('seo.og_image_url',       '',                             'IMAGE',    'SEO',      'Default social share image', 'Recommended 1200x630 pixels.', TRUE, 30),
   ('seo.google_analytics_id','',                             'TEXT',     'SEO',      'Analytics ID', 'Optional. No tracking script is loaded when empty.', TRUE, 40),
@@ -155,10 +155,10 @@ INSERT INTO site_setting (setting_key, setting_value, value_type, setting_group,
   ('donation.account_title', '',                             'TEXT',     'DONATION', 'Account title', 'Must match the NGO registration documents.', TRUE, 20),
   ('donation.account_number','',                             'TEXT',     'DONATION', 'Account number / IBAN', 'Shown on the donation information page.', TRUE, 30),
   ('donation.instructions',  'Online payment is not enabled on this platform yet. Donations are recorded by staff after the transfer is confirmed.', 'TEXTAREA', 'DONATION', 'Donation instructions', 'Explains how donations are currently processed.', TRUE, 40),
-  ('donation.receipt_prefix','KEF',                          'TEXT',     'DONATION', 'Receipt prefix', 'Prefix used when generating receipt numbers.', TRUE, 50),
+  ('donation.receipt_prefix','',                             'TEXT',     'DONATION', 'Receipt prefix', 'Prefix used when generating receipt numbers. Falls back to NGO when empty.', TRUE, 50),
 
   ('footer.about',           'This platform is configured for a Karachi-based education NGO. Branding and contact details are placeholders managed from the admin panel.', 'TEXTAREA', 'GENERAL', 'Footer about text', 'Short paragraph in the footer.', TRUE, 10),
-  ('footer.copyright',       '© Karachi Education Foundation. All rights reserved.', 'TEXT', 'GENERAL', 'Copyright line', 'Shown at the bottom of the footer.', TRUE, 20),
+  ('footer.copyright',       'All rights reserved.',         'TEXT',     'GENERAL', 'Copyright line', 'Appended after the year and NGO name in the footer, so do not repeat them here.', TRUE, 20),
   ('site.announcement',      '',                             'TEXT',     'GENERAL', 'Announcement bar', 'Optional message shown above the header.', TRUE, 30),
 
   ('security.captcha_enabled',        'true',  'BOOLEAN', 'SECURITY', 'Enable CAPTCHA', 'Server-side verification of Turnstile tokens on public forms and admin login.', FALSE, 10),

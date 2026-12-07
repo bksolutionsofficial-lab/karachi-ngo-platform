@@ -22,8 +22,11 @@ The platform consists of:
 The NGO's real identity has **not** been supplied. Therefore:
 
 - All branding is **configurable** through the `WEB_SETTINGS`-style settings API and admin UI.
-- The placeholder name is **"Karachi Education Foundation"** and is explicitly labelled as a placeholder
-  in the admin settings screen and in the seed data (`docs/KNOWN_ISSUES.md` tracks this).
+- The organisation name is **not seeded at all**. `site.name`, `site.short_name`,
+  `seo.default_title` and `donation.receipt_prefix` ship empty; the public site falls back to the
+  neutral `NGO Platform` label and receipts to `NGO-<year>-<id>` until an administrator fills them
+  in. Inventing a registered name would be the most misleading thing the seed could do
+  (`docs/KNOWN_ISSUES.md` KI-10 tracks this).
 - **No** registration numbers, addresses, phone numbers, emails, bank details, financial figures,
   beneficiary statistics or impact claims have been invented. Sample editorial content in the seed
   migration is marked with `[Sample]` and is only there so the CMS can be demonstrated; it is
