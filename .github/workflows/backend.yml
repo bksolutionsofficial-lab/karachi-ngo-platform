@@ -84,6 +84,11 @@ jobs:
               echo '```'
               grep -nE ' ERROR ' /tmp/mvn.log | head -40
               echo '```'
+              echo
+              echo '### Failsafe test failures with context'
+              echo '```'
+              grep -nA 25 '<<< FAILURE!\|<<< ERROR!' /tmp/mvn.log | head -150
+              echo '```'
             } > /tmp/body.md
             if [ -n "$PR_NUMBER" ]; then
               jq -Rs '{body: .}' < /tmp/body.md \
