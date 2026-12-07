@@ -19,6 +19,9 @@ concurrency:
 
 permissions:
   contents: read
+  # Only so a failed build can post its diagnosis as a pull-request comment:
+  # the log stream and job summary are both unreachable from some environments.
+  pull-requests: write
 
 jobs:
   verify:
