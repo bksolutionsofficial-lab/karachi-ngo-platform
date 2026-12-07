@@ -1,0 +1,57 @@
+# Changelog
+
+Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); versions follow
+[Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- **Database** — four Flyway migrations (33 tables) covering authentication, audit, CMS, media,
+  programmes, projects, campaigns, donations, volunteers, news, events, gallery, reports, inquiries,
+  notifications and settings; 51 permissions across 8 modules; 8 seeded roles; 40 typed settings.
+- **Backend** — 235 Java files: JWT access tokens with rotating refresh cookies, TOTP two-factor
+  authentication with recovery codes, invitation and password-reset flows, role-based authorisation
+  with privilege-escalation guards, append-only audit logging, jsoup rich-text sanitisation,
+  magic-byte upload validation, fixed-window rate limiting, CAPTCHA abstraction, OpenAPI
+  documentation, structured error responses with trace ids.
+- **Donations** — manual recording (no gateway by design), PENDING → VERIFIED as the only path into
+  public totals, refunds that preserve the original record, receipt numbering, CSV export, and a
+  `CardDataGuard` that refuses card numbers, security codes and expiry patterns in free text.
+- **Frontend** — Angular 22 standalone application: public site (32 routes), five auth screens,
+  admin shell, dashboard, user/role/permission management, page editor, homepage and navigation
+  editors, media library, CRUD for programmes, projects, campaigns, news, events, reports,
+  donations, volunteers, gallery, inquiries, audit log, notifications and settings.
+- **Accessibility** — skip links, focus management in modals, labelled form controls with
+  `aria-describedby`, live regions for toasts, `data-label` mobile tables, visible focus rings.
+- **Tests** — 7 backend unit suites, 1 Testcontainers schema test, 3 frontend specs (23 assertions).
+- **Tooling** — Dockerfile, docker-compose, four GitHub Actions workflows, Prettier configuration.
+- **Documentation** — architecture, requirements, RBAC matrix, API reference, testing, deployment,
+  decisions, known issues, this changelog.
+
+### Fixed
+
+- Frontend gated 31 admin actions on permission codes that do not exist on the server; every such
+  check silently failed. Aligned with the real authorities and typed `AuthStore.can` so an unknown
+  code is now a compile error.
+- Backend had no `@SpringBootApplication` class and could not start.
+- 37 Angular template errors that `tsc` does not report (missing pipes and components, boolean
+  attribute bindings).
+- Nine components read route parameters once, so navigating between two records showed stale data.
+- Reports linked to a nonexistent slug route instead of the id-based download endpoint.
+- Password validator tolerated three repeated characters while documenting four.
+
+### Security
+
+- Access token held in memory only; never in `localStorage` or `sessionStorage`.
+- Refresh token in an `HttpOnly`, `Secure`, `SameSite` cookie, rotated on every use.
+- CSRF defence in two modes (double-submit cookie, or strict Origin allowlist for cross-site
+  deployments), with Origin verification always applied.
+- Rich text sanitised on write, so stored content can never be executable markup.
+- `StartupSecurityValidator` refuses to boot the `staging`/`prod` profiles with a weak JWT secret, a
+  wildcard CORS origin, or Turnstile selected without a secret.
+- Uploads validated by magic bytes, not extension; served through an opaque key.
+
+## [0.1.0] — unreleased
+
+Initial build. Not yet deployed; see `PROGRESS.md` for what has been verified.

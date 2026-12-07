@@ -78,7 +78,8 @@ npm ci
 npm run build          # outputs dist/frontend/browser
 ```
 
-Point `src/environments/environment.production.ts` at the API's public URL, then deploy
+Point `src/environments/environment.prod.ts` (used by `ng build` via the `production`
+configuration) at the API's public URL, then deploy
 `dist/frontend/browser` to Cloudflare Pages.
 
 `frontend/public/_redirects` provides the SPA fallback:

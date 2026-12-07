@@ -83,7 +83,17 @@ export class SeoService {
     element.setAttribute('href', href);
   }
 
+  /**
+   * Absolute origin for canonical URLs.
+   *
+   * <p>Configured `siteUrl` wins when present, because the origin a page is served from is not
+   * always the origin it should be indexed under (a preview deployment, a staging host, a www
+   * alias). Falling back to the live origin keeps local development honest.
+   */
   private siteOrigin(): string {
+    if (environment.siteUrl) {
+      return environment.siteUrl.replace(/\/$/, '');
+    }
     if (typeof window !== 'undefined' && window.location?.origin) {
       return window.location.origin;
     }

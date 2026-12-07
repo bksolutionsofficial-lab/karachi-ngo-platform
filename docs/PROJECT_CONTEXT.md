@@ -50,6 +50,8 @@ The NGO's real identity has **not** been supplied. Therefore:
 3. **No fake statistics.** Dashboard numbers come from real aggregate queries.
 4. **No secrets in the repo.** Everything is environment-variable driven with `.env.example` placeholders.
 5. **No TODO placeholders for required features.** Blockers go to `docs/KNOWN_ISSUES.md` instead.
+6. **Never render data the API did not supply.** If a statistic, total or chart has no source, hide
+   the section. A plausible-looking invented figure is worse than an empty space — see ADR-011.
 6. **Every schema change is a Flyway migration.** Hibernate never runs `ddl-auto=update`.
 
 ## 5. Non-goals (explicitly out of scope for this iteration)

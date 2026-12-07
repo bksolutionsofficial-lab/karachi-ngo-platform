@@ -15,7 +15,7 @@ Derived from the client master brief. Each requirement carries an ID used in `TE
 | FR-PUB-03 | Education Programs listing + detail page | ✅ |
 | FR-PUB-04 | Projects listing + detail, filter by category/status | ✅ |
 | FR-PUB-05 | Active Campaigns listing + detail with verified-only progress | ✅ |
-| FR-PUB-06 | Success Stories listing + detail | ⏳ (rendered from CMS pages — see KNOWN_ISSUES) |
+| FR-PUB-06 | Success Stories listing + detail | ✅ (rendered from CMS pages — see KI-09) |
 | FR-PUB-07 | Our Impact page with aggregate statistics | ✅ |
 | FR-PUB-08 | Volunteer With Us page with validated application form + CAPTCHA | ✅ |
 | FR-PUB-09 | Become a Partner page with partner inquiry form | ✅ |
@@ -29,7 +29,8 @@ Derived from the client master brief. Each requirement carries an ID used in `TE
 | FR-PUB-17 | Privacy Policy and Terms & Conditions rendered from CMS-managed legal pages | ✅ |
 | FR-PUB-18 | Global navigation and footer editable through CMS | ✅ |
 | FR-PUB-19 | SEO: per-page title/description/OG/Twitter metadata, canonical URL, JSON-LD organization schema | ✅ |
-| FR-PUB-20 | `robots.txt` + `sitemap.xml` generation | ✅ |
+| FR-PUB-20 | `robots.txt` + JSON-LD organisation/article/breadcrumb structured data | ✅ |
+| FR-PUB-21 | `sitemap.xml` generation | ⏳ static SPA; requires build-time generation from published slugs |
 
 ### 1.2 Authentication & security
 

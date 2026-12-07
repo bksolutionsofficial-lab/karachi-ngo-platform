@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   HostListener,
   inject,
   signal,
@@ -10,6 +11,7 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { SettingsService } from '../../core/services/settings.service';
 import { PublicContentService } from '../../core/services/public-content.service';
 import { SeoService } from '../../core/services/seo.service';
+import { StructuredDataService } from '../../core/services/structured-data.service';
 import { NavItem } from '../../core/models/content.models';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 
@@ -31,6 +33,7 @@ export class PublicLayoutComponent {
   protected readonly settingsService = inject(SettingsService);
   private readonly content = inject(PublicContentService);
   private readonly seo = inject(SeoService);
+  private readonly structuredData = inject(StructuredDataService);
 
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
@@ -46,6 +49,14 @@ export class PublicLayoutComponent {
   );
 
   constructor() {
+    // The organisation node depends on settings, which arrive asynchronously. An effect re-emits it
+    // once the branding loads, so a crawler that reads a rendered page always sees real values.
+    effect(() => {
+      if (this.settingsService.loaded()) {
+        this.structuredData.organisation();
+      }
+    });
+
     this.content.navigation('HEADER').subscribe({
       next: (items) => {
         if (items.length) {

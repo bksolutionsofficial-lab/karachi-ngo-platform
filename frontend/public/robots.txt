@@ -1,0 +1,11 @@
+# Public site
+User-agent: *
+Allow: /
+
+# The admin area is not secret — every route is behind authentication and the API re-checks
+# permissions — but there is no reason to index it, and a crawl of the sign-in page wastes budget.
+Disallow: /admin/
+Disallow: /admin
+
+# Sitemap location is declared so a crawler that finds the site through a link still discovers it.
+Sitemap: https://example.org/sitemap.xml

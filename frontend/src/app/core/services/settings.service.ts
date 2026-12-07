@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { ApiService } from './api.service';
+import { environment } from '../../../environments/environment';
 import { SettingItem, SettingsMap } from '../models/admin.models';
 
 export interface PublicSettings {
@@ -33,8 +34,16 @@ export interface PublicSettings {
   analyticsId: string;
 }
 
+/**
+ * Fallback used until `/public/settings` answers, and if it never does.
+ *
+ * <p>It deliberately carries no organisation name: a placeholder that looks like a real
+ * organisation would be rendered into the header, the page title and the Open Graph tags on a
+ * deployment whose settings never loaded. An empty name lets each consumer fall back to its own
+ * neutral wording instead.
+ */
 const EMPTY: PublicSettings = {
-  siteName: 'Karachi Education Foundation',
+  siteName: '',
   shortName: '',
   tagline: '',
   description: '',
@@ -75,7 +84,8 @@ export class SettingsService {
 
   readonly settings = this.settingsSignal.asReadonly();
   readonly loaded = this.loadedSignal.asReadonly();
-  readonly siteName = computed(() => this.settingsSignal().siteName || EMPTY.siteName);
+  /** Falls back to a neutral label, never to a named organisation. */
+  readonly siteName = computed(() => this.settingsSignal().siteName || environment.siteName);
 
   loadPublic(): Observable<SettingsMap> {
     return this.api.get<SettingsMap>('/public/settings').pipe(
