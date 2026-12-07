@@ -47,9 +47,14 @@ class ConfigurationContractTest {
         Set<String> declared = findIn(Files.readString(APPLICATION_YML), PLACEHOLDER);
         Set<String> documented = findIn(Files.readString(ENV_EXAMPLE), ENV_LINE);
 
-        // Path vars consumed by Spring itself rather than by a ${} placeholder are legitimate.
+        // Read by Spring's own configuration binding rather than by a ${} placeholder in
+        // application.yml: SPRING_DATASOURCE_* overrides spring.datasource.* by convention,
+        // SPRING_PROFILES_ACTIVE selects a document, JAVA_OPTS is passed to the JVM, and
+        // KAFKA_BOOTSTRAP_SERVERS is reserved for a future event stream.
         Set<String> frameworkProvided = Set.of(
-                "SPRING_PROFILES_ACTIVE", "JAVA_OPTS", "KAFKA_BOOTSTRAP_SERVERS");
+                "SPRING_PROFILES_ACTIVE", "JAVA_OPTS", "KAFKA_BOOTSTRAP_SERVERS",
+                "SPRING_DATASOURCE_URL", "SPRING_DATASOURCE_USERNAME",
+                "SPRING_DATASOURCE_PASSWORD");
 
         // Every variable the application declares must be documented — that is the point of
         // the file. The framework-provided ones are the reverse case: they are read by the
