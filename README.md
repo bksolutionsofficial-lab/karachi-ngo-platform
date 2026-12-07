@@ -7,9 +7,12 @@ Built for an organisation that needs a credible public presence and a workflow i
 operate — not a marketing site pretending to be a product, and not an enterprise suite nobody will
 learn.
 
-> **Status:** feature-complete and compiling on the frontend; the backend has not yet been compiled
-> (no JDK in the build environment). See [`docs/PROGRESS.md`](docs/PROGRESS.md) for exactly what has
-> been verified and [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) for what has not.
+> **Status:** feature-complete, and both halves build green in CI —
+> `mvn verify` (115 unit tests, 6 Testcontainers integration tests against PostgreSQL 16),
+> `ng build`, `ng test` (23 tests), Prettier, OWASP dependency audit, gitleaks and both
+> CodeQL analyses. What is still unverified is narrower: no browser has rendered the admin
+> screens and no deployment has been run. See [`docs/PROGRESS.md`](docs/PROGRESS.md) for the
+> evidence and [`docs/KNOWN_ISSUES.md`](docs/KNOWN_ISSUES.md) for the gaps.
 
 ---
 

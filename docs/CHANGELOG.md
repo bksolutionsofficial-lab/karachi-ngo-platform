@@ -55,7 +55,37 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 - Reports linked to a nonexistent slug route instead of the id-based download endpoint.
 - Password validator tolerated three repeated characters while documenting four.
 
+#### Found by the first real build
+
+The backend had never been compiled. GitHub Actions compiled it, and eleven defects
+surfaced that no static check had caught:
+
+- **The application could not start.** `CampaignRepository` declared
+  `countByPublishStatusAndDeletedAtIsNull`, but `Campaign` names that field `status`
+  (`Project` is the one entity that calls it `publishStatus`). Spring Data refused to
+  create the repository, so every integration test errored in context startup.
+- **Recovery codes threw.** `TokenUtil.recoveryCode` allocated five bytes and sliced
+  `substring(4, 8)`; it also mapped `Math.abs(b % 10)`, which is `-128` for one byte
+  value in 256. Fixed by reading eight bytes with `Byte.toUnsignedInt`.
+- `MediaController` annotated a parameter with `@RequestBody` without importing it.
+- `User` declared `getRoles()` but no `setRoles()`, although `UserService` and
+  `BootstrapSeeder` both call it. The setter copies into a `HashSet`, because
+  `BootstrapSeeder` passes `Set.of(...)`, which is immutable.
+- `MailService` built Thymeleaf contexts with a double-brace initialiser, which compiles
+  only by creating an anonymous subclass of a **final** class.
+- `HtmlSanitizer` set `loading="lazy"` on embedded iframes but never whitelisted the
+  attribute for `iframe`, so jsoup stripped it straight back out.
+- `ConfigurationContractTest.noPhantomVariables` asserted the inverse of its own intent.
+  Corrected, it immediately found three real entries.
+- `SchemaValidationIT.expectedTables` named six tables that have never existed, and
+  omitted three that do.
+
 ### Security
+
+- **No committed secrets in `docker-compose.yml`.** It shipped a literal `JWT_SECRET`
+  and datasource password (gitleaks, correctly, objected). Both now come from the
+  environment; `JWT_SECRET` has no fallback, so the prod startup validator fails loudly
+  instead of signing tokens with a key published on GitHub.
 
 - Access token held in memory only; never in `localStorage` or `sessionStorage`.
 - Refresh token in an `HttpOnly`, `Secure`, `SameSite` cookie, rotated on every use.

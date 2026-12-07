@@ -10,7 +10,7 @@ observed.
 |---|---|---|
 | Database migrations (4 files, 33 tables) | ✅ | ✅ Applied to PostgreSQL 16 and inspected |
 | Seed data (51 permissions, 8 roles, 40 settings, 11 pages, 8 sections, 11 nav items) | ✅ | ✅ Counted in the live database |
-| Backend (246 Java files) | ✅ | ⚠️ Syntax + semantic cross-checks pass; never passed through `javac` — see KI-01 |
+| Backend (246 Java files) | ✅ | **`mvn verify` green in CI**: compiles, 115 unit + 6 integration tests pass |
 | Backend unit tests (7 suites) | ✅ | ⚠️ Never executed (same reason) |
 | Backend integration test (`SchemaValidationIT`) | ✅ | ⚠️ Never executed |
 | Frontend (129 TS, 27 HTML, 34 SCSS files) | ✅ | ✅ `ng build` clean, `ng test` 23 green |
@@ -44,6 +44,23 @@ cd frontend && npx ng test --watch=false
 # Formatting
 cd frontend && npx prettier --check "src/**/*.{ts,html,scss}"
   → All matched files use Prettier code style!
+
+# FIRST REAL BUILD — GitHub Actions, run on every push since
+mvn -B -ntp verify                        -> BUILD SUCCESS
+  unit tests   115 pass, 0 fail           (8 suites)
+  integration    6 pass, 0 fail           (SchemaValidationIT, Testcontainers + PostgreSQL 16)
+  V1..V4 migrate clean against the container
+ng build / ng test / prettier --check     -> all green in CI
+OWASP dependency-check                    -> advisory without NVD_API_KEY, blocking with one
+gitleaks                                  -> clean after the compose-file secret was removed
+CodeQL (java-kotlin, javascript-typescript) -> both analyses succeed
+
+# What the first build found that no static check had
+11 defects, listed in KNOWN_ISSUES KI-01. Two had user-visible consequences:
+  * the application could not start at all (Campaign repository, unresolvable property)
+  * recovery codes threw an exception on roughly one call in three
+The structural checks below are worth keeping — they cost seconds and catch drift — but
+they found none of these. Only executing the code did.
 
 # Java structural verification (no JDK available)
 # Seed re-applied to a real PostgreSQL 16 after the identity change

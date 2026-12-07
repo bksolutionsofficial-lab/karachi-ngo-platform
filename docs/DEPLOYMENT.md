@@ -142,3 +142,17 @@ automatically.** Flyway migrations are therefore written forward-only and additi
 nullable or has a default, and a dropped column is removed in a later release than the code that
 stopped using it. Follow the expand/migrate/contract pattern rather than editing an applied
 migration.
+
+## Repository secrets the CI expects
+
+Set these under **Settings ▸ Secrets and variables ▸ Actions**:
+
+| Secret | Required | Effect if absent |
+|---|---|---|
+| `NVD_API_KEY` | recommended | The OWASP dependency audit cannot query the NVD feed (the plugin aborts rather than degrading). Without it the job warns and passes instead of blocking. A free key: <https://nvd.nist.gov/developers/request-an-api-key>. |
+| `GITLEAKS_LICENSE` | only for organisations | `gitleaks-action` is free for personal accounts and needs a licence for organisation-owned repositories. |
+
+Nothing else is required: `GITHUB_TOKEN` is provided by Actions, and every runtime
+secret (`JWT_SECRET`, `MAIL_PASSWORD`, `STORAGE_S3_*`) is supplied by the deployment
+platform, never by the repository.
+

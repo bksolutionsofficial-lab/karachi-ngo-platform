@@ -5,33 +5,34 @@ reader can decide whether it matters for their use.
 
 ## Blocking for a real deployment
 
-### KI-01 — The backend has never been *compiled* (only parsed and analysed)
+### KI-01 — RESOLVED — the backend compiles and its tests pass
 
-**Impact: medium-high.** No JDK or Maven is available in the development sandbox, and Maven Central is
-unreachable from it, so `mvn verify` has never run. Syntax and semantic consistency have been
-verified by other means (below), but nothing has been through `javac`, so **compile errors cannot be
-ruled out**. Typical survivors at this stage are missing imports, wrong argument types in a builder
-chain, and generic inference failures — not structural mistakes.
+**Was:** no JDK or Maven in the development sandbox, so `mvn verify` had never run and
+compile errors could not be ruled out. Symbolic checks (tree-sitter parse, entity↔schema
+column matching, `@PreAuthorize`↔seed comparison) found nothing, but none of them is
+`javac`.
 
-**What has been verified instead:**
+**Closed by GitHub Actions.** `mvn -B -ntp verify` now runs green: the 115 unit tests and
+6 Testcontainers integration tests all pass against PostgreSQL 16, and the packaging step
+succeeds. Eleven real defects were found and fixed in the process — none of them symbolic:
 
-| Check | Method | Result |
-|---|---|---|
-| Syntax of all 246 Java files | `tree-sitter-java` grammar (full Java 21 parse) | 0 errors |
-| Every capitalised identifier in code resolves | cross-file type index, comments and strings stripped | 0 unresolved project types |
-| `@Enumerated`, `@JdbcTypeCode` | inline fully-qualified annotations confirmed | consistent |
-| JSONB mapping | `jsonb` columns confirmed in V1 and V2; annotations match | consistent |
-| Entity ↔ schema columns | every `@Column(name=…)`/`@JoinColumn` matched against parsed DDL | 0 mismatches |
-| `@PreAuthorize` codes | 51/51 present in the seed | exact |
-| Env-variable contract | 47 declared vs documented | exact |
-| File ↔ class ↔ package | every file's first top-level type and package match its path | 0 mismatches |
+| Defect | Why nothing else caught it |
+|---|---|
+| `MediaController` used `@RequestBody` without importing it | missing imports are only an error to `javac` |
+| `User` had `getRoles()` but no `setRoles()`, called from two places | a cross-file method index needed the call graph |
+| `MailService` extended Thymeleaf's final `Context` via a double-brace initialiser | Java's rule about final classes |
+| `Campaign` derived queries said `publishStatus` but the field is `status` | Spring Data resolves these at startup, not compile time |
+| `TokenUtil.recoveryCode` sliced `substring(4,8)` from 5 bytes | threw on ~1 run in 3, never on the happy path a test author writes first |
+| `HtmlSanitizer` added `loading=lazy` to an attribute set that excluded it | jsoup stripped it back out silently |
+| `ConfigurationContractTest` asserted the opposite of its own intent | `containsAll` where `removeAll` was meant |
+| `SchemaValidationIT.expectedTables` listed six tables that never existed | the list was written from memory, not from the migrations |
+| `BootstrapSeeder` logged a generated password | CodeQL |
+| CSRF disabled outright in cross-site mode | CodeQL |
+| `SlugUtil` ran regexes over unbounded input | CodeQL |
 
-**Mitigation.** The CI workflow runs `mvn -B -ntp verify` — but GitHub Actions is not enabled on this
-repository, so it will not run until it is. Until then, run `mvn -B verify` locally before trusting
-the backend.
-
-**Resolution.** Compile it once, fix whatever `javac` reports, and change this entry to a resolved
-note in `PROGRESS.md`.
+**Lesson recorded in `PROGRESS.md`:** the symbolic checks were genuinely useful — they
+found nothing wrong because the *structure* was sound — but they could not see a single
+one of the eleven defects above. Only execution finds those. Run the build.
 
 ### KI-02 — Admin screens have never been rendered in a real browser
 
