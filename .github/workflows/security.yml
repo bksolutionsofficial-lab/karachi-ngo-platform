@@ -104,51 +104,49 @@ jobs:
           fetch-depth: 0
 
       - name: Gitleaks
-        id: gitleaks
-        uses: gitleaks/gitleaks-action@v2
-        env:
-          # Needed for pull-request annotations.
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # The repository config is picked up automatically, but naming it removes any
-          # doubt about which rules ran, and makes a silent fallback to defaults visible.
-          GITLEAKS_CONFIG: .gitleaks.toml
-          # Print the finding, not just the exit code: the run log is not reachable from
-          # every environment, and "something matched" without the rule and path is useless.
-          GITLEAKS_LOG_OPTS: --verbose
-
-      - name: Publish the gitleaks finding, if any
-        if: failure()
+        # Runs the pinned binary directly instead of the action wrapper, so the finding is
+        # printed rather than buried in a step summary and a SARIF artifact that some
+        # environments cannot reach.
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
-          echo "PR_NUMBER='$PR_NUMBER' has_token=$([ -n "$GH_TOKEN" ] && echo yes || echo no)"
-          [ -n "$PR_NUMBER" ] || exit 0
-          # Running the detector again, with a plain-text report, is the only way to see what
-          # matched: the action keeps its findings in the job summary and a SARIF artifact, and
-          # neither is reachable from every environment. Pin the same upstream image the action
-          # wraps so the result is the same one that failed.
+          set +e
           docker run --rm -v "$PWD:/repo" -w /repo zricethezav/gitleaks:v8.21.2 \
-            detect --source=/repo --config=/repo/.gitleaks.toml --no-git --report-format=json \
-            --report-path=/repo/gitleaks-report.json > /tmp/gl.log 2>&1 || true
-          tail -n 30 /tmp/gl.log || true
+            detect --source=/repo --config=/repo/.gitleaks.toml --redact --verbose \
+            --report-format=json --report-path=/repo/gitleaks-report.json --exit-code=2 \
+            > /tmp/gl.log 2>&1
+          status=$?
+          echo "gitleaks exit=$status"
+          tail -n 40 /tmp/gl.log
+
+          if [ $status -eq 0 ]; then
+            exit 0
+          fi
 
           {
-            echo 'Gitleaks reported a match. Findings:'
+            echo 'Gitleaks reported a match.'
+            echo ''
             echo '```'
-            if [ -f gitleaks-report.json ]; then
-              jq -r '.[] | "\(.RuleID) | \(.File):\(.StartLine) | \(.Match[0:80])"' \
+            if [ -s gitleaks-report.json ]; then
+              jq -r '.[] | "\(.RuleID) | \(.File):\(.StartLine) | \(.Match)"' \
                 gitleaks-report.json 2>/dev/null | head -40
             else
-              echo 'no report produced'
+              echo '(no JSON report produced; see the log tail below)'
+              tail -n 25 /tmp/gl.log
             fi
             echo '```'
           } > /tmp/body.md
 
-          jq -Rs '{body: .}' /tmp/body.md > /tmp/payload.json
-          curl -sS -X POST \
-            -H "Authorization: Bearer $GH_TOKEN" \
-            -H "Accept: application/vnd.github+json" \
-            -H "Content-Type: application/json" \
-            --data-binary @/tmp/payload.json \
-            "https://api.github.com/repos/${{ github.repository }}/issues/$PR_NUMBER/comments" | head -c 300 || true
+          if [ -n "$PR_NUMBER" ]; then
+            jq -Rs '{body: .}' /tmp/body.md > /tmp/payload.json
+            curl -sS -X POST \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "Content-Type: application/json" \
+              --data-binary @/tmp/payload.json \
+              "https://api.github.com/repos/${{ github.repository }}/issues/$PR_NUMBER/comments" | head -c 300 || true
+          fi
+          exit 1
