@@ -55,7 +55,32 @@ jobs:
 
       - name: Compile, unit-test and package
         working-directory: backend
-        run: mvn -B -ntp verify
+        run: |
+          set +e
+          mvn -B -ntp verify > /tmp/mvn.log 2>&1
+          status=$?
+          # Run logs are streamed from storage that some environments cannot reach, so the
+          # most useful part of a failure is also written to the job summary, where it stays
+          # attached to the run and is readable in the browser and over the API.
+          if [ $status -ne 0 ]; then
+            {
+              echo "## Maven failed with exit code $status"
+              echo ''
+              echo '### Errors'
+              echo '```'
+              grep -E '^\[ERROR\]' /tmp/mvn.log | head -60
+              echo '```'
+              echo ''
+              echo '### Failing tests (if the build reached the test phase)'
+              echo '```'
+              grep -E 'Tests run:|<<< (FAILURE|ERROR)' /tmp/mvn.log | head -40
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          else
+            grep -E 'Tests run:|BUILD SUCCESS' /tmp/mvn.log | tail -30 >> "$GITHUB_STEP_SUMMARY"
+          fi
+          tail -n 40 /tmp/mvn.log
+          exit $status
 
       - name: Upload test reports
         if: always()
