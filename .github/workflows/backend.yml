@@ -162,6 +162,9 @@ jobs:
           # reachable from every environment.
           docker build -f backend/Dockerfile backend > /tmp/docker.log 2>&1 || true
           tail -n 60 /tmp/docker.log
+          # Annotations are readable over the API; the log stream is not.
+          grep -iE 'ERROR|error:|not found|404|failed' /tmp/docker.log | head -20 | \
+            while IFS= read -r line; do echo "::error::${line}"; done
           [ -n "$PR_NUMBER" ] || exit 0
           {
             echo 'Container image build failed.'
