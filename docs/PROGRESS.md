@@ -10,13 +10,13 @@ observed.
 |---|---|---|
 | Database migrations (4 files, 33 tables) | ✅ | ✅ Applied to PostgreSQL 16 and inspected |
 | Seed data (51 permissions, 8 roles, 40 settings, 11 pages, 8 sections, 11 nav items) | ✅ | ✅ Counted in the live database |
-| Backend (246 Java files) | ✅ | **`mvn verify` green in CI**: compiles, 115 unit + 6 integration tests pass |
-| Backend unit tests (7 suites) | ✅ | ⚠️ Never executed (same reason) |
-| Backend integration test (`SchemaValidationIT`) | ✅ | ⚠️ Never executed |
+| Backend (246 Java files) | ✅ | ✅ **`mvn verify` green in CI**: compiles, 115 unit + 6 integration tests pass |
+| Backend unit tests (7 suites) | ✅ | ✅ Executed by the Backend workflow on every `backend/**` change |
+| Backend integration test (`SchemaValidationIT`) | ✅ | ✅ Executed by the Backend workflow against a `postgres:16-alpine` service |
 | Frontend (129 TS, 27 HTML, 34 SCSS files) | ✅ | ✅ `ng build` clean, `ng test` 23 green |
 | Frontend unit tests (3 specs, 23 assertions) | ✅ | ✅ Executed |
-| CI workflows (4) | ✅ | ⚠️ Never triggered |
-| Deployment artifacts (Dockerfile, compose, `_redirects`) | ✅ | ⚠️ Docker unavailable in the sandbox |
+| CI workflows (4) | ✅ | ✅ Triggered on every push; Backend, Security and CodeQL all green |
+| Deployment artifacts (Dockerfile, compose, `_redirects`) | ✅ | ✅ Image built and started in CI (`backend.yml`, `image` job) |
 
 ## Verification log
 

@@ -5,6 +5,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Fixed
+
+- **Docker image** — the build stage ran `mvn` on a JDK-only base image with no Maven and no
+  wrapper, so the image could never be built; CI hid it because the workflow installs Maven
+  separately. The stage now uses `maven:3.9-eclipse-temurin-21-alpine`, and `backend.yml` gained
+  an `image` job that builds the Dockerfile and asserts the jar loads, so this class of defect is
+  visible rather than silent.
+
 ### Added
 
 - **Database** — four Flyway migrations (33 tables) covering authentication, audit, CMS, media,

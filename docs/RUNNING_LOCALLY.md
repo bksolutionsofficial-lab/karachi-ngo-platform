@@ -165,7 +165,7 @@ in-memory database would not validate.
 |---|---|
 | API exits with `JWT_SECRET must be provided when running the staging or production profile` | The container defaults to `prod`. Compose sets `SPRING_PROFILES_ACTIVE: local`; if you run the Dockerfile directly, pass `-e SPRING_PROFILES_ACTIVE=local` or supply a real secret. |
 | `no such file or directory: infrastructure/docker/docker-compose.yml` | You are not in the repository root. `cd` to the folder containing `backend/` and `frontend/`, or run `docker compose -f docker-compose.yml up` from inside `infrastructure/docker/`. |
-| `curl /actuator/health` never answers | First build resolves every Maven dependency. `docker compose logs -f api` to watch it. |
+| `curl /actuator/health` never answers | First build resolves every Maven dependency and pulls `maven:3.9-eclipse-temurin-21-alpine` and `eclipse-temurin:21-jre-alpine` — several hundred MB on a cold machine. `docker compose logs -f api` to watch it. |
 | Login says invalid credentials | The seed only runs on an empty `app_user` table. Change the values, then `docker compose down -v` (deletes the database) and start again. |
 | `npm start` loads but every request 404s | The backend is not up, or is on a different port than `src/proxy.conf.json` expects. |
 | Uploads disappear after a restart | `STORAGE_PROVIDER: LOCAL` writes into the container. Known issue KI-06 — mount a volume, or configure S3. |

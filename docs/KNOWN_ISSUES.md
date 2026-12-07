@@ -34,6 +34,23 @@ succeeds. Eleven real defects were found and fixed in the process — none of th
 found nothing wrong because the *structure* was sound — but they could not see a single
 one of the eleven defects above. Only execution finds those. Run the build.
 
+### KI-01b — RESOLVED — the Docker image could never have been built
+
+**Was:** the build stage ran `mvn` on `eclipse-temurin:21-jdk-alpine`, which contains a JDK and
+nothing else, and there was no Maven wrapper. `docker compose up --build` therefore could not
+succeed, while CI stayed green the whole time because the workflow installs Maven on the runner
+itself and never built the image.
+
+**Fix:** the build stage now uses `maven:3.9-eclipse-temurin-21-alpine`, Maven's own published
+image on the same 3.9.x line. A hand-rolled "download a tarball and verify it" script was written
+first and abandoned: it put a mirror and a checksum between the developer and a working image, and
+its own failures were invisible.
+
+**Guard:** `backend.yml` gained an `image` job that builds the Dockerfile and then asserts the jar
+is where the entrypoint looks. Without a database the application cannot finish starting, so the
+job asserts the opposite of a full start and that the JVM reported a datasource failure rather
+than "no main manifest attribute". The class of bug is now visible to CI.
+
 ### KI-02 — Admin screens have never been rendered in a real browser
 
 **Impact: medium.** `ng build` proves the templates compile; it does not prove they look right or
