@@ -35,11 +35,17 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
+          # The NVD API rejects unauthenticated bulk feeds, so the plugin aborts before it
+          # analyses anything. An optional repository secret keeps the job meaningful; without
+          # it the check still runs against the cached dataset, which is slower and can lag
+          # recent disclosures.
+          NVD_API_KEY: ${{ secrets.NVD_API_KEY }}
         # Fail at CVSS 7 (high) and above. Lower-severity findings are reported but do not block,
         # because a transitive medium with no fix available must not stop every merge.
         run: |
           set +e
-          mvn -B -ntp org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 -DskipTests > /tmp/owasp.log 2>&1
+          mvn -B -ntp org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 -DskipTests \
+            ${NVD_API_KEY:+-DnvdApiKey=$NVD_API_KEY} > /tmp/owasp.log 2>&1
           status=$?
           tail -n 40 /tmp/owasp.log
 
@@ -97,4 +103,8 @@ jobs:
         id: gitleaks
         uses: gitleaks/gitleaks-action@v2
         env:
+          # Needed for pull-request annotations.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # The repository config is picked up automatically, but naming it removes any
+          # doubt about which rules ran, and makes a silent fallback to defaults visible.
+          GITLEAKS_CONFIG: .gitleaks.toml
