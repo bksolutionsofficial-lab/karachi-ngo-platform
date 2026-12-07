@@ -5,6 +5,25 @@
 # =====================================================================
 FROM eclipse-temurin:21-jdk-alpine AS build
 
+# eclipse-temurin:*-jdk-alpine ships a JDK and nothing else — no Maven. Installed here at a
+# pinned version rather than taken from the Alpine repository, so a rebuild in six months
+# produces the same build as today.
+# The Apache checksum file is "<hash>  <filename>", which is exactly what `sha512sum -c`
+# expects, so the archive keeps its published name and verification needs no rewriting.
+ARG MAVEN_VERSION=3.9.16
+RUN set -eux; \
+    apk add --no-cache curl tar; \
+    base="https://archive.apache.org/dist/maven/maven-3/${MAVEN_VERSION}/binaries"; \
+    archive="apache-maven-${MAVEN_VERSION}-bin.tar.gz"; \
+    curl -fsSL -o "/tmp/${archive}" "\${base}/\${archive}"; \
+    curl -fsSL -o "/tmp/\${archive}.sha512" "\${base}/\${archive}.sha512"; \
+    cd /tmp; \
+    sha512sum -c "\${archive}.sha512"; \
+    tar -xzf "\${archive}" -C /opt; \
+    ln -s "/opt/apache-maven-${MAVEN_VERSION}/bin/mvn" /usr/local/bin/mvn; \
+    rm -f "/tmp/\${archive}" "/tmp/\${archive}.sha512"; \
+    mvn -v
+
 WORKDIR /build
 
 # Copy only the POM first so dependency resolution is cached across source changes.
