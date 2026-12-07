@@ -40,10 +40,16 @@ services:
       SPRING_PROFILES_ACTIVE: local
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/ngo_platform
       SPRING_DATASOURCE_USERNAME: ngo_app
-      SPRING_DATASOURCE_PASSWORD: change-me-local-only
-      # Development-only signing key. The startup validator refuses the prod profile with anything
-      # this short, which is the point of having it.
-      JWT_SECRET: ZGV2LW9ubHktc2VjcmV0LWtleS10aGF0LW5lZWRzLW92ZXJyaWRpbmc=
+      # Optional overrides: a committed default password or signing key is a credential in
+      # source control, however obviously placeholder it looks. Supply them from a local .env
+      # file (compose reads it automatically) or from the shell:
+      #
+      #   SPRING_DATASOURCE_PASSWORD=... JWT_SECRET=... docker compose up
+      #
+      # The application refuses to start under the prod profile without a real JWT_SECRET, so an
+      # unset value fails loudly rather than silently running on a known key.
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-}
+      JWT_SECRET: ${JWT_SECRET:-}
       CORS_ALLOWED_ORIGINS: http://localhost:4200
       CSRF_MODE: COOKIE
       CAPTCHA_PROVIDER: NOOP
