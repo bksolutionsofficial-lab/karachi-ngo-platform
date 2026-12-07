@@ -122,6 +122,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
+          echo "PR_NUMBER='$PR_NUMBER' has_token=$([ -n "$GH_TOKEN" ] && echo yes || echo no)"
           [ -n "$PR_NUMBER" ] || exit 0
           # Running the detector again, with a plain-text report, is the only way to see what
           # matched: the action keeps its findings in the job summary and a SARIF artifact, and
