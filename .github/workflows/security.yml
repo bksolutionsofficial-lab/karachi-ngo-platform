@@ -11,6 +11,9 @@ on:
 
 permissions:
   contents: read
+  # So a failing scan can post its findings as a pull-request comment: the log
+  # stream and job summary are not reachable from every environment.
+  pull-requests: write
 
 jobs:
   dependencies:
@@ -29,9 +32,39 @@ jobs:
 
       - name: Maven dependency check
         working-directory: backend
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         # Fail at CVSS 7 (high) and above. Lower-severity findings are reported but do not block,
         # because a transitive medium with no fix available must not stop every merge.
-        run: mvn -B -ntp org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 -DskipTests
+        run: |
+          set +e
+          mvn -B -ntp org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 -DskipTests > /tmp/owasp.log 2>&1
+          status=$?
+          if [ $status -ne 0 ] && [ -n "$PR_NUMBER" ]; then
+            {
+              echo 'OWASP dependency-check failed. Findings:'
+              echo '```'
+              grep -iE 'CVE-|CVSS|vulnerab|High|Critical' /tmp/owasp.log | head -60
+              echo '```'
+              if [ -f target/dependency-check-report.json ]; then
+                echo
+                echo 'Parsed from the JSON report:'
+                echo '```'
+                jq -r '.dependencies[] | .vulnerabilities[]? | "\(.name) \(.severity) \(.cvssv3.baseScore // "?") \(.source)"' \
+                  target/dependency-check-report.json 2>/dev/null | sort -u | head -40
+                echo '```'
+              fi
+            } > /tmp/body.md
+            jq -Rs '{body: .}' < /tmp/body.md \
+              | curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" \
+                  -H "Accept: application/vnd.github+json" \
+                  --data @- \
+                  "https://api.github.com/repos/${{ github.repository }}/issues/$PR_NUMBER/comments" \
+              | head -c 200 || true
+          fi
+          tail -n 40 /tmp/owasp.log
+          exit $status
 
       - name: Set up Node 22
         uses: actions/setup-node@v4
@@ -57,6 +90,9 @@ jobs:
           fetch-depth: 0
 
       - name: Gitleaks
+        id: gitleaks
         uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
