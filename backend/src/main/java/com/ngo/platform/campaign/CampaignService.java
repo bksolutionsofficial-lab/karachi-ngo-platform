@@ -151,7 +151,7 @@ public class CampaignService {
 
     @Transactional(readOnly = true)
     public long countPublished() {
-        return repository.countByPublishStatusAndDeletedAtIsNull(PublishStatus.PUBLISHED);
+        return repository.countByStatusAndDeletedAtIsNull(PublishStatus.PUBLISHED);
     }
 
     private Map<Long, BigDecimal> raisedByCampaign(List<Long> ids) {

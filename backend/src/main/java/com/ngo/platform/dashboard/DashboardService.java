@@ -89,7 +89,7 @@ public class DashboardService {
                 projectRepository.countByDeletedAtIsNull(),
                 projectRepository.countByPublishStatusAndDeletedAtIsNull(PublishStatus.PUBLISHED),
                 programRepository.countByDeletedAtIsNull(),
-                campaignRepository.countByPublishStatusAndDeletedAtIsNull(PublishStatus.PUBLISHED),
+                campaignRepository.countByStatusAndDeletedAtIsNull(PublishStatus.PUBLISHED),
                 newsRepository.countByStatusAndDeletedAtIsNull(PublishStatus.PUBLISHED),
                 canSeeFinance ? donationRepository.sumByStatus(Donation.Status.VERIFIED) : BigDecimal.ZERO,
                 canSeeFinance

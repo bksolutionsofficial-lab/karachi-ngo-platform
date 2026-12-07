@@ -14,9 +14,9 @@ public interface CampaignRepository extends JpaRepository<Campaign, Long>, JpaSp
 
     boolean existsBySlugAndDeletedAtIsNull(String slug);
 
-    List<Campaign> findTop6ByPublishStatusAndDeletedAtIsNullOrderByCreatedAtDesc(PublishStatus status);
+    List<Campaign> findTop6ByStatusAndDeletedAtIsNullOrderByCreatedAtDesc(PublishStatus status);
 
     long countByDeletedAtIsNull();
 
-    long countByPublishStatusAndDeletedAtIsNull(PublishStatus status);
+    long countByStatusAndDeletedAtIsNull(PublishStatus status);
 }
