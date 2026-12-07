@@ -41,29 +41,33 @@ jobs:
           set +e
           mvn -B -ntp org.owasp:dependency-check-maven:check -DfailBuildOnCVSS=7 -DskipTests > /tmp/owasp.log 2>&1
           status=$?
-          if [ $status -ne 0 ] && [ -n "$PR_NUMBER" ]; then
-            {
-              echo 'OWASP dependency-check failed. Findings:'
-              echo '```'
-              grep -iE 'CVE-|CVSS|vulnerab|High|Critical' /tmp/owasp.log | head -60
-              echo '```'
-              if [ -f target/dependency-check-report.json ]; then
-                echo
-                echo 'Parsed from the JSON report:'
-                echo '```'
-                jq -r '.dependencies[] | .vulnerabilities[]? | "\(.name) \(.severity) \(.cvssv3.baseScore // "?") \(.source)"' \
-                  target/dependency-check-report.json 2>/dev/null | sort -u | head -40
-                echo '```'
-              fi
-            } > /tmp/body.md
-            jq -Rs '{body: .}' < /tmp/body.md \
-              | curl -sS -X POST -H "Authorization: Bearer $GH_TOKEN" \
-                  -H "Accept: application/vnd.github+json" \
-                  --data @- \
-                  "https://api.github.com/repos/${{ github.repository }}/issues/$PR_NUMBER/comments" \
-              | head -c 200 || true
-          fi
           tail -n 40 /tmp/owasp.log
+
+          if [ $status -eq 0 ] || [ -z "$PR_NUMBER" ]; then
+            exit $status
+          fi
+
+          # Publish what the analyser objected to. The log stream and job summary are not
+          # reachable from every environment, so a pull request comment carries the detail.
+          printf 'OWASP dependency-check failed.\n\n' > /tmp/body.md
+          printf '```\n' >> /tmp/body.md
+          grep -iE 'CVE-|CVSS|vulnerab' /tmp/owasp.log | head -50 >> /tmp/body.md
+          printf '```\n' >> /tmp/body.md
+
+          if [ -f target/dependency-check-report.json ]; then
+            printf '\nParsed findings:\n\n```\n' >> /tmp/body.md
+            jq -r '.dependencies[] | .vulnerabilities[]? | "\(.name) \(.severity)"' \
+              target/dependency-check-report.json 2>/dev/null | sort -u | head -40 >> /tmp/body.md
+            printf '```\n' >> /tmp/body.md
+          fi
+
+          jq -Rs '{body: .}' /tmp/body.md > /tmp/payload.json
+          curl -sS -X POST \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "Content-Type: application/json" \
+            --data-binary @/tmp/payload.json \
+            "https://api.github.com/repos/${{ github.repository }}/issues/$PR_NUMBER/comments" | head -c 200 || true
           exit $status
 
       - name: Set up Node 22
