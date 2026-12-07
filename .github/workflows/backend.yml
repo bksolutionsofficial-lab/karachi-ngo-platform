@@ -55,32 +55,43 @@ jobs:
 
       - name: Compile, unit-test and package
         working-directory: backend
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
           set +e
           mvn -B -ntp verify > /tmp/mvn.log 2>&1
           status=$?
-          # Run logs are streamed from storage that some environments cannot reach, so the
-          # most useful part of a failure is also written to the job summary, where it stays
-          # attached to the run and is readable in the browser and over the API.
           if [ $status -ne 0 ]; then
+            # Run logs are streamed from storage some environments cannot reach, and the job
+            # summary is not exposed by the REST API, so on failure the diagnostic is posted
+            # as a pull-request comment, which is plain JSON over api.github.com.
             {
-              echo "## Maven failed with exit code $status"
-              echo ''
-              echo '### Errors'
+              echo 'Maven failed. First 120 lines mentioning an error, symbol, location or version:'
               echo '```'
-              grep -E '^\[ERROR\]' /tmp/mvn.log | head -60
+              grep -nE 'ERROR|BUILD FAILURE|Could not (resolve|transfer|find)|symbol:|location:|Non-resolvable|Failure to find' /tmp/mvn.log | head -120
               echo '```'
-              echo ''
-              echo '### Failing tests (if the build reached the test phase)'
+              echo
+              echo 'Last 40 lines:'
               echo '```'
-              grep -E 'Tests run:|<<< (FAILURE|ERROR)' /tmp/mvn.log | head -40
+              tail -n 40 /tmp/mvn.log
               echo '```'
-            } >> "$GITHUB_STEP_SUMMARY"
-          else
-            grep -E 'Tests run:|BUILD SUCCESS' /tmp/mvn.log | tail -30 >> "$GITHUB_STEP_SUMMARY"
+            } > /tmp/body.md
+            if [ -n "$PR_NUMBER" ]; then
+              jq -Rs '{body: .}' < /tmp/body.md \
+                | curl -sS -X POST \
+                    -H "Authorization: Bearer $GH_TOKEN" \
+                    -H "Accept: application/vnd.github+json" \
+                    -H "Content-Type: application/json" \
+                    --data @- \
+                    "https://api.github.com/repos/${{ github.repository }}/issues/$PR_NUMBER/comments" \
+                | head -c 300 || true
+            fi
           fi
-          tail -n 40 /tmp/mvn.log
+          tail -n 60 /tmp/mvn.log
           exit $status
+        # PR_NUMBER is only set for pull_request events; a push to main posts nothing.
+        # Declared here because expressions cannot be used inside the script body above.
 
       - name: Upload test reports
         if: always()
