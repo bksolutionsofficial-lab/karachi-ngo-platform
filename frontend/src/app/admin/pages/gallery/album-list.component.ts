@@ -45,12 +45,12 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
     @if (loading()) {
       <div class="album-grid">
         @for (placeholder of [1, 2, 3]; track placeholder) {
-          <app-skeleton height="14rem" radius="var(--radius-lg)" />
+          <app-skeleton height="14rem" radius="var(--radius-card)" />
         }
       </div>
     } @else if (albums().length === 0) {
       <app-empty-state
-        icon="📷"
+        icon="camera"
         title="No albums yet"
         message="Create an album, then add images from the media library."
       />
@@ -151,9 +151,9 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         list-style: none;
       }
       .album-card {
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
         overflow: hidden;
         display: flex;
         flex-direction: column;
@@ -162,7 +162,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         position: relative;
         display: block;
         aspect-ratio: 16 / 10;
-        background: var(--surface-sunken);
+        background: var(--surface-muted);
         overflow: hidden;
       }
       .album-card__cover img {
@@ -175,7 +175,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         place-items: center;
         height: 100%;
         font-size: 2rem;
-        background: linear-gradient(135deg, var(--brand-primary-soft), var(--surface-sunken));
+        background: var(--surface-muted);
       }
       .album-card__count {
         position: absolute;
@@ -205,7 +205,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         font-size: 1rem;
       }
       .album-card__title a {
-        color: var(--ink-900);
+        color: var(--text-strong);
         text-decoration: none;
       }
       .album-card__title a:hover {
@@ -215,7 +215,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         margin: 0;
         font-size: var(--text-xs);
         line-height: 1.6;
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .album-card__actions {
         display: flex;

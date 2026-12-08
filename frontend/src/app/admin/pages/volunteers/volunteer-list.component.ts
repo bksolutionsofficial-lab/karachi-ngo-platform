@@ -55,7 +55,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
       [pageSize]="result()?.size ?? 20"
       [totalElements]="total()"
       [totalPages]="totalPages()"
-      emptyIcon="🤝"
+      emptyIcon="users"
       emptyTitle="No volunteers yet"
       emptyMessage="Approve an application to create the first volunteer record."
       (applyFilters)="reload(0)"

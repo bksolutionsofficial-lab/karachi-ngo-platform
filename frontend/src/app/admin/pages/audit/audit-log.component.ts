@@ -86,7 +86,7 @@ import { downloadCsv } from '../users/user-list.component';
       [pageSize]="result()?.size ?? 50"
       [totalElements]="total()"
       [totalPages]="totalPages()"
-      emptyIcon="📜"
+      emptyIcon="document"
       emptyTitle="No audit entries match those filters"
       emptyMessage="Try widening the date range or clearing the module filter."
       (pageChange)="reload($event)"
@@ -130,9 +130,9 @@ import { downloadCsv } from '../users/user-list.component';
         gap: var(--space-3);
         align-items: start;
         padding: var(--space-4) var(--space-5) var(--space-1);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
         margin-bottom: var(--space-5);
       }
       .filters app-form-field {
@@ -152,7 +152,7 @@ import { downloadCsv } from '../users/user-list.component';
       }
       .time {
         font-variant-numeric: tabular-nums;
-        color: var(--ink-500);
+        color: var(--text-muted);
         font-size: var(--text-xs);
       }
       .mono {
@@ -164,8 +164,8 @@ import { downloadCsv } from '../users/user-list.component';
         font-weight: 700;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        background: var(--surface-sunken);
-        color: var(--ink-500);
+        background: var(--surface-muted);
+        color: var(--text-muted);
         padding: 0.1rem 0.4rem;
         border-radius: var(--radius-sm);
       }

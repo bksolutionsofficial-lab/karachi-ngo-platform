@@ -68,8 +68,8 @@ interface SearchResult extends ContentCardData {
 
       @if (loading()) {
         <div class="results-grid">
-          <app-skeleton height="16rem" radius="var(--radius-lg)" />
-          <app-skeleton height="16rem" radius="var(--radius-lg)" />
+          <app-skeleton height="16rem" radius="var(--radius-card)" />
+          <app-skeleton height="16rem" radius="var(--radius-card)" />
         </div>
       } @else if (searched()) {
         <p class="results-count" role="status" aria-live="polite">
@@ -79,7 +79,7 @@ interface SearchResult extends ContentCardData {
 
         @if (results().length === 0) {
           <app-empty-state
-            icon="🔍"
+            icon="search"
             title="Nothing matched that search"
             message="Try a broader term, or browse our programmes and news directly."
           />
@@ -110,11 +110,11 @@ interface SearchResult extends ContentCardData {
       .results-count {
         margin: 0 0 var(--space-5);
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .results-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
         gap: clamp(1rem, 2.5vw, 1.75rem);
       }
       @media (max-width: 980px) {

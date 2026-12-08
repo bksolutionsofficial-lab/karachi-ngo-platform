@@ -45,10 +45,10 @@ import { ToastService } from '../../../core/services/toast.service';
         gap: var(--space-3);
         align-items: flex-start;
         padding: var(--space-3) var(--space-4);
-        border-radius: var(--radius-md);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-left: 4px solid var(--ink-400);
+        border-radius: var(--radius-control);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-left: 4px solid var(--text-faint);
         box-shadow: var(--shadow-md);
         pointer-events: auto;
         animation: toast-in 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -73,25 +73,25 @@ import { ToastService } from '../../../core/services/toast.service';
         margin: 0;
         font-weight: 600;
         font-size: var(--text-sm);
-        color: var(--ink-900);
+        color: var(--text-strong);
       }
       .toast__message {
         margin: 0.15rem 0 0;
         font-size: var(--text-xs);
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.5;
       }
       .toast__close {
         background: transparent;
         border: 0;
         cursor: pointer;
-        color: var(--ink-400);
+        color: var(--text-faint);
         font-size: 1.15rem;
         line-height: 1;
         padding: 0;
       }
       .toast__close:hover {
-        color: var(--ink-800);
+        color: var(--text-heading);
       }
       @keyframes toast-in {
         from {

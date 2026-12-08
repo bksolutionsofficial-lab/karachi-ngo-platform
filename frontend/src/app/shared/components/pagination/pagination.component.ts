@@ -49,13 +49,13 @@ import { ButtonComponent } from '../button/button.component';
         justify-content: space-between;
         gap: var(--space-3);
         padding-top: var(--space-4);
-        border-top: 1px solid var(--line-100);
+        border-top: 1px solid var(--border-hairline);
         margin-top: var(--space-4);
       }
       .pager__summary {
         margin: 0;
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .pager__controls {
         display: flex;
@@ -65,7 +65,7 @@ import { ButtonComponent } from '../button/button.component';
       .pager__page {
         font-size: var(--text-sm);
         font-weight: 500;
-        color: var(--ink-700);
+        color: var(--text-heading);
         padding-inline: var(--space-2);
       }
       @media (max-width: 520px) {

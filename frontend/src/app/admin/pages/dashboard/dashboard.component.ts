@@ -6,6 +6,7 @@ import { AdminInsightsService } from '../../../core/services/admin.service';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { DashboardData } from '../../../core/models/admin.models';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
+import { IconName } from '../../../shared/components/icon/icon.component';
 import { StatCardComponent } from '../../../shared/components/stat-card/stat-card.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
@@ -15,7 +16,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 interface Metric {
   label: string;
   value: number;
-  icon: string;
+  icon: IconName;
   hint?: string;
   prefix?: string;
 }
@@ -68,10 +69,10 @@ export class DashboardComponent {
       return [];
     }
     return [
-      { label: 'Published programmes', value: stats.publishedPrograms, icon: '📘' },
-      { label: 'Live projects', value: stats.publishedProjects, icon: '🧱' },
-      { label: 'Open campaigns', value: stats.publishedCampaigns, icon: '🎯' },
-      { label: 'Published articles', value: stats.publishedArticles, icon: '📰' },
+      { label: 'Published programmes', value: stats.publishedPrograms, icon: 'book' },
+      { label: 'Live projects', value: stats.publishedProjects, icon: 'box' },
+      { label: 'Open campaigns', value: stats.publishedCampaigns, icon: 'compass' },
+      { label: 'Published articles', value: stats.publishedArticles, icon: 'news' },
     ];
   });
 
@@ -88,11 +89,11 @@ export class DashboardComponent {
       {
         label: 'Verified donations',
         value: stats.verifiedDonationTotal,
-        icon: '💚',
+        icon: 'wallet',
         prefix: 'PKR',
         hint: 'verified only',
       },
-      { label: 'Awaiting verification', value: stats.pendingDonations, icon: '⏳' },
+      { label: 'Awaiting verification', value: stats.pendingDonations, icon: 'clock' },
     ];
   });
 
@@ -104,12 +105,12 @@ export class DashboardComponent {
     }
     const metrics: Metric[] = [];
     if (this.store.can('VIEW_INQUIRY')) {
-      metrics.push({ label: 'New inquiries', value: stats.newInquiries, icon: '✉️' });
+      metrics.push({ label: 'New inquiries', value: stats.newInquiries, icon: 'mail' });
     }
     if (this.store.can('VIEW_VOLUNTEER')) {
       metrics.push(
-        { label: 'Pending applications', value: stats.pendingVolunteerApplications, icon: '📝' },
-        { label: 'Active volunteers', value: stats.totalVolunteers, icon: '🤝' },
+        { label: 'Pending applications', value: stats.pendingVolunteerApplications, icon: 'inbox' },
+        { label: 'Active volunteers', value: stats.totalVolunteers, icon: 'users' },
       );
     }
     return metrics;
@@ -123,12 +124,12 @@ export class DashboardComponent {
     const metrics: Metric[] = [];
     if (this.store.can('VIEW_USER')) {
       metrics.push(
-        { label: 'Total staff accounts', value: stats.totalUsers, icon: '👥' },
-        { label: 'Active accounts', value: stats.activeUsers, icon: '✅' },
+        { label: 'Total staff accounts', value: stats.totalUsers, icon: 'users' },
+        { label: 'Active accounts', value: stats.activeUsers, icon: 'check' },
       );
     }
     if (this.store.can('VIEW_AUDIT_LOG')) {
-      metrics.push({ label: 'Audit events (24h)', value: stats.auditEvents24h, icon: '📜' });
+      metrics.push({ label: 'Audit events (24h)', value: stats.auditEvents24h, icon: 'document' });
     }
     return metrics;
   });

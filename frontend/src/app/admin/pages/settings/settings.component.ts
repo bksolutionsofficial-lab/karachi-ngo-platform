@@ -23,7 +23,7 @@ const GROUP_META: Record<string, { title: string; description: string; icon: str
   GENERAL: {
     title: 'General',
     description: 'Announcement bar and general site behaviour.',
-    icon: '⚙️',
+    icon: 'settings',
   },
   CONTACT: { title: 'Contact', description: 'Address, phone, email and office hours.', icon: '📍' },
   SOCIAL: {
@@ -34,14 +34,14 @@ const GROUP_META: Record<string, { title: string; description: string; icon: str
   DONATION: {
     title: 'Donations',
     description: 'Bank transfer details and giving instructions shown on the donate page.',
-    icon: '💚',
+    icon: 'wallet',
   },
   SEO: {
     title: 'Search & analytics',
     description: 'Default titles, descriptions and analytics.',
     icon: '🔍',
   },
-  FOOTER: { title: 'Footer', description: 'About text and copyright line.', icon: '📄' },
+  FOOTER: { title: 'Footer', description: 'About text and copyright line.', icon: 'document' },
   LEGAL: { title: 'Legal', description: 'Registration numbers and legal identifiers.', icon: '⚖️' },
 };
 
@@ -178,7 +178,7 @@ export class SettingsComponent {
       .sort((a, b) => GROUP_ORDER.indexOf(a[0]) - GROUP_ORDER.indexOf(b[0]))
       .map(([group, entries]) => ({
         group,
-        meta: GROUP_META[group] ?? { title: group, description: '', icon: '⚙️' },
+        meta: GROUP_META[group] ?? { title: group, description: '', icon: 'settings' },
         items: entries.slice().sort((a, b) => a.sortOrder - b.sortOrder),
       }));
   });

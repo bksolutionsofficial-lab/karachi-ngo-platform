@@ -1,21 +1,27 @@
-.cta-band {
-  background: var(--brand-primary);
-  color: #fff;
-  border-radius: var(--radius-xl);
-  margin-block: clamp(2.5rem, 6vw, 4rem);
-  overflow: hidden;
-  position: relative;
+/* The conversion band at the foot of most pages.
+   Matches the homepage's impact band: solid deep teal, warm cream text, and a
+   single soft ochre glow in the corner — decoration, not a gradient wash. */
 
-  &::after {
-    content: '';
-    position: absolute;
-    inset: auto -6% -55% auto;
-    width: 26rem;
-    height: 26rem;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgb(201 146 42 / 30%), transparent 68%);
-    pointer-events: none;
-  }
+.cta-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-panel);
+  background: var(--surface-inverse);
+  color: var(--text-inverse);
+}
+
+/* The glow is a flat radial with no falloff across the text, kept to the bottom
+   right corner where nothing sits. */
+.cta-band::after {
+  content: '';
+  position: absolute;
+  inset-block-end: -60%;
+  inset-inline-end: -6%;
+  width: 24rem;
+  height: 24rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(201 146 42 / 26%), transparent 66%);
+  pointer-events: none;
 }
 
 .cta-band__inner {
@@ -25,44 +31,68 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-6);
-  padding: clamp(2rem, 5vw, 3.5rem);
-
-  .eyebrow {
-    color: var(--brand-secondary);
-  }
+  gap: clamp(1.5rem, 4vw, 3rem);
+  /* The band supplies its own padding; `.page-container` would add the page
+     gutter a second time and push the text off-centre. */
+  padding: clamp(2rem, 5vw, 3.25rem);
 }
 
 .cta-band__text {
   max-width: 44rem;
+  min-width: 0;
 }
 
 .cta-band__title {
-  margin: 0;
-  color: #fff;
-  font-size: clamp(1.6rem, 3.2vw, 2.35rem);
+  margin: var(--space-2) 0 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 600;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.015em;
+  color: var(--text-inverse);
+  text-wrap: balance;
 }
 
 .cta-band__body {
   margin: var(--space-3) 0 0;
-  color: #cfe0db;
   font-size: var(--text-md);
-  line-height: 1.65;
+  line-height: var(--leading-normal);
+  color: var(--text-inverse-muted);
+  text-wrap: pretty;
 }
 
 .cta-band__actions {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
+}
 
-  :where(.btn--ghost) {
-    color: #fff;
-    border-color: rgb(255 255 255 / 35%);
+/* A ghost button on a dark band needs light text and a light border; the default
+   ghost is designed for paper. */
+.cta-band__actions :where(.btn--ghost) {
+  color: var(--text-inverse);
+  border-color: rgb(251 252 250 / 38%);
+}
 
-    &:hover {
-      background: rgb(255 255 255 / 12%);
-      color: #fff;
-      border-color: #fff;
-    }
+.cta-band__actions :where(.btn--ghost):hover {
+  background: rgb(251 252 250 / 12%);
+  border-color: var(--text-inverse);
+  color: var(--text-inverse);
+}
+
+@media (max-width: 860px) {
+  .cta-band__actions {
+    width: 100%;
+  }
+
+  .cta-band__actions > * {
+    flex: 1 1 auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .cta-band__actions {
+    flex-direction: column;
+    align-items: stretch;
   }
 }

@@ -154,7 +154,7 @@ const REASON_MESSAGES: Record<string, string> = {
         display: inline-flex;
         align-items: center;
         gap: var(--space-2);
-        color: var(--ink-600);
+        color: var(--text-body);
         cursor: pointer;
       }
       .remember input {
@@ -175,10 +175,10 @@ const REASON_MESSAGES: Record<string, string> = {
         gap: var(--space-2);
         margin: var(--space-6) 0 0;
         padding-top: var(--space-4);
-        border-top: 1px solid var(--line-200);
+        border-top: 1px solid var(--border-subtle);
         font-size: var(--text-xs);
         line-height: 1.6;
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
     `,
   ],

@@ -59,14 +59,14 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
       }
 
       @if (loading()) {
-        <div class="grid-3">
-          <app-skeleton height="19rem" radius="var(--radius-lg)" />
-          <app-skeleton height="19rem" radius="var(--radius-lg)" />
-          <app-skeleton height="19rem" radius="var(--radius-lg)" />
+        <div class="grid grid-3">
+          <app-skeleton height="19rem" radius="var(--radius-card)" />
+          <app-skeleton height="19rem" radius="var(--radius-card)" />
+          <app-skeleton height="19rem" radius="var(--radius-card)" />
         </div>
       } @else if (articles().length === 0) {
         <app-empty-state
-          icon="📰"
+          icon="news"
           title="No articles yet"
           message="Our team publishes updates after school visits and training sessions. Check back soon."
         />
@@ -77,7 +77,7 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
           </div>
         }
 
-        <div class="grid-3">
+        <div class="grid grid-3">
           @for (card of pagedCards(); track card.link) {
             <app-content-card [data]="card" />
           }
@@ -115,12 +115,12 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
       }
       .chip {
         padding: 0.4rem 0.9rem;
-        border: 1px solid var(--line-200);
+        border: 1px solid var(--border-subtle);
         border-radius: var(--radius-pill);
-        background: var(--surface);
+        background: var(--surface-raised);
         font-size: var(--text-sm);
         font-weight: 500;
-        color: var(--ink-600);
+        color: var(--text-body);
         cursor: pointer;
         transition: all var(--transition);
       }
@@ -135,21 +135,6 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
       }
       .lead {
         margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
-      }
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(1rem, 2.5vw, 1.75rem);
-      }
-      @media (max-width: 980px) {
-        .grid-3 {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @media (max-width: 640px) {
-        .grid-3 {
-          grid-template-columns: 1fr;
-        }
       }
     `,
   ],

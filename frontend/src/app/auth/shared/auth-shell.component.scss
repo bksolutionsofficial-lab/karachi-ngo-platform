@@ -49,7 +49,7 @@
   place-items: center;
   width: 2.4rem;
   height: 2.4rem;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: rgb(255 255 255 / 12%);
   color: var(--brand-secondary);
 }
@@ -127,7 +127,7 @@
   margin: 0 0 var(--space-6);
   font-size: var(--text-sm);
   line-height: 1.6;
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .auth__footer {
@@ -135,7 +135,7 @@
   font-size: var(--text-xs);
 
   a {
-    color: var(--ink-400);
+    color: var(--text-faint);
     text-decoration: none;
 
     &:hover {

@@ -10,9 +10,9 @@
   justify-items: center;
   gap: var(--space-3);
   padding: var(--space-4);
-  border: 2px dashed var(--line-200);
-  border-radius: var(--radius-lg);
-  background: var(--surface-sunken);
+  border: 2px dashed var(--border-subtle);
+  border-radius: var(--radius-card);
+  background: var(--surface-muted);
   transition:
     border-color var(--transition),
     background var(--transition);
@@ -34,8 +34,8 @@
   max-width: 22rem;
   aspect-ratio: 16 / 9;
   object-fit: cover;
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
 }
 
 .uploader__placeholder {
@@ -44,9 +44,9 @@
   width: 100%;
   max-width: 22rem;
   aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  background: var(--surface);
-  border: 1px solid var(--line-100);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hairline);
 }
 
 .uploader__glyph {
@@ -64,13 +64,13 @@
 .uploader__hint {
   margin: 0;
   font-size: var(--text-xs);
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .uploader__alt-label {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--ink-800);
+  color: var(--text-heading);
 }
 
 .uploader__alt {
@@ -78,9 +78,9 @@
   font: inherit;
   font-size: var(--text-sm);
   padding: 0.55rem 0.7rem;
-  border: 1px solid var(--line-200);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
 
   &:focus {
     outline: none;

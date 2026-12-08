@@ -50,7 +50,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       .not-found__body {
         margin: 0;
         max-width: 48ch;
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.65;
       }
       .not-found__links {

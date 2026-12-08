@@ -1,5 +1,6 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { IconComponent, IconName } from '../icon/icon.component';
 
 /**
  * Dashboard metric. Values are always supplied by a real API aggregate — this component never
@@ -8,11 +9,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 @Component({
   selector: 'app-stat-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe],
+  imports: [DecimalPipe, IconComponent],
   template: `
     <article class="stat" [class.stat--muted]="muted()">
       <div class="stat__top">
-        <span class="stat__icon" aria-hidden="true">{{ icon() }}</span>
+        <span class="stat__icon" aria-hidden="true">
+          <app-icon [name]="icon()" [size]="17" />
+        </span>
         @if (hint()) {
           <span class="stat__hint">{{ hint() }}</span>
         }
@@ -36,12 +39,20 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
         display: flex;
         flex-direction: column;
         gap: var(--space-1);
-        padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-xs);
         height: 100%;
+        padding: var(--space-5);
+        background: var(--surface-raised);
+        border: var(--card-border);
+        border-radius: var(--radius-card);
+        box-shadow: var(--card-shadow);
+        transition:
+          border-color var(--transition),
+          box-shadow var(--transition);
+      }
+
+      .stat:hover {
+        border-color: var(--border-strong);
+        box-shadow: var(--card-shadow-hover);
       }
       .stat--muted {
         opacity: 0.6;
@@ -57,13 +68,13 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
         place-items: center;
         width: 2.25rem;
         height: 2.25rem;
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-control);
         background: var(--brand-primary-soft);
-        font-size: 1.05rem;
+        color: var(--brand-primary);
       }
       .stat__hint {
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         font-weight: 500;
       }
       .stat__value {
@@ -72,19 +83,19 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
         font-size: clamp(1.6rem, 2.6vw, 2.1rem);
         font-weight: 600;
         line-height: 1.1;
-        color: var(--ink-900);
+        color: var(--text-strong);
         font-variant-numeric: tabular-nums;
       }
       .stat__prefix {
         font-size: 0.62em;
         font-weight: 500;
-        color: var(--ink-500);
+        color: var(--text-muted);
         margin-right: 0.2em;
       }
       .stat__label {
         margin: 0;
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
     `,
   ],
@@ -92,7 +103,8 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 export class StatCardComponent {
   readonly label = input.required<string>();
   readonly value = input.required<number>();
-  readonly icon = input('📊');
+  /** Named icon; a dashboard tile is the one place a stray glyph is most visible. */
+  readonly icon = input<IconName>('chart');
   readonly hint = input('');
   readonly prefix = input('');
   readonly format = input<'number' | 'plain'>('number');

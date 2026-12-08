@@ -57,7 +57,7 @@ import { SettingItem } from '../../../core/models/admin.models';
         justify-content: space-between;
         gap: var(--space-5);
         padding: var(--space-3) 0;
-        border-bottom: 1px solid var(--line-100);
+        border-bottom: 1px solid var(--border-hairline);
       }
       .row:last-of-type {
         border-bottom: 0;
@@ -68,12 +68,12 @@ import { SettingItem } from '../../../core/models/admin.models';
       .row__label {
         font-size: var(--text-sm);
         font-weight: 600;
-        color: var(--ink-800);
+        color: var(--text-heading);
       }
       .row__hint {
         margin: 0.15rem 0 0;
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         line-height: 1.5;
         max-width: 58ch;
       }
@@ -92,7 +92,7 @@ import { SettingItem } from '../../../core/models/admin.models';
       .row__number {
         width: 5.5rem;
         text-align: right;
-        border: 1px solid var(--line-300);
+        border: 1px solid var(--border-strong);
         border-radius: var(--radius-sm);
         padding: 0.3rem 0.5rem;
         font-family: inherit;
@@ -100,7 +100,7 @@ import { SettingItem } from '../../../core/models/admin.models';
       }
       .row__unit {
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         min-width: 3.5rem;
       }
       .toggle {
@@ -120,7 +120,7 @@ import { SettingItem } from '../../../core/models/admin.models';
         width: 2.1rem;
         height: 1.15rem;
         border-radius: var(--radius-pill);
-        background: var(--line-300);
+        background: var(--border-strong);
         transition: background-color 160ms ease;
       }
       .toggle__thumb {
@@ -147,7 +147,7 @@ import { SettingItem } from '../../../core/models/admin.models';
       .toggle__state {
         font-size: var(--text-xs);
         font-weight: 600;
-        color: var(--ink-500);
+        color: var(--text-muted);
         min-width: 1.6rem;
       }
     `,

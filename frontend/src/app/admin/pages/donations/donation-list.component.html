@@ -21,18 +21,18 @@
       label="Verified total"
       [value]="figures.verifiedTotal"
       [prefix]="figures.currency"
-      icon="✅"
+      icon="check"
       hint="counts toward campaign totals"
     />
     <app-stat-card
       label="Awaiting verification"
       [value]="figures.pendingTotal"
       [prefix]="figures.currency"
-      icon="⏳"
+      icon="clock"
       hint="not yet reported as income"
     />
-    <app-stat-card label="Verified donations" [value]="figures.verifiedCount" icon="🧾" />
-    <app-stat-card label="Pending records" [value]="figures.pendingCount" icon="📋" />
+    <app-stat-card label="Verified donations" [value]="figures.verifiedCount" icon="receipt" />
+    <app-stat-card label="Pending records" [value]="figures.pendingCount" icon="clipboard" />
   </div>
 }
 
@@ -55,7 +55,7 @@
   [pageSize]="result()?.size ?? 20"
   [totalElements]="total()"
   [totalPages]="totalPages()"
-  emptyIcon="💚"
+  emptyIcon="receipt"
   emptyTitle="No donations match those filters"
   emptyMessage="Adjust the date range or status, or record the first donation."
   (applyFilters)="reload(0)"

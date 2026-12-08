@@ -41,21 +41,21 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       </app-alert>
 
       @if (loading()) {
-        <div class="grid-3" style="margin-top: 2rem">
+        <div class="grid grid-3" style="margin-top: 2rem">
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
         </div>
       } @else if (campaigns().length === 0) {
         <app-empty-state
-          icon="🌱"
+          icon="compass"
           title="No campaigns are open right now"
           message="We open campaigns when a programme needs specific funding. In the meantime you can support our general work."
         />
       } @else {
         @if (active().length) {
           <h2 class="group-title">Open campaigns</h2>
-          <div class="grid-3">
+          <div class="grid grid-3">
             @for (campaign of active(); track campaign.id) {
               <app-campaign-card [campaign]="campaign" />
             }
@@ -63,7 +63,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         }
         @if (closed().length) {
           <h2 class="group-title group-title--muted">Closed campaigns</h2>
-          <div class="grid-3">
+          <div class="grid grid-3">
             @for (campaign of closed(); track campaign.id) {
               <app-campaign-card [campaign]="campaign" />
             }
@@ -84,32 +84,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       />
     </div>
   `,
-  styles: [
-    `
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(1rem, 2.5vw, 1.75rem);
-      }
-      .group-title {
-        margin: var(--space-7) 0 var(--space-4);
-        font-size: 1.35rem;
-      }
-      .group-title--muted {
-        color: var(--ink-500);
-      }
-      @media (max-width: 980px) {
-        .grid-3 {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @media (max-width: 640px) {
-        .grid-3 {
-          grid-template-columns: 1fr;
-        }
-      }
-    `,
-  ],
+  styles: [``],
 })
 export class CampaignsComponent {
   private readonly content = inject(PublicContentService);

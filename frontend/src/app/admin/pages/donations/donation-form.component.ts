@@ -218,9 +218,9 @@ const PAYMENT_METHODS: PaymentMethod[] = [
       .panel {
         margin: 0;
         padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .panel__legend {
         padding: 0 var(--space-2);
@@ -239,8 +239,8 @@ const PAYMENT_METHODS: PaymentMethod[] = [
         align-items: flex-start;
         padding: var(--space-3);
         margin-bottom: var(--space-4);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-control);
         font-size: var(--text-sm);
         cursor: pointer;
       }
@@ -251,13 +251,13 @@ const PAYMENT_METHODS: PaymentMethod[] = [
       }
       .check strong {
         display: block;
-        color: var(--ink-900);
+        color: var(--text-strong);
         font-weight: 600;
       }
       .check__note {
         display: block;
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         margin-top: 0.1rem;
       }
       .form-aside {
@@ -268,9 +268,9 @@ const PAYMENT_METHODS: PaymentMethod[] = [
       }
       .aside-card {
         padding: var(--space-4);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .aside-card__title {
         margin: 0 0 var(--space-3);
@@ -282,7 +282,7 @@ const PAYMENT_METHODS: PaymentMethod[] = [
         margin: 0;
         font-size: var(--text-xs);
         line-height: 1.6;
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .steps {
         margin: 0;
@@ -291,7 +291,7 @@ const PAYMENT_METHODS: PaymentMethod[] = [
         gap: var(--space-2);
         font-size: var(--text-xs);
         line-height: 1.6;
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .actions {
         display: flex;

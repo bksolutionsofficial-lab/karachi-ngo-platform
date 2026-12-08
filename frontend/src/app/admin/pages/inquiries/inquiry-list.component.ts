@@ -57,7 +57,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
       [pageSize]="result()?.size ?? 20"
       [totalElements]="total()"
       [totalPages]="totalPages()"
-      emptyIcon="✉️"
+      emptyIcon="news"
       emptyTitle="No inquiries match those filters"
       emptyMessage="Messages submitted through the public contact form appear here."
       (applyFilters)="reload(0)"
@@ -186,7 +186,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
       }
       .subject {
         font-weight: 550;
-        color: var(--ink-800);
+        color: var(--text-heading);
         max-width: 22rem;
       }
       .facts {
@@ -195,8 +195,8 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
         gap: var(--space-3);
         padding: var(--space-4);
-        background: var(--surface-sunken);
-        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        border-radius: var(--radius-control);
       }
       .facts > div {
         display: grid;
@@ -207,12 +207,12 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .facts dd {
         margin: 0;
         font-size: var(--text-sm);
-        color: var(--ink-800);
+        color: var(--text-heading);
       }
       .mono {
         font-family: var(--font-mono);
@@ -230,7 +230,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         margin: 0;
         font-size: var(--text-sm);
         line-height: 1.7;
-        color: var(--ink-600);
+        color: var(--text-body);
         white-space: pre-wrap;
       }
       .row {
@@ -243,7 +243,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
         background: var(--info-soft);
         border-radius: var(--radius-sm);
         font-size: var(--text-xs);
-        color: #164966;
+        color: var(--info-text-on-soft);
         line-height: 1.6;
       }
       .reply-hint a {

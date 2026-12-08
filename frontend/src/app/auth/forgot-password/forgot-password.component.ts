@@ -79,7 +79,7 @@ import { CaptchaComponent } from '../../shared/components/captcha/captcha.compon
       .hint {
         margin: var(--space-4) 0 0;
         font-size: var(--text-xs);
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.6;
       }
       .hint a {

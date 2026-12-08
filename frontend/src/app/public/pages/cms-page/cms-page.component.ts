@@ -68,9 +68,9 @@ import { NotFoundComponent } from '../not-found/not-found.component';
       .cms-body__footer {
         margin-top: var(--space-7);
         padding-top: var(--space-4);
-        border-top: 1px solid var(--line-200);
+        border-top: 1px solid var(--border-subtle);
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
     `,
   ],

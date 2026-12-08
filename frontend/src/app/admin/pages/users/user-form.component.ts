@@ -135,9 +135,9 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       .section {
         margin: 0 0 var(--space-5);
         padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .section__legend {
         padding: 0 var(--space-2);
@@ -149,7 +149,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       .section__hint {
         margin: 0 0 var(--space-4);
         font-size: var(--text-xs);
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.6;
       }
       .section__hint {
@@ -170,8 +170,8 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         display: flex;
         gap: var(--space-2);
         padding: var(--space-3);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-control);
         cursor: pointer;
       }
       .role-card:hover {
@@ -193,16 +193,16 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       .role-card__name {
         font-size: var(--text-sm);
         font-weight: 600;
-        color: var(--ink-900);
+        color: var(--text-strong);
       }
       .role-card__code {
         font-family: var(--font-mono);
         font-size: 0.62rem;
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .role-card__description {
         font-size: var(--text-xs);
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.5;
       }
       .checkbox {
@@ -210,7 +210,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         align-items: flex-start;
         gap: var(--space-2);
         font-size: var(--text-sm);
-        color: var(--ink-600);
+        color: var(--text-body);
         cursor: pointer;
       }
       .checkbox input {

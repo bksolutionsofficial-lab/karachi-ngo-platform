@@ -37,7 +37,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       }
       .section-heading__description {
         margin: var(--space-3) 0 0;
-        color: var(--ink-500);
+        color: var(--text-muted);
         font-size: var(--text-md);
         line-height: 1.6;
       }

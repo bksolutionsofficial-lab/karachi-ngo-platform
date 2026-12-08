@@ -237,7 +237,7 @@
       <app-skeleton height="5rem" radius="var(--radius-md)" />
     } @else if (sessions().length === 0) {
       <app-empty-state
-        icon="🔐"
+        icon="lock"
         title="No other sessions"
         message="You are signed in on this device only."
       />
@@ -285,7 +285,7 @@
       <app-skeleton height="5rem" radius="var(--radius-md)" />
     } @else if (history().length === 0) {
       <app-empty-state
-        icon="📋"
+        icon="clipboard"
         title="No sign-in history"
         message="Sign-in attempts will appear here."
       />

@@ -49,7 +49,7 @@ import { ApiError } from '../../../core/models/api.models';
       [pageSize]="page()?.size ?? 20"
       [totalElements]="total()"
       [totalPages]="totalPages()"
-      emptyIcon="📄"
+      emptyIcon="document"
       emptyTitle="No pages match those filters"
       emptyMessage="Clear the filters, or create a new page."
       (applyFilters)="reload(0)"
@@ -124,8 +124,8 @@ import { ApiError } from '../../../core/models/api.models';
         font-weight: 700;
         letter-spacing: 0.05em;
         text-transform: uppercase;
-        color: var(--ink-500);
-        background: var(--surface-sunken);
+        color: var(--text-muted);
+        background: var(--surface-muted);
         padding: 0.1rem 0.4rem;
         border-radius: var(--radius-sm);
       }
@@ -134,7 +134,7 @@ import { ApiError } from '../../../core/models/api.models';
       }
       .view-link {
         margin-left: var(--space-3);
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .row-link--button {
         margin-left: var(--space-3);

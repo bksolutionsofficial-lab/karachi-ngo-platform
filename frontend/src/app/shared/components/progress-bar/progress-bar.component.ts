@@ -29,7 +29,7 @@ import { LoadingService } from '../../../core/services/loading.service';
       .progress__bar {
         height: 100%;
         width: 40%;
-        background: linear-gradient(90deg, var(--brand-secondary), var(--brand-primary));
+        background: var(--brand-secondary);
         border-radius: 0 3px 3px 0;
         animation: indeterminate 1.1s ease-in-out infinite;
       }

@@ -1,5 +1,13 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
@@ -10,6 +18,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { DetailLayoutComponent } from '../../components/detail-layout/detail-layout.component';
 
 /** Single event with date/time, venue and an external registration link when provided. */
 @Component({
@@ -23,6 +32,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     SkeletonComponent,
     NotFoundComponent,
     ButtonComponent,
+    DetailLayoutComponent,
   ],
   template: `
     @if (loading()) {
@@ -37,60 +47,18 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         [imageUrl]="event()!.coverImageUrl"
         [imageAlt]="event()!.title"
       />
-      <div class="container section layout">
-        <article class="layout__main">
-          <app-rich-text [content]="event()!.descriptionHtml" />
-        </article>
-        <aside class="layout__aside">
-          <div class="details">
-            <h2 class="details__title">When &amp; where</h2>
-            <dl class="details__list">
-              <div>
-                <dt>Starts</dt>
-                <dd>
-                  {{ event()!.startsAt | date: 'EEEE, d MMMM y' }}<br />{{
-                    event()!.startsAt | date: 'h:mm a'
-                  }}
-                </dd>
-              </div>
-              @if (event()!.endsAt) {
-                <div>
-                  <dt>Ends</dt>
-                  <dd>
-                    {{ event()!.endsAt | date: 'EEEE, d MMMM y' }}<br />{{
-                      event()!.endsAt | date: 'h:mm a'
-                    }}
-                  </dd>
-                </div>
-              }
-              @if (event()!.locationName) {
-                <div>
-                  <dt>Venue</dt>
-                  <dd>{{ event()!.locationName }}</dd>
-                </div>
-              }
-              @if (event()!.address) {
-                <div>
-                  <dt>Address</dt>
-                  <dd>{{ event()!.address }}</dd>
-                </div>
-              }
-              @if (event()!.capacity) {
-                <div>
-                  <dt>Capacity</dt>
-                  <dd>{{ event()!.capacity }} attendees</dd>
-                </div>
-              }
-            </dl>
-            @if (event()!.registrationUrl) {
-              <app-button [link]="safeRegistrationUrl()" variant="primary" block>
-                Register for this event
-              </app-button>
-            }
-            <a class="back" routerLink="/events">← All events</a>
-          </div>
-        </aside>
-      </div>
+      <app-detail-layout
+        [crumbs]="crumbs()"
+        ctaTitle="Attend this event"
+        ctaBody="Registration is handled by our team. Places are confirmed by email."
+        [actions]="actions()"
+        factsTitle="When and where"
+        [facts]="facts()"
+        backLink="/events"
+        backLabel="All events"
+      >
+        <app-rich-text [content]="event()!.descriptionHtml" />
+      </app-detail-layout>
     }
   `,
   styles: [
@@ -109,9 +77,9 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         display: grid;
         gap: var(--space-4);
         padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .details__title {
         margin: 0;
@@ -131,17 +99,17 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .details__list dd {
         margin: 0;
         font-size: var(--text-sm);
-        color: var(--ink-800);
+        color: var(--text-heading);
         line-height: 1.5;
       }
       .back {
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
         text-decoration: none;
       }
       .back:hover {
@@ -167,6 +135,45 @@ export class EventDetailComponent {
   protected readonly loading = signal(true);
   protected readonly missing = signal(false);
   protected readonly event = signal<EventItem | null>(null);
+
+  protected readonly crumbs = computed(() => [
+    { label: 'Home', link: '/' },
+    { label: 'Events', link: '/events' },
+    { label: this.event()?.title ?? 'Event' },
+  ]);
+
+  protected readonly actions = computed(() => {
+    const event = this.event();
+    return event?.registrationUrl
+      ? [{ label: 'Register for this event', link: this.safeRegistrationUrl() }]
+      : [{ label: 'Ask about this event', link: '/contact' }];
+  });
+
+  protected readonly facts = computed(() => {
+    const event = this.event();
+    if (!event) {
+      return [];
+    }
+    const rows: { label: string; value: string }[] = [];
+    rows.push({ label: 'Starts', value: this.formatDateTime(event.startsAt) });
+    if (event.endsAt) rows.push({ label: 'Ends', value: this.formatDateTime(event.endsAt) });
+    if (event.locationName) rows.push({ label: 'Venue', value: event.locationName });
+    if (event.address) rows.push({ label: 'Address', value: event.address });
+    if (event.capacity) rows.push({ label: 'Capacity', value: `${event.capacity} attendees` });
+    return rows;
+  });
+
+  private formatDateTime(iso: string): string {
+    const d = new Date(iso);
+    const date = d.toLocaleDateString('en-GB', {
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+      year: 'numeric',
+    });
+    const time = d.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+    return `${date}, ${time}`;
+  }
 
   /** Only http(s) URLs are rendered as registration links, blocking javascript: URLs. */
   protected safeRegistrationUrl(): string {

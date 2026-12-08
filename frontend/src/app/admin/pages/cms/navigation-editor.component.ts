@@ -67,10 +67,10 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
     <div class="nav-layout">
       <div class="nav-list-card">
         @if (loading()) {
-          <app-skeleton height="20rem" radius="var(--radius-lg)" />
+          <app-skeleton height="20rem" radius="var(--radius-card)" />
         } @else if (items().length === 0) {
           <app-empty-state
-            icon="🧭"
+            icon="compass"
             title="This menu is empty"
             message="Add an item to start building this navigation. The public site falls back to a default menu until you do."
           />
@@ -194,8 +194,8 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
         flex-wrap: wrap;
         gap: 0.25rem;
         padding: 0.3rem;
-        background: var(--surface-sunken);
-        border-radius: var(--radius-md);
+        background: var(--surface-muted);
+        border-radius: var(--radius-control);
         margin-bottom: var(--space-5);
         width: fit-content;
       }
@@ -207,14 +207,14 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
         font-family: inherit;
         font-size: var(--text-sm);
         font-weight: 550;
-        color: var(--ink-500);
+        color: var(--text-muted);
         cursor: pointer;
       }
       .tab:hover {
-        color: var(--ink-900);
+        color: var(--text-strong);
       }
       .tab--active {
-        background: var(--surface);
+        background: var(--surface-raised);
         color: var(--brand-primary-strong);
         font-weight: 650;
         box-shadow: var(--shadow-xs);
@@ -232,9 +232,9 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
       .nav-list-card,
       .nav-form-card {
         padding: var(--space-4);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .nav-form-card {
         position: sticky;
@@ -259,17 +259,17 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
         align-items: center;
         gap: var(--space-3);
         padding: var(--space-2) var(--space-3);
-        border-radius: var(--radius-md);
-        background: var(--surface-sunken);
+        border-radius: var(--radius-control);
+        background: var(--surface-muted);
         border: 1px solid transparent;
       }
       .nav-item__main:hover {
-        border-color: var(--line-200);
+        border-color: var(--border-subtle);
       }
       .nav-item__order {
         font-size: 0.65rem;
         font-weight: 700;
-        color: var(--ink-400);
+        color: var(--text-faint);
         min-width: 1.2rem;
         font-variant-numeric: tabular-nums;
       }
@@ -281,12 +281,12 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
       .nav-item__label {
         font-size: var(--text-sm);
         font-weight: 600;
-        color: var(--ink-800);
+        color: var(--text-heading);
       }
       .nav-item__url {
         font-family: var(--font-mono);
         font-size: 0.66rem;
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .nav-item__hidden,
       .nav-item__badge {
@@ -298,24 +298,24 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
       }
       .nav-item__hidden {
         background: var(--warning-soft);
-        color: #7d5308;
+        color: var(--warning-text-on-soft);
       }
       .nav-item__badge {
         background: var(--info-soft);
-        color: #164966;
+        color: var(--info-text-on-soft);
       }
       .nav-item__actions {
         display: flex;
         gap: 0.2rem;
       }
       .mini {
-        border: 1px solid var(--line-200);
-        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-raised);
         border-radius: var(--radius-sm);
         padding: 0.15rem 0.4rem;
         font-size: 0.65rem;
         font-weight: 600;
-        color: var(--ink-500);
+        color: var(--text-muted);
         cursor: pointer;
       }
       .mini:hover:not(:disabled) {
@@ -335,7 +335,7 @@ type Location = 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL';
         align-items: center;
         gap: var(--space-2);
         font-size: var(--text-sm);
-        color: var(--ink-600);
+        color: var(--text-body);
         cursor: pointer;
         margin-bottom: var(--space-3);
       }

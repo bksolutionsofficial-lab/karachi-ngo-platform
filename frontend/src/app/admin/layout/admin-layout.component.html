@@ -42,7 +42,9 @@
                   [attr.title]="sidebarCollapsed() ? link.label : null"
                   (click)="mobileNavOpen.set(false)"
                 >
-                  <span class="nav-link__icon" aria-hidden="true">{{ link.icon }}</span>
+                  <span class="nav-link__icon" aria-hidden="true">
+                    <app-icon [name]="link.icon" [size]="18" />
+                  </span>
                   <span class="nav-link__label">{{ link.label }}</span>
                 </a>
               </li>
@@ -99,7 +101,7 @@
             aria-label="Notifications"
             (click)="toggleNotifications()"
           >
-            <span aria-hidden="true">🔔</span>
+            <app-icon name="bell" [size]="19" />
             @if (unreadCount() > 0) {
               <span class="icon-button__badge">{{ unreadCount() > 9 ? '9+' : unreadCount() }}</span>
               <span class="sr-only">{{ unreadCount() }} unread</span>
@@ -197,7 +199,7 @@
 
     @if (store.mustChangePassword()) {
       <div class="force-banner" role="alert">
-        <span aria-hidden="true">⚠️</span>
+        <app-icon name="alert" [size]="18" />
         <p>
           You are using a temporary password.
           <a routerLink="/admin/profile" [queryParams]="{ forceChange: '1' }">Change it now</a>

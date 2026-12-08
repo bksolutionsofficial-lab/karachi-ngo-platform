@@ -43,6 +43,7 @@
   --warning: #b07514;
   --warning-soft: #fdf4e3;
   --danger: #b3261e;
+  --danger-strong: #8f1d17;
   --danger-soft: #fbeaea;
   --info: #1f5f8b;
   --info-soft: #e8f1f8;
@@ -110,6 +111,103 @@
 
   --transition: 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
   --transition-slow: 320ms cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* ==========================================================================
+     Semantic layer.
+     The scales above are primitives — a palette and a ruler. These name the
+     decisions, so a component says "this is a muted surface" rather than
+     "this is #f4f7f5". Admin and public both read from here, which is what
+     keeps them one product.
+     ====================================================================== */
+
+  /* Surfaces, lightest to heaviest. */
+  --surface-raised: #ffffff;
+  --surface-muted: var(--surface-sunken);
+  --surface-inverse: var(--brand-accent);
+  --surface-accent-soft: var(--brand-primary-soft);
+  --surface-highlight-soft: var(--brand-secondary-soft);
+
+  /* Text hierarchy. `--text-strong` is for headings, `--text-body` for prose,
+     `--text-muted` for captions and metadata. */
+  --text-strong: var(--ink-900);
+  --text-heading: var(--ink-800);
+  --text-body: var(--ink-600);
+  --text-muted: var(--ink-500);
+  --text-faint: var(--ink-400);
+  --text-inverse: var(--paper);
+  --text-inverse-muted: rgb(251 252 250 / 72%);
+  --text-link: var(--brand-primary);
+  --text-link-hover: var(--brand-primary-strong);
+
+  /* Borders, by weight. */
+  --border-hairline: var(--line-100);
+  --border-subtle: var(--line-200);
+  --border-strong: var(--line-300);
+
+  /* Interaction. */
+  --focus-ring-color: rgb(15 92 78 / 35%);
+  --focus-ring-offset: 2px;
+  --disabled-opacity: 0.55;
+
+  /* Overlay/scrim for dialogs and the mobile drawer. */
+  --scrim: rgb(16 31 28 / 52%);
+  --scrim-strong: rgb(16 31 28 / 74%);
+
+  /* Card elevation: a hairline, a soft shadow, and the lift used on hover.
+     One definition so a program card, a dashboard tile and a news card sit on
+     the page with the same weight. */
+  --card-border: 1px solid var(--border-subtle);
+  --card-shadow: var(--shadow-xs);
+  --card-shadow-hover: var(--shadow-md);
+  --card-lift: -2px;
+
+  /* Form controls. Height is shared so a text input, a select and a button in
+     the same row line up on their baselines without per-form nudging. */
+  --control-height-sm: 2.25rem;
+  --control-height: 2.75rem;
+  --control-height-lg: 3.25rem;
+  --control-radius: var(--radius-md);
+  --control-border: var(--border-strong);
+  --control-bg: var(--surface);
+  --control-padding-inline: var(--space-3);
+
+  /* Section rhythm. Public pages use --section-gap between blocks; admin
+     uses --stack-gap between cards in a column. */
+  --section-gap: clamp(3.5rem, 7vw, 6.5rem);
+  --stack-gap: var(--space-4);
+  --stack-gap-lg: var(--space-6);
+  --gutter: clamp(1.25rem, 4vw, 2.75rem);
+
+  /* Radius roles, so "a card" and "a pill button" are the same decision
+     everywhere. */
+  --radius-card: var(--radius-lg);
+  --radius-control: var(--radius-md);
+  --radius-panel: var(--radius-xl);
+
+  /* Icon sizing. */
+  --icon-sm: 1rem;
+  --icon-md: 1.25rem;
+  --icon-lg: 1.5rem;
+  --icon-box: 2.5rem;
+  --icon-box-lg: 3rem;
+
+  /* The admin sidebar sits on --surface-inverse. Its contents need a small ladder
+     of muted tones that were previously hand-picked per rule. */
+  --sidebar-text: rgb(251 252 250 / 92%);
+  --sidebar-text-muted: rgb(251 252 250 / 66%);
+  --sidebar-text-faint: rgb(251 252 250 / 46%);
+  --sidebar-hover: rgb(251 252 250 / 9%);
+  --sidebar-active: rgb(251 252 250 / 14%);
+  --sidebar-border: rgb(251 252 250 / 12%);
+
+  /* Warning chips: the amber pair is distinct from --warning because it is used
+     on a tinted row rather than on plain paper. */
+  --success-text-on-soft: #145c37;
+  --danger-text-on-soft: #8b1d17;
+  --info-text-on-soft: #164966;
+  --warning-border: #f0dfb8;
+  --warning-strong: #6b4706;
+  --warning-text-on-soft: #7d5308;
 
   /* Focus ring used by every interactive element. Defined once so keyboard users get the
      same visible affordance everywhere; without it those outlines were dropped entirely,

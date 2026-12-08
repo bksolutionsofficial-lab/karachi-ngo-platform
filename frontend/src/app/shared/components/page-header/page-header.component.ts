@@ -28,7 +28,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         gap: var(--space-4);
         padding-bottom: var(--space-5);
         margin-bottom: var(--space-6);
-        border-bottom: 1px solid var(--line-200);
+        border-bottom: 1px solid var(--border-subtle);
       }
       .page-header__eyebrow {
         margin: 0 0 var(--space-1);
@@ -46,7 +46,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       .page-header__subtitle {
         margin: var(--space-2) 0 0;
         max-width: 70ch;
-        color: var(--ink-500);
+        color: var(--text-muted);
         font-size: var(--text-sm);
       }
       .page-header__actions {

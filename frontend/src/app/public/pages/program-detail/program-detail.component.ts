@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
@@ -9,7 +17,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
-import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { DetailLayoutComponent } from '../../components/detail-layout/detail-layout.component';
 
 /** Single programme. */
 @Component({
@@ -22,7 +30,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     CtaBandComponent,
     SkeletonComponent,
     NotFoundComponent,
-    ButtonComponent,
+    DetailLayoutComponent,
   ],
   template: `
     @if (loading()) {
@@ -42,25 +50,18 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         [imageUrl]="program()!.coverImageUrl"
         [imageAlt]="program()!.title"
       />
-      <div class="container section layout">
-        <article class="layout__main">
-          <app-rich-text [content]="program()!.descriptionHtml" />
-        </article>
-        <aside class="layout__aside" aria-label="Take action">
-          <div class="aside-card">
-            <h2 class="aside-card__title">Support this programme</h2>
-            <p class="aside-card__body">
-              Contributions are recorded against programme costs and reported in our annual report.
-            </p>
-            <app-button link="/donation-information" block>How to donate</app-button>
-            <app-button link="/volunteer" variant="ghost" block>Volunteer with us</app-button>
-          </div>
-          <div class="aside-links">
-            <a routerLink="/programs">← All programmes</a>
-            <a routerLink="/contact">Ask a question</a>
-          </div>
-        </aside>
-      </div>
+      <app-detail-layout
+        [crumbs]="crumbs()"
+        ctaTitle="Support this programme"
+        ctaBody="Contributions are recorded against programme costs and reported in our annual report."
+        [actions]="actions()"
+        backLink="/programs"
+        backLabel="All programmes"
+        [backLinks]="[{ label: 'Ask a question', link: '/contact' }]"
+      >
+        <app-rich-text [content]="program()!.descriptionHtml" />
+      </app-detail-layout>
+
       <div class="container">
         <app-cta-band />
       </div>
@@ -68,48 +69,8 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   `,
   styles: [
     `
-      .layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: clamp(2rem, 5vw, 4rem);
-        align-items: start;
-      }
-      .layout__aside {
-        position: sticky;
-        top: 6.5rem;
-        display: grid;
-        gap: var(--space-4);
-      }
-      .aside-card {
-        display: grid;
-        gap: var(--space-3);
-        padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
-      }
-      .aside-card__title {
-        margin: 0;
-        font-size: 1.05rem;
-      }
-      .aside-card__body {
-        margin: 0 0 var(--space-2);
-        font-size: var(--text-xs);
-        line-height: 1.6;
-        color: var(--ink-500);
-      }
-      .aside-links {
-        display: grid;
-        gap: var(--space-2);
-        font-size: var(--text-sm);
-      }
-      @media (max-width: 900px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
-        .layout__aside {
-          position: static;
-        }
+      .layout__main {
+        min-width: 0;
       }
     `,
   ],
@@ -123,6 +84,18 @@ export class ProgramDetailComponent {
   protected readonly loading = signal(true);
   protected readonly missing = signal(false);
   protected readonly program = signal<Program | null>(null);
+
+  /** The trail back to the listing. The current page is the heading, not a crumb. */
+  protected readonly crumbs = computed(() => [
+    { label: 'Home', link: '/' },
+    { label: 'Programmes', link: '/programs' },
+    { label: this.program()?.title ?? 'Programme' },
+  ]);
+
+  protected readonly actions = computed(() => [
+    { label: 'How to donate', link: '/donation-information' },
+    { label: 'Volunteer with us', link: '/volunteer', variant: 'ghost' as const },
+  ]);
 
   constructor() {
     effect(() => {

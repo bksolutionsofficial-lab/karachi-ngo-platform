@@ -44,13 +44,13 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       }
       .denied__body {
         margin: 0;
-        color: var(--ink-600);
+        color: var(--text-body);
         line-height: 1.65;
       }
       .denied__note {
         margin: 0;
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         line-height: 1.6;
         max-width: 44ch;
       }

@@ -1,114 +1,3 @@
-/* ============================================================================
-   Home page.
-
-   Layout: one 12-column rhythm expressed as three named grids (card-grid,
-   project-grid, involve__grid) rather than a utility framework, so the page
-   reads as designed rather than assembled. Every grid uses minmax(…, 1fr) with a
-   0 floor so a long unbroken word in a CMS field cannot push the page wide.
-
-   Colour: the tokens' deep teal carries weight, the warm ochre is spent only on
-   the things a visitor should press (Donate, Contribute). No gradient is used
-   as decoration; the two washes at the top are flat radial tints behind the
-   hero only.
-   ========================================================================= */
-
-:host {
-  display: block;
-}
-
-/* ---------------------------------------------------------------- shared bits */
-
-.eyebrow {
-  margin: 0;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--brand-primary);
-}
-
-.section {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
-}
-
-.section--tint {
-  background: var(--surface-sunken);
-}
-
-/* Section furniture: title left, one-line explainer right, then a hairline. */
-.section-head {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
-  align-items: end;
-  gap: var(--space-6);
-  padding-bottom: var(--space-6);
-  border-bottom: 1px solid var(--line-200);
-  margin-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.section-head--center {
-  grid-template-columns: minmax(0, 1fr);
-  justify-items: center;
-  text-align: center;
-  border-bottom: none;
-  padding-bottom: 0;
-}
-
-.section-head__title {
-  margin: var(--space-2) 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
-  font-weight: 600;
-  line-height: var(--leading-tight);
-  letter-spacing: -0.015em;
-  color: var(--ink-900);
-  text-wrap: balance;
-}
-
-.section-head__note {
-  margin: 0;
-  font-size: var(--text-base);
-  line-height: 1.65;
-  color: var(--ink-500);
-  text-wrap: pretty;
-}
-
-.section-foot {
-  margin: clamp(1.75rem, 4vw, 2.5rem) 0 0;
-}
-
-.section-foot--center {
-  text-align: center;
-}
-
-.text-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: var(--text-base);
-  font-weight: 600;
-  color: var(--brand-primary);
-  text-decoration: none;
-  transition:
-    gap var(--transition),
-    color var(--transition);
-}
-
-.text-link:hover {
-  gap: 0.65rem;
-  color: var(--brand-primary-strong);
-}
-
-.text-link--strong {
-  font-size: var(--text-md);
-}
-
-.text-link:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: var(--radius-sm);
-}
-
 /* ---------------------------------------------------------------- 1. hero */
 
 .hero {
@@ -175,7 +64,7 @@
   font-weight: 600;
   line-height: 1.06;
   letter-spacing: -0.025em;
-  color: var(--ink-900);
+  color: var(--text-strong);
   text-wrap: balance;
 }
 
@@ -183,7 +72,7 @@
   margin: var(--space-5) 0 0;
   font-size: clamp(1rem, 1.4vw, 1.125rem);
   line-height: 1.7;
-  color: var(--ink-600);
+  color: var(--text-body);
   text-wrap: pretty;
 }
 
@@ -201,10 +90,10 @@
   gap: var(--space-3);
   margin-top: clamp(2rem, 4vw, 3rem);
   padding-top: var(--space-5);
-  border-top: 1px solid var(--line-200);
+  border-top: 1px solid var(--border-subtle);
   font-size: var(--text-sm);
   line-height: 1.6;
-  color: var(--ink-500);
+  color: var(--text-muted);
   text-decoration: none;
   transition: color var(--transition);
 }
@@ -212,7 +101,7 @@
 .hero__note strong {
   display: block;
   font-weight: 600;
-  color: var(--ink-700);
+  color: var(--text-heading);
 }
 
 .hero__note:hover strong {
@@ -270,13 +159,13 @@
   margin: 0;
   padding: 0.6rem 1rem;
   border-radius: var(--radius-pill);
-  background: var(--surface);
+  background: var(--surface-raised);
   box-shadow: var(--shadow-md);
   font-size: 0.7rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .hero__caption span {
@@ -329,7 +218,7 @@
   gap: 1px;
   margin: 0;
   background: rgb(251 252 250 / 14%);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   overflow: hidden;
 }
 
@@ -370,50 +259,8 @@
 
 /* ---------------------------------------------------------------- 3./5. cards */
 
-.card-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
-  gap: clamp(1.25rem, 2.5vw, 1.75rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.program-card {
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--line-200);
-  overflow: hidden;
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition),
-    transform var(--transition);
-}
-
-.program-card:hover {
-  border-color: var(--line-300);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
-}
-
 .program-card__media {
-  display: block;
   aspect-ratio: 16 / 11;
-  background: var(--surface-sunken);
-  overflow: hidden;
-}
-
-.program-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-slow);
-}
-
-.program-card:hover .program-card__media img {
-  transform: scale(1.03);
 }
 
 .program-card__body {
@@ -429,7 +276,7 @@
   font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.24;
-  color: var(--ink-900);
+  color: var(--text-strong);
 }
 
 .program-card__title a {
@@ -445,7 +292,7 @@
   margin: 0;
   font-size: var(--text-base);
   line-height: 1.65;
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .program-card__body .text-link {
@@ -455,47 +302,8 @@
 
 /* ---------------------------------------------------------------- 4. projects */
 
-.project-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
-  gap: clamp(1.5rem, 3vw, 2.25rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.project-card {
-  display: grid;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--line-200);
-  overflow: hidden;
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition);
-}
-
-.project-card:hover {
-  border-color: var(--line-300);
-  box-shadow: var(--shadow-md);
-}
-
 .project-card__media {
-  display: block;
   aspect-ratio: 16 / 9;
-  background: var(--surface-sunken);
-  overflow: hidden;
-}
-
-.project-card__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-slow);
-}
-
-.project-card:hover .project-card__media img {
-  transform: scale(1.03);
 }
 
 .project-card__body {
@@ -515,7 +323,7 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--ink-400);
+  color: var(--text-faint);
 }
 
 /* Status is a dot plus a word, not a coloured pill: it reads at a glance and
@@ -524,7 +332,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  color: var(--ink-600);
+  color: var(--text-body);
 }
 
 .status-dot::before {
@@ -540,7 +348,7 @@
 }
 
 .status-dot[data-status='COMPLETED'] {
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .status-dot[data-status='ON_HOLD'] {
@@ -573,7 +381,7 @@
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
-  color: var(--ink-900);
+  color: var(--text-strong);
 }
 
 .project-card__title a {
@@ -589,7 +397,7 @@
   margin: 0;
   font-size: var(--text-base);
   line-height: 1.68;
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .project-card__body .text-link {
@@ -598,41 +406,6 @@
 }
 
 /* ---------------------------------------------------------------- campaigns */
-
-.campaign {
-  display: flex;
-  flex-direction: column;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--line-200);
-  overflow: hidden;
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition);
-}
-
-.campaign:hover {
-  border-color: var(--line-300);
-  box-shadow: var(--shadow-md);
-}
-
-.campaign__media {
-  display: block;
-  aspect-ratio: 16 / 10;
-  background: var(--surface-sunken);
-  overflow: hidden;
-}
-
-.campaign__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform var(--transition-slow);
-}
-
-.campaign:hover .campaign__media img {
-  transform: scale(1.03);
-}
 
 .campaign__body {
   display: flex;
@@ -647,7 +420,7 @@
   font-size: var(--text-xl);
   font-weight: 600;
   line-height: 1.24;
-  color: var(--ink-900);
+  color: var(--text-strong);
 }
 
 .campaign__title a {
@@ -668,7 +441,7 @@
   position: relative;
   height: 6px;
   border-radius: var(--radius-pill);
-  background: var(--line-200);
+  background: var(--border-subtle);
   overflow: hidden;
 }
 
@@ -687,12 +460,12 @@
   gap: 0.35rem;
   margin: 0;
   font-size: var(--text-sm);
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .campaign__raised {
   font-weight: 700;
-  color: var(--ink-900);
+  color: var(--text-strong);
   font-variant-numeric: tabular-nums;
 }
 
@@ -720,10 +493,10 @@
 
 .story__media {
   margin: 0;
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-card);
   overflow: hidden;
   aspect-ratio: 4 / 5;
-  background: var(--surface-sunken);
+  background: var(--surface-muted);
   box-shadow: var(--shadow-md);
 }
 
@@ -745,7 +518,7 @@
   font-weight: 600;
   line-height: 1.14;
   letter-spacing: -0.015em;
-  color: var(--ink-900);
+  color: var(--text-strong);
   text-wrap: balance;
 }
 
@@ -753,7 +526,7 @@
   margin: var(--space-4) 0 0;
   font-size: var(--text-md);
   line-height: 1.72;
-  color: var(--ink-600);
+  color: var(--text-body);
   text-wrap: pretty;
 }
 
@@ -785,29 +558,20 @@
   font-family: var(--font-body);
   font-size: var(--text-base);
   font-weight: 700;
-  color: var(--ink-900);
+  color: var(--text-strong);
 }
 
 .story__pillars p {
   margin: 0.3rem 0 0;
   font-size: var(--text-sm);
   line-height: 1.6;
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 /* ---------------------------------------------------------------- 7. voices */
 
 .voices {
   padding-block: clamp(3.5rem, 7vw, 6rem);
-}
-
-.voices__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
-  gap: clamp(1.5rem, 3vw, 2.25rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 .voice {
@@ -817,9 +581,9 @@
   justify-content: space-between;
   gap: var(--space-6);
   padding: clamp(1.75rem, 3vw, 2.5rem);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--line-200);
+  border-radius: var(--radius-card);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
 }
 
 /* The opening quotation mark is decoration, so it is drawn rather than typed:
@@ -843,7 +607,7 @@
   font-size: clamp(1.15rem, 2vw, 1.45rem);
   font-weight: 500;
   line-height: 1.5;
-  color: var(--ink-800);
+  color: var(--text-heading);
   text-wrap: pretty;
 }
 
@@ -852,26 +616,26 @@
   flex-direction: column;
   gap: 0.15rem;
   padding-top: var(--space-4);
-  border-top: 1px solid var(--line-200);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .voice__name {
   font-size: var(--text-sm);
   font-weight: 700;
-  color: var(--ink-900);
+  color: var(--text-strong);
 }
 
 .voice__role {
   font-size: var(--text-xs);
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 /* ---------------------------------------------------------------- 8. transparency */
 
 .transparency {
   padding-block: clamp(3rem, 6vw, 5rem);
-  background: var(--surface);
-  border-block: 1px solid var(--line-200);
+  background: var(--surface-raised);
+  border-block: 1px solid var(--border-subtle);
 }
 
 .transparency__inner {
@@ -888,7 +652,7 @@
   font-weight: 600;
   line-height: 1.16;
   letter-spacing: -0.015em;
-  color: var(--ink-900);
+  color: var(--text-strong);
   text-wrap: balance;
 }
 
@@ -896,7 +660,7 @@
   margin: var(--space-4) 0 0;
   font-size: var(--text-md);
   line-height: 1.7;
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .transparency__actions {
@@ -909,11 +673,11 @@
 .transparency__empty {
   margin: 0;
   padding: var(--space-5);
-  border: 1px dashed var(--line-300);
-  border-radius: var(--radius-lg);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-card);
   font-size: var(--text-sm);
   line-height: 1.65;
-  color: var(--ink-400);
+  color: var(--text-faint);
 }
 
 .doc-list {
@@ -929,8 +693,8 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-md);
-  background: var(--surface-sunken);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
   text-decoration: none;
   transition: background var(--transition);
 }
@@ -951,7 +715,7 @@
   width: 2.5rem;
   height: 2.5rem;
   border-radius: var(--radius-sm);
-  background: var(--surface);
+  background: var(--surface-raised);
   color: var(--brand-primary);
 }
 
@@ -964,19 +728,19 @@
 .doc__title {
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--ink-900);
+  color: var(--text-strong);
   overflow-wrap: anywhere;
 }
 
 .doc__meta {
   font-size: var(--text-xs);
-  color: var(--ink-500);
+  color: var(--text-muted);
   text-transform: capitalize;
 }
 
 .doc__arrow {
   margin-left: auto;
-  color: var(--ink-400);
+  color: var(--text-faint);
   transition:
     transform var(--transition),
     color var(--transition);
@@ -991,35 +755,6 @@
 
 .involve {
   background: var(--surface-page);
-}
-
-.involve__grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-  gap: clamp(1.25rem, 2.5vw, 1.75rem);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.involve__card {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--line-200);
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition),
-    transform var(--transition);
-}
-
-.involve__card:hover {
-  border-color: var(--line-300);
-  box-shadow: var(--shadow-md);
-  transform: translateY(-2px);
 }
 
 /* One card carries the accent so the eye lands there first: donating is the
@@ -1038,7 +773,22 @@
   color: rgb(251 252 250 / 78%);
 }
 
-.involve__card--accent .involve__icon {
+.involve__card--accent .involve__card {
+  gap: var(--space-3);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.involve__card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(var(--card-lift));
+}
+
+.involve__icon {
   background: rgb(251 252 250 / 12%);
   color: var(--brand-secondary-soft);
 }
@@ -1047,12 +797,27 @@
   color: var(--brand-secondary-soft);
 }
 
+.involve__card {
+  gap: var(--space-3);
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition),
+    transform var(--transition);
+}
+
+.involve__card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow-hover);
+  transform: translateY(var(--card-lift));
+}
+
 .involve__icon {
   display: grid;
   place-items: center;
   width: 3rem;
   height: 3rem;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   background: var(--brand-primary-soft);
   color: var(--brand-primary);
 }
@@ -1062,14 +827,14 @@
   font-family: var(--font-display);
   font-size: var(--text-xl);
   font-weight: 600;
-  color: var(--ink-900);
+  color: var(--text-strong);
 }
 
 .involve__text {
   margin: 0;
   font-size: var(--text-base);
   line-height: 1.65;
-  color: var(--ink-500);
+  color: var(--text-muted);
 }
 
 .involve__card .text-link {

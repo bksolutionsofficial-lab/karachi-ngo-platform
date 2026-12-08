@@ -10,7 +10,7 @@
   line-height: 1;
   text-decoration: none;
   cursor: pointer;
-  white-space: nowrap;
+  text-align: center;
   transition:
     background var(--transition),
     border-color var(--transition),
@@ -22,6 +22,11 @@
     transform: translateY(1px);
   }
 
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+
   &:disabled,
   &[aria-disabled='true'] {
     opacity: 0.55;
@@ -31,15 +36,20 @@
 }
 
 .btn--sm {
-  padding: 0.5rem 0.9rem;
+  min-height: var(--control-height-sm);
+  padding: 0.45rem 1rem;
   font-size: var(--text-sm);
 }
+
 .btn--md {
-  padding: 0.7rem 1.3rem;
+  min-height: var(--control-height);
+  padding: 0.7rem 1.4rem;
   font-size: var(--text-base);
 }
+
 .btn--lg {
-  padding: 0.95rem 1.75rem;
+  min-height: var(--control-height-lg);
+  padding: 0.9rem 1.9rem;
   font-size: var(--text-md);
 }
 .btn--block {
@@ -48,33 +58,33 @@
 
 .btn--primary {
   background: var(--brand-primary);
-  color: #fff;
+  color: var(--text-inverse);
   border-color: var(--brand-primary);
   box-shadow: var(--shadow-xs);
 
   &:hover {
     background: var(--brand-primary-strong);
     border-color: var(--brand-primary-strong);
-    color: #fff;
+    color: var(--text-inverse);
   }
 }
 
 .btn--secondary {
   background: var(--brand-secondary);
-  color: #1c1508;
+  color: var(--ink-900);
   border-color: var(--brand-secondary);
 
   &:hover {
     background: var(--brand-secondary-strong);
     border-color: var(--brand-secondary-strong);
-    color: #1c1508;
+    color: var(--ink-900);
   }
 }
 
 .btn--ghost {
   background: transparent;
   color: var(--brand-primary);
-  border-color: var(--line-200);
+  border-color: var(--border-subtle);
 
   &:hover {
     background: var(--brand-primary-soft);
@@ -85,24 +95,24 @@
 
 .btn--danger {
   background: var(--danger);
-  color: #fff;
+  color: var(--text-inverse);
   border-color: var(--danger);
 
   &:hover {
-    background: #8f1d17;
-    border-color: #8f1d17;
-    color: #fff;
+    background: var(--danger-strong);
+    border-color: var(--danger-strong);
+    color: var(--text-inverse);
   }
 }
 
 .btn--quiet {
   background: transparent;
-  color: var(--ink-600);
+  color: var(--text-body);
   border-color: transparent;
 
   &:hover {
-    background: var(--surface-sunken);
-    color: var(--ink-800);
+    background: var(--surface-muted);
+    color: var(--text-heading);
   }
 }
 

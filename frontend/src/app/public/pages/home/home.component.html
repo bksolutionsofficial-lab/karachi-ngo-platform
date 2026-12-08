@@ -83,7 +83,7 @@
   <!-- =============================================================== LOADING -->
   <section class="section container" aria-busy="true" aria-label="Loading programmes">
     <app-skeleton height="1.75rem" width="13rem" />
-    <div class="card-grid" style="margin-top: 2rem">
+    <div class="grid grid-3" style="margin-top: 2rem">
       <app-skeleton height="20rem" radius="var(--radius-lg)" />
       <app-skeleton height="20rem" radius="var(--radius-lg)" />
       <app-skeleton height="20rem" radius="var(--radius-lg)" />
@@ -137,9 +137,9 @@
           </p>
         </header>
 
-        <ul class="card-grid" role="list">
+        <ul class="grid grid-3" role="list">
           @for (program of programCards(); track program.id; let i = $index) {
-            <li class="program-card">
+            <li class="card program-card">
               <a
                 class="program-card__media"
                 [routerLink]="['/programs', program.slug]"
@@ -196,9 +196,9 @@
           </p>
         </header>
 
-        <ul class="project-grid" role="list">
+        <ul class="grid grid-2" role="list">
           @for (project of projectCards(); track project.id; let i = $index) {
-            <li class="project-card">
+            <li class="card project-card">
               <a
                 class="project-card__media"
                 [routerLink]="['/projects', project.slug]"
@@ -269,9 +269,9 @@
           </p>
         </header>
 
-        <ul class="card-grid" role="list">
+        <ul class="grid grid-3" role="list">
           @for (campaign of campaignCards(); track campaign.id; let i = $index) {
-            <li class="campaign">
+            <li class="card campaign">
               <a
                 class="campaign__media"
                 [routerLink]="['/campaigns', campaign.slug]"
@@ -396,7 +396,7 @@
           </div>
         </header>
 
-        <ul class="voices__list" role="list">
+        <ul class="grid grid-2" role="list">
           @for (item of quotes(); track item.attribution) {
             <li class="voice">
               <blockquote class="voice__quote">
@@ -492,8 +492,8 @@
         </div>
       </header>
 
-      <ul class="involve__grid" role="list">
-        <li class="involve__card">
+      <ul class="grid grid-3" role="list">
+        <li class="card involve__card">
           <span class="involve__icon" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -520,7 +520,7 @@
           </a>
         </li>
 
-        <li class="involve__card involve__card--accent">
+        <li class="card involve__card involve__card--accent">
           <span class="involve__icon" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"
@@ -547,7 +547,7 @@
           </a>
         </li>
 
-        <li class="involve__card">
+        <li class="card involve__card">
           <span class="involve__icon" aria-hidden="true">
             <svg
               viewBox="0 0 24 24"

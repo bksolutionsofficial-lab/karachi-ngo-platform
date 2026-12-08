@@ -46,7 +46,7 @@ import { SecurityFieldRowComponent } from './security-field-row.component';
     </app-page-header>
 
     @if (loading()) {
-      <app-skeleton height="16rem" radius="var(--radius-lg)" />
+      <app-skeleton height="16rem" radius="var(--radius-card)" />
     } @else if (error()) {
       <app-alert tone="danger" title="Could not load the policy">{{ error() }}</app-alert>
     } @else {
@@ -130,16 +130,16 @@ import { SecurityFieldRowComponent } from './security-field-row.component';
         margin-bottom: var(--space-4);
       }
       .card {
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
         overflow: hidden;
         margin-bottom: var(--space-4);
       }
       .card__head {
         padding: var(--space-4) var(--space-5);
-        background: var(--surface-sunken);
-        border-bottom: 1px solid var(--line-200);
+        background: var(--surface-muted);
+        border-bottom: 1px solid var(--border-subtle);
       }
       .card__title {
         margin: 0;
@@ -150,7 +150,7 @@ import { SecurityFieldRowComponent } from './security-field-row.component';
         max-width: 62ch;
         font-size: var(--text-xs);
         line-height: 1.6;
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .card__body {
         padding: var(--space-2) var(--space-5) var(--space-3);
@@ -164,15 +164,15 @@ import { SecurityFieldRowComponent } from './security-field-row.component';
         gap: var(--space-3);
         margin-top: var(--space-5);
         padding: var(--space-3) var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
         box-shadow: var(--shadow-md);
       }
       .save-bar__text {
         margin: 0;
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
     `,
   ],

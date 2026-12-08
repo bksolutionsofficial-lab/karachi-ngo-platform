@@ -38,7 +38,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
     @if (loading()) {
       <app-skeleton height="3rem" width="18rem" />
       <div style="margin-top: 1.5rem">
-        <app-skeleton height="18rem" radius="var(--radius-lg)" />
+        <app-skeleton height="18rem" radius="var(--radius-card)" />
       </div>
     } @else if (donation(); as entry) {
       <app-page-header
@@ -185,9 +185,9 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
       }
       .card {
         padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .card--wide {
         grid-column: 1 / -1;
@@ -208,19 +208,19 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
         font-size: var(--text-sm);
       }
       .facts dt {
-        color: var(--ink-400);
+        color: var(--text-faint);
         font-size: var(--text-xs);
         flex: none;
       }
       .facts dd {
         margin: 0;
         text-align: right;
-        color: var(--ink-700);
+        color: var(--text-heading);
         overflow-wrap: anywhere;
       }
       .strong {
         font-weight: 650;
-        color: var(--ink-900);
+        color: var(--text-strong);
       }
       .mono {
         font-family: var(--font-mono);
@@ -230,7 +230,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
         margin: 0;
         font-size: var(--text-sm);
         line-height: 1.65;
-        color: var(--ink-600);
+        color: var(--text-body);
         white-space: pre-wrap;
       }
     `,

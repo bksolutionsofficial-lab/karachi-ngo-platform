@@ -43,13 +43,13 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
 
     @if (loading()) {
       <div class="notification-stack">
-        <app-skeleton height="5rem" radius="var(--radius-md)" />
-        <app-skeleton height="5rem" radius="var(--radius-md)" />
-        <app-skeleton height="5rem" radius="var(--radius-md)" />
+        <app-skeleton height="5rem" radius="var(--radius-control)" />
+        <app-skeleton height="5rem" radius="var(--radius-control)" />
+        <app-skeleton height="5rem" radius="var(--radius-control)" />
       </div>
     } @else if (items().length === 0) {
       <app-empty-state
-        icon="🔔"
+        icon="bell"
         title="No notifications"
         message="You are all caught up. New inquiries, donations and applications will appear here."
       />
@@ -108,9 +108,9 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
         display: flex;
         gap: var(--space-3);
         padding: var(--space-4);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-md);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-control);
       }
       .notification--unread {
         border-left: 3px solid var(--brand-secondary);
@@ -134,17 +134,17 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
         margin: 0;
         font-size: var(--text-sm);
         font-weight: 650;
-        color: var(--ink-900);
+        color: var(--text-strong);
       }
       .notification__time {
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         white-space: nowrap;
       }
       .notification__message {
         margin: 0.2rem 0 var(--space-2);
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.55;
       }
       .notification__actions {
@@ -164,11 +164,11 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
         font-family: inherit;
         font-size: var(--text-xs);
         font-weight: 600;
-        color: var(--ink-400);
+        color: var(--text-faint);
         cursor: pointer;
       }
       .notification__button:hover {
-        color: var(--ink-800);
+        color: var(--text-heading);
         text-decoration: underline;
       }
     `,

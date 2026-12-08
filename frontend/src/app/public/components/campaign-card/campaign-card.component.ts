@@ -15,9 +15,9 @@ import { Campaign } from '../../../core/models/content.models';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, DecimalPipe],
   template: `
-    <article class="campaign-card">
+    <article class="card campaign-card">
       <a
-        class="campaign-card__media"
+        class="card__media campaign-card__media"
         [routerLink]="['/campaigns', campaign().slug]"
         tabindex="-1"
         aria-hidden="true"
@@ -32,15 +32,30 @@ import { Campaign } from '../../../core/models/content.models';
             height="400"
           />
         } @else {
-          <span class="campaign-card__placeholder"><span aria-hidden="true">🎯</span></span>
+          <span class="campaign-card__placeholder" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              width="28"
+              height="28"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <circle cx="12" cy="12" r="4.5" />
+              <circle cx="12" cy="12" r="1" />
+            </svg>
+          </span>
         }
         @if (campaign().status === 'COMPLETED') {
           <span class="campaign-card__flag">Goal reached</span>
         }
       </a>
 
-      <div class="campaign-card__body">
-        <h3 class="campaign-card__title">
+      <div class="card__body campaign-card__body">
+        <h3 class="card__title campaign-card__title">
           <a [routerLink]="['/campaigns', campaign().slug]">{{ campaign().title }}</a>
         </h3>
         @if (campaign().shortDescription) {
@@ -68,7 +83,7 @@ import { Campaign } from '../../../core/models/content.models';
           </div>
         </div>
 
-        <a class="campaign-card__cta" [routerLink]="['/campaigns', campaign().slug]">
+        <a class="text-link campaign-card__cta" [routerLink]="['/campaigns', campaign().slug]">
           View campaign
           <span aria-hidden="true">→</span>
         </a>

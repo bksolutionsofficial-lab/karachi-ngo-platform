@@ -2,7 +2,10 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { PageHeaderComponent } from '../../shared/components/page-header/page-header.component';
 import { SkeletonComponent } from '../../shared/components/skeleton/skeleton.component';
-import { EmptyStateComponent } from '../../shared/components/empty-state/empty-state.component';
+import {
+  EmptyIcon,
+  EmptyStateComponent,
+} from '../../shared/components/empty-state/empty-state.component';
 import { PaginationComponent } from '../../shared/components/pagination/pagination.component';
 import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { ButtonComponent } from '../../shared/components/button/button.component';
@@ -124,7 +127,7 @@ export class ContentListShellComponent {
   readonly totalElements = input(0);
   readonly totalPages = input(1);
 
-  readonly emptyIcon = input('📄');
+  readonly emptyIcon = input<EmptyIcon>('document');
   readonly emptyTitle = input('Nothing to show yet');
   readonly emptyMessage = input('');
 

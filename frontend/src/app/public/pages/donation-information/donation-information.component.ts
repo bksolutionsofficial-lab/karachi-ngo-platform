@@ -233,7 +233,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
       .steps p {
         margin: 0;
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.6;
       }
       .steps {
@@ -267,18 +267,18 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
         display: grid;
         gap: var(--space-3);
         font-size: var(--text-sm);
-        color: var(--ink-600);
+        color: var(--text-body);
         line-height: 1.65;
       }
       .policy strong {
-        color: var(--ink-800);
+        color: var(--text-heading);
       }
       .bank-card,
       .support-card {
         padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .bank-card {
         display: grid;
@@ -301,13 +301,13 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
         font-size: var(--text-sm);
       }
       .bank dt {
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .bank dd {
         margin: 0;
         font-weight: 550;
         text-align: right;
-        color: var(--ink-800);
+        color: var(--text-heading);
       }
       .bank__number {
         font-family: var(--font-mono);
@@ -316,20 +316,20 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
       .bank-card__note {
         margin: 0;
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         line-height: 1.5;
       }
       .bank-card__pending {
         margin: 0;
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.6;
       }
       .support-card {
         display: grid;
         gap: var(--space-2);
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .support-card p {
         margin: 0 0 var(--space-2);

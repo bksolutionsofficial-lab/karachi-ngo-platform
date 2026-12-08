@@ -41,12 +41,12 @@ interface ReportGroup {
 
       @if (loading()) {
         <div class="report-stack">
-          <app-skeleton height="5rem" radius="var(--radius-lg)" />
-          <app-skeleton height="5rem" radius="var(--radius-lg)" />
+          <app-skeleton height="5rem" radius="var(--radius-card)" />
+          <app-skeleton height="5rem" radius="var(--radius-card)" />
         </div>
       } @else if (reports().length === 0) {
         <app-empty-state
-          icon="📄"
+          icon="document"
           title="No reports published yet"
           message="Once our board approves the current annual report it will appear here for download."
         />
@@ -123,9 +123,9 @@ interface ReportGroup {
         align-items: flex-start;
         gap: var(--space-4);
         padding: var(--space-4) var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .report-row__icon {
         display: grid;
@@ -133,8 +133,8 @@ interface ReportGroup {
         flex: none;
         width: 2.5rem;
         height: 2.5rem;
-        border-radius: var(--radius-md);
-        background: var(--surface-sunken);
+        border-radius: var(--radius-control);
+        background: var(--surface-muted);
         font-size: 1.1rem;
       }
       .report-row__body {
@@ -149,7 +149,7 @@ interface ReportGroup {
       .report-row__description {
         margin: 0.2rem 0 0;
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .report-row__meta {
         display: flex;
@@ -157,7 +157,7 @@ interface ReportGroup {
         gap: 0.35rem;
         margin: var(--space-2) 0 0;
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .report-row__download {
         flex: none;

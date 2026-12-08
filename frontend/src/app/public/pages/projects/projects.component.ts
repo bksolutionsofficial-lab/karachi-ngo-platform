@@ -57,19 +57,19 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
       }
 
       @if (loading()) {
-        <div class="grid-3">
-          <app-skeleton height="19rem" radius="var(--radius-lg)" />
-          <app-skeleton height="19rem" radius="var(--radius-lg)" />
-          <app-skeleton height="19rem" radius="var(--radius-lg)" />
+        <div class="grid grid-3">
+          <app-skeleton height="19rem" radius="var(--radius-card)" />
+          <app-skeleton height="19rem" radius="var(--radius-card)" />
+          <app-skeleton height="19rem" radius="var(--radius-card)" />
         </div>
       } @else if (cards().length === 0) {
         <app-empty-state
-          icon="🧭"
+          icon="compass"
           title="No projects in this category"
           message="Try another category, or browse our programmes to see the wider work."
         />
       } @else {
-        <div class="grid-3">
+        <div class="grid grid-3">
           @for (card of cards(); track card.link) {
             <app-content-card [data]="card" />
           }
@@ -97,12 +97,12 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
       }
       .chip {
         padding: 0.4rem 0.9rem;
-        border: 1px solid var(--line-200);
+        border: 1px solid var(--border-subtle);
         border-radius: var(--radius-pill);
-        background: var(--surface);
+        background: var(--surface-raised);
         font-size: var(--text-sm);
         font-weight: 500;
-        color: var(--ink-600);
+        color: var(--text-body);
         cursor: pointer;
         transition: all var(--transition);
       }
@@ -114,21 +114,6 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         background: var(--brand-primary);
         border-color: var(--brand-primary);
         color: #fff;
-      }
-      .grid-3 {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(1rem, 2.5vw, 1.75rem);
-      }
-      @media (max-width: 980px) {
-        .grid-3 {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
-      @media (max-width: 640px) {
-        .grid-3 {
-          grid-template-columns: 1fr;
-        }
       }
     `,
   ],

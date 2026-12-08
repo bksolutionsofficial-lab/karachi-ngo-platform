@@ -330,7 +330,7 @@
         <app-skeleton height="8rem" radius="var(--radius-md)" />
       } @else if (!history()?.content?.length) {
         <app-empty-state
-          icon="🔐"
+          icon="lock"
           title="No sign-in history"
           message="This account has not attempted a sign-in yet."
         />
@@ -379,7 +379,7 @@
       <h2 class="panel__title">Audit trail</h2>
       @if (!auditTrail()?.content?.length) {
         <app-empty-state
-          icon="📜"
+          icon="document"
           title="No audit entries"
           message="No administrative action has targeted this account yet."
         />

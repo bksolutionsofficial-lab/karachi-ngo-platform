@@ -32,13 +32,13 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
     <div class="container section">
       @if (loading()) {
         <div class="event-stack">
-          <app-skeleton height="6rem" radius="var(--radius-lg)" />
-          <app-skeleton height="6rem" radius="var(--radius-lg)" />
-          <app-skeleton height="6rem" radius="var(--radius-lg)" />
+          <app-skeleton height="6rem" radius="var(--radius-card)" />
+          <app-skeleton height="6rem" radius="var(--radius-card)" />
+          <app-skeleton height="6rem" radius="var(--radius-card)" />
         </div>
       } @else if (events().length === 0) {
         <app-empty-state
-          icon="📅"
+          icon="calendar"
           title="No events scheduled"
           message="There are no public events on the calendar right now. Volunteer orientation days are announced here first."
         />
@@ -129,7 +129,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         margin-top: 0;
       }
       .group-title--muted {
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .event-stack {
         display: grid;
@@ -143,9 +143,9 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         align-items: center;
         gap: var(--space-4);
         padding: var(--space-4) var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
         transition:
           border-color var(--transition),
           box-shadow var(--transition);
@@ -163,7 +163,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         flex: none;
         width: 3.6rem;
         padding: 0.45rem 0;
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-control);
         background: var(--brand-primary-soft);
         color: var(--brand-primary-strong);
         line-height: 1.1;
@@ -189,7 +189,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         font-size: var(--text-md);
       }
       .event-card__title a {
-        color: var(--ink-900);
+        color: var(--text-strong);
         text-decoration: none;
       }
       .event-card__title a:hover {
@@ -201,7 +201,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         gap: 0.4rem;
         margin: 0;
         font-size: var(--text-xs);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .event-card__cta {
         flex: none;

@@ -107,7 +107,7 @@ import {
       }
       .hint {
         font-size: var(--text-xs);
-        color: var(--ink-500);
+        color: var(--text-muted);
         line-height: 1.6;
       }
       @media (max-width: 480px) {

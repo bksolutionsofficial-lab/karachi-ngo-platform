@@ -1,5 +1,13 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
@@ -10,6 +18,7 @@ import { PageHeroComponent } from '../../components/page-hero/page-hero.componen
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { BreadcrumbComponent } from '../../../shared/components/breadcrumb/breadcrumb.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 
 /** News article with byline, tags and share links. */
@@ -23,6 +32,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
     RichTextComponent,
     CtaBandComponent,
     SkeletonComponent,
+    BreadcrumbComponent,
     NotFoundComponent,
   ],
   template: `
@@ -43,6 +53,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
 
       <div class="container section">
         <article class="article">
+          <app-breadcrumb [items]="crumbs()" />
           <header class="article__meta">
             @if (article()!.authorName) {
               <span>By {{ article()!.authorName }}</span>
@@ -99,9 +110,9 @@ import { NotFoundComponent } from '../not-found/not-found.component';
         align-items: center;
         margin-bottom: var(--space-5);
         padding-bottom: var(--space-3);
-        border-bottom: 1px solid var(--line-200);
+        border-bottom: 1px solid var(--border-subtle);
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .article__tags {
         display: flex;
@@ -115,10 +126,10 @@ import { NotFoundComponent } from '../not-found/not-found.component';
         display: inline-block;
         padding: 0.2rem 0.6rem;
         border-radius: var(--radius-pill);
-        background: var(--surface-sunken);
+        background: var(--surface-muted);
         font-size: var(--text-xs);
         font-weight: 600;
-        color: var(--ink-600);
+        color: var(--text-body);
         text-decoration: none;
       }
       .article__tags a:hover {
@@ -133,19 +144,19 @@ import { NotFoundComponent } from '../not-found/not-found.component';
         gap: var(--space-3);
         margin-top: var(--space-7);
         padding-top: var(--space-4);
-        border-top: 1px solid var(--line-200);
+        border-top: 1px solid var(--border-subtle);
         font-size: var(--text-sm);
       }
       .article__nav a {
-        color: var(--ink-500);
+        color: var(--text-muted);
         text-decoration: none;
       }
       .article__nav a:hover {
         color: var(--brand-primary);
       }
       .share {
-        border: 1px solid var(--line-200);
-        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-raised);
         border-radius: var(--radius-pill);
         padding: 0.4rem 1rem;
         font-size: var(--text-sm);
@@ -176,6 +187,12 @@ export class ArticleDetailComponent {
   protected readonly missing = signal(false);
   protected readonly article = signal<NewsArticle | null>(null);
   protected readonly shareNote = signal('');
+
+  protected readonly crumbs = computed(() => [
+    { label: 'Home', link: '/' },
+    { label: 'News', link: '/news' },
+    { label: this.article()?.title ?? 'Article' },
+  ]);
 
   protected readonly tags = () => {
     const raw = this.article()?.tags;

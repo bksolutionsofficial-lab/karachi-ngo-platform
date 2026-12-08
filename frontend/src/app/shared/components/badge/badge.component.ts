@@ -25,24 +25,24 @@ export type BadgeTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 
         white-space: nowrap;
       }
       .badge--neutral {
-        background: var(--surface-sunken);
-        color: var(--ink-600);
+        background: var(--surface-muted);
+        color: var(--text-body);
       }
       .badge--success {
         background: var(--success-soft);
-        color: #145c37;
+        color: var(--success-text-on-soft);
       }
       .badge--warning {
         background: var(--warning-soft);
-        color: #7d5308;
+        color: var(--warning-text-on-soft);
       }
       .badge--danger {
         background: var(--danger-soft);
-        color: #8b1d17;
+        color: var(--danger-text-on-soft);
       }
       .badge--info {
         background: var(--info-soft);
-        color: #164966;
+        color: var(--info-text-on-soft);
       }
       .badge--brand {
         background: var(--brand-primary-soft);

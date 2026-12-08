@@ -68,8 +68,8 @@ interface MetricRow {
       }
 
       @if (loading()) {
-        <app-skeleton height="9rem" radius="var(--radius-lg)" />
-        <app-skeleton height="9rem" radius="var(--radius-lg)" />
+        <app-skeleton height="9rem" radius="var(--radius-card)" />
+        <app-skeleton height="9rem" radius="var(--radius-card)" />
       } @else {
         @if (formOpen()) {
           <form class="metric-form" [formGroup]="form" (ngSubmit)="save()">
@@ -232,9 +232,9 @@ interface MetricRow {
     `
       .impact-editor {
         padding: var(--space-5);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
-        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
+        background: var(--surface-raised);
       }
       .impact-editor__head {
         display: flex;
@@ -244,7 +244,7 @@ interface MetricRow {
         gap: var(--space-3);
         margin-bottom: var(--space-5);
         padding-bottom: var(--space-4);
-        border-bottom: 1px solid var(--line-100);
+        border-bottom: 1px solid var(--border-hairline);
       }
       .impact-editor__eyebrow {
         margin: 0;
@@ -252,7 +252,7 @@ interface MetricRow {
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .impact-editor__title {
         margin: var(--space-1) 0 0;
@@ -263,16 +263,16 @@ interface MetricRow {
         margin: var(--space-2) 0 0;
         font-size: var(--text-xs);
         line-height: 1.6;
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .metric-form {
         display: grid;
         gap: var(--space-3);
         padding: var(--space-4);
         margin-bottom: var(--space-5);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-md);
-        background: var(--surface-sunken);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-control);
+        background: var(--surface-muted);
       }
       .metric-form__head {
         display: flex;
@@ -311,7 +311,7 @@ interface MetricRow {
         align-items: center;
         gap: var(--space-2);
         font-size: var(--text-sm);
-        color: var(--ink-700);
+        color: var(--text-heading);
       }
       .link-button {
         border: 0;
@@ -347,11 +347,11 @@ interface MetricRow {
         align-items: center;
         gap: var(--space-2) var(--space-4);
         padding: var(--space-3) var(--space-4);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-md);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-control);
       }
       .metric-row--draft {
-        background: var(--surface-sunken);
+        background: var(--surface-muted);
       }
       .metric-row__main {
         display: flex;
@@ -372,7 +372,7 @@ interface MetricRow {
       .metric-row__label {
         font-size: var(--text-sm);
         font-weight: 600;
-        color: var(--ink-900);
+        color: var(--text-strong);
         overflow-wrap: anywhere;
       }
       .metric-row__value {
@@ -384,7 +384,7 @@ interface MetricRow {
       }
       .metric-row__unit {
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .metric-row__meta {
         grid-column: 1 / -1;
@@ -392,7 +392,7 @@ interface MetricRow {
         flex-wrap: wrap;
         gap: var(--space-1) var(--space-3);
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .metric-row__source {
         overflow-wrap: anywhere;
@@ -408,10 +408,10 @@ interface MetricRow {
       .metric-empty {
         margin: 0;
         padding: var(--space-4);
-        border: 1px dashed var(--line-300);
-        border-radius: var(--radius-md);
+        border: 1px dashed var(--border-strong);
+        border-radius: var(--radius-control);
         font-size: var(--text-sm);
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       @media (max-width: 640px) {
         .metric-row {

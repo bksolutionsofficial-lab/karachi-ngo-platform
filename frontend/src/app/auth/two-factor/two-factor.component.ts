@@ -99,10 +99,10 @@ import { AlertComponent } from '../../shared/components/alert/alert.component';
       .recovery-help {
         margin-top: var(--space-6);
         padding-top: var(--space-5);
-        border-top: 1px solid var(--line-200);
+        border-top: 1px solid var(--border-subtle);
         font-size: var(--text-xs);
         line-height: 1.7;
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .recovery-help__title {
         margin: 0 0 var(--space-2);

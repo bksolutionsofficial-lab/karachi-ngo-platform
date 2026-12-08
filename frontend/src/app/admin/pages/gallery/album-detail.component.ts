@@ -40,7 +40,9 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
   template: `
     @if (loading()) {
       <app-skeleton height="2.5rem" width="18rem" />
-      <div style="margin-top:1.5rem"><app-skeleton height="16rem" radius="var(--radius-lg)" /></div>
+      <div style="margin-top:1.5rem">
+        <app-skeleton height="16rem" radius="var(--radius-card)" />
+      </div>
     } @else if (album(); as current) {
       <app-page-header
         [title]="current.title"
@@ -64,7 +66,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
 
       @if (current.images.length === 0) {
         <app-empty-state
-          icon="🖼"
+          icon="image"
           title="This album has no images"
           message="Add images from the media library. Upload new files there first, with alt text."
         >
@@ -123,7 +125,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
         (closed)="pickerOpen.set(false)"
       >
         @if (libraryLoading()) {
-          <app-skeleton height="10rem" radius="var(--radius-md)" />
+          <app-skeleton height="10rem" radius="var(--radius-control)" />
         } @else if (library().length === 0) {
           <p class="picker-empty">
             The media library is empty. <a routerLink="/admin/media">Upload images first →</a>
@@ -168,7 +170,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
         gap: var(--space-3);
         margin-bottom: var(--space-4);
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .mono {
         font-family: var(--font-mono);
@@ -183,9 +185,9 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
         list-style: none;
       }
       .image-card {
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-md);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-control);
         overflow: hidden;
       }
       .image-card img {
@@ -205,19 +207,19 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
         margin-left: auto;
         font-size: 0.6rem;
         font-weight: 700;
-        color: #7d5308;
+        color: var(--warning-text-on-soft);
         background: var(--warning-soft);
         padding: 0.1rem 0.35rem;
         border-radius: var(--radius-sm);
       }
       .mini {
-        border: 1px solid var(--line-200);
-        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        background: var(--surface-raised);
         border-radius: var(--radius-sm);
         padding: 0.1rem 0.4rem;
         font-size: 0.65rem;
         font-weight: 600;
-        color: var(--ink-500);
+        color: var(--text-muted);
         cursor: pointer;
       }
       .mini:hover:not(:disabled) {
@@ -250,8 +252,8 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
         width: 100%;
         padding: 0;
         border: 2px solid transparent;
-        border-radius: var(--radius-md);
-        background: var(--surface-sunken);
+        border-radius: var(--radius-control);
+        background: var(--surface-muted);
         cursor: pointer;
         overflow: hidden;
         text-align: left;
@@ -264,7 +266,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
       .picker-item__name {
         padding: 0.2rem 0.3rem;
         font-size: 0.58rem;
-        color: var(--ink-500);
+        color: var(--text-muted);
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -274,7 +276,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
       }
       .picker-empty {
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
     `,
   ],

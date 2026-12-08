@@ -1,5 +1,13 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
@@ -10,6 +18,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
+import { DetailLayoutComponent } from '../../components/detail-layout/detail-layout.component';
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 
 /**
@@ -26,6 +35,7 @@ import { BadgeComponent } from '../../../shared/components/badge/badge.component
     PageHeroComponent,
     RichTextComponent,
     CtaBandComponent,
+    DetailLayoutComponent,
     SkeletonComponent,
     NotFoundComponent,
     BadgeComponent,
@@ -45,60 +55,19 @@ import { BadgeComponent } from '../../../shared/components/badge/badge.component
         [imageUrl]="project()!.coverImageUrl"
         [imageAlt]="project()!.title"
       />
-      <div class="container section layout">
-        <article class="layout__main">
-          <app-rich-text [content]="project()!.descriptionHtml" />
-        </article>
+      <app-detail-layout
+        [crumbs]="crumbs()"
+        ctaTitle="Support this project"
+        ctaBody="Contributions are recorded against this project's costs and appear in our annual report."
+        [actions]="actions()"
+        factsTitle="Project facts"
+        [facts]="facts()"
+        backLink="/projects"
+        backLabel="All projects"
+      >
+        <app-rich-text [content]="project()!.descriptionHtml" />
+      </app-detail-layout>
 
-        <aside class="layout__aside">
-          <div class="facts">
-            <h2 class="facts__title">Project facts</h2>
-            <dl class="facts__list">
-              <div class="facts__row">
-                <dt>Status</dt>
-                <dd><app-badge [status]="project()!.status" /></dd>
-              </div>
-              @if (project()!.location) {
-                <div class="facts__row">
-                  <dt>Location</dt>
-                  <dd>{{ project()!.location }}</dd>
-                </div>
-              }
-              @if (project()!.startDate) {
-                <div class="facts__row">
-                  <dt>Started</dt>
-                  <dd>{{ project()!.startDate | date: 'MMM y' }}</dd>
-                </div>
-              }
-              @if (project()!.endDate) {
-                <div class="facts__row">
-                  <dt>Ends</dt>
-                  <dd>{{ project()!.endDate | date: 'MMM y' }}</dd>
-                </div>
-              }
-              @if (project()!.budgetAmount !== null) {
-                <div class="facts__row">
-                  <dt>Budget</dt>
-                  <dd>PKR {{ project()!.budgetAmount | number: '1.0-0' }}</dd>
-                </div>
-              }
-              @if (project()!.spentAmount !== null) {
-                <div class="facts__row">
-                  <dt>Spent</dt>
-                  <dd>PKR {{ project()!.spentAmount | number: '1.0-0' }}</dd>
-                </div>
-              }
-              @if (project()!.beneficiaryCount !== null) {
-                <div class="facts__row">
-                  <dt>Reached</dt>
-                  <dd>{{ project()!.beneficiaryCount | number }} people</dd>
-                </div>
-              }
-            </dl>
-          </div>
-          <a class="back-link" routerLink="/projects">← All projects</a>
-        </aside>
-      </div>
       <div class="container">
         <app-cta-band />
       </div>
@@ -120,9 +89,9 @@ import { BadgeComponent } from '../../../shared/components/badge/badge.component
       }
       .facts {
         padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .facts__title {
         margin: 0 0 var(--space-3);
@@ -138,24 +107,24 @@ import { BadgeComponent } from '../../../shared/components/badge/badge.component
         justify-content: space-between;
         gap: var(--space-3);
         padding: var(--space-2) 0;
-        border-bottom: 1px solid var(--line-100);
+        border-bottom: 1px solid var(--border-hairline);
         font-size: var(--text-sm);
       }
       .facts__row:last-child {
         border-bottom: 0;
       }
       .facts__row dt {
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .facts__row dd {
         margin: 0;
         font-weight: 550;
-        color: var(--ink-800);
+        color: var(--text-heading);
         text-align: right;
       }
       .back-link {
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
         text-decoration: none;
       }
       .back-link:hover {
@@ -181,6 +150,70 @@ export class ProjectDetailComponent {
   protected readonly loading = signal(true);
   protected readonly missing = signal(false);
   protected readonly project = signal<Project | null>(null);
+
+  protected readonly crumbs = computed(() => [
+    { label: 'Home', link: '/' },
+    { label: 'Projects', link: '/projects' },
+    { label: this.project()?.title ?? 'Project' },
+  ]);
+
+  protected readonly actions = computed(() => [
+    { label: 'How to donate', link: '/donation-information' },
+    { label: 'Volunteer with us', link: '/volunteer', variant: 'ghost' as const },
+  ]);
+
+  /**
+   * The rail's fact list. Only fields the API actually returned appear — a blank
+   * row saying "Budget: —" reads as a missing number rather than an absent one.
+   */
+  protected readonly facts = computed(() => {
+    const project = this.project();
+    if (!project) {
+      return [];
+    }
+    const rows: { label: string; value: string }[] = [];
+    rows.push({ label: 'Status', value: this.statusLabel(project.status) });
+    if (project.location) rows.push({ label: 'Location', value: project.location });
+    if (project.startDate) {
+      rows.push({
+        label: 'Started',
+        value: new Date(project.startDate).toLocaleDateString('en-GB', {
+          month: 'short',
+          year: 'numeric',
+        }),
+      });
+    }
+    if (project.endDate) {
+      rows.push({
+        label: 'Ends',
+        value: new Date(project.endDate).toLocaleDateString('en-GB', {
+          month: 'short',
+          year: 'numeric',
+        }),
+      });
+    }
+    if (project.budgetAmount !== null) {
+      rows.push({ label: 'Budget', value: `PKR ${project.budgetAmount.toLocaleString('en-US')}` });
+    }
+    if (project.spentAmount !== null) {
+      rows.push({ label: 'Spent', value: `PKR ${project.spentAmount.toLocaleString('en-US')}` });
+    }
+    if (project.beneficiaryCount !== null) {
+      rows.push({
+        label: 'Reached',
+        value: `${project.beneficiaryCount.toLocaleString('en-US')} people`,
+      });
+    }
+    return rows;
+  });
+
+  private statusLabel(status: string): string {
+    return (
+      { PLANNED: 'Planned', ACTIVE: 'Active', ON_HOLD: 'On hold', COMPLETED: 'Completed' }[
+        status
+      ] ?? status
+    );
+  }
 
   constructor() {
     effect(() => {

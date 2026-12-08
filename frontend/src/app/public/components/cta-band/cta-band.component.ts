@@ -8,9 +8,9 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   imports: [ButtonComponent],
   template: `
     <section class="cta-band">
-      <div class="container cta-band__inner">
+      <div class="cta-band__inner">
         <div class="cta-band__text">
-          <p class="eyebrow">{{ eyebrow() }}</p>
+          <p class="eyebrow eyebrow--inverse">{{ eyebrow() }}</p>
           <h2 class="cta-band__title">{{ title() }}</h2>
           <p class="cta-band__body">{{ body() }}</p>
         </div>

@@ -1,82 +1,40 @@
-.card {
-  display: flex;
-  flex-direction: column;
+/* The shell, media, body and typography come from the global `.card` /
+   `.card__*` primitives in styles/_layout.scss. Only what makes this card
+   different from the others lives here: the horizontal variant, the
+   line-clamped summary, and the tag chips. */
+
+:host {
+  display: block;
   height: 100%;
-  background: var(--surface);
-  border: 1px solid var(--line-200);
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  transition:
-    transform var(--transition-slow),
-    box-shadow var(--transition-slow),
-    border-color var(--transition);
-
-  &:hover {
-    transform: translateY(-3px);
-    border-color: var(--line-300, #d8cfbd);
-    box-shadow: var(--shadow-md);
-
-    .card__title a {
-      color: var(--brand-primary-strong);
-    }
-  }
 }
 
+.card {
+  height: 100%;
+}
+
+/* Horizontal layout for a featured article at the top of a listing, or the
+   "related" strip under a detail page. The media keeps a fixed share of the
+   width until 640px, where it stacks. */
 .card--horizontal {
   flex-direction: row;
   align-items: stretch;
-
-  .card__media {
-    width: 38%;
-    flex: none;
-  }
 }
 
-.card__media {
-  display: block;
-  aspect-ratio: 16 / 10;
-  background: var(--surface-sunken);
+.card--horizontal .card__media {
+  width: 38%;
+  flex: none;
+  aspect-ratio: auto;
+  min-height: 12rem;
+}
+
+/* Three lines keeps a mixed grid aligned without truncating a headline — the
+   title is not clamped, so the card grows to fit it and the grid follows. */
+.card__summary {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 400ms ease;
-  }
-}
-
-.card:hover .card__media img {
-  transform: scale(1.03);
-}
-
-.card__placeholder {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  min-height: 9rem;
-  font-size: 2rem;
-  background:
-    radial-gradient(circle at 30% 20%, rgb(15 92 78 / 12%), transparent 60%),
-    linear-gradient(135deg, var(--brand-primary-soft), var(--surface-sunken));
-}
-
-.card__body {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  padding: var(--space-4) var(--space-5) var(--space-5);
-  flex: 1;
-}
-
-.card__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  color: var(--ink-400);
 }
 
 .card__eyebrow {
@@ -86,57 +44,49 @@
   color: var(--brand-secondary-strong);
 }
 
-.card__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: 1.16rem;
-  font-weight: 600;
-  line-height: 1.3;
-
-  a {
-    color: var(--ink-900);
-    text-decoration: none;
-  }
-}
-
-.card__summary {
-  margin: 0;
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--ink-500);
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+.card__meta time {
+  color: var(--text-faint);
 }
 
 .card__tags {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-1);
-  margin: auto 0 0;
+  margin: 0;
   padding: 0;
   list-style: none;
+}
 
-  li {
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--ink-500);
-    background: var(--surface-sunken);
-    padding: 0.15rem 0.45rem;
-    border-radius: var(--radius-sm);
-  }
+.card__tags li {
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* No photograph: a tinted panel with a single line icon, not an emoji. */
+.card__placeholder {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  min-height: 10rem;
+  background: var(--surface-muted);
+  color: var(--ink-300);
 }
 
 @media (max-width: 640px) {
   .card--horizontal {
     flex-direction: column;
+  }
 
-    .card__media {
-      width: 100%;
-    }
+  .card--horizontal .card__media {
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
   }
 }

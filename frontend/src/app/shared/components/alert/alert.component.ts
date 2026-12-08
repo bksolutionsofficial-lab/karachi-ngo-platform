@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { IconComponent, IconName } from '../icon/icon.component';
 
 export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
 
@@ -6,6 +7,7 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
 @Component({
   selector: 'app-alert',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [IconComponent],
   template: `
     <div
       class="alert"
@@ -13,7 +15,9 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
       [attr.role]="tone() === 'danger' ? 'alert' : 'status'"
       [attr.aria-live]="tone() === 'danger' ? 'assertive' : 'polite'"
     >
-      <span class="alert__icon" aria-hidden="true">{{ icon() }}</span>
+      <span class="alert__icon" aria-hidden="true">
+        <app-icon [name]="icon()" [size]="18" />
+      </span>
       <div class="alert__body">
         @if (title()) {
           <p class="alert__title">{{ title() }}</p>
@@ -74,22 +78,22 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
       .alert--info {
         background: var(--info-soft);
         border-color: #cfe2f0;
-        color: #164966;
+        color: var(--info-text-on-soft);
       }
       .alert--success {
         background: var(--success-soft);
         border-color: #cbe8d7;
-        color: #145c37;
+        color: var(--success-text-on-soft);
       }
       .alert--warning {
         background: var(--warning-soft);
         border-color: #f0dfb8;
-        color: #7d5308;
+        color: var(--warning-text-on-soft);
       }
       .alert--danger {
         background: var(--danger-soft);
         border-color: #f0cfcd;
-        color: #8b1d17;
+        color: var(--danger-text-on-soft);
       }
     `,
   ],
@@ -100,5 +104,15 @@ export class AlertComponent {
   readonly dismissible = input(false);
   readonly dismiss = output<void>();
 
-  readonly icon = () => ({ info: 'ℹ️', success: '✅', warning: '⚠️', danger: '⛔' })[this.tone()];
+  /**
+   * Named icons rather than emoji. An emoji cannot inherit the alert's colour, so the four tones
+   * previously showed four unrelated pictographs in four arbitrary palettes; these take the
+   * tone's colour through `currentColor` and share one stroke weight.
+   */
+  protected readonly icon = computed<IconName>(
+    () =>
+      ({ info: 'info', success: 'check-circle', warning: 'alert', danger: 'x' })[
+        this.tone()
+      ] as IconName,
+  );
 }

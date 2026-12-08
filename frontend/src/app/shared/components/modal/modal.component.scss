@@ -16,8 +16,8 @@
   max-height: min(88vh, 62rem);
   display: flex;
   flex-direction: column;
-  background: var(--surface);
-  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  border-radius: var(--radius-card);
   box-shadow: var(--shadow-lg);
   animation: rise 180ms cubic-bezier(0.2, 0.7, 0.3, 1);
 
@@ -61,19 +61,19 @@
   background: transparent;
   font-size: 1.5rem;
   line-height: 1;
-  color: var(--ink-500);
+  color: var(--text-muted);
   cursor: pointer;
 
   &:hover {
-    background: var(--surface-sunken);
-    color: var(--ink-800);
+    background: var(--surface-muted);
+    color: var(--text-heading);
   }
 }
 
 .modal__description {
   margin: 0;
   padding: 0 var(--space-6);
-  color: var(--ink-500);
+  color: var(--text-muted);
   font-size: var(--text-sm);
 }
 
@@ -122,6 +122,6 @@
   .modal {
     max-width: none;
     max-height: 92vh;
-    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    border-radius: var(--radius-card) var(--radius-card) 0 0;
   }
 }

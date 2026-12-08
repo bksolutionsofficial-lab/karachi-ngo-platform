@@ -23,9 +23,9 @@ app-alert {
 
 .panel {
   padding: var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--line-200);
-  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
 }
 
 .panel__title {
@@ -48,9 +48,9 @@ app-alert {
 
 .side-card {
   padding: var(--space-4);
-  background: var(--surface);
-  border: 1px solid var(--line-200);
-  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
 }
 
 .side-card__title {
@@ -58,7 +58,7 @@ app-alert {
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: 650;
-  color: var(--ink-900);
+  color: var(--text-strong);
 }
 
 .check {
@@ -66,7 +66,7 @@ app-alert {
   align-items: center;
   gap: var(--space-2);
   font-size: var(--text-sm);
-  color: var(--ink-600);
+  color: var(--text-body);
   cursor: pointer;
   margin-bottom: var(--space-3);
 }
@@ -86,13 +86,13 @@ app-alert {
   font-size: var(--text-sm);
 }
 .side-facts dt {
-  color: var(--ink-400);
+  color: var(--text-faint);
   font-size: var(--text-xs);
 }
 .side-facts dd {
   margin: 0;
   text-align: right;
-  color: var(--ink-700);
+  color: var(--text-heading);
 }
 .mono {
   font-family: var(--font-mono);

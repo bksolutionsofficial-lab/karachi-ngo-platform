@@ -35,13 +35,13 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
     <div class="container section">
       @if (loading()) {
         <div class="album-grid">
-          <app-skeleton height="16rem" radius="var(--radius-lg)" />
-          <app-skeleton height="16rem" radius="var(--radius-lg)" />
-          <app-skeleton height="16rem" radius="var(--radius-lg)" />
+          <app-skeleton height="16rem" radius="var(--radius-card)" />
+          <app-skeleton height="16rem" radius="var(--radius-card)" />
+          <app-skeleton height="16rem" radius="var(--radius-card)" />
         </div>
       } @else if (albums().length === 0) {
         <app-empty-state
-          icon="📷"
+          icon="camera"
           title="No albums published yet"
           message="Photographs are published with consent from families and schools. Our next album is being prepared."
         />
@@ -124,7 +124,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
         gap: var(--space-3);
         margin-bottom: var(--space-4);
         padding-bottom: var(--space-3);
-        border-bottom: 1px solid var(--line-200);
+        border-bottom: 1px solid var(--border-subtle);
       }
       .album__title {
         margin: 0;
@@ -133,14 +133,14 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
       .album__description {
         margin: var(--space-1) 0 0;
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
         max-width: 60ch;
       }
       .album__count {
         font-size: var(--text-xs);
         font-weight: 600;
-        color: var(--ink-400);
-        background: var(--surface-sunken);
+        color: var(--text-faint);
+        background: var(--surface-muted);
         padding: 0.2rem 0.6rem;
         border-radius: var(--radius-pill);
       }
@@ -158,9 +158,9 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
         padding: 0;
         border: 0;
         cursor: zoom-in;
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-control);
         overflow: hidden;
-        background: var(--surface-sunken);
+        background: var(--surface-muted);
         aspect-ratio: 4 / 3;
       }
       .thumb img {
@@ -183,15 +183,17 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
       }
       .lightbox img {
         width: 100%;
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-control);
       }
       .lightbox figcaption {
         font-size: var(--text-sm);
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
+      /* Uses the global three-column grid: auto-fit with a capped floor, so a
+         320px screen gets one column instead of three 60px slivers. */
       .album-grid {
         display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
         gap: clamp(1rem, 2.5vw, 1.75rem);
       }
     `,

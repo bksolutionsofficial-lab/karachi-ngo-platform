@@ -1,7 +1,7 @@
 .editor {
-  border: 1px solid var(--line-200);
-  border-radius: var(--radius-md);
-  background: var(--surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control);
+  background: var(--surface-raised);
   overflow: hidden;
 
   &:focus-within {
@@ -20,8 +20,8 @@
   align-items: center;
   gap: 2px;
   padding: var(--space-2);
-  background: var(--surface-sunken);
-  border-bottom: 1px solid var(--line-200);
+  background: var(--surface-muted);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .editor__tool {
@@ -36,12 +36,12 @@
   font-size: var(--text-sm);
   font-weight: 600;
   font-family: var(--font-body);
-  color: var(--ink-700);
+  color: var(--text-heading);
   cursor: pointer;
 
   &:hover:not(:disabled) {
-    background: var(--surface);
-    border-color: var(--line-200);
+    background: var(--surface-raised);
+    border-color: var(--border-subtle);
   }
 
   &:disabled {
@@ -53,7 +53,7 @@
 .editor__divider {
   width: 1px;
   height: 1.25rem;
-  background: var(--line-200);
+  background: var(--border-subtle);
   margin-inline: var(--space-1);
 }
 
@@ -68,7 +68,7 @@
 
   &:empty::before {
     content: attr(aria-label);
-    color: var(--ink-400);
+    color: var(--text-faint);
     pointer-events: none;
   }
 
@@ -89,8 +89,8 @@
   margin: 0;
   padding: var(--space-2) var(--space-4);
   font-size: var(--text-xs);
-  color: var(--ink-400);
-  border-top: 1px solid var(--line-100);
+  color: var(--text-faint);
+  border-top: 1px solid var(--border-hairline);
 }
 
 .editor__count {

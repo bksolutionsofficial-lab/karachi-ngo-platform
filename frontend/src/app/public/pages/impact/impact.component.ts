@@ -81,9 +81,9 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         position: sticky;
         top: 6.5rem;
         padding: var(--space-5);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
-        background: var(--surface);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
+        background: var(--surface-raised);
       }
       .impact-grid__aside-title {
         margin: 0 0 var(--space-2);
@@ -93,7 +93,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         margin: 0 0 var(--space-4);
         font-size: var(--text-xs);
         line-height: 1.6;
-        color: var(--ink-500);
+        color: var(--text-muted);
       }
       .evidence-list {
         margin: 0 0 var(--space-4);
@@ -108,22 +108,22 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         gap: var(--space-2);
         padding: var(--space-2) var(--space-3);
         border-radius: var(--radius-sm);
-        background: var(--surface-sunken);
+        background: var(--surface-muted);
         font-size: var(--text-sm);
         text-decoration: none;
-        color: var(--ink-700);
+        color: var(--text-heading);
       }
       .evidence-list a:hover {
         background: var(--brand-primary-soft);
         color: var(--brand-primary-strong);
       }
       .evidence-list__year {
-        color: var(--ink-400);
+        color: var(--text-faint);
         font-variant-numeric: tabular-nums;
       }
       .evidence-list__empty {
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         font-style: italic;
       }
       @media (max-width: 900px) {

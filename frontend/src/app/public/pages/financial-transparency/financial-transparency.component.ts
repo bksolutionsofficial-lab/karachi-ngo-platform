@@ -80,9 +80,9 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         position: sticky;
         top: 6.5rem;
         padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .content-layout__aside-title {
         margin: 0 0 var(--space-3);
@@ -100,7 +100,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         gap: 0.15rem;
         padding: var(--space-2) var(--space-3);
         border-radius: var(--radius-sm);
-        background: var(--surface-sunken);
+        background: var(--surface-muted);
         text-decoration: none;
       }
       .doc__link:hover {
@@ -109,17 +109,17 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       .doc__title {
         font-size: var(--text-sm);
         font-weight: 550;
-        color: var(--ink-800);
+        color: var(--text-heading);
       }
       .doc__meta {
         display: flex;
         gap: 0.5rem;
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .doc-list__empty {
         font-size: var(--text-xs);
-        color: var(--ink-400);
+        color: var(--text-faint);
         font-style: italic;
       }
       @media (max-width: 900px) {

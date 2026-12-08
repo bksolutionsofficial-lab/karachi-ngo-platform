@@ -10,7 +10,7 @@
   margin-bottom: var(--space-5);
   background: var(--brand-primary-soft);
   border: 1px solid #cfe3dd;
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
   font-size: var(--text-sm);
   color: var(--brand-primary-strong);
 
@@ -44,7 +44,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ink-400);
+  color: var(--text-faint);
 }
 
 .metrics {
@@ -64,9 +64,9 @@
 
 .panel {
   padding: var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--line-200);
-  border-radius: var(--radius-lg);
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
   min-width: 0;
 }
 
@@ -86,17 +86,17 @@
 .panel__subtitle {
   margin: var(--space-1) 0 0;
   font-size: var(--text-xs);
-  color: var(--ink-400);
+  color: var(--text-faint);
   line-height: 1.5;
 }
 
 .panel__empty {
   margin: 0;
   padding: var(--space-5);
-  border: 1px dashed var(--line-200);
-  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-subtle);
+  border-radius: var(--radius-control);
   font-size: var(--text-sm);
-  color: var(--ink-400);
+  color: var(--text-faint);
   text-align: center;
 }
 
@@ -126,8 +126,8 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-3);
-  border-radius: var(--radius-md);
-  background: var(--surface-sunken);
+  border-radius: var(--radius-control);
+  background: var(--surface-muted);
   text-decoration: none;
   transition: background var(--transition);
 
@@ -155,19 +155,19 @@
 }
 
 .work__count--zero {
-  background: var(--line-200);
-  color: var(--ink-500);
+  background: var(--border-subtle);
+  color: var(--text-muted);
 }
 
 .work__label {
   flex: 1;
   font-size: var(--text-sm);
   font-weight: 550;
-  color: var(--ink-800);
+  color: var(--text-heading);
 }
 
 .work__arrow {
-  color: var(--ink-400);
+  color: var(--text-faint);
   transition: transform var(--transition);
 }
 
@@ -185,11 +185,11 @@
   align-items: center;
   gap: var(--space-3);
   padding: var(--space-2);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-control);
 }
 
 .event:hover {
-  background: var(--surface-sunken);
+  background: var(--surface-muted);
 }
 
 .event__date {
@@ -225,7 +225,7 @@
   margin: 0;
   font-size: var(--text-sm);
   font-weight: 600;
-  color: var(--ink-800);
+  color: var(--text-heading);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -234,7 +234,7 @@
 .event__meta {
   margin: 0.1rem 0 0;
   font-size: var(--text-xs);
-  color: var(--ink-400);
+  color: var(--text-faint);
 }
 
 /* ---- activity table */
@@ -254,15 +254,15 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--ink-400);
-    border-bottom: 1px solid var(--line-200);
+    color: var(--text-faint);
+    border-bottom: 1px solid var(--border-subtle);
     white-space: nowrap;
   }
 
   td {
     padding: var(--space-2) var(--space-3);
-    border-bottom: 1px solid var(--line-100);
-    color: var(--ink-600);
+    border-bottom: 1px solid var(--border-hairline);
+    color: var(--text-body);
     vertical-align: top;
   }
 
@@ -274,7 +274,7 @@
 .activity-table__time {
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
-  color: var(--ink-400) !important;
+  color: var(--text-faint) !important;
 }
 
 .activity-table__summary {
@@ -285,10 +285,10 @@
   display: inline-block;
   padding: 0.1rem 0.4rem;
   border-radius: var(--radius-sm);
-  background: var(--surface-sunken);
+  background: var(--surface-muted);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ink-500);
+  color: var(--text-muted);
 }

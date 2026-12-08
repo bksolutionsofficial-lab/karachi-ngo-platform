@@ -13,6 +13,7 @@ import { PermissionCode } from '../../core/models/permission.model';
 import { SettingsService } from '../../core/services/settings.service';
 import { OperationsAdminService } from '../../core/services/content-admin.service';
 import { ConfirmService } from '../../core/services/confirm.service';
+import { IconComponent, IconName } from '../../shared/components/icon/icon.component';
 
 interface NavGroup {
   label: string;
@@ -31,7 +32,8 @@ interface NotificationPreview {
 interface NavLink {
   label: string;
   path: string;
-  icon: string;
+  /** Named icon, not a glyph — see shared/components/icon/icon.component.ts. */
+  icon: IconName;
   permission?: PermissionCode | PermissionCode[];
   exact?: boolean;
 }
@@ -50,7 +52,7 @@ interface NavLink {
 @Component({
   selector: 'app-admin-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, IconComponent],
   templateUrl: './admin-layout.component.html',
   styleUrl: './admin-layout.component.scss',
 })
@@ -73,28 +75,43 @@ export class AdminLayoutComponent {
       {
         label: 'Overview',
         items: [
-          { label: 'Dashboard', path: '/admin', icon: '▦', exact: true },
-          { label: 'Notifications', path: '/admin/notifications', icon: '🔔' },
+          { label: 'Dashboard', path: '/admin', icon: 'dashboard', exact: true },
+          { label: 'Notifications', path: '/admin/notifications', icon: 'bell' },
         ],
       },
       {
         label: 'Content',
         items: [
-          { label: 'Pages', path: '/admin/cms/pages', icon: '📄', permission: 'VIEW_PAGE' },
-          { label: 'Homepage', path: '/admin/cms/homepage', icon: '🏠', permission: 'VIEW_PAGE' },
+          { label: 'Pages', path: '/admin/cms/pages', icon: 'document', permission: 'VIEW_PAGE' },
+          {
+            label: 'Homepage',
+            path: '/admin/cms/homepage',
+            icon: 'dashboard',
+            permission: 'VIEW_PAGE',
+          },
           {
             label: 'Navigation',
             path: '/admin/cms/navigation',
-            icon: '🧭',
+            icon: 'compass',
             permission: 'VIEW_PAGE',
           },
-          { label: 'Media library', path: '/admin/media', icon: '🖼', permission: 'VIEW_MEDIA' },
-          { label: 'Programs', path: '/admin/programs', icon: '📘', permission: 'VIEW_PROGRAM' },
-          { label: 'Projects', path: '/admin/projects', icon: '🧱', permission: 'VIEW_PROJECT' },
-          { label: 'Campaigns', path: '/admin/campaigns', icon: '🎯', permission: 'VIEW_CAMPAIGN' },
-          { label: 'News', path: '/admin/news', icon: '📰', permission: 'VIEW_ARTICLE' },
-          { label: 'Events', path: '/admin/events', icon: '📅', permission: 'VIEW_EVENT' },
-          { label: 'Gallery', path: '/admin/gallery', icon: '📷', permission: 'VIEW_GALLERY' },
+          {
+            label: 'Media library',
+            path: '/admin/media',
+            icon: 'gallery',
+            permission: 'VIEW_MEDIA',
+          },
+          { label: 'Programs', path: '/admin/programs', icon: 'book', permission: 'VIEW_PROGRAM' },
+          { label: 'Projects', path: '/admin/projects', icon: 'box', permission: 'VIEW_PROJECT' },
+          {
+            label: 'Campaigns',
+            path: '/admin/campaigns',
+            icon: 'compass',
+            permission: 'VIEW_CAMPAIGN',
+          },
+          { label: 'News', path: '/admin/news', icon: 'news', permission: 'VIEW_ARTICLE' },
+          { label: 'Events', path: '/admin/events', icon: 'calendar', permission: 'VIEW_EVENT' },
+          { label: 'Gallery', path: '/admin/gallery', icon: 'camera', permission: 'VIEW_GALLERY' },
         ],
       },
       {
@@ -103,46 +120,56 @@ export class AdminLayoutComponent {
           {
             label: 'Donations',
             path: '/admin/donations',
-            icon: '💚',
+            icon: 'wallet',
             permission: ['VIEW_DONATION', 'VIEW_FINANCIALS'],
           },
           {
             label: 'Volunteers',
             path: '/admin/volunteers',
-            icon: '🤝',
+            icon: 'users',
             permission: 'VIEW_VOLUNTEER',
           },
           {
             label: 'Applications',
             path: '/admin/volunteers/applications',
-            icon: '📝',
+            icon: 'inbox',
             permission: 'VIEW_VOLUNTEER',
           },
-          { label: 'Inquiries', path: '/admin/inquiries', icon: '✉️', permission: 'VIEW_INQUIRY' },
-          { label: 'Reports', path: '/admin/reports', icon: '📊', permission: 'VIEW_REPORT' },
+          {
+            label: 'Inquiries',
+            path: '/admin/inquiries',
+            icon: 'mail',
+            permission: 'VIEW_INQUIRY',
+          },
+          { label: 'Reports', path: '/admin/reports', icon: 'chart', permission: 'VIEW_REPORT' },
         ],
       },
       {
         label: 'Administration',
         items: [
-          { label: 'Users', path: '/admin/users', icon: '👥', permission: 'VIEW_USER' },
+          { label: 'Users', path: '/admin/users', icon: 'users', permission: 'VIEW_USER' },
           {
             label: 'Roles & permissions',
             path: '/admin/roles',
-            icon: '🔑',
+            icon: 'shield',
             permission: ['MANAGE_ROLES', 'MANAGE_PERMISSIONS'],
           },
           {
             label: 'Audit log',
             path: '/admin/audit-logs',
-            icon: '📜',
+            icon: 'document',
             permission: 'VIEW_AUDIT_LOG',
           },
-          { label: 'Settings', path: '/admin/settings', icon: '⚙️', permission: 'MANAGE_SETTINGS' },
+          {
+            label: 'Settings',
+            path: '/admin/settings',
+            icon: 'settings',
+            permission: 'MANAGE_SETTINGS',
+          },
           {
             label: 'Security',
             path: '/admin/security',
-            icon: '🛡',
+            icon: 'shield',
             permission: 'MANAGE_SETTINGS',
           },
         ],

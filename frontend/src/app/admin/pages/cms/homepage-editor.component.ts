@@ -50,8 +50,8 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
 
     @if (loading()) {
       <div class="stack">
-        <app-skeleton height="16rem" radius="var(--radius-lg)" />
-        <app-skeleton height="16rem" radius="var(--radius-lg)" />
+        <app-skeleton height="16rem" radius="var(--radius-card)" />
+        <app-skeleton height="16rem" radius="var(--radius-card)" />
       </div>
     } @else {
       <div class="stack">
@@ -162,13 +162,13 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
       }
       .section-card {
         padding: var(--space-5);
-        background: var(--surface);
-        border: 1px solid var(--line-200);
-        border-radius: var(--radius-lg);
+        background: var(--surface-raised);
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-card);
       }
       .section-card--off {
         opacity: 0.66;
-        background: var(--surface-sunken);
+        background: var(--surface-muted);
       }
       .section-card__head {
         display: flex;
@@ -178,7 +178,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
         gap: var(--space-3);
         margin-bottom: var(--space-4);
         padding-bottom: var(--space-3);
-        border-bottom: 1px solid var(--line-100);
+        border-bottom: 1px solid var(--border-hairline);
       }
       .section-card__identity {
         display: flex;
@@ -199,7 +199,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
         font-weight: 700;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        color: var(--ink-400);
+        color: var(--text-faint);
       }
       .section-card__controls {
         display: flex;
@@ -212,7 +212,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
         gap: var(--space-2);
         font-size: var(--text-xs);
         font-weight: 600;
-        color: var(--ink-600);
+        color: var(--text-body);
         cursor: pointer;
       }
       .switch input {
@@ -221,11 +221,11 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
       .move {
         width: 1.9rem;
         height: 1.9rem;
-        border: 1px solid var(--line-200);
+        border: 1px solid var(--border-subtle);
         border-radius: var(--radius-sm);
-        background: var(--surface);
+        background: var(--surface-raised);
         cursor: pointer;
-        color: var(--ink-600);
+        color: var(--text-body);
       }
       .move:hover:not(:disabled) {
         border-color: var(--brand-primary);
