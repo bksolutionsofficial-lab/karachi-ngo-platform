@@ -251,6 +251,7 @@ No token required. Rate-limited per IP and CAPTCHA-protected where they accept i
 | GET | `/public/events`, `/{slug}` | |
 | GET | `/public/gallery`, `/{slug}` | |
 | GET | `/public/reports`, `/{id}/download` | Download increments a counter |
+| GET | `/public/impact` | Published + sourced + non-zero metrics only. Empty array until configured |
 | POST | `/public/inquiries` | Contact form |
 | POST | `/public/volunteer-applications` | Application form |
 

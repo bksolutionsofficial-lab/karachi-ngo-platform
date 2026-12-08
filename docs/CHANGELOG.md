@@ -7,6 +7,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ### Fixed
 
+- **Responsive** — `grid-template-columns` used bare rem floors (`minmax(20rem, 1fr)`), which never
+  yields a track narrower than the floor. On a 320px screen that means the track is wider than the
+  container and the whole page scrolls sideways. The same bug was fixed in profile, dashboard and
+  settings earlier and was still present in fourteen other files; all nineteen floors are now
+  capped with `min(N, 100%)`. The admin notification dropdown had a hard-coded `20rem` width and is
+  now capped against the viewport.
 - **HTTP headers** — the Content-Security-Policy was a YAML folded block, so it carried a trailing
   newline; Spring Security's firewall rejects CR/LF in header values, which turned every response
   into a 500 whitelabel page. It is now a single line, and `HttpResponseIT` asserts a real 200.
@@ -22,6 +28,26 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ### Added
 
+- **Impact metrics** (`V5__impact_metrics.sql`, `com.ngo.platform.impact`) — the homepage's headline
+  numbers had no place in the data model; `DashboardService` counts published programmes and
+  projects, which answers a different question. A metric is now an editorial claim with provenance:
+  a required `source`, a `verified_on` date and a `published` flag. `GET /api/v1/public/impact`
+  returns only metrics that are published **and** sourced **and** non-zero **and** undeleted, so an
+  unsourced figure cannot reach the page. V5 seeds the four rows the homepage wants at zero and
+  unpublished — four fields waiting for an editor, no number in front of a donor until somebody
+  verifies it. `ImpactMetricIT` covers each condition separately.
+- **Admin** — `ImpactMetricsEditorComponent` in the homepage editor: create, edit, delete, with
+  source and verified-on fields. Publishing without a source is allowed (blocking the save would
+  lose a half-finished entry) but the editor is told the site will hide the row, and a metric the
+  public site will not show is labelled *Hidden* rather than left looking saved-and-live.
+- **Home page** — rebuilt as ten data-driven blocks: hero, impact band, programmes, projects,
+  campaigns, our story, stories of impact, transparency, get involved, footer. Every block is
+  conditional on real API data and hides itself when empty. Photography falls back to the six
+  checked-in images when the CMS has none.
+- **Navigation** — hover/active state was two similar coloured pills and depended on colour alone.
+  Replaced with an underline rule (grows on hover, full width when active) so the current page is
+  legible without colour; the action cluster is separated by a hairline so Donate reads as its own
+  decision.
 - **Database** — four Flyway migrations (33 tables) covering authentication, audit, CMS, media,
   programmes, projects, campaigns, donations, volunteers, news, events, gallery, reports, inquiries,
   notifications and settings; 51 permissions across 8 modules; 8 seeded roles; 40 typed settings.

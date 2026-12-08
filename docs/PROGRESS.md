@@ -8,11 +8,11 @@ observed.
 
 | Area | Written | Verified |
 |---|---|---|
-| Database migrations (4 files, 33 tables) | ✅ | ✅ Applied to PostgreSQL 16 and inspected |
+| Database migrations (5 files, 34 tables) | ✅ | ✅ Applied to PostgreSQL 16 and inspected |
 | Seed data (51 permissions, 8 roles, 40 settings, 11 pages, 8 sections, 11 nav items) | ✅ | ✅ Counted in the live database |
 | Backend (246 Java files) | ✅ | ✅ **`mvn verify` green in CI**: compiles, 115 unit + 6 integration tests pass |
 | Backend unit tests (7 suites) | ✅ | ✅ Executed by the Backend workflow on every `backend/**` change |
-| Backend integration test (`SchemaValidationIT`) | ✅ | ✅ Executed by the Backend workflow against a `postgres:16-alpine` service |
+| Backend integration tests (`SchemaValidationIT`, `EntityPersistenceIT`, `ImpactMetricIT`) | ✅ | ✅ Executed by the Backend workflow against a `postgres:16-alpine` service |
 | Frontend (129 TS, 27 HTML, 34 SCSS files) | ✅ | ✅ `ng build` clean, `ng test` 23 green |
 | Frontend unit tests (3 specs, 23 assertions) | ✅ | ✅ Executed |
 | CI workflows (4) | ✅ | ✅ Triggered on every push; Backend, Security and CodeQL all green |
@@ -85,6 +85,66 @@ tree-sitter-java parse of all 246 files
   → all test imports resolve to real source files
   → all YAML files parse
 ```
+
+## Home page redesign and responsive sweep (2026-12-08)
+
+### Verified
+
+```
+$ npm run build            → Application bundle generation complete. [10.4 s]
+$ npm run check:tokens     → CSS tokens: 75 defined, 59 referenced, all resolve.
+$ npm run build (backend unaffected; Backend workflow on f865a58 → Build and test: success)
+$ node -e 'balance check on all edited Java/SQL' → 15/15 columns mapped, 0 unmatched
+```
+
+### What changed
+
+- **Home page** rebuilt as ten blocks (hero → impact → programmes → projects → campaigns → story
+  → stories → transparency → get involved → footer). Every block is conditional on data the API
+  returned; an empty collection renders nothing.
+- **Impact metrics** are a new entity (`impact_metric`, V5) so the four counters have a real home.
+  Public endpoint returns only metrics that are published, sourced, non-zero and undeleted.
+- **Navigation** hover/active moved from colour-only pills to an underline rule.
+- **Responsive**: 19 bare `minmax(rem, …)` floors capped with `min(N, 100%)`; admin dropdown width
+  capped against the viewport.
+
+### Not verified — and why
+
+The acceptance criterion the user set was a **strict, per-route, ten-viewport** responsive audit
+with screenshots. That has **not** been done, and it cannot be done in this environment:
+
+- `npx playwright install chromium` fails — the browser download is blocked by the sandbox's
+  network policy (`Installation process exited with code: 100`, "Failed to download Chrome for
+  Testing"). No system Chrome or Chromium is installed either.
+- `scripts/check-responsive.mjs` is written, formatted and checked in, but has never been executed.
+
+What *was* verified is a **static** sweep, which catches the specific bug class that caused the
+reported overflow but does not prove the layout correct:
+
+```
+$ grep -rn "grid-template-columns" | grep -v "min(" | grep -E "[0-9]+rem"
+  → 14 files with bare rem floors (now 0)
+$ grep -rn "width: *[3-9][0-9][0-9]px|min-width: *[0-9]{3,}px" | grep -v max-width
+  → 0 occurrences
+$ class cross-check home.component.html ↔ home.component.scss
+  → 101 classes used, 0 undefined
+```
+
+So: the known overflow mechanisms are eliminated, and the page is built mobile-first against the
+same patterns already corrected elsewhere. **It is not the same as having looked at it at 320px.**
+
+To complete the audit, run locally where Chromium can download:
+
+```powershell
+cd frontend
+npm install
+npx playwright install chromium
+npm start                                   # in one terminal
+node scripts/check-responsive.mjs           # in another
+```
+
+Screenshots land in `frontend/target/responsive/`. The script fails with the offending element's
+selector when any route is wider than the viewport.
 
 ## Fixed during verification
 
