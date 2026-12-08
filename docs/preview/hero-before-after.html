@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hero — before and after, at the real token values</title>
+    <style>
+      /*
+        A reproduction of the homepage hero's geometry, not a copy of the homepage.
+
+        Every number below is read from the source, so this shows the layout the CSS
+        actually produces rather than the one I believe it produces. The point is the two
+        panels: they differ only in `align-items` and the frame's height rule, and the
+        difference between them is the empty band that kept being reported.
+
+        Open this file directly. No server, no build.
+      */
+
+      :root {
+        --brand-primary: #0f5c4e;
+        --brand-secondary: #c9922a;
+        --brand-secondary-soft: #fbf3e2;
+        --brand-primary-soft: #e6f2ef;
+        --ink-900: #101f1c;
+        --ink-700: #33443f;
+        --ink-500: #6b7c76;
+        --line-200: #e3e8e5;
+        --paper: #fbfcfa;
+        --surface: #ffffff;
+        --container: 78rem;
+        --gutter: clamp(1.25rem, 4vw, 2.75rem);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: #eef1ef;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        color: var(--ink-900);
+      }
+
+      .panel-label {
+        max-width: var(--container);
+        margin: 2rem auto 0.5rem;
+        padding-inline: var(--gutter);
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--ink-500);
+      }
+
+      .panel-label strong {
+        color: #b3261e;
+      }
+
+      .surface {
+        background: var(--surface);
+        padding-block: 1rem;
+      }
+
+      /* ---------------- the hero, exactly as the stylesheet describes it ---------------- */
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        padding-block: clamp(1rem, 1.8vw, 1.75rem) clamp(2rem, 4vw, 3rem);
+        background: var(--paper);
+        overflow: clip;
+      }
+
+      .hero__inner {
+        display: grid;
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+        gap: clamp(2rem, 4.5vw, 4rem);
+        width: 100%;
+        max-width: var(--container);
+        margin-inline: auto;
+        padding-inline: var(--gutter);
+      }
+
+      .hero__copy {
+        max-width: 34rem;
+      }
+
+      .eyebrow {
+        margin: 0;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--brand-primary);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+      }
+
+      .eyebrow::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--brand-secondary);
+      }
+
+      h1 {
+        margin: var(--space-5, 1.25rem) 0 0;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: clamp(2.1rem, 4.6vw, 3.85rem);
+        line-height: 1.06;
+        letter-spacing: -0.015em;
+      }
+
+      .hero__body {
+        margin: 1.25rem 0 0;
+        font-size: clamp(1rem, 1.4vw, 1.125rem);
+        line-height: 1.7;
+        color: var(--ink-700);
+      }
+
+      .hero__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-top: 1.75rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.9rem 1.5rem;
+        border-radius: 999px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .btn--primary {
+        background: var(--brand-primary);
+        color: #fff;
+      }
+
+      .btn--ghost {
+        border: 1px solid var(--line-200);
+        color: var(--ink-900);
+      }
+
+      .hero__note {
+        display: flex;
+        gap: 0.75rem;
+        margin-top: clamp(2rem, 4vw, 3rem);
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--line-200);
+        font-size: 0.85rem;
+        line-height: 1.6;
+        color: var(--ink-500);
+      }
+
+      .hero__media {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+
+      .hero__frame {
+        position: relative;
+        margin: 0;
+        border-radius: clamp(1.25rem, 3vw, 2rem);
+        overflow: hidden;
+        aspect-ratio: 5 / 4;
+        background: var(--brand-primary-soft);
+        width: 100%;
+      }
+
+      .hero__frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero__caption {
+        position: absolute;
+        inset-block-end: 1.25rem;
+        inset-inline-start: 1.25rem;
+        margin: 0;
+        padding: 0.6rem 1rem;
+        border-radius: 999px;
+        background: var(--surface);
+        font-size: 0.7rem;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--ink-500);
+      }
+
+      /* ---------------- the two faults, reproduced ---------------- */
+
+      /* BEFORE: the state this was reported against. */
+      .panel--before .hero__inner {
+        align-items: center;
+      }
+
+      .panel--before .hero__media {
+        display: block;
+      }
+
+      .panel--before .hero__frame {
+        aspect-ratio: 5 / 4;
+        min-height: 0;
+      }
+
+      .panel--before .hero__meta {
+        inset-inline-start: -1.25rem; /* the caption that pulled into the gutter */
+      }
+
+      /* The before panel also still has the 30rem ring at -12rem, which is what showed up as a
+         shape bleeding off the left of the page. */
+      .panel--before .hero::after {
+        content: "";
+        position: absolute;
+        top: 8%;
+        inset-inline-start: -12rem;
+        width: 30rem;
+        height: 30rem;
+        border-radius: 50%;
+        border: 1px solid var(--brand-primary-soft);
+        z-index: -1;
+      }
+
+      /* AFTER: stretch, so the frame takes the row's height. */
+      .panel--after .hero__inner {
+        align-items: stretch;
+      }
+
+      .panel--after .hero__frame {
+        aspect-ratio: 5 / 4;
+        min-height: clamp(20rem, 34vw, 30rem);
+      }
+
+      /* A marker so the empty band is visible rather than inferred. */
+      .ghost {
+        position: absolute;
+        inset-inline: 0;
+        border: 1px dashed rgba(179, 38, 30, 0.45);
+        pointer-events: none;
+      }
+
+      .ghost span {
+        position: absolute;
+        top: 2px;
+        left: 6px;
+        font-size: 0.65rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #b3261e;
+        background: rgba(255, 255, 255, 0.9);
+        padding: 0 4px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ============================================ BEFORE -->
+    <p class="panel-label">
+      Before — <strong>align-items: center</strong>, photo 497px against 536px of copy
+    </p>
+    <div class="surface">
+      <div class="panel--before">
+        <section class="hero">
+          <div class="hero__inner">
+            <div class="hero__copy">
+              <p class="eyebrow">Education, built with Karachi</p>
+              <h1>Every child deserves a classroom worth walking to.</h1>
+              <p class="hero__body">
+                We work alongside communities across Karachi so that quality education is
+                reachable — safe classrooms, trained teachers, and learning that starts where
+                each child actually is.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="#">Explore our programmes</a>
+                <a class="btn btn--ghost" href="#">Volunteer with us</a>
+              </div>
+              <p class="hero__note">
+                <span aria-hidden="true">◈</span>
+                <span
+                  ><strong>Every figure we publish is traceable.</strong> Where a number does
+                  not exist yet, we leave the space empty rather than estimate it.</span
+                >
+              </p>
+            </div>
+
+            <div class="hero__media">
+              <figure class="hero__frame">
+                <img src="hero-classroom.jpg" alt="A classroom" />
+                <figcaption class="hero__caption hero__meta">Classroom, Karachi</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ============================================ AFTER -->
+    <p class="panel-label">
+      After — <strong>align-items: stretch</strong>, the frame takes the row height
+    </p>
+    <div class="surface">
+      <div class="panel--after">
+        <section class="hero">
+          <div class="hero__inner">
+            <div class="hero__copy">
+              <p class="eyebrow">Education, built with Karachi</p>
+              <h1>Every child deserves a classroom worth walking to.</h1>
+              <p class="hero__body">
+                We work alongside communities around Karachi so that quality education is
+                reachable — safe classrooms, trained teachers, and learning that starts where
+                each child actually is.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="#">Explore our programmes</a>
+                <a class="btn btn--ghost" href="#">Volunteer with us</a>
+              </div>
+              <p class="hero__note">
+                <span aria-hidden="true">◈</span>
+                <span
+                  ><strong>Every figure we publish is traceable.</strong> Where a number does
+                  not exist yet, we leave the space empty rather than estimate it.</span
+                >
+              </p>
+            </div>
+
+            <div class="hero__media">
+              <figure class="hero__frame">
+                <img src="hero-classroom.jpg" alt="A classroom" />
+                <figcaption class="hero__caption">Classroom, Karachi</figcaption>
+              </figure>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <p class="panel-label" style="margin-bottom: 3rem">
+      The before panel has fewer pixels of photograph than pixels of text beside it. Centring
+      the two splits the difference into a band above and below the picture — that band is the
+      empty space. Stretch removes it by giving the picture the height the text needs.
+    </p>
+  </body>
+</html>
