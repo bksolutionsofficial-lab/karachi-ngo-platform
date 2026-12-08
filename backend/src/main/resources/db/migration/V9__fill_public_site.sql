@@ -335,7 +335,7 @@ VALUES ('success-stories', 'Success stories', 'What change looks like in a class
         '<h2>How we publish a story</h2><p>A story appears here when three things are true: the school agrees to it, the family agrees to it, and the account is one we can describe accurately without inventing detail.</p><p>That is slower than writing a story ourselves. It is also the only way the section means anything.</p><h2>What is coming</h2><p>Stories from the partner schools in the reading and coaching programmes are being gathered and checked. Until they are, this page stays as it is rather than being filled with accounts nobody has verified.</p>',
         'STANDARD', 'default', 'PUBLISHED', 'Success stories',
         'How we gather and check the accounts we publish from partner schools.', now(), FALSE, 60)
-ON CONFLICT (slug) DO NOTHING;
+ON CONFLICT (slug) WHERE deleted_at IS NULL DO NOTHING;
 
 -- ---------------------------------------------------------------------
 -- Rows the blocks above missed. Added because the schema test asserts
