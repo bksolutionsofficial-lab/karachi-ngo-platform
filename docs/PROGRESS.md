@@ -229,6 +229,71 @@ These were found and corrected, which is the point of running the checks:
 7. **`application.yml` shipped the test profile** inside the production jar.
 8. **`docker-compose.yml` referenced by `.env.example`** did not exist.
 
+## Brand identity: the crest (2026-12-08)
+
+The operator supplied two references — a school crest and a regional development logo — and
+asked for the crest's structure in the second logo's colours, with the place name removed.
+
+### What was built
+
+Two source colours were sampled from the supplied images rather than guessed:
+
+```
+image 1 (crest)      → slate   #3b475f
+image 2 (blue disc)  → blue    #0b76a0  (+ #095f82 for the ribbon's lower edge only)
+```
+
+The crest is code, not a traced bitmap: a quartered shield, four stroked emblems, two laurel
+branches generated from a cubic with leaves placed along its tangent, and a single-path
+swallowtail ribbon. Every dimension is computed — the laurel's leaf angles and taper, the
+pencil's vertices from its 45° axis, the lockup canvases from font metrics.
+
+### Verified
+
+```
+$ python3 fontTools width check      → glyph block 288.7px, sub-line 210.1px at the chosen sizes
+$ node render (resvg-js) × 12 renders → crest, both lockups, favicon at 16/32/48/64/128/256
+$ npm run verify                     → tokens 163/138 ok, routes 76, build ok [10.6 s]
+$ npx prettier --check (layout html+scss) → All matched files use Prettier code style
+```
+
+The crest was rendered and inspected after every change; the earlier attempts were wrong in
+ways that only showed up in the render — a sheared ribbon, laurel leaves on the wrong side of
+the stem, a broken pencil. Measuring the output, not reasoning about the path data, is what
+fixed them.
+
+### Decisions
+
+- **The site palette was not changed.** The blue and slate belong to the crest; the public
+  site stays teal, cream and gold. Repainting `site.color_primary` would recolour every button
+  and link on the platform to flatter one 40 px image. Recorded in UI_UX_GUIDELINES §12.
+- **The ribbon is empty.** The reference had the organisation's name inside it; at tab size
+  that is texture, and at poster size it repeats the name already set beside the mark.
+- **The tab icon is a different drawing.** Below ~40 px the laurel and ribbon stop resolving,
+  so `favicon.svg` is the shield alone, redrawn on blue with heavier strokes.
+- **The lockups embed a subset of their fonts** (≈44 kB each) so they render identically on a
+  machine that has none of them installed.
+- **`site.name` is set by V11, not by editing V4.** V4 and V9 are applied and checksummed;
+  editing either is the crash-loop from PR #7. V11 sets the name, short name and logo URL only —
+  the tagline and description stay as placeholders for the operator to write, because a
+  database that invents a mission statement is worse than one that shows a placeholder.
+
+### Not verified
+
+- Nothing was seen in a real browser — the sandbox has no browser. The crest and both lockups
+  were rendered to PNG with `resvg-js` and inspected, and the header mock uses the site's real
+  tokens, but no page was opened.
+- The V11 migration has not run against a live database yet.
+
+### Assets
+
+```
+frontend/public/brand/{crest,lockup-horizontal,lockup-stacked}.svg
+frontend/public/{favicon.svg,favicon.ico,apple-touch-icon.png}
+docs/brand-exports/*.png            (for anything that refuses SVG)
+docs/preview/brand.html             (the guidelines page, as rendered)
+```
+
 ## Next steps, in order
 
 1. Push and watch `backend.yml`. Fix the compile errors it reports — this is the single largest

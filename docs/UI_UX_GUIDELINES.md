@@ -246,3 +246,55 @@ skeleton shimmer. A fourth is a redesign.
 3. If the data needs a new endpoint, add it under `/api/v1/public/…` and cache it in
    `PublicContentService`.
 4. Run `npm run check:tokens` and `npm run build`.
+
+## 12. Identity: the crest and the site palette are two different things
+
+The organisation's crest is a quartered shield — blue `#0b76a0` and slate `#3b475f`, carrying
+an open book, a globe, a lamp and a pencil, with laurel branches and a ribbon. The public site
+is deep teal, warm cream and gold. These do not contradict each other, and the rule that keeps
+them apart is worth stating:
+
+**The crest carries its own colours. The site palette is not changed to match it.**
+
+Repainting `site.color_primary` to the crest's blue would recolour every button, link, focus
+ring and admin surface on the platform, to make one 40-pixel image look more at home. The
+reverse is correct: the crest is drawn to sit on a light ground, and where it lands on a dark
+one (the footer) it gets a cream tile rather than a recolour.
+
+### What exists, and where
+
+| File | Use | Notes |
+| --- | --- | --- |
+| `frontend/public/brand/crest.svg` | The mark alone | 400×420. Favicon, avatar, stamp. |
+| `frontend/public/brand/lockup-horizontal.svg` | Header, letterhead | Crest left, name stacked right. |
+| `frontend/public/brand/lockup-stacked.svg` | Posters, certificates | Centred, name below. |
+| `frontend/public/favicon.svg` / `.ico` | Browser tab | Shield only — see below. |
+| `frontend/public/apple-touch-icon.png` | iOS home screen | 180 px. |
+| `docs/brand-exports/*.png` | Anything that refuses SVG | Word, WhatsApp, Drive preview. |
+
+The lockups embed a **subset of their fonts as base64** (≈44 kB each). Without that, a lockup
+rendered on a machine that has neither Georgia nor the site's display face falls back to
+whatever sans-serif is installed, and the name changes shape between the person who made it
+and the person who opens it. A logo that renders differently on the recipient's screen is not
+a logo. The crest itself carries no text, so it needs no embedding.
+
+### The tab icon is not the crest
+
+Below about 40 px the laurel branches and the ribbon stop resolving; the crest becomes a dark
+smudge with a white cross in it. `favicon.svg` is therefore **the shield alone, redrawn on the
+brand blue with heavier strokes**. It is a different drawing, not a scaled copy, and that is
+deliberate — the alternative is an icon that is technically the logo and practically illegible.
+
+### The ribbon is blank
+
+The reference crest had the organisation's name inside the ribbon. At 32 px that name is
+texture, and at 300 px it competes with the name already set beside the mark. The ribbon stays
+empty and the name lives in type, where it stays sharp at every size.
+
+### Don't
+
+- Don't recolour the shield on a dark ground — use the cream tile the footer uses.
+- Don't put the full crest on a dark ground without a container; the blue quartering and the
+  teal are nearly the same value.
+- Don't scale the crest below 32 px and expect the laurel to read.
+- Don't set the name in a different face inside the lockups; they ship with their own.
