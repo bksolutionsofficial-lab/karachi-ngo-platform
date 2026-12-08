@@ -109,14 +109,25 @@ textarea {
 }
 
 /* ---------- layout helpers ---------- */
+/* The gutter is padding, not a subtraction from width.
+ *
+ * The first version was `width: min(100% - 2.5rem, var(--container))`, and --container was
+ * never defined. An undefined custom property makes the whole declaration invalid at
+ * computed-value time, so `width` fell back to auto, margin-inline: auto did nothing, and
+ * every page ran edge to edge. With padding the box is always 100% wide and always has a
+ * gutter, whatever the tokens do; max-width and margin then centre it. */
 .container {
-  width: min(100% - 2.5rem, var(--container));
+  width: 100%;
+  max-width: var(--container, 78rem);
   margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.75rem);
 }
 
 .container--narrow {
-  width: min(100% - 2.5rem, 52rem);
+  width: 100%;
+  max-width: 52rem;
   margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 2.75rem);
 }
 
 .section {

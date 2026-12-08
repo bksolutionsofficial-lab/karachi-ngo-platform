@@ -45,6 +45,13 @@ jobs:
         working-directory: frontend
         run: npx prettier --check "src/**/*.{ts,html,scss}"
 
+      - name: Check CSS tokens resolve
+        working-directory: frontend
+        # An undefined custom property makes the declaration that uses it invalid, and CSS
+        # says nothing. The site shipped with no page gutters for exactly that reason while
+        # this workflow was green.
+        run: npm run check:tokens
+
       - name: Production build
         working-directory: frontend
         # This is the real compile gate: TypeScript alone does not type-check Angular templates or

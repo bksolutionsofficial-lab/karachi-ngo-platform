@@ -6,7 +6,9 @@
     "start": "ng serve",
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
-    "test": "ng test"
+    "test": "ng test",
+    "check:tokens": "node scripts/check-css-tokens.mjs",
+    "verify": "npm run check:tokens && npm run build"
   },
   "private": true,
   "packageManager": "npm@10.9.8",
