@@ -51,6 +51,27 @@ is where the entrypoint looks. Without a database the application cannot finish 
 job asserts the opposite of a full start and that the JVM reported a datasource failure rather
 than "no main manifest attribute". The class of bug is now visible to CI.
 
+### KI-01c — RESOLVED — nothing could be written to the database
+
+**Was:** `BaseEntity` declares `@CreatedDate` / `@LastModifiedDate` and registers
+`AuditingEntityListener`, but no class carried `@EnableJpaAuditing`. The listener was inert, so
+`createdAt` and `updatedAt` stayed null. Hibernate includes every mapped column in its INSERT, so
+the columns arrived as explicit nulls and PostgreSQL's `DEFAULT now()` never applied — a NOT NULL
+violation on the first save. In practice: `BootstrapSeeder` could not create the first admin, the
+`ApplicationRunner` threw, the context shut down, and the container restarted forever. The stack
+trace named `PgPreparedStatement.executeUpdate` and nothing above it, because the useful frames
+were in the `Caused by` section that the first `docker logs` window had scrolled past.
+
+**Why CI missed it:** every unit test passed and `SchemaValidationIT` passed. `ddl-auto: validate`
+proves the mapping agrees with the schema; it does not prove an INSERT works. Nothing in the
+suite wrote a row, and the test profile sets `bootstrap-admin-email: ""` so the seeder is skipped
+there — which is also what made `noDefaultUser` a meaningful assertion.
+
+**Fix:** `@EnableJpaAuditing` on `NgoPlatformApplication`, plus `EntityPersistenceIT`, which saves a
+user, clears the persistence context and reads it back so the assertions come from the database
+rather than from an in-memory instance. The class of bug — "maps, but cannot persist" — now fails
+`mvn verify`.
+
 ### KI-02 — Admin screens have never been rendered in a real browser
 
 **Impact: medium.** `ng build` proves the templates compile; it does not prove they look right or

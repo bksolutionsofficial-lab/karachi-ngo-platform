@@ -7,6 +7,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ### Fixed
 
+- **Persistence** — `@EnableJpaAuditing` was missing, so `@CreatedDate` / `@LastModifiedDate` on
+  `BaseEntity` never fired and every INSERT carried explicit nulls into NOT NULL columns. The
+  first admin could not be created and the API restarted on a loop. Caught by running the
+  container, not by the suite; `EntityPersistenceIT` now covers the "maps but cannot persist" gap.
 - **Docker image** — the build stage ran `mvn` on a JDK-only base image with no Maven and no
   wrapper, so the image could never be built; CI hid it because the workflow installs Maven
   separately. The stage now uses `maven:3.9-eclipse-temurin-21-alpine`, and `backend.yml` gained
