@@ -15,6 +15,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
 import { FormFieldComponent } from '../../../shared/components/form-field/form-field.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 /** Gallery albums. Images are attached on the album screen from the media library. */
 @Component({
@@ -30,6 +31,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
     EmptyStateComponent,
     ModalComponent,
     FormFieldComponent,
+    IconComponent,
   ],
   template: `
     <app-page-header
@@ -62,7 +64,9 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
               @if (album.coverImageUrl) {
                 <img [src]="album.coverImageUrl" alt="" loading="lazy" />
               } @else {
-                <span class="album-card__placeholder"><span aria-hidden="true">🖼</span></span>
+                <span class="album-card__placeholder" aria-hidden="true"
+                  ><app-icon name="image" [size]="26"
+                /></span>
               }
               <span class="album-card__count">{{ album.imageCount }} images</span>
             </a>

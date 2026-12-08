@@ -7,7 +7,6 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -24,7 +23,6 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
   selector: 'app-program-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    RouterLink,
     PageHeroComponent,
     RichTextComponent,
     CtaBandComponent,

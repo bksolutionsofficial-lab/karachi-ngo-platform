@@ -1,4 +1,3 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,7 +7,6 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -19,7 +17,6 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { DetailLayoutComponent } from '../../components/detail-layout/detail-layout.component';
-import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 
 /**
  * Single project. Financial fields are shown only when the API supplies them — there is no
@@ -29,16 +26,12 @@ import { BadgeComponent } from '../../../shared/components/badge/badge.component
   selector: 'app-project-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe,
-    DecimalPipe,
-    RouterLink,
     PageHeroComponent,
     RichTextComponent,
     CtaBandComponent,
     DetailLayoutComponent,
     SkeletonComponent,
     NotFoundComponent,
-    BadgeComponent,
   ],
   template: `
     @if (loading()) {

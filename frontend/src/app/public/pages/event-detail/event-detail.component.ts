@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -8,7 +7,6 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { RouterLink } from '@angular/router';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -17,7 +15,6 @@ import { PageHeroComponent } from '../../components/page-hero/page-hero.componen
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
-import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { DetailLayoutComponent } from '../../components/detail-layout/detail-layout.component';
 
 /** Single event with date/time, venue and an external registration link when provided. */
@@ -25,13 +22,10 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
   selector: 'app-event-detail',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
-    DatePipe,
-    RouterLink,
     PageHeroComponent,
     RichTextComponent,
     SkeletonComponent,
     NotFoundComponent,
-    ButtonComponent,
     DetailLayoutComponent,
   ],
   template: `

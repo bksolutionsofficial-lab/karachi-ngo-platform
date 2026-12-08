@@ -18,6 +18,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { ApiError } from '../../../core/models/api.models';
 import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 /**
  * Staff account list: search, filter by role and status, paginate, and reach the detail screen.
@@ -41,6 +42,7 @@ import { debounceTime, distinctUntilChanged, Subject } from 'rxjs';
     BadgeComponent,
     FormFieldComponent,
     AlertComponent,
+    IconComponent,
   ],
   templateUrl: './user-list.component.html',
   styleUrl: './user-list.component.scss',

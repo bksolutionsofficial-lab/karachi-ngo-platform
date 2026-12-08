@@ -10,6 +10,7 @@ import { ButtonComponent } from '../../shared/components/button/button.component
 import { AlertComponent } from '../../shared/components/alert/alert.component';
 import { CaptchaComponent } from '../../shared/components/captcha/captcha.component';
 import { ApiError } from '../../core/models/api.models';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 
 const REASON_MESSAGES: Record<string, string> = {
   expired: 'Your session expired. Please sign in again.',
@@ -40,6 +41,7 @@ const REASON_MESSAGES: Record<string, string> = {
     ButtonComponent,
     AlertComponent,
     CaptchaComponent,
+    IconComponent,
   ],
   template: `
     <app-auth-shell
@@ -104,7 +106,7 @@ const REASON_MESSAGES: Record<string, string> = {
       </form>
 
       <p class="security-note">
-        <span aria-hidden="true">🔒</span>
+        <app-icon name="lock" [size]="20" />
         This is a restricted system. Sign-in attempts are logged with IP address and device details.
         Unauthorised access is prohibited.
       </p>

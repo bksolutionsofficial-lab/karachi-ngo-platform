@@ -26,9 +26,10 @@ import { RouterLink } from '@angular/router';
 
         <div class="auth__quote">
           <p class="auth__quote-text">
-            “Every child who stays in school is a future someone can plan for.”
+            This panel holds the records behind every public page — programmes, campaigns,
+            donations and the audit trail of who changed what.
           </p>
-          <p class="auth__quote-caption">Administration panel · authorised staff only</p>
+          <p class="auth__quote-caption">Authorised staff only</p>
         </div>
 
         <ul class="auth__points">

@@ -129,7 +129,7 @@
             <td data-label="2FA">
               @if (user.twoFactorEnabled) {
                 <span class="tf-on" title="Two-factor enabled">
-                  <span aria-hidden="true">✅</span><span class="sr-only">Enabled</span>
+                  <app-icon name="check-circle" [size]="16" /><span class="sr-only">Enabled</span>
                 </span>
               } @else {
                 <span class="tf-off" title="Two-factor not enabled">

@@ -55,14 +55,16 @@
     font: inherit;
     font-size: var(--text-base);
     color: var(--text-strong);
-    background: var(--surface-raised);
-    border: 1px solid var(--border-subtle);
-    border-radius: var(--radius-control);
-    padding: 0.65rem 0.8rem;
+    background: var(--control-bg);
+    border: 1px solid var(--control-border);
+    border-radius: var(--control-radius);
+    padding-inline: var(--control-padding-inline);
+    padding-block: 0.6rem;
+    /* The shared control height, and never below the 44px touch target. */
+    min-height: max(var(--control-height), 44px);
     transition:
       border-color var(--transition),
       box-shadow var(--transition);
-    min-height: 44px; /* touch target */
 
     &::placeholder {
       color: var(--text-faint);
@@ -71,7 +73,7 @@
     &:focus {
       outline: none;
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px rgb(15 92 78 / 16%);
+      box-shadow: 0 0 0 3px var(--focus-ring-color);
     }
 
     &:disabled {
@@ -116,7 +118,7 @@
     border-color: var(--danger);
 
     &:focus {
-      box-shadow: 0 0 0 3px rgb(179 38 30 / 16%);
+      box-shadow: 0 0 0 3px rgb(179 38 30 / 18%);
     }
   }
 }

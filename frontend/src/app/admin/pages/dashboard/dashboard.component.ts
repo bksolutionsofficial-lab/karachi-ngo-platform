@@ -6,7 +6,7 @@ import { AdminInsightsService } from '../../../core/services/admin.service';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { DashboardData } from '../../../core/models/admin.models';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
-import { IconName } from '../../../shared/components/icon/icon.component';
+import { IconComponent, IconName } from '../../../shared/components/icon/icon.component';
 import { StatCardComponent } from '../../../shared/components/stat-card/stat-card.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
@@ -37,6 +37,7 @@ interface Metric {
     RouterLink,
     PageHeaderComponent,
     StatCardComponent,
+    IconComponent,
     SkeletonComponent,
     EmptyStateComponent,
     AlertComponent,

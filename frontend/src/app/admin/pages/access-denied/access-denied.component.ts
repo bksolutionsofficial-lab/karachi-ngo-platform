@@ -1,14 +1,15 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 /** Shown when a route requires a permission the signed-in user does not hold. */
 @Component({
   selector: 'app-access-denied',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [ButtonComponent],
+  imports: [ButtonComponent, IconComponent],
   template: `
     <div class="denied">
-      <span class="denied__icon" aria-hidden="true">🔒</span>
+      <span class="denied__icon" aria-hidden="true"><app-icon name="lock" [size]="26" /></span>
       <h1 class="denied__title">You do not have access to this area</h1>
       <p class="denied__body">
         Your role does not include the permission required for this screen. If you believe you

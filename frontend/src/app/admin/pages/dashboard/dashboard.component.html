@@ -30,7 +30,7 @@
   <!-- ============================================================ notifications / work -->
   @if (data()!.stats.unreadNotifications > 0) {
     <div class="notice">
-      <span aria-hidden="true">🔔</span>
+      <app-icon name="bell" [size]="20" />
       <p>
         You have <strong>{{ data()!.stats.unreadNotifications }}</strong> unread notification{{
           data()!.stats.unreadNotifications === 1 ? '' : 's'

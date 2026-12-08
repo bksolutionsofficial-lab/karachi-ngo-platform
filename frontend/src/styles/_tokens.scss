@@ -200,6 +200,16 @@
   --sidebar-active: rgb(251 252 250 / 14%);
   --sidebar-border: rgb(251 252 250 / 12%);
 
+  /* The site footer sits on the same dark forest as the sidebar, so it needs the
+     same ladder. These were four hand-picked hex values in one stylesheet; the
+     fourth (#8fa39d) failed contrast against the footer background for the
+     small print, which is the kind of thing a shared ramp catches once. */
+  --footer-text: rgb(251 252 250 / 94%);
+  --footer-text-muted: rgb(251 252 250 / 74%);
+  --footer-text-faint: rgb(251 252 250 / 60%);
+  --footer-border: rgb(251 252 250 / 14%);
+  --footer-hover: rgb(251 252 250 / 9%);
+
   /* Warning chips: the amber pair is distinct from --warning because it is used
      on a tinted row rather than on plain paper. */
   --success-text-on-soft: #145c37;

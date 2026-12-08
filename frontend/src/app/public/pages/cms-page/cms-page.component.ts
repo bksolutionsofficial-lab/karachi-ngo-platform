@@ -40,7 +40,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
         [imageAlt]="page()!.title"
       />
       <div class="container section">
-        <article class="cms-body">
+        <article class="cms-body prose">
           <app-rich-text [content]="page()!.contentHtml" />
           @if (page()!.updatedAt) {
             <footer class="cms-body__footer">
@@ -61,8 +61,9 @@ import { NotFoundComponent } from '../not-found/not-found.component';
         gap: 0.65rem;
         margin-top: 2rem;
       }
+      /* The prose primitive supplies the measure and rhythm; the page only
+         needs to centre that measure. */
       .cms-body {
-        max-width: 46rem;
         margin-inline: auto;
       }
       .cms-body__footer {

@@ -15,6 +15,7 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
 import { FormFieldComponent } from '../../../shared/components/form-field/form-field.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
 import { ApiError } from '../../../core/models/api.models';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 
 /**
  * Media library.
@@ -39,6 +40,7 @@ import { ApiError } from '../../../core/models/api.models';
     PaginationComponent,
     FormFieldComponent,
     ModalComponent,
+    IconComponent,
   ],
   templateUrl: './media-library.component.html',
   styleUrl: './media-library.component.scss',

@@ -17,7 +17,7 @@
 
 .announcement {
   background: var(--brand-accent);
-  color: #fdfcf9;
+  color: var(--footer-text);
 }
 
 .announcement__inner {
@@ -327,7 +327,7 @@
   margin-top: clamp(3rem, 8vw, 6rem);
   padding-top: clamp(2.5rem, 6vw, 4rem);
   background: var(--brand-accent);
-  color: #d9e3df;
+  color: var(--footer-text-muted);
 }
 
 .footer-grid {
@@ -342,14 +342,14 @@
   font-family: var(--font-display);
   font-size: 1.15rem;
   font-weight: 600;
-  color: #fff;
+  color: var(--footer-text);
 }
 
 .footer-brand__about {
   margin: 0 0 var(--space-4);
   font-size: var(--text-sm);
   line-height: 1.65;
-  color: #b9c9c4;
+  color: var(--footer-text-faint);
   max-width: 38ch;
 }
 
@@ -366,7 +366,7 @@
     font-weight: 600;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #d9e3df;
+    color: var(--footer-text-muted);
     text-decoration: none;
 
     &:hover {
@@ -395,11 +395,11 @@
 
 .footer-col a {
   font-size: var(--text-sm);
-  color: #d9e3df;
+  color: var(--footer-text-muted);
   text-decoration: none;
 
   &:hover {
-    color: #fff;
+    color: var(--footer-text);
     text-decoration: underline;
   }
 }
@@ -409,15 +409,15 @@
   gap: var(--space-2);
   font-style: normal;
   font-size: var(--text-sm);
-  color: #b9c9c4;
+  color: var(--footer-text-faint);
 
   a {
-    color: #d9e3df;
+    color: var(--footer-text-muted);
   }
 }
 
 .footer-contact__empty {
-  color: #8fa39d;
+  color: var(--footer-text-faint);
   font-style: italic;
 }
 
@@ -428,9 +428,9 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding-block: var(--space-5);
-  border-top: 1px solid rgb(255 255 255 / 12%);
+  border-top: 1px solid var(--footer-border);
   font-size: var(--text-xs);
-  color: #9fb2ad;
+  color: var(--footer-text-faint);
 
   p {
     margin: 0;
@@ -446,11 +446,11 @@
   list-style: none;
 
   a {
-    color: #b9c9c4;
+    color: var(--footer-text-faint);
     text-decoration: none;
 
     &:hover {
-      color: #fff;
+      color: var(--footer-text);
       text-decoration: underline;
     }
   }
