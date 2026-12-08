@@ -46,6 +46,29 @@ homepage. It now governs every public page and the admin panel, from one token f
   print-only border, `#226246` as a caption ink that already had a token, and a 160 + 160 + 16 grid
   in the page editor that cannot fit 320px.
 
+### Fixed — links that went nowhere
+
+The dev server serves `index.html` for every path, so a dead link returns **200** and renders the
+not-found page. A 24-route `curl` sweep reporting "all 200" was therefore measuring nothing.
+
+Comparing the route table against the URLs the product emits found five:
+
+| Seeded URL | Correct route |
+| --- | --- |
+| `/our-impact` | `/impact` |
+| `/reports` | `/annual-reports` |
+| `/become-a-partner` | `/partner` |
+| `/legal/privacy-policy` | `/privacy-policy` |
+| `/legal/terms-and-conditions` | `/terms-and-conditions` |
+
+V4 is applied everywhere, so `V6__fix_seeded_navigation_urls.sql` carries the corrections as data;
+V4 is corrected too, so a fresh install seeds valid paths. The two legal paths also gained a
+`/legal/:slug` route, because a navigation row is editable content and a reader may have bookmarked
+the old address.
+
+`scripts/check-routes.mjs` (and `npm run verify`) now fails on a URL that cannot reach a declared
+route — verified by breaking one deliberately and watching it exit 1.
+
 ### Removed
 
 - **An unattributed quotation on the staff sign-in panel.** It was written to fill the panel; nobody

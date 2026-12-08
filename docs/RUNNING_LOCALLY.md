@@ -173,9 +173,22 @@ URL to edit.
 |---|---|
 | `/` | Hero, stats, programmes, campaigns, news. Statistics are aggregated from the database; with no donations recorded the counters are zero, not invented. |
 | `/programs`, `/projects`, `/campaigns` | Seeded `[Sample]` content — replace it from the admin panel. |
-| `/our-impact`, `/reports` | Empty until a report is uploaded. |
+| `/impact`, `/annual-reports` | Empty until a metric is published or a report is uploaded. |
 | `/privacy-policy`, `/terms-and-conditions` | CMS-managed legal pages, seeded as templates. |
 | `/admin/login` | Use the credentials above. |
+
+Every public route, if you want the list rather than the highlights:
+
+```
+/  /about  /mission-vision  /our-story  /our-team
+/programs  /programs/:slug  /projects  /projects/:slug
+/campaigns  /campaigns/:slug  /success-stories  /impact
+/news  /news/:slug  /events  /events/:slug  /gallery
+/annual-reports  /financial-transparency  /donation-information
+/volunteer  /partner  /contact
+/privacy-policy  /terms-and-conditions  /legal/:slug
+/pages/:slug  /search
+```
 
 **Admin panel** — <http://localhost:4200/admin>
 
@@ -202,7 +215,24 @@ cd frontend && npm test
 
 # What CI runs.
 cd frontend && npx prettier --check "src/**/*.{ts,html,scss}" && npx ng build
+
+# Everything that can be checked without a browser.
+cd frontend && npm run verify
+#   check:tokens  every var(--…) resolves
+#   check:routes  every in-app URL reaches a declared route
+#   build         compiles
 ```
+
+### Why `check:routes` exists, and why a 200 proves nothing
+
+The dev server serves `index.html` for every path, so `curl` against a route returns **200 whether
+or not that route exists** — Angular then renders the not-found component. Sweeping URLs with
+`curl` and reading the status codes therefore verifies that the server is up and nothing more; it
+was true four separate times that a dead link looked healthy.
+
+`scripts/check-routes.mjs` compares the route table against every `routerLink`, every seeded
+navigation and CTA path, and the paths a Settings row can hold. It exits 1 on a URL that would land
+on the 404 page. Break a link deliberately and run it to see that it does.
 
 `mvn verify` needs Docker: the integration test starts a `postgres:16-alpine` container rather than
 using H2, because the schema relies on `jsonb`, partial indexes and check constraints that an

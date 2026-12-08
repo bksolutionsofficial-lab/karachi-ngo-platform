@@ -42,9 +42,13 @@ grep -rn 'icon="[^a-z]' src/app            → no results (no glyph named as a r
 grep -rn 'minmax([0-9]' src/app             → no results (no bare rem grid floor)
 ```
 
-Route coverage was checked by walking `app.routes.ts` and requesting every public route from the
-dev server through the mock API: 22 routes, all HTTP 200, 16 `routerLink`s all resolving to a
-declared route.
+Route coverage was **not** verified by requesting URLs: the dev server answers 200 for every path,
+including nonsense, because it serves `index.html` and Angular renders the not-found component.
+That check was measuring the server, not the routes.
+
+What replaced it is `npm run check:routes`, which compares the route table against every
+`routerLink`, every seeded navigation and CTA path, and the configurable paths. It found five real
+dead links (see the CHANGELOG). That is the only route evidence in this document.
 
 ### Not verified — and must not be described as done
 
