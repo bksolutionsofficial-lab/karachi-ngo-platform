@@ -35,6 +35,28 @@ directory in *System Properties → Environment Variables → Path* (prefer the 
 If the binary is **not** there, the installation is incomplete: launch Docker Desktop and use
 *Settings → Troubleshoot → Reset to factory defaults*, or reinstall.
 
+### Windows: many built-in commands are "not recognized"
+
+`curl`, `findstr` and even `powershell` live in `C:\Windows\System32`. If several of them fail
+from a command prompt while the machine is plainly working, the problem is not Docker or Node — it
+is that `C:\Windows\System32` is missing from `PATH`. Anything installed afterwards inherits the
+broken `PATH` too.
+
+Test it in the same window:
+
+```bat
+set PATH=%PATH%;C:\Windows\System32
+curl.exe http://localhost:8080/actuator/health
+```
+
+If that works, fix it permanently through *System Properties → Environment Variables → Path* —
+add `C:\Windows\System32` if it is absent — and open a new terminal. Note that the Docker
+commands earlier in this guide need both directories: `System32` for `curl` and
+`...\Docker\resources\bin` for `docker`.
+
+In PowerShell, `powershell` is not a command — you are already in it. Run
+`Invoke-RestMethod http://localhost:8080/actuator/health` directly.
+
 ---
 
 ## Path A — Docker (fastest way to see the UI)
@@ -193,6 +215,7 @@ in-memory database would not validate.
 | Symptom | Cause |
 |---|---|
 | `'docker' is not recognized` on Windows | The CLI is installed but its directory is not on `PATH` for this terminal — see the Windows section at the top. |
+| `curl`, `findstr`, `powershell` all "not recognized" | `C:\Windows\System32` is missing from `PATH`; every later installer inherits the same broken `PATH`. See the Windows sections at the top. |
 | API exits with `JWT_SECRET must be provided when running the staging or production profile` | The container defaults to `prod`. Compose sets `SPRING_PROFILES_ACTIVE: local`; if you run the Dockerfile directly, pass `-e SPRING_PROFILES_ACTIVE=local` or supply a real secret. |
 | `no such file or directory: infrastructure/docker/docker-compose.yml` | You are not in the repository root. `cd` to the folder containing `backend/` and `frontend/`, or run `docker compose -f docker-compose.yml up` from inside `infrastructure/docker/`. |
 | `curl /actuator/health` never answers | First build resolves every Maven dependency and pulls `maven:3.9-eclipse-temurin-21-alpine` and `eclipse-temurin:21-jre-alpine` — several hundred MB on a cold machine. `docker compose logs -f api` to watch it. |
