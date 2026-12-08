@@ -57,8 +57,25 @@ public class HomepageSection extends BaseEntity {
         return sectionKey;
     }
 
+    /**
+     * Set on creation only. {@code section_key} is unique and used as a stable identifier;
+     * changing it on an existing row would break anything that refers to the section by key.
+     * The admin API does not expose this field for update.
+     */
+    public void setSectionKey(String sectionKey) {
+        this.sectionKey = sectionKey;
+    }
+
     public String getSectionType() {
         return sectionType;
+    }
+
+    /**
+     * Set on creation only, for the same reason as the key: the type decides how the section
+     * renders, and changing it after the fact would rebuild the row into a different thing.
+     */
+    public void setSectionType(String sectionType) {
+        this.sectionType = sectionType;
     }
 
     public String getTitle() {

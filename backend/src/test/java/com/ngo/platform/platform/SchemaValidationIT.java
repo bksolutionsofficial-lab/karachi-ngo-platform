@@ -53,7 +53,7 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
         // Named versions, not a count: a count passes when a migration is replaced by a
         // different one, and this assertion exists to catch a migration that silently
         // did not run. V5 added impact metrics; V6 corrects seeded navigation URLs.
-        assertThat(versions).contains("1", "2", "3", "4", "5", "6");
+        assertThat(versions).contains("1", "2", "3", "4", "5", "6", "7");
         assertThat(jdbc.queryForObject(
                 "select count(*) from flyway_schema_history where success = false", Integer.class))
                 .isZero();
@@ -141,5 +141,24 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
                 .as("every seeded link must resolve to a route")
                 .isNotEmpty()
                 .allMatch(routable::contains);
+    }
+
+    @Test
+    @DisplayName("the hero has more than one slide available, and only one is visible")
+    void heroSlides() {
+        // The homepage rotation needs more than one HERO row to exist. It also needs them to
+        // stay hidden until an editor approves the copy — a migration must not publish a
+        // headline. Both halves are asserted, because seeding them enabled would be the easy
+        // mistake to make and it would put placeholder text at the top of the live site.
+        var heroKeys = jdbc.queryForList(
+                "select section_key from homepage_section where section_type = 'HERO' order by sort_order",
+                String.class);
+        assertThat(heroKeys).hasSizeGreaterThanOrEqualTo(3);
+        assertThat(heroKeys).startsWith("hero");
+
+        var enabledHeroes = jdbc.queryForObject(
+                "select count(*) from homepage_section where section_type = 'HERO' and enabled = true",
+                Integer.class);
+        assertThat(enabledHeroes).isEqualTo(1);
     }
 }

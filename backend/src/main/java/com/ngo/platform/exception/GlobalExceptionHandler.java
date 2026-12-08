@@ -102,6 +102,23 @@ public class GlobalExceptionHandler {
                 details, newTraceId()));
     }
 
+    /**
+     * A rule the service layer refused, expressed as a message for the caller.
+     *
+     * <p>Without this, {@code IllegalArgumentException} falls through to Spring's default
+     * handling and the client sees a 500 with no explanation — so "this is the only hero
+     * slide, add another first" arrives as an internal server error, and the admin form
+     * reports "something went wrong" for a rule it should explain. A rejected request is
+     * 400, not 500.
+     */
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgument(IllegalArgumentException ex,
+                                                               HttpServletRequest request) {
+        return ResponseEntity.badRequest().body(ErrorResponse.of(HttpStatus.BAD_REQUEST,
+                ApiErrorCode.BAD_REQUEST, ex.getMessage(), request.getRequestURI(), null,
+                newTraceId()));
+    }
+
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException ex,
                                                           HttpServletRequest request) {
