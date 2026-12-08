@@ -299,6 +299,9 @@ on the 404 page. Break a link deliberately and run it to see that it does.
 | Uploads disappear after a restart | `STORAGE_PROVIDER: LOCAL` writes into the container. Known issue KI-06 — mount a volume, or configure S3. |
 | Password reset email never arrives | `MAIL_ENABLED=false` logs the link to the console instead of sending it. Look in `docker compose logs api`. |
 | `mvn verify` fails starting a container | Docker is not running, or the daemon socket is unavailable to your user. |
+| `ps` shows `Up 1 second` on a container created minutes ago, and `/actuator/health` gives `ERR_EMPTY_RESPONSE` | The API is crash-looping. `restart: unless-stopped` restarts it on every failure, so the up-time never grows. Run `./scripts/why-is-the-api-down.sh` — it prints the exception and any failed migration. |
+| `Validate failed: Detected failed migration to version 9` | A migration aborted part-way. Flyway never rolls back, so it records the attempt as failed and refuses every later start. Flyway cannot tell whether the schema matches what the script expects. `./scripts/repair-failed-migration.sh` clears the row so the migration runs again. Every statement in the content migrations is keyed on a slug, so a half-applied run is safe to repeat. |
+| A migration failed on the machine but passed in CI | CI starts from an empty database, so it never sees a *previously* failed migration. Local runs keep the volume, and therefore the failed row. This is the difference, and it is why the first symptom is a container that will not stay up rather than a failing test. |
 
 Reset everything and start clean:
 
