@@ -29,7 +29,6 @@
   (focusout)="resumeAutoplay()"
 >
   <span class="hero__wash" aria-hidden="true"></span>
-  <span class="hero__ring" aria-hidden="true"></span>
 
   <div class="hero__inner container">
     <div class="hero__copy" [attr.aria-live]="hasSlides() ? 'polite' : null">
@@ -140,6 +139,11 @@
 </section>
 
 @if (loading()) {
+  <!--
+    The loading skeleton. The story section below is inside the @else branch with the rest of
+    the content, not here: a skeleton is a place for grey blocks, and putting a photograph and
+    a heading inside it would show real content while the rest of the page was still loading.
+  -->
   <!-- =============================================================== LOADING -->
   <section class="section container" aria-busy="true" aria-label="Loading programmes">
     <app-skeleton height="1.75rem" width="13rem" />
@@ -150,7 +154,67 @@
     </div>
   </section>
 } @else {
-  <!-- =============================================================== 2. IMPACT -->
+  <!-- =============================================================== 2. WHAT WE DO -->
+  <!--
+    Moved from sixth to second. TCF puts "About" immediately under the hero for a reason: the
+    first question a visitor has after a mission statement is who is making it. With the
+    impact band empty on a fresh install — impact_metric needs a source and a verified date,
+    so it stays empty until someone supplies one — this section was the sixth thing on the
+    page instead of the second, and the homepage explained what it did before it said who it
+    was.
+  -->
+  <section class="story" aria-labelledby="story-title">
+    <div class="container story__inner">
+      <figure class="story__media">
+        <img
+          [src]="story().imageUrl"
+          alt="A community meeting in a Karachi neighbourhood"
+          width="700"
+          height="760"
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div class="story__copy">
+        <p class="eyebrow">{{ story().eyebrow }}</p>
+        <h2 class="story__title" id="story-title">{{ story().title }}</h2>
+        <p class="story__body">{{ story().body }}</p>
+
+        <ul class="story__pillars" role="list">
+          <li>
+            <span class="story__pillar-mark" aria-hidden="true">01</span>
+            <div>
+              <h3>Built with families</h3>
+              <p>
+                School committees and parents shape what a programme looks like before we open it.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="story__pillar-mark" aria-hidden="true">02</span>
+            <div>
+              <h3>Measured in classrooms</h3>
+              <p>
+                What we report is collected by the people teaching, not reconstructed afterwards.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="story__pillar-mark" aria-hidden="true">03</span>
+            <div>
+              <h3>Published in full</h3>
+              <p>Reports, spending and setbacks go into the public library each year.</p>
+            </div>
+          </li>
+        </ul>
+
+        <app-button [link]="story().ctaUrl" variant="ghost">{{ story().ctaLabel }}</app-button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =============================================================== 3. IMPACT -->
   @if (hasMetrics()) {
     <section class="impact" aria-labelledby="impact-title">
       <div class="container impact__inner">
@@ -180,7 +244,7 @@
     </section>
   }
 
-  <!-- =============================================================== 3. PROGRAMMES -->
+  <!-- =============================================================== 4. PROGRAMMES -->
   @if (programCards().length) {
     <section class="section" aria-labelledby="programs-title">
       <div class="container">
@@ -286,7 +350,7 @@
     </section>
   }
 
-  <!-- =============================================================== 4. PROJECTS -->
+  <!-- =============================================================== 5. PROJECTS -->
   @if (projectCards().length) {
     <section class="section section--tint" aria-labelledby="projects-title">
       <div class="container">
@@ -359,7 +423,7 @@
     </section>
   }
 
-  <!-- =============================================================== 5. CAMPAIGNS -->
+  <!-- =============================================================== 6. CAMPAIGNS -->
   @if (campaignCards().length) {
     <section class="section" aria-labelledby="campaigns-title">
       <div class="container">
@@ -437,58 +501,6 @@
       </div>
     </section>
   }
-
-  <!-- =============================================================== 6. OUR STORY -->
-  <section class="story" aria-labelledby="story-title">
-    <div class="container story__inner">
-      <figure class="story__media">
-        <img
-          [src]="story().imageUrl"
-          alt="A community meeting in a Karachi neighbourhood"
-          width="700"
-          height="760"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
-
-      <div class="story__copy">
-        <p class="eyebrow">{{ story().eyebrow }}</p>
-        <h2 class="story__title" id="story-title">{{ story().title }}</h2>
-        <p class="story__body">{{ story().body }}</p>
-
-        <ul class="story__pillars" role="list">
-          <li>
-            <span class="story__pillar-mark" aria-hidden="true">01</span>
-            <div>
-              <h3>Built with families</h3>
-              <p>
-                School committees and parents shape what a programme looks like before we open it.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="story__pillar-mark" aria-hidden="true">02</span>
-            <div>
-              <h3>Measured in classrooms</h3>
-              <p>
-                What we report is collected by the people teaching, not reconstructed afterwards.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="story__pillar-mark" aria-hidden="true">03</span>
-            <div>
-              <h3>Published in full</h3>
-              <p>Reports, spending and setbacks go into the public library each year.</p>
-            </div>
-          </li>
-        </ul>
-
-        <app-button [link]="story().ctaUrl" variant="ghost">{{ story().ctaLabel }}</app-button>
-      </div>
-    </div>
-  </section>
 
   <!-- =============================================================== 7. STORIES OF IMPACT -->
   @if (quotes().length) {
@@ -587,7 +599,81 @@
     </div>
   </section>
 
-  <!-- =============================================================== 9. GET INVOLVED -->
+  <!-- =============================================================== 9. NEWS -->
+  <!--
+    The last editorial block before the footer. TCF closes its homepage the same way: news,
+    then the invitation to give. Placed here rather than above the story because a visitor who
+    has read the programmes and the campaigns is the one who wants the latest update — higher
+    up, a news list competes with the sections that explain what the organisation is.
+  -->
+  @if (newsCards().length) {
+    <section class="section section--tint" aria-labelledby="news-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Latest</p>
+            <h2 class="section-head__title" id="news-title">News and updates</h2>
+          </div>
+          <p class="section-head__note">
+            Programme notes, volunteer intakes and what changed in a classroom this term.
+          </p>
+        </header>
+
+        <ul class="grid grid-3" role="list">
+          @for (article of newsCards(); track article.slug) {
+            <li class="card news-card">
+              <a
+                class="news-card__media"
+                [routerLink]="['/news', article.slug]"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <img
+                  [src]="article.imageUrl"
+                  alt=""
+                  width="640"
+                  height="400"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div class="news-card__body">
+                <p class="news-card__meta">
+                  @if (article.categoryName) {
+                    <span>{{ article.categoryName }}</span>
+                  }
+                  @if (article.publishedAt) {
+                    <time [attr.datetime]="article.publishedAt">{{
+                      article.publishedAt | date: 'd MMM y'
+                    }}</time>
+                  }
+                </p>
+                <h3 class="news-card__title">
+                  <a [routerLink]="['/news', article.slug]">{{ article.title }}</a>
+                </h3>
+                @if (article.excerpt) {
+                  <p class="news-card__text">{{ article.excerpt }}</p>
+                }
+                <a class="text-link" [routerLink]="['/news', article.slug]">
+                  Read more
+                  <span class="sr-only">about {{ article.title }}</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </li>
+          }
+        </ul>
+
+        <p class="section-foot">
+          <a class="text-link text-link--strong" routerLink="/news">
+            All news <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </section>
+  }
+
+  <!-- =============================================================== 10. GET INVOLVED -->
   <section class="involve section" aria-labelledby="involve-title">
     <div class="container">
       <header class="section-head section-head--center">

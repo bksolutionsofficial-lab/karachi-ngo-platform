@@ -130,7 +130,59 @@ found in twenty-five places, which is why it is a rule and not a tip.
   so a screen reader does not hear the same title twice. The link itself carries an `sr-only`
   disambiguator ("Learn more about …").
 
-## 8. Two carousels, and why they are not one component
+## 7b. Hero proportions
+
+The hero is two columns: `0.95fr` copy, `1.05fr` photograph, `align-items: center`, gap
+`clamp(2rem, 4.5vw, 4rem)`. The photograph is `5:4` and the section pads
+`clamp(1.5rem, 3vw, 2.75rem)` above and `clamp(2.5rem, 5vw, 4rem)` below.
+
+Those numbers are not arbitrary. At 1440px the copy column is 544px and about 492px tall
+(eyebrow, three headline lines, two body lines, buttons, footnote); the photograph column is
+622px, so a 5:4 frame is 497px tall. **A 5px difference.** With `align-items: start` and the
+older `1.05fr/0.95fr` split the photograph came out 447px against a 492px copy column — a 45px
+step in the layout that no one could name and everyone could see.
+
+The panel below shows what each common viewport produces; keep it current if the type scale
+changes.
+
+| Viewport | Copy column | Photo | Photo height | Hero height |
+|---|---|---|---|---|
+| 1024 | 426px | 470px | 376px | 574px |
+| 1280 | 539px | 596px | 476px | 594px |
+| 1440 | 544px | 622px | 497px | 604px |
+| 1920 | 544px | 622px | 497px | 605px |
+
+Top padding was `clamp(2.5rem, 5vw, 4.5rem)` — 72px at 1560px — and the header adds its own
+padding, so the two stacked into a gap that read as a missing element rather than as air. It is
+now 44px at the same width.
+
+## 8. Decoration that leaves its box
+
+The homepage carried a 30rem hairline ring at `inset-inline-start: -12rem`. `overflow: clip` on
+its parent meant it never caused a scrollbar, so no overflow check ever saw it, and two thirds
+of a 480px circle sat against the left edge of the page with nothing on it. **It read as a
+graphic bleeding off the layout.** A person spotted it in a screenshot; nothing automated did.
+
+Three things came out of that:
+
+1. **The ring is gone**, not resized. The left column is text; there was nothing for it to do.
+2. **The tablet override is gone.** At <=1024px the wash moved to `inset-inline-end: -18%` with
+   `inset-block: -6% 55%`, which put a narrow vertical strip of colour outside the viewport. In
+   one column the photograph spans the container, so a shape beside it has nowhere to sit.
+   The element is `display: none` at that size — not clipped, removed.
+3. **`npm run check:layout`** now fails when a shape with a negative rem offset is more than a
+   third outside its container. It is blunt, and it is the check that would have caught this.
+
+**Rules for decoration**
+
+- A decorative element must not be positioned so that most of it is outside the box it belongs
+  to. A few pixels of bleed is a technique; 40% is a bug.
+- Never fix a bleeding shape with `overflow` on a parent that also holds content. Kill the
+  shape, or clip it where it is declared.
+- Below the grid breakpoint, a side-positioned shape has no space. Remove it rather than
+  sliding it off-screen.
+
+## 9. Two carousels, and why they are not one component
 
 The homepage has a hero slideshow and a programmes strip. They look similar and share two
 attributes — they scroll horizontally and they have dots — so the tempting move is one
@@ -157,7 +209,7 @@ a flag, and a flag is how a component ends up doing both jobs badly.
   the arrows only cover the content.
 - `prefers-reduced-motion` stops the hero timer and disables smooth scrolling.
 
-## 9. Reusable pieces
+## 10. Reusable pieces
 
 Two components exist because a pattern had already been written by hand several times.
 
@@ -187,7 +239,7 @@ build narrative if a `var(--…)` resolves to nothing. The two ladders worth kno
 Gradients are allowed in exactly three places: the page-hero scrim, the CTA band glow, and the
 skeleton shimmer. A fourth is a redesign.
 
-## 10. Adding a section
+## 11. Adding a section
 
 1. Add a `homepage_section` row (type + key) so an editor can control the copy.
 2. Add the block to `home.component.html` wrapped in `@if (data.length) { … }`.

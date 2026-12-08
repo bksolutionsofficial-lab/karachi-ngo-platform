@@ -59,6 +59,8 @@ dead links (see the CHANGELOG). That is the only route evidence in this document
 | Contrast meets WCAG 2.2 AA on every pair | The token values were chosen against the ratios, and the two known failures (soft-text chips, footer small print) were fixed, but no automated contrast sweep was run. |
 | Keyboard traversal of dropdowns, drawer and dialogs | Focus management was written and reviewed; it was not driven by a keyboard in a browser. |
 | Charts resize | The dashboard charts use a resize observer; resizing was not observed. |
+| Hero proportions at 320/360/390/430/768/1024/1280/1440/1920 | Computed arithmetically from the token values and checked for overflow; **not** seen on a real screen. A wrong number shows as an uneven baseline between the headline and the photograph, not as a build failure. |
+| News section on the homepage | New. Reads the same cached `/public/news` the news index uses, sliced to three. Nobody has looked at it. |
 | Hero slideshow advances, pauses, and stops under reduced motion | The timer, the hover/focus pause and the media-query check are written and reviewed. None of them was watched running. |
 | Programmes strip scrolls, snaps, and its dots track position | `programsPerView` reads `offsetWidth` and `clientWidth` at runtime; those numbers were never measured in a browser, so a layout that reports zero or an unexpected card width would be discovered at runtime, not here. This is the one most likely to need a tweak. |
 
