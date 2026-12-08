@@ -269,6 +269,21 @@ rather than a recolour.
 | `frontend/public/apple-touch-icon.png` | iOS home screen | 180 px. |
 | `docs/brand-exports/*` | Anything that refuses SVG | Word, WhatsApp, Drive preview. |
 
+### The illustration
+
+Inside the province: a graded sky, a low sun with a soft halo and five faint rays, three dunes
+in distinct tones, and three camels in silhouette on the middle ridge. Each element exists
+because a flat sun on a flat field reads as a shop sign rather than an illustration — the
+depth is what separates a badge from a shape with a picture in it.
+
+The dunes are asymmetric on purpose. A symmetrical wave is what water makes; sand piles with a
+long windward slope and a short leeward fall.
+
+### Type
+
+Montserrat 800, subset and embedded. A badge set in Arial reads as a form letter; Montserrat's
+even widths and flat terminals hold their rhythm when wrapped around a circle.
+
 ### The rim lettering is placed, not laid out
 
 Each glyph is positioned and rotated by calculation, not with `<textPath>`. Text on a path is
