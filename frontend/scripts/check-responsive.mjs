@@ -16,26 +16,47 @@ import { chromium } from 'playwright';
 const BASE = process.env.BASE_URL ?? 'http://127.0.0.1:4200';
 const OUT = 'target/responsive';
 
+// The widths the acceptance criteria name. 320 is the one that breaks things — an
+// iPhone SE in portrait — and 430 is the largest common phone. Testing only 360 and
+// 390 hides every bug that lives between them and 320.
 const VIEWPORTS = [
-  { name: 'phone-360', width: 360, height: 780 },
-  { name: 'phone-390', width: 390, height: 844 },
-  { name: 'tablet-768', width: 768, height: 1024 },
-  { name: 'desktop-1440', width: 1440, height: 900 },
+  { name: '320', width: 320, height: 640 },
+  { name: '360', width: 360, height: 780 },
+  { name: '375', width: 375, height: 812 },
+  { name: '390', width: 390, height: 844 },
+  { name: '430', width: 430, height: 932 },
+  { name: '768', width: 768, height: 1024 },
+  { name: '1024', width: 1024, height: 768 },
+  { name: '1280', width: 1280, height: 800 },
+  { name: '1440', width: 1440, height: 900 },
+  { name: '1920', width: 1920, height: 1080 },
 ];
 
 // Public routes only: the admin panel needs a signed-in session, and this script must run
 // without a database.
 const ROUTES = [
   '/',
-  '/home',
   '/about',
+  '/mission-vision',
+  '/our-story',
+  '/our-team',
   '/programs',
   '/projects',
   '/campaigns',
+  '/success-stories',
+  '/impact',
+  '/volunteer',
+  '/partner',
   '/news',
   '/events',
+  '/gallery',
+  '/annual-reports',
+  '/financial-transparency',
+  '/donation-information',
   '/contact',
-  '/volunteer',
+  '/privacy-policy',
+  '/search',
+  '/this-route-does-not-exist',
 ];
 
 const OVERFLOW_ALLOWANCE = 1; // sub-pixel rounding is not a layout bug
