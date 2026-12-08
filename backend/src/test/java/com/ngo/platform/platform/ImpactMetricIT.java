@@ -2,7 +2,6 @@ package com.ngo.platform.platform;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.ngo.platform.PostgresRepositoryTestBase;
 import com.ngo.platform.impact.ImpactMetric;
 import com.ngo.platform.impact.ImpactMetricRepository;
 import com.ngo.platform.impact.ImpactMetricService;
@@ -10,7 +9,14 @@ import java.time.Instant;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.DynamicPropertyRegistry;
+import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.transaction.annotation.Transactional;
+import org.testcontainers.containers.PostgreSQLContainer;
+import org.testcontainers.junit.jupiter.Container;
+import org.testcontainers.junit.jupiter.Testcontainers;
 
 /**
  * The public-visibility rule for impact metrics.
@@ -19,9 +25,34 @@ import org.springframework.transaction.annotation.Transactional;
  * most: a metric reaches the homepage only when an editor published it <em>and</em> recorded where
  * the figure came from. Each test below disables exactly one condition and asserts the metric
  * disappears.
+ *
+ * <p>Declares its own context rather than extending a shared base. Two classes sharing one
+ * context configuration and one static Testcontainers field do not get one container: the
+ * context is cached per configuration, and the second class ends up with a datasource pointing
+ * at a container port that no longer exists — which surfaces as a 30-second
+ * "Could not open JPA EntityManager" timeout rather than as anything to do with impact metrics.
  */
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
+@ActiveProfiles("test")
+@Testcontainers
 @Transactional
-class ImpactMetricIT extends PostgresRepositoryTestBase {
+class ImpactMetricIT {
+
+    @Container
+    @SuppressWarnings("resource")
+    static final PostgreSQLContainer<?> POSTGRES =
+            new PostgreSQLContainer<>("postgres:16-alpine")
+                    .withDatabaseName("ngo_platform_test")
+                    .withUsername("ngo_test")
+                    .withPassword("ngo_test")
+                    .withReuse(true);
+
+    @DynamicPropertySource
+    static void datasource(DynamicPropertyRegistry registry) {
+        registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
+        registry.add("spring.datasource.username", POSTGRES::getUsername);
+        registry.add("spring.datasource.password", POSTGRES::getPassword);
+    }
 
     @Autowired
     private ImpactMetricRepository repository;
