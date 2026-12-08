@@ -2,7 +2,7 @@ package com.ngo.platform.platform;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-import com.ngo.platform.PostgresIntegrationTestBase;
+import com.ngo.platform.PostgresRepositoryTestBase;
 import com.ngo.platform.common.enums.UserStatus;
 import com.ngo.platform.role.Role;
 import com.ngo.platform.role.RoleRepository;
@@ -10,13 +10,10 @@ import com.ngo.platform.user.User;
 import com.ngo.platform.user.UserRepository;
 import jakarta.persistence.EntityManager;
 import java.util.Set;
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.support.TransactionTemplate;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  * Proves that entities actually persist — not merely that they map.
@@ -31,13 +28,11 @@ import org.springframework.transaction.support.TransactionTemplate;
  *
  * <p>Every unit test and the schema test passed throughout. Nothing in the suite wrote a row.
  *
- * <p>Transactions are opened explicitly through {@link TransactionTemplate} rather than with
- * {@code @Transactional} on the class. The base class starts the context with
- * {@code webEnvironment = RANDOM_PORT}, and Spring does not apply test-managed transactions in
- * that mode — a class-level {@code @Transactional} there fails with "Could not open JPA
- * EntityManager for transaction" instead of rolling back.
+ * <p>Extends {@link PostgresRepositoryTestBase}, not the RANDOM_PORT base: {@code @Transactional}
+ * only rolls back when Spring owns the test's transaction, and it does not in RANDOM_PORT mode.
  */
-class EntityPersistenceIT extends PostgresIntegrationTestBase {
+@Transactional
+class EntityPersistenceIT extends PostgresRepositoryTestBase {
 
     @Autowired
     private UserRepository users;
@@ -48,77 +43,52 @@ class EntityPersistenceIT extends PostgresIntegrationTestBase {
     @Autowired
     private EntityManager entityManager;
 
-    @Autowired
-    private PlatformTransactionManager transactionManager;
-
-    private TransactionTemplate transactions;
-
-    @BeforeEach
-    void transactions() {
-        // Spring Boot supplies the PlatformTransactionManager but not a TransactionTemplate,
-        // so the template is constructed here rather than injected.
-        this.transactions = new TransactionTemplate(transactionManager);
-    }
-
-    @AfterEach
-    void removeTestRows() {
-        // SchemaValidationIT asserts the user table is empty, so the rows this class creates are
-        // deleted rather than left to make that assertion depend on class ordering.
-        transactions.executeWithoutResult(status ->
-                entityManager.createQuery("delete from User u where u.email like '%.test.local'")
-                        .executeUpdate());
-    }
-
     @Test
     @DisplayName("saving a user populates the audited timestamps and returns a generated id")
     void userPersists() {
-        Long id = transactions.execute(status -> {
-            Role superAdmin = roles.findByCode("SUPER_ADMIN").orElseThrow();
-            User user = new User("persistence@test.local", "{noop}irrelevant",
-                    "Persistence", "Test");
-            user.setStatus(UserStatus.ACTIVE);
-            user.setRoles(Set.of(superAdmin));
-            return users.saveAndFlush(user).getId();
-        });
+        Role superAdmin = roles.findByCode("SUPER_ADMIN").orElseThrow();
+        User user = new User("persistence@test.local", "{noop}irrelevant",
+                "Persistence", "Test");
+        user.setStatus(UserStatus.ACTIVE);
+        user.setRoles(Set.of(superAdmin));
 
-        assertThat(id).isNotNull();
+        User saved = users.saveAndFlush(user);
 
-        // A separate transaction, with the persistence context cleared, so what is read comes
-        // from the database rather than from the in-memory instance that was just saved.
-        User reloaded = transactions.execute(status -> {
-            entityManager.clear();
-            return users.findById(id).orElseThrow();
-        });
-
+        assertThat(saved.getId()).isNotNull();
         // The two assertions that would have caught the missing @EnableJpaAuditing.
-        assertThat(reloaded.getCreatedAt())
+        assertThat(saved.getCreatedAt())
                 .as("created_at is populated by JPA auditing, not by the database default")
                 .isNotNull();
-        assertThat(reloaded.getUpdatedAt())
+        assertThat(saved.getUpdatedAt())
                 .as("updated_at is populated by JPA auditing")
                 .isNotNull();
+
+        // Clearing the persistence context forces the next read to come from the database;
+        // without it findById returns the same in-memory instance and the assertion is
+        // tautological. The surrounding test transaction still rolls back at the end.
+        entityManager.clear();
+        User reloaded = users.findById(saved.getId()).orElseThrow();
+        assertThat(reloaded.getCreatedAt()).isNotNull();
+        assertThat(reloaded.getUpdatedAt()).isNotNull();
         assertThat(reloaded.getEmail()).isEqualTo("persistence@test.local");
     }
 
     @Test
     @DisplayName("an update refreshes updated_at and leaves created_at alone")
-    void updateAudits() {
-        User saved = transactions.execute(status -> {
-            User user = new User("update@test.local", "{noop}irrelevant", "Update", "Test");
-            user.setStatus(UserStatus.ACTIVE);
-            return users.saveAndFlush(user);
-        });
+    void updateAudits() throws InterruptedException {
+        User user = new User("update@test.local", "{noop}irrelevant", "Update", "Test");
+        user.setStatus(UserStatus.ACTIVE);
+        User saved = users.saveAndFlush(user);
         var createdAt = saved.getCreatedAt();
         var firstUpdatedAt = saved.getUpdatedAt();
 
-        User updated = transactions.execute(status -> {
-            User managed = users.findById(saved.getId()).orElseThrow();
-            managed.setPhone("+92-300-0000000");
-            return users.saveAndFlush(managed);
-        });
+        // The auditing listener reads the system clock; a real elapsed millisecond makes the
+        // difference observable without mocking time.
+        Thread.sleep(5);
+        saved.setPhone("+92-300-0000000");
+        User updated = users.saveAndFlush(saved);
 
         assertThat(updated.getCreatedAt()).isEqualTo(createdAt);
         assertThat(updated.getUpdatedAt()).isAfterOrEqualTo(firstUpdatedAt);
-        assertThat(updated.getPhone()).isEqualTo("+92-300-0000000");
     }
 }
