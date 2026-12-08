@@ -3,12 +3,14 @@ package com.ngo.platform.platform;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ngo.platform.PostgresIntegrationTestBase;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.web.client.TestRestTemplate;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
+import org.springframework.boot.test.web.server.LocalServerPort;
 
 /**
  * Proves the application can actually answer an HTTP request.
@@ -20,44 +22,62 @@ import org.springframework.http.ResponseEntity;
  * containing CR or LF, so the header writer threw on the way out and <em>every</em> response —
  * health checks, public pages, the SPA's first API call — came back as a 500 whitelabel page while
  * startup had been clean and the whole suite green.
+ *
+ * <p>Uses {@link HttpClient} against the real port rather than {@code TestRestTemplate}: the
+ * template resolves relative URIs against a handler that stalls for 30 seconds here, which is a
+ * slower and less obvious failure than the one under test.
  */
 class HttpResponseIT extends PostgresIntegrationTestBase {
 
-    @Autowired
-    private TestRestTemplate http;
+    @LocalServerPort
+    private int port;
+
+    private final HttpClient client = HttpClient.newBuilder()
+            .connectTimeout(Duration.ofSeconds(10))
+            .build();
+
+    private HttpResponse<String> get(String path) throws Exception {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create("http://127.0.0.1:" + port + path))
+                .timeout(Duration.ofSeconds(15))
+                .GET()
+                .build();
+        return client.send(request, HttpResponse.BodyHandlers.ofString());
+    }
 
     @Test
     @DisplayName("the health endpoint answers 200, not a 500 from a filter")
-    void healthIsServed() {
-        ResponseEntity<String> response = http.getForEntity("/actuator/health", String.class);
+    void healthIsServed() throws Exception {
+        HttpResponse<String> response = get("/actuator/health");
 
-        assertThat(response.getStatusCode())
+        assertThat(response.statusCode())
                 .as("every filter in the security chain runs on this request")
-                .isEqualTo(HttpStatus.OK);
-        assertThat(response.getBody()).contains("\"status\"");
+                .isEqualTo(200);
+        assertThat(response.body()).contains("\"status\"");
     }
 
     @Test
     @DisplayName("the security headers are emitted without CR/LF")
-    void securityHeadersAreValid() {
-        ResponseEntity<String> response = http.getForEntity("/actuator/health", String.class);
+    void securityHeadersAreValid() throws Exception {
+        HttpResponse<String> response = get("/actuator/health");
 
-        var csp = response.getHeaders().getFirst("Content-Security-Policy");
+        var csp = response.headers().firstValue("Content-Security-Policy").orElse(null);
         assertThat(csp)
                 .as("a folded YAML block keeps a trailing newline, which the firewall rejects")
                 .isNotNull();
         assertThat(csp).doesNotContain("\n").doesNotContain("\r");
-        assertThat(response.getHeaders().getFirst("X-Content-Type-Options")).isEqualTo("nosniff");
+        assertThat(response.headers().firstValue("X-Content-Type-Options"))
+                .contains("nosniff");
     }
 
     @Test
     @DisplayName("a public CMS endpoint returns JSON rather than an error page")
-    void publicEndpointServesJson() {
-        ResponseEntity<String> response =
-                http.getForEntity("/api/v1/public/cms/homepage", String.class);
+    void publicEndpointServesJson() throws Exception {
+        HttpResponse<String> response = get("/api/v1/public/cms/homepage");
 
-        assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-        assertThat(response.getHeaders().getContentType()).isNotNull();
-        assertThat(response.getBody()).startsWith("[");
+        assertThat(response.statusCode()).isEqualTo(200);
+        assertThat(response.headers().firstValue("Content-Type").orElse(""))
+                .contains("application/json");
+        assertThat(response.body()).startsWith("[");
     }
 }
