@@ -146,9 +146,18 @@ jobs:
           # Plain `docker build`, not buildx: buildx collapses a failing RUN into one
           # "process ... did not complete successfully" line with the trace discarded.
           # The trace is the only part that says which command failed.
+          set +e
           docker build --progress=plain -f backend/Dockerfile -t ngo-platform-api:ci backend \
-            2>&1 | tee /tmp/build.log
-          test "${PIPESTATUS[0]}" -eq 0
+            > /tmp/build.log 2>&1
+          status=$?
+          if [ $status -ne 0 ]; then
+            tail -n 40 /tmp/build.log
+            # The log stream is not reachable from every environment; annotations are.
+            grep -iE 'ERROR|failed|not found|no such|cannot' /tmp/build.log | head -12 \
+              | while IFS= read -r line; do echo "::error::${line}"; done
+            exit $status
+          fi
+          tail -n 15 /tmp/build.log
 
       - name: Prove the image actually runs
         run: |
