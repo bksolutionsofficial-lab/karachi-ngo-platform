@@ -56,7 +56,13 @@ public class SecurityConfig {
             .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
-                .requestMatchers("/actuator/health/**", "/actuator/info",
+                // "/actuator/health/**" does not match "/actuator/health": AntPathMatcher
+                // requires at least one segment for "**", so the bare path fell through to
+                // anyRequest().denyAll() and answered 403. The container HEALTHCHECK probes
+                // exactly that bare path, so the image reported unhealthy while the
+                // application was fine. Both forms are listed.
+                .requestMatchers("/actuator/health", "/actuator/health/**",
+                        "/actuator/info",
                         "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
                 .requestMatchers("/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/logout",
                         "/api/v1/auth/2fa/login-verify", "/api/v1/auth/password/forgot",

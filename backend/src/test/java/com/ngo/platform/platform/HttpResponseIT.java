@@ -78,7 +78,8 @@ class HttpResponseIT {
         HttpResponse<String> response = get("/actuator/health");
 
         assertThat(response.statusCode())
-                .as("every filter in the security chain runs on this request")
+                .as("every filter in the security chain runs on this request; body was: %s",
+                        response.body())
                 .isEqualTo(200);
         assertThat(response.body()).contains("\"status\"");
     }
