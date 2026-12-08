@@ -37,6 +37,15 @@ homepage. It now governs every public page and the admin panel, from one token f
   placeholders, user enablement, staff sign-in, and others) in favour of `app-icon`. An emoji renders
   in the platform's font, not the brand's.
 
+- **Every hand-picked colour is gone.** `src/app` and `src/styles` now contain exactly two literal
+  colour values, both the permitted gold glow inside a `radial-gradient`. The rest were not random:
+  they were four separate attempts at the same few ideas. Light-on-forest existed five times
+  (`#fff`, `#e8efec`, `#c3d5d0`, `#9fb8b1`, `#9fb2ad`); the scrim existed three times at three alphas;
+  the focus ring three times, one of them a red nobody could name. These are now `--on-dark-*`,
+  `--scrim*` and `--focus-ring-color-*`. The sweep also found three real defects: `#ccc` as a
+  print-only border, `#226246` as a caption ink that already had a token, and a 160 + 160 + 16 grid
+  in the page editor that cannot fit 320px.
+
 ### Removed
 
 - **An unattributed quotation on the staff sign-in panel.** It was written to fill the panel; nobody

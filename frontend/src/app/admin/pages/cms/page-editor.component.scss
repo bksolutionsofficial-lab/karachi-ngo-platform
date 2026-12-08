@@ -66,9 +66,11 @@ app-alert {
   color: var(--text-muted);
 }
 
+/* A label/field pair. 160 + 160 + 16 = 336px, which cannot fit a 320px screen;
+   min() lets the short column fold before the grid can overflow. */
 .row {
   display: grid;
-  grid-template-columns: 1fr 10rem;
+  grid-template-columns: minmax(0, 1fr) min(10rem, 100%);
   gap: var(--space-4);
 }
 
