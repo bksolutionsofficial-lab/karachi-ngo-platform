@@ -13,7 +13,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="NGO Platform" />
     <meta name="twitter:card" content="summary_large_image" />
+    <!-- SVG first: it is the mark the site actually draws, and it scales to any tab or
+         bookmark size without a second file. The .ico stays declared after it as the fallback
+         for anything that cannot read SVG. -->
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="apple-touch-icon" href="brand/mark-color.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

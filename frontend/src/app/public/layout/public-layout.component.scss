@@ -54,15 +54,17 @@
   }
 }
 
-.brand__mark {
-  display: grid;
-  place-items: center;
-  width: 2.4rem;
-  height: 2.4rem;
-  color: var(--brand-primary);
-  background: var(--brand-primary-soft);
-  border-radius: var(--radius-control);
+/* The crest carries its own colour and needs no tile behind it.
+   It was a 2.4rem rounded box with a soft teal fill and a flat glyph inside — a generic
+   favicon rather than an identity. The crest is drawn to read on its own, so the box is
+   gone, and the tinted square is no longer doing work the drawing can do itself. */
+.brand__crest {
+  height: 2.5rem;
+  width: auto;
   flex: none;
+  /* A crest has more visual weight than a glyph, so it sits a hair above centre to look
+     optically centred against the two lines of type beside it. */
+  transform: translateY(-1px);
 }
 
 .brand__logo {
@@ -335,6 +337,39 @@
   grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
   gap: clamp(1.5rem, 4vw, 3.5rem);
   padding-bottom: var(--space-8);
+}
+
+/* The footer crest sits on a cream tile. The shield's blue quartering is nearly the same
+   value as the deep teal ground, so placed directly on it the crest would read as a smudge
+   with a white cross floating in it. */
+.footer-brand__crest {
+  display: inline-grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  margin-inline-end: 0;
+  margin-bottom: var(--space-4);
+  padding: 0.4rem;
+  background: var(--brand-primary-soft);
+  border-radius: var(--radius-card);
+}
+
+.footer-brand__crest img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.footer-brand__logo {
+  display: block;
+  max-width: 11rem;
+  height: auto;
+  margin-bottom: var(--space-4);
+  /* Uploaded logos are commonly dark artwork on transparency; the tile keeps them legible
+     against the footer's deep ground without recolouring anybody's brand. */
+  background: var(--brand-primary-soft);
+  border-radius: var(--radius-card);
+  padding: 0.4rem;
 }
 
 .footer-brand__name {

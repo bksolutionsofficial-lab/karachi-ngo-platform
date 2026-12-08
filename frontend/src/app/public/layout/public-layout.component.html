@@ -14,14 +14,22 @@
         @if (settings().logoUrl) {
           <img class="brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
         } @else {
-          <span class="brand__mark" aria-hidden="true">
-            <svg viewBox="0 0 32 32" width="32" height="32" role="presentation">
-              <path
-                d="M16 3 3 9.5v4.2L16 7.4l13 6.3V9.5L16 3Zm0 7.6L6.8 15.2v2.1L16 12.7l9.2 4.6v-2.1L16 10.6ZM8.9 19v6.2c2 2 4.5 3.3 7.1 3.3s5.1-1.3 7.1-3.3V19l-7.1-3.5L8.9 19Z"
-                fill="currentColor"
-              />
-            </svg>
-          </span>
+          <!--
+            The crest, as an <img> rather than inline SVG. It is 6kB of paths — a quartered
+            shield, four emblems, two laurel branches and a ribbon — and inlining that into
+            every page would cost more than the one cached request it saves. It is also drawn
+            at 400x420, so it cannot degrade to the 30px glyph an inline path would.
+
+            settings().logoUrl still wins above this: an operator who uploads a logo in the
+            admin panel replaces the crest with no code change.
+          -->
+          <img
+            class="brand__crest"
+            src="brand/crest.svg"
+            [alt]="settings().siteName"
+            width="38"
+            height="40"
+          />
         }
         <span class="brand__text">
           <span class="brand__name">{{ settings().siteName }}</span>
@@ -134,6 +142,16 @@
   <div class="container">
     <div class="footer-grid">
       <div class="footer-brand">
+        @if (settings().logoUrl) {
+          <img class="footer-brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
+        } @else {
+          <!-- The same crest as the header, on the footer's deep ground. The shield is drawn
+               for light grounds, so it sits on a cream tile here rather than floating: on teal
+               its blue quartering would disappear into the background. -->
+          <span class="footer-brand__crest">
+            <img src="brand/crest.svg" alt="" width="48" height="50" />
+          </span>
+        }
         <p class="footer-brand__name">{{ settings().siteName }}</p>
         @if (settings().footerAbout || settings().description) {
           <p class="footer-brand__about">{{ settings().footerAbout || settings().description }}</p>

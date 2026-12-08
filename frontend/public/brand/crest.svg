@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 420" width="400" height="420" role="img" aria-labelledby="crestTitle">
+  <title id="crestTitle">Sindh Desert Development Organization</title>
+  <desc>A shield quartered in blue and slate, carrying an open book, a globe, a lamp and a
+        pencil, flanked by laurel branches and closed by a swallowtail ribbon.</desc>
+
+  <defs>
+    <clipPath id="field"><path d="M 110,88 L 200,68 L 290,88 L 290,238 C 290,284 248,312 200,322 C 152,312 110,284 110,238 Z"/></clipPath>
+    <linearGradient id="band" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b76a0"/>
+      <stop offset="1" stop-color="#095f82"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Laurel. Drawn once on the left and mirrored, so the two branches are identical. -->
+  <g>
+    <path d="M 84,340 C 36,254 46,150 92,88" stroke="#3b475f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g transform="translate(78.52,329.60) rotate(-226.42)"><path d="M 0,0 Q 15.83,-10.89 39.58,0 Q 15.83,10.89 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(65.78,298.94) rotate(-218.72)"><path d="M 0,0 Q 15.36,-10.56 38.39,0 Q 15.36,10.56 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(57.37,267.58) rotate(-211.32)"><path d="M 0,0 Q 14.88,-10.23 37.19,0 Q 14.88,10.23 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(53.10,236.09) rotate(-204.15)"><path d="M 0,0 Q 14.40,-9.90 36.00,0 Q 14.40,9.90 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(52.75,205.00) rotate(-197.11)"><path d="M 0,0 Q 13.92,-9.57 34.80,0 Q 13.92,9.57 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(56.13,174.86) rotate(-190.03)"><path d="M 0,0 Q 13.44,-9.24 33.60,0 Q 13.44,9.24 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(63.05,146.22) rotate(-182.74)"><path d="M 0,0 Q 12.96,-8.91 32.41,0 Q 12.96,8.91 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(73.29,119.63) rotate(-175.00)"><path d="M 0,0 Q 12.48,-8.58 31.21,0 Q 12.48,8.58 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(86.65,95.64) rotate(-166.57)"><path d="M 0,0 Q 12.01,-8.25 30.02,0 Q 12.01,8.25 0,0 Z" fill="#3b475f"/></g>
+  </g>
+  <g transform="translate(400,0) scale(-1,1)">
+    <path d="M 84,340 C 36,254 46,150 92,88" stroke="#3b475f" stroke-width="5" fill="none" stroke-linecap="round"/>
+    <g transform="translate(78.52,329.60) rotate(-226.42)"><path d="M 0,0 Q 15.83,-10.89 39.58,0 Q 15.83,10.89 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(65.78,298.94) rotate(-218.72)"><path d="M 0,0 Q 15.36,-10.56 38.39,0 Q 15.36,10.56 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(57.37,267.58) rotate(-211.32)"><path d="M 0,0 Q 14.88,-10.23 37.19,0 Q 14.88,10.23 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(53.10,236.09) rotate(-204.15)"><path d="M 0,0 Q 14.40,-9.90 36.00,0 Q 14.40,9.90 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(52.75,205.00) rotate(-197.11)"><path d="M 0,0 Q 13.92,-9.57 34.80,0 Q 13.92,9.57 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(56.13,174.86) rotate(-190.03)"><path d="M 0,0 Q 13.44,-9.24 33.60,0 Q 13.44,9.24 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(63.05,146.22) rotate(-182.74)"><path d="M 0,0 Q 12.96,-8.91 32.41,0 Q 12.96,8.91 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(73.29,119.63) rotate(-175.00)"><path d="M 0,0 Q 12.48,-8.58 31.21,0 Q 12.48,8.58 0,0 Z" fill="#3b475f"/></g>
+    <g transform="translate(86.65,95.64) rotate(-166.57)"><path d="M 0,0 Q 12.01,-8.25 30.02,0 Q 12.01,8.25 0,0 Z" fill="#3b475f"/></g>
+  </g>
+
+  <!-- Shield -->
+  <path d="M 100,80 L 200,58 L 300,80 L 300,240 C 300,292 252,322 200,334 C 148,322 100,292 100,240 Z" fill="#3b475f"/>
+  <path d="M 110,88 L 200,68 L 290,88 L 290,238 C 290,284 248,312 200,322 C 152,312 110,284 110,238 Z" fill="#ffffff"/>
+
+  <!-- Quartering, clipped to the field so no square can cross the border.
+       Blue and slate alternate, and a white cross separates them. -->
+  <g clip-path="url(#field)">
+    <rect x="110" y="68"  width="90" height="132" fill="#0b76a0"/>
+    <rect x="200" y="68"  width="90" height="132" fill="#3b475f"/>
+    <rect x="110" y="198" width="90" height="130" fill="#3b475f"/>
+    <rect x="200" y="198" width="90" height="130" fill="#0b76a0"/>
+    <rect x="196" y="68"  width="8"  height="260" fill="#ffffff"/>
+    <rect x="110" y="195" width="180" height="7" fill="#ffffff"/>
+  </g>
+  <!-- The clip antialiases and leaves a pale seam against the border; paint it back. -->
+  <path d="M 110,88 L 200,68 L 290,88 L 290,238 C 290,284 248,312 200,322 C 152,312 110,284 110,238 Z" fill="none" stroke="#3b475f" stroke-width="3"/>
+
+  <!-- Quarterly emblems -->
+  <g stroke="#ffffff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- open book -->
+    <path d="M 131,119 C 141,112 149,112 155,117 L 155,153 C 149,148 141,148 131,155 Z"/>
+    <path d="M 179,119 C 169,112 161,112 155,117 L 155,153 C 161,148 169,148 179,155 Z"/>
+    <!-- globe -->
+    <circle cx="245" cy="134" r="23"/>
+    <ellipse cx="245" cy="134" rx="9.5" ry="23"/>
+    <path d="M 222,134 L 268,134"/>
+    <path d="M 226,122 Q 245,130 264,122"/>
+    <path d="M 226,146 Q 245,138 264,146"/>
+    <!-- lamp -->
+    <path d="M 141,252 a 13,13 0 1 1 22,0 q -3,6 -3,11 l -16,0 q 0,-5 -3,-11 Z"/>
+    <path d="M 146,269 L 158,269"/>
+    <path d="M 147,275 L 157,275"/>
+    <path d="M 152,258 L 152,250"/>
+    <path d="M 142,262 L 136,257"/>
+    <path d="M 162,262 L 168,257"/>
+    <!-- pencil -->
+    <path d="M 250.85,246.64 L 271.36,226.13 L 262.87,217.64 L 242.36,238.15 Z"/><path d="M 250.85,246.64 L 242.36,238.15 L 236.00,253.00 Z"/><path d="M 267.11,221.89 L 246.61,242.39"/><path d="M 262.87,217.64 L 271.36,226.13"/>
+  </g>
+
+  <!-- Ribbon. A single swallowtail path: the notch at each end is cut into the band, so
+       there are no separate tails to detach or get clipped. -->
+  <path d="M 26,342 Q 200,360 374,342 L 356,362 L 374,382 Q 200,400 26,382 L 44,362 Z"
+        fill="url(#band)"/>
+
+  <!-- The ribbon is deliberately empty. At the size this crest is used — 32 to 64 pixels —
+       any lettering inside it becomes texture rather than words. The organisation's name is
+       set in type beside the mark instead. -->
+</svg>

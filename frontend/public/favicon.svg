@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- At tab size the laurel and ribbon become texture, so the tab icon is the shield alone,
+       redrawn with heavier strokes than the full crest uses. -->
+  <rect width="64" height="64" rx="13" fill="#0b76a0"/>
+  <g transform="translate(10.2,4.2) scale(0.109)">
+    <path d="M 100,80 L 200,58 L 300,80 L 300,240 C 300,292 252,322 200,334 C 148,322 100,292 100,240 Z"
+          fill="#3b475f"/>
+    <path d="M 110,88 L 200,68 L 290,88 L 290,238 C 290,284 248,312 200,322 C 152,312 110,284 110,238 Z"
+          fill="#ffffff"/>
+    <g clip-path="url(#f)">
+      <rect x="110" y="68"  width="90" height="132" fill="#0b76a0"/>
+      <rect x="200" y="68"  width="90" height="134" fill="#3b475f"/>
+      <rect x="110" y="198" width="90" height="130" fill="#3b475f"/>
+      <rect x="200" y="198" width="90" height="130" fill="#0b76a0"/>
+      <rect x="192" y="68"  width="16" height="260" fill="#ffffff"/>
+      <rect x="110" y="192" width="180" height="14" fill="#ffffff"/>
+    </g>
+  </g>
+  <defs>
+    <clipPath id="f">
+      <path d="M 110,88 L 200,68 L 290,88 L 290,238 C 290,284 248,312 200,322 C 152,312 110,284 110,238 Z"/>
+    </clipPath>
+  </defs>
+</svg>
