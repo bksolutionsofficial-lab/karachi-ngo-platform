@@ -328,14 +328,16 @@ UPDATE cms_page SET
     published_at = COALESCE(published_at, now())
 WHERE slug = 'our-team' AND title LIKE '[Sample]%';
 
-INSERT INTO cms_page (slug, title, subtitle, excerpt, content_html, page_type, template, status,
-                       seo_title, seo_description, published_at, show_in_navigation, sort_order)
-VALUES ('success-stories', 'Success stories', 'What change looks like in a classroom',
-        'Accounts from partner schools, published once they have been checked with the people in them.',
-        '<h2>How we publish a story</h2><p>A story appears here when three things are true: the school agrees to it, the family agrees to it, and the account is one we can describe accurately without inventing detail.</p><p>That is slower than writing a story ourselves. It is also the only way the section means anything.</p><h2>What is coming</h2><p>Stories from the partner schools in the reading and coaching programmes are being gathered and checked. Until they are, this page stays as it is rather than being filled with accounts nobody has verified.</p>',
-        'STANDARD', 'default', 'PUBLISHED', 'Success stories',
-        'How we gather and check the accounts we publish from partner schools.', now(), FALSE, 60)
-ON CONFLICT (slug) WHERE deleted_at IS NULL DO NOTHING;
+UPDATE cms_page SET
+    title = 'Success stories',
+    subtitle = 'What change looks like in a classroom',
+    excerpt = 'Accounts from partner schools, published once they have been checked with the people in them.',
+    content_html = '<h2>How we publish a story</h2><p>A story appears here when three things are true: the school agrees to it, the family agrees to it, and the account is one we can describe accurately without inventing detail.</p><p>That is slower than writing a story ourselves. It is also the only way the section means anything.</p><h2>What is coming</h2><p>Stories from the partner schools in the reading and coaching programmes are being gathered and checked. Until they are, this page stays as it is rather than being filled with accounts nobody has verified.</p>',
+    status = 'PUBLISHED',
+    seo_title = 'Success stories',
+    seo_description = 'How we gather and check the accounts we publish from partner schools.',
+    published_at = COALESCE(published_at, now())
+WHERE slug = 'success-stories' AND title LIKE '[Sample]%';
 
 -- ---------------------------------------------------------------------
 -- Rows the blocks above missed. Added because the schema test asserts
