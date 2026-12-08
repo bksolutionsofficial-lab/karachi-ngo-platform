@@ -7,7 +7,11 @@
      between the navigation and the content rather than as padding around it. The header
      already carries its own bottom padding, so the two were adding up. 2.75rem at the top is
      enough to separate the blocks and no more; the photograph supplies the visual weight. */
-  padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(2.5rem, 5vw, 4rem);
+  /* 1.25rem at the top, not 2.75rem. The header is a 4.75rem bar with its own bottom padding,
+     so this and the header's padding were stacking into ~120px of nothing between the
+     navigation and the first line of the headline. 20px at the bottom of the bar is enough to
+     separate them; the photograph supplies the weight. */
+  padding-block: clamp(1rem, 1.8vw, 1.75rem) clamp(2rem, 4vw, 3rem);
   background: var(--surface-page);
   overflow: clip;
 }
@@ -43,11 +47,13 @@
      Giving it slightly more than half keeps it the visual anchor without making the
      headline look like a sidebar. */
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  /* Centre, so the two columns share a baseline. With `start`, a ~490px copy column beside a
-     ~447px photograph left the shorter one hanging above the other's bottom edge — the step
-     visible under the buttons. Centring removes the step; the columns are close enough in
-     height that nothing is pushed off-screen. */
-  align-items: center;
+  /* Stretch, so neither column floats. `center` was the previous attempt and it traded one
+     fault for another: the copy column is ~536px and the photograph ~497px at 1440px, and
+     130px apart at 1024px, so centring left a band of empty page above and below the picture.
+     `start` was worse again — a visible step under the buttons.
+     With stretch both columns fill the row; the frame's own aspect-ratio becomes a minimum
+     rather than a fixed height, and the image covers whatever height it is given. */
+  align-items: stretch;
   gap: clamp(2rem, 4.5vw, 4rem);
 }
 
@@ -138,6 +144,9 @@
 
 .hero__media {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
 /* The frame is intentionally off-square: a tall 4:5 portrait, inset from the
@@ -148,10 +157,12 @@
   border-radius: clamp(1.25rem, 3vw, 2rem);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
-  /* Was 4/5. A portrait as tall as the copy column is narrow made the hero roughly 900px
-     high on a laptop, most of it empty: the headline occupied a third of it. This ratio fits
-     the same photograph into the height the text actually needs. */
+  /* The ratio is a floor, not a ceiling. `stretch` on the grid gives this column the height
+     of the copy beside it; `min-height` keeps the picture from collapsing when the copy is
+     short, and the image covers the rest. Was 4/5, which made the hero ~900px tall on a
+     laptop with the headline occupying a third of it. */
   aspect-ratio: 5 / 4;
+  min-height: clamp(20rem, 34vw, 30rem);
   background: var(--brand-primary-soft);
 }
 
@@ -286,7 +297,9 @@
 .hero__caption {
   position: absolute;
   inset-block-end: var(--space-5);
-  inset-inline-start: calc(-1 * var(--space-5));
+  /* Was `calc(-1 * var(--space-5))`, which pushed the label into the column gutter where
+     there is no photograph behind it. Inside the frame, in the bottom-left corner. */
+  inset-inline-start: var(--space-5);
   display: flex;
   align-items: center;
   gap: 0.5rem;
