@@ -25,6 +25,24 @@ import { CampaignCardComponent } from '../../components/campaign-card/campaign-c
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 
+/**
+ * Local photography used when the CMS has no image for a block.
+ *
+ * The anti-fabrication rule in this project is about facts — figures, dates, claims. A
+ * decorative photograph is not a fact, and a page of grey placeholders is not more honest
+ * than a page with pictures. These are replaced the moment an editor uploads their own.
+ */
+const FALLBACK = {
+  hero: '/images/hero-classroom.jpg',
+  teacher: '/images/story-teacher.jpg',
+  community: '/images/story-community.jpg',
+  literacy: '/images/program-literacy.jpg',
+  girls: '/images/program-girls.jpg',
+  training: '/images/program-training.jpg',
+} as const;
+
+const PROGRAM_IMAGES = [FALLBACK.literacy, FALLBACK.girls, FALLBACK.training];
+
 interface HeroContent {
   eyebrow: string;
   title: string;
@@ -87,7 +105,7 @@ export class HomeComponent {
       ctaUrl: section?.ctaUrl || '/programs',
       secondaryCtaLabel: section?.secondaryCtaLabel || 'Support our work',
       secondaryCtaUrl: section?.secondaryCtaUrl || '/donation-information',
-      imageUrl: section?.imageUrl ?? null,
+      imageUrl: section?.imageUrl ?? FALLBACK.hero,
     };
   });
 
@@ -118,10 +136,10 @@ export class HomeComponent {
   protected readonly upcomingEvents = computed(() => this.events().slice(0, 3));
 
   protected readonly newsCards = computed<ContentCardData[]>(() =>
-    this.latestNews().map((article) => ({
+    this.latestNews().map((article, index) => ({
       title: article.title,
       summary: article.excerpt,
-      imageUrl: article.coverImageUrl,
+      imageUrl: article.coverImageUrl ?? PROGRAM_IMAGES[index % PROGRAM_IMAGES.length],
       link: `/news/${article.slug}`,
       eyebrow: article.categoryName,
       date: article.publishedAt,
@@ -130,20 +148,21 @@ export class HomeComponent {
   );
 
   protected readonly programCards = computed<ContentCardData[]>(() =>
-    this.featuredPrograms().map((program) => ({
+    this.featuredPrograms().map((program, index) => ({
       title: program.title,
       summary: program.shortDescription,
-      imageUrl: program.coverImageUrl,
+      imageUrl: program.coverImageUrl ?? PROGRAM_IMAGES[index % PROGRAM_IMAGES.length],
       link: `/programs/${program.slug}`,
       eyebrow: 'Programme',
     })),
   );
 
   protected readonly projectCards = computed<ContentCardData[]>(() =>
-    this.featuredProjects().map((project) => ({
+    this.featuredProjects().map((project, index) => ({
       title: project.title,
       summary: project.shortDescription,
-      imageUrl: project.coverImageUrl,
+      // Offset so a programme and a project side by side do not show the same photograph.
+      imageUrl: project.coverImageUrl ?? PROGRAM_IMAGES[(index + 1) % PROGRAM_IMAGES.length],
       link: `/projects/${project.slug}`,
       eyebrow: project.categoryName ?? 'Project',
       status: project.status === 'ACTIVE' ? null : project.status,

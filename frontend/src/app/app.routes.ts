@@ -400,6 +400,9 @@ export const routes: Routes = [
         loadComponent: () =>
           import('./public/pages/home/home.component').then((m) => m.HomeComponent),
       },
+      // The site is served at "/", but "/home" is what people type. Without this it fell
+      // through to the catch-all 404 and looked like the route was broken.
+      { path: 'home', redirectTo: '', pathMatch: 'full' },
       {
         path: 'about',
         title: 'About Us',

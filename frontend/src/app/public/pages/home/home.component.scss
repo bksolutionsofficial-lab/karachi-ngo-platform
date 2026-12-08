@@ -68,14 +68,37 @@
 .hero__media {
   position: relative;
   min-height: 21rem;
+  /* Establishes a stacking context so the decorative plate below can sit behind the
+     photograph instead of behind the whole page. */
+  isolation: isolate;
 }
 
 .hero__image {
   width: 100%;
   height: clamp(20rem, 32vw, 27rem);
   object-fit: cover;
+  /* Faces sit in the upper half of almost every photograph of a classroom; anchoring the
+     crop to the top keeps heads in frame instead of slicing them in the middle. */
+  object-position: center 28%;
   border-radius: var(--radius-xl);
   box-shadow: var(--shadow-lg);
+  /* A hairline ring so the photograph reads as a deliberate panel against the cream page
+     rather than a pasted rectangle. */
+  outline: 1px solid rgb(15 92 78 / 8%);
+  outline-offset: -1px;
+}
+
+/* A soft plate under the photograph. `isolation: isolate` on .hero__media keeps this
+   behind the image and above the page background. */
+.hero__media::after {
+  content: '';
+  position: absolute;
+  inset: auto -2.5rem -2rem 2.5rem;
+  height: 55%;
+  border-radius: var(--radius-xl);
+  background: radial-gradient(ellipse at 30% 100%, rgb(15 92 78 / 7%), transparent 70%);
+  pointer-events: none;
+  z-index: -1;
 }
 
 .hero__illustration {

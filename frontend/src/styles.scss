@@ -30,6 +30,12 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
+  /* Decorative shapes are positioned absolutely and some deliberately bleed past their
+     container. Without this a single wide element produces a horizontal scrollbar and the
+     page appears to be sliding sideways — which is what the yellow circle looked like.
+     `clip` rather than `hidden` so the value does not create a scroll container, which
+     would break `position: sticky` on the header. */
+  overflow-x: clip;
   font-family: var(--font-body);
   font-size: var(--text-base);
   line-height: 1.6;
