@@ -72,6 +72,23 @@ user, clears the persistence context and reads it back so the assertions come fr
 rather than from an in-memory instance. The class of bug — "maps, but cannot persist" — now fails
 `mvn verify`.
 
+### KI-01d — RESOLVED — every response was a 500 whitelabel page
+
+**Was:** the Content-Security-Policy was written as a YAML folded block (`>`), which joins the
+lines with spaces but **keeps a trailing newline**. Spring Security's `FirewalledResponse` rejects
+any header value containing CR or LF, so `ContentSecurityPolicyHeaderWriter` threw while writing
+headers — after the request had already been handled. Every single response, including
+`/actuator/health` and every public CMS endpoint, came back as "Whitelabel Error Page … 500".
+
+**Why it was hard to see:** startup was clean, the context was healthy, the admin user existed and
+the database answered. The stack trace named `FirewalledResponse.validateCrlf`, four frames below
+`HeaderWriterFilter` — nothing pointed at YAML. The only trace was in the container log, and the
+Chrome error page does not show it.
+
+**Fix:** the policy is a single quoted line. A comment above it records why it must stay one line.
+`HttpResponseIT` now makes real HTTP requests and asserts 200 + a CR/LF-free CSP header, so the
+"the context starts but nothing is served" gap is closed.
+
 ### KI-02 — Admin screens have never been rendered in a real browser
 
 **Impact: medium.** `ng build` proves the templates compile; it does not prove they look right or

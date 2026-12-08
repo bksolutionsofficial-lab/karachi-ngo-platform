@@ -7,6 +7,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ### Fixed
 
+- **HTTP headers** — the Content-Security-Policy was a YAML folded block, so it carried a trailing
+  newline; Spring Security's firewall rejects CR/LF in header values, which turned every response
+  into a 500 whitelabel page. It is now a single line, and `HttpResponseIT` asserts a real 200.
 - **Persistence** — `@EnableJpaAuditing` was missing, so `@CreatedDate` / `@LastModifiedDate` on
   `BaseEntity` never fired and every INSERT carried explicit nulls into NOT NULL columns. The
   first admin could not be created and the API restarted on a loop. Caught by running the

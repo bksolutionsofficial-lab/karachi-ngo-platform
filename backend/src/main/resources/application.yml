@@ -92,11 +92,12 @@ app:
       refresh-cookie-name: ${REFRESH_COOKIE_NAME:ngo_refresh}
     headers:
       hsts-enabled: ${HSTS_ENABLED:false}
-      content-security-policy: >
-        default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:;
-        style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ${CSP_CONNECT_EXTRA:};
-        frame-src https://challenges.cloudflare.com; frame-ancestors 'none';
-        form-action 'self'; base-uri 'self'; object-src 'none'
+      # One line, deliberately. A YAML folded block (`>`) keeps a trailing newline, and
+      # Spring Security's firewall rejects any header value containing CR or LF -- so every
+      # single response failed with "Invalid characters (CR/LF) in header
+      # Content-Security-Policy", including /actuator/health. `>-` would strip it, but a plain
+      # line cannot reintroduce it when someone edits the policy.
+      content-security-policy: "default-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' ${CSP_CONNECT_EXTRA:}; frame-src https://challenges.cloudflare.com; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; object-src 'none'"
   storage:
     provider: ${STORAGE_PROVIDER:LOCAL}
     local-root: ${STORAGE_LOCAL_ROOT:./storage/uploads}
