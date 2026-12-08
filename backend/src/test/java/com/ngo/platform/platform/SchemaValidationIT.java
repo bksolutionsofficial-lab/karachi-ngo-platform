@@ -53,7 +53,7 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
         // Named versions, not a count: a count passes when a migration is replaced by a
         // different one, and this assertion exists to catch a migration that silently
         // did not run. V5 added impact metrics; V6 corrects seeded navigation URLs.
-        assertThat(versions).contains("1", "2", "3", "4", "5", "6", "7", "8");
+        assertThat(versions).contains("1", "2", "3", "4", "5", "6", "7", "8", "9");
         assertThat(jdbc.queryForObject(
                 "select count(*) from flyway_schema_history where success = false", Integer.class))
                 .isZero();
@@ -141,6 +141,34 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
                 .as("every seeded link must resolve to a route")
                 .isNotEmpty()
                 .allMatch(routable::contains);
+    }
+
+    @Test
+    @DisplayName("no public listing still carries a placeholder title")
+    void noPlaceholderTitles() {
+        // V9 exists because every listing page was a wall of "[Sample]". The marker is
+        // useful while seeding and unacceptable on a page the operator is showing someone,
+        // so it is asserted against the tables the public site reads rather than against
+        // one of them.
+        for (String table : new String[] {"program", "project", "campaign", "news_article",
+                "event", "gallery_album", "cms_page"}) {
+            var count = jdbc.queryForObject(
+                    "select count(*) from " + table + " where title like '[Sample]%'", Integer.class);
+            assertThat(count).as(table + " placeholder titles").isZero();
+        }
+    }
+
+    @Test
+    @DisplayName("every listing table has rows for the public site to show")
+    void publicListingsArePopulated() {
+        // The programmes index rendered three empty cards because the rows had no cover
+        // image; this guards the other half — a page with no rows at all renders an empty
+        // state, which on a site being shown to someone looks broken rather than absent.
+        for (String table : new String[] {"program", "project", "campaign", "news_article",
+                "event", "gallery_album"}) {
+            var count = jdbc.queryForObject("select count(*) from " + table, Integer.class);
+            assertThat(count).as(table + " rows").isGreaterThanOrEqualTo(2);
+        }
     }
 
     @Test

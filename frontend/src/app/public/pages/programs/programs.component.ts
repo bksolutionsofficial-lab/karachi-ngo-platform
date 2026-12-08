@@ -11,6 +11,7 @@ import {
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
+import { withPhoto } from '../../utils/photo-fallback';
 
 /** Programmes index. */
 @Component({
@@ -73,7 +74,10 @@ export class ProgramsComponent {
     this.programs().map((program) => ({
       title: program.title,
       summary: program.shortDescription,
-      imageUrl: program.coverImageUrl,
+      // The programme's own photograph if an editor uploaded one, otherwise a photograph
+      // that ships with the site. Without this the index was a grid of grey placeholder
+      // icons, because no programme has a cover image yet.
+      ...withPhoto(program, program.title),
       link: `/programs/${program.slug}`,
       eyebrow: 'Programme',
     })),

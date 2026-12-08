@@ -12,6 +12,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PaginationComponent } from '../../../shared/components/pagination/pagination.component';
+import { withPhoto } from '../../utils/photo-fallback';
 
 /** News index: featured lead article, category filter and a paginated grid (client-side page slice). */
 @Component({
@@ -213,7 +214,7 @@ function toCard(article: NewsArticle): ContentCardData {
   return {
     title: article.title,
     summary: article.excerpt,
-    imageUrl: article.coverImageUrl,
+    ...withPhoto(article, article.title),
     link: `/news/${article.slug}`,
     eyebrow: article.categoryName,
     date: article.publishedAt,

@@ -11,6 +11,7 @@ import {
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
+import { withPhoto } from '../../utils/photo-fallback';
 
 /** Projects index with category filter (server-side filtering by category id). */
 @Component({
@@ -131,7 +132,7 @@ export class ProjectsComponent {
     this.projects().map((project) => ({
       title: project.title,
       summary: project.shortDescription,
-      imageUrl: project.coverImageUrl,
+      ...withPhoto(project, project.title),
       link: `/projects/${project.slug}`,
       eyebrow: project.categoryName ?? 'Project',
       status: project.status === 'ACTIVE' ? null : project.status,

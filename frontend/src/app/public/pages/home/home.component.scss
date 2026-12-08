@@ -11,15 +11,18 @@
 /* Two soft flat tints, not a gradient: a warm block behind the photograph and a
    pale teal one behind the headline. They are separate elements so print and
    forced-colours modes can drop them without touching the text. */
+/* Behind the photograph, not beside it. The previous inset pushed it past the right edge of
+   the viewport, so on a wide screen a bare tongue of colour showed beyond the picture with
+   nothing on it — it read as a rendering fault rather than a design element. */
 .hero__wash {
   position: absolute;
-  inset-block: -10% 20%;
-  inset-inline-end: -8%;
-  width: min(46rem, 58vw);
+  inset-block: -6% 14%;
+  inset-inline-end: 2%;
+  width: min(38rem, 46vw);
   z-index: -1;
   border-radius: 42% 58% 46% 54% / 50% 44% 56% 50%;
   background: var(--brand-secondary-soft);
-  opacity: 0.75;
+  opacity: 0.7;
 }
 
 .hero__ring {
@@ -36,7 +39,10 @@
 .hero__inner {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  align-items: center;
+  /* Start, not centre. The photograph is tall and the copy block is not, so centring it left
+     a band of empty page above the eyebrow — visible as a blank gap under the header. Both
+     columns now begin at the same line, which is also the line the eye reads from. */
+  align-items: start;
   gap: clamp(2rem, 5vw, 4.5rem);
 }
 
@@ -137,7 +143,10 @@
   border-radius: clamp(1.25rem, 3vw, 2rem);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
-  aspect-ratio: 4 / 5;
+  /* Was 4/5. A portrait as tall as the copy column is narrow made the hero roughly 900px
+     high on a laptop, most of it empty: the headline occupied a third of it. This ratio fits
+     the same photograph into the height the text actually needs. */
+  aspect-ratio: 5 / 4;
   background: var(--brand-primary-soft);
 }
 

@@ -2,6 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Campaign } from '../../../core/models/content.models';
+import { withPhoto } from '../../utils/photo-fallback';
 
 /**
  * Campaign card with a progress meter.
@@ -22,10 +23,10 @@ import { Campaign } from '../../../core/models/content.models';
         tabindex="-1"
         aria-hidden="true"
       >
-        @if (campaign().coverImageUrl) {
+        @if (photo().imageUrl) {
           <img
-            [src]="campaign().coverImageUrl!"
-            alt=""
+            [src]="photo().imageUrl"
+            [alt]="photo().imageAlt"
             loading="lazy"
             decoding="async"
             width="640"
@@ -94,6 +95,14 @@ import { Campaign } from '../../../core/models/content.models';
 })
 export class CampaignCardComponent {
   readonly campaign = input.required<Campaign>();
+
+  /**
+   * The campaign's own photograph, or one that ships with the site.
+   *
+   * The fallback lives here rather than on the campaigns index so every place a campaign card
+   * appears gets it — the index, the homepage strip, and any future listing.
+   */
+  protected readonly photo = computed(() => withPhoto(this.campaign(), this.campaign().title));
 
   readonly percent = computed(() =>
     Math.max(0, Math.min(100, Math.round(this.campaign().progressPercent ?? 0))),

@@ -26,42 +26,25 @@ import {
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { PHOTO, PHOTO_ALT, fallbackPhoto } from '../../utils/photo-fallback';
 
 /**
- * Photography fallbacks.
+ * The hero's photographs, in slide order.
  *
- * The anti-fabrication rule here is about facts — figures, dates, claims about children. A
- * decorative photograph is not a fact, and a page of grey rectangles is not more honest than a
- * page with pictures. These are replaced the moment an editor uploads their own, and every one
- * of them is checked in with the repo under public/images/.
- */
-const PHOTO = {
-  hero: '/images/hero-classroom.jpg',
-  literacy: '/images/program-literacy.jpg',
-  girls: '/images/program-girls.jpg',
-  training: '/images/program-training.jpg',
-  teacher: '/images/story-teacher.jpg',
-  community: '/images/story-community.jpg',
-} as const;
-
-/** Cycled through cards that have no CMS image, offset so neighbours differ. */
-const PHOTO_SET = [PHOTO.literacy, PHOTO.girls, PHOTO.training, PHOTO.teacher, PHOTO.community];
-
-/**
- * The hero's own fallbacks, in slide order.
- *
- * The classroom photograph is first because it was the single hero image before the
- * slideshow existed, and a hero that changes photograph but keeps the headline is less
- * jarring than one that changes both. The rest give each slide its own picture so the
- * rotation is visible, which is the entire point of the arrows and dots.
+ * The classroom is first because it was the single hero image before the slideshow existed.
+ * Each slide gets its own picture: one photograph crossfading into itself hides the rotation,
+ * which is the entire point of the arrows and dots. The alt text is looked up rather than
+ * written twice, so a changed file cannot leave a stale description behind.
  */
 const HERO_PHOTO_SET = [PHOTO.hero, PHOTO.girls, PHOTO.training];
 
-const HERO_ALT_SET = [
-  'A classroom of students working together at their desks',
-  'Students in uniform standing together outside their school',
-  'A teacher leading a training session with colleagues',
-];
+/**
+ * How long each hero slide stays up.
+ *
+ * Kept as a named constant rather than a literal in the interval, because it appears in the
+ * copy in the admin editor's hint and in the docs, and three copies of `3000` drift.
+ */
+const HERO_INTERVAL_MS = 3000;
 
 interface HeroSlide {
   id: number;
@@ -178,7 +161,7 @@ export class HomeComponent implements OnDestroy {
       // not an adequate description of it.
       imageAlt: section.imageUrl
         ? section.title || 'Our classroom'
-        : HERO_ALT_SET[index % HERO_ALT_SET.length],
+        : PHOTO_ALT[HERO_PHOTO_SET[index % HERO_PHOTO_SET.length]],
     }));
   });
 
@@ -225,9 +208,13 @@ export class HomeComponent implements OnDestroy {
   private startOrStopAutoplay(): void {
     this.stopAutoplay();
     if (!this.hasSlides() || this.autoplayPaused() || this.motionQuery?.matches) return;
+    // 3s, per the operator's request. WCAG 2.2.2 needs a pause mechanism above 5s only, so
+    // 3s is not more demanding of us legally — but it is more demanding of the reader, and a
+    // headline that changes before it can be read is the failure mode this whole feature has
+    // to avoid. The pause control is therefore not decoration; it is what makes 3s acceptable.
     this.autoplayHandle = setInterval(() => {
       this.activeSlide.update((current) => (current + 1) % this.slideCount());
-    }, 7000);
+    }, HERO_INTERVAL_MS);
   }
 
   private stopAutoplay(): void {
@@ -353,8 +340,11 @@ export class HomeComponent implements OnDestroy {
     track.scrollTo({ left: page * step, behavior: this.motionQuery?.matches ? 'auto' : 'smooth' });
   }
 
-  protected programImage(index: number, program: Program): string {
-    return program.coverImageUrl || PHOTO_SET[index % PHOTO_SET.length];
+  protected programImage(program: Program): string {
+    // Hashed from the slug rather than taken from list position, so a programme keeps its
+    // photograph when another is added above it — and so the homepage strip and the
+    // programmes index choose the same one.
+    return program.coverImageUrl || fallbackPhoto(program.slug).url;
   }
 
   // ---- 4. Projects ----------------------------------------------------------------------
@@ -368,7 +358,7 @@ export class HomeComponent implements OnDestroy {
 
   protected projectImage(index: number, project: Project): string {
     // Offset past the programme photographs so a project card never repeats the one above it.
-    return project.coverImageUrl || PHOTO_SET[(index + 3) % PHOTO_SET.length];
+    return project.coverImageUrl || fallbackPhoto(project.slug).url;
   }
 
   protected readonly statusLabels: Record<string, string> = {
