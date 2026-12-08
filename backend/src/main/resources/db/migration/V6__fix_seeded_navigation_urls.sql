@@ -8,8 +8,15 @@
 -- HTTP status check reports success for a dead link.
 --
 -- The paths are data, not code, so this is a data migration rather than a
--- route change. V4 is already applied in existing databases and editing
--- it would leave those databases wrong.
+-- route change.
+--
+-- V4 is deliberately NOT edited, even though editing it would be the obvious
+-- fix for a fresh install. `spring.flyway.validate-on-migrate` is true, so
+-- Flyway compares the checksum of every applied migration against the file on
+-- disk. Changing V4 by even one byte makes every existing database fail at
+-- startup with a checksum mismatch — a link fix would become a deploy that
+-- cannot boot. V6 therefore runs for everyone: for an existing database it
+-- corrects the rows, and for a fresh one it corrects what V4 just inserted.
 --
 --   /our-impact        -> /impact            (the route is `impact`)
 --   /reports           -> /annual-reports    (the route is `annual-reports`)

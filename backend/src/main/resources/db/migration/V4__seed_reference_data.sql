@@ -182,8 +182,8 @@ INSERT INTO navigation_item (location, label, url, sort_order) VALUES
   ('HEADER', 'Events',      '/events', 70),
   ('HEADER', 'Get Involved','/volunteer', 80),
   ('HEADER', 'Contact',     '/contact', 90),
-  ('FOOTER_LEGAL', 'Privacy Policy',    '/privacy-policy', 10),
-  ('FOOTER_LEGAL', 'Terms & Conditions', '/terms-and-conditions', 20);
+  ('FOOTER_LEGAL', 'Privacy Policy',    '/legal/privacy-policy', 10),
+  ('FOOTER_LEGAL', 'Terms & Conditions', '/legal/terms-and-conditions', 20);
 
 -- ---------------------------------------------------------------------
 -- Sample CMS pages (SYSTEM pages back specific public routes)
@@ -248,11 +248,11 @@ INSERT INTO homepage_section (section_key, section_type, title, subtitle, body, 
   ('campaigns', 'CAMPAIGNS', 'Active campaigns', 'Support a campaign that matches your priorities.',
    NULL, 'All campaigns', '/campaigns', NULL, NULL, 50, TRUE),
   ('impact-story', 'IMPACT_STORY', 'Learning is only real when it reaches the classroom', 'We publish programme results, annual reports and financial statements so supporters can judge our work on evidence.',
-   NULL, 'Read our approach', '/impact', 'See reports', '/annual-reports', 60, TRUE),
+   NULL, 'Read our approach', '/our-impact', 'See reports', '/reports', 60, TRUE),
   ('news', 'NEWS', 'News and updates', 'What is happening across our programmes.',
    NULL, 'All news', '/news', NULL, NULL, 70, TRUE),
   ('cta-volunteer', 'CTA', 'Give your time, not just money', 'Volunteers support tutoring, mentoring and event delivery.',
-   NULL, 'Apply to volunteer', '/volunteer', 'Partner with us', '/partner', 80, TRUE);
+   NULL, 'Apply to volunteer', '/volunteer', 'Partner with us', '/become-a-partner', 80, TRUE);
 
 -- ---------------------------------------------------------------------
 -- Sample programmes
