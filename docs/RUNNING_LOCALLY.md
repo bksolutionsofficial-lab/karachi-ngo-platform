@@ -6,6 +6,35 @@ developing the backend and want fast rebuilds.
 Requires: Docker Desktop (or Docker Engine + Compose v2), Node.js 22, and — for the manual
 backend path — JDK 21 and Maven.
 
+### Windows: `'docker' is not recognized`
+
+Docker Desktop puts `docker.exe` in `C:\Program Files\Docker\Docker\resources\bin`, and that
+directory reaches `PATH` only after Docker Desktop has started once — and only for command
+prompts opened *afterwards*. A terminal that was already open, or a machine where Docker Desktop
+has never been launched, reports `'docker' is not recognized` while the binary sits there.
+
+Check the binary exists:
+
+```bat
+dir "C:\Program Files\Docker\Docker\resources\bin\docker.exe"
+```
+
+If it does, start the engine and fix the path for the current window:
+
+```bat
+start "" "C:\Program Files\Docker\Docker\Docker Desktop.exe"
+set PATH=%PATH%;C:\Program Files\Docker\Docker\resources\bin
+docker version
+```
+
+`docker version` must print both `Client:` and `Server:`. Client alone means the engine is still
+booting — wait a minute. `set PATH` lasts only for that window; to make it permanent, add the
+directory in *System Properties → Environment Variables → Path* (prefer the GUI over
+`setx PATH "%PATH%;..."`, which truncates a long `PATH`), then open a new terminal.
+
+If the binary is **not** there, the installation is incomplete: launch Docker Desktop and use
+*Settings → Troubleshoot → Reset to factory defaults*, or reinstall.
+
 ---
 
 ## Path A — Docker (fastest way to see the UI)
@@ -163,6 +192,7 @@ in-memory database would not validate.
 
 | Symptom | Cause |
 |---|---|
+| `'docker' is not recognized` on Windows | The CLI is installed but its directory is not on `PATH` for this terminal — see the Windows section at the top. |
 | API exits with `JWT_SECRET must be provided when running the staging or production profile` | The container defaults to `prod`. Compose sets `SPRING_PROFILES_ACTIVE: local`; if you run the Dockerfile directly, pass `-e SPRING_PROFILES_ACTIVE=local` or supply a real secret. |
 | `no such file or directory: infrastructure/docker/docker-compose.yml` | You are not in the repository root. `cd` to the folder containing `backend/` and `frontend/`, or run `docker compose -f docker-compose.yml up` from inside `infrastructure/docker/`. |
 | `curl /actuator/health` never answers | First build resolves every Maven dependency and pulls `maven:3.9-eclipse-temurin-21-alpine` and `eclipse-temurin:21-jre-alpine` — several hundred MB on a cold machine. `docker compose logs -f api` to watch it. |
