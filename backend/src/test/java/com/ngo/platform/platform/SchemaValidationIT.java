@@ -53,7 +53,7 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
         // Named versions, not a count: a count passes when a migration is replaced by a
         // different one, and this assertion exists to catch a migration that silently
         // did not run. V5 added impact metrics; V6 corrects seeded navigation URLs.
-        assertThat(versions).contains("1", "2", "3", "4", "5", "6", "7");
+        assertThat(versions).contains("1", "2", "3", "4", "5", "6", "7", "8");
         assertThat(jdbc.queryForObject(
                 "select count(*) from flyway_schema_history where success = false", Integer.class))
                 .isZero();
@@ -144,21 +144,26 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
     }
 
     @Test
-    @DisplayName("the hero has more than one slide available, and only one is visible")
+    @DisplayName("three hero slides exist, are visible, and carry real copy")
     void heroSlides() {
-        // The homepage rotation needs more than one HERO row to exist. It also needs them to
-        // stay hidden until an editor approves the copy — a migration must not publish a
-        // headline. Both halves are asserted, because seeding them enabled would be the easy
-        // mistake to make and it would put placeholder text at the top of the live site.
-        var heroKeys = jdbc.queryForList(
-                "select section_key from homepage_section where section_type = 'HERO' order by sort_order",
+        // V7 created the rows hidden; V8 gives them copy and shows them. The homepage only
+        // has arrows and dots when more than one HERO row is enabled, so a regression here
+        // is invisible in the API and obvious on the page: a slideshow with one slide.
+        var visibleHeroes = jdbc.queryForList(
+                "select section_key from homepage_section "
+                        + "where section_type = 'HERO' and enabled = true order by sort_order",
                 String.class);
-        assertThat(heroKeys).hasSizeGreaterThanOrEqualTo(3);
-        assertThat(heroKeys).startsWith("hero");
+        assertThat(visibleHeroes).hasSize(3).startsWith("hero");
 
-        var enabledHeroes = jdbc.queryForObject(
-                "select count(*) from homepage_section where section_type = 'HERO' and enabled = true",
-                Integer.class);
-        assertThat(enabledHeroes).isEqualTo(1);
+        // No placeholder copy may reach a visitor. V7's '[Sample] …' titles are exactly what
+        // V8 exists to replace, so the assertion is written against the behaviour rather
+        // than the migration: whatever is visible must read like a headline.
+        var titles = jdbc.queryForList(
+                "select title from homepage_section where section_type = 'HERO' and enabled = true",
+                String.class);
+        assertThat(titles).allSatisfy(title -> assertThat(title)
+                .as("a visible hero headline")
+                .isNotBlank()
+                .doesNotContain("[Sample]"));
     }
 }

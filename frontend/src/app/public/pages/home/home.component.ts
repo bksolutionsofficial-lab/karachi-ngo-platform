@@ -47,6 +47,22 @@ const PHOTO = {
 /** Cycled through cards that have no CMS image, offset so neighbours differ. */
 const PHOTO_SET = [PHOTO.literacy, PHOTO.girls, PHOTO.training, PHOTO.teacher, PHOTO.community];
 
+/**
+ * The hero's own fallbacks, in slide order.
+ *
+ * The classroom photograph is first because it was the single hero image before the
+ * slideshow existed, and a hero that changes photograph but keeps the headline is less
+ * jarring than one that changes both. The rest give each slide its own picture so the
+ * rotation is visible, which is the entire point of the arrows and dots.
+ */
+const HERO_PHOTO_SET = [PHOTO.hero, PHOTO.girls, PHOTO.training];
+
+const HERO_ALT_SET = [
+  'A classroom of students working together at their desks',
+  'Students in uniform standing together outside their school',
+  'A teacher leading a training session with colleagues',
+];
+
 interface HeroSlide {
   id: number;
   eyebrow: string;
@@ -156,13 +172,13 @@ export class HomeComponent implements OnDestroy {
       primaryUrl: section.ctaUrl || '/programs',
       secondaryLabel: section.secondaryCtaLabel || 'Volunteer with us',
       secondaryUrl: section.secondaryCtaUrl || '/volunteer',
-      imageUrl: section.imageUrl || PHOTO_SET[index % PHOTO_SET.length],
+      imageUrl: section.imageUrl || HERO_PHOTO_SET[index % HERO_PHOTO_SET.length],
       // A CMS photograph is described by its title, which the editor controls; the bundled
       // fallback is described here, because it is a picture of children and "classroom" is
       // not an adequate description of it.
       imageAlt: section.imageUrl
         ? section.title || 'Our classroom'
-        : 'A classroom of students working together at their desks',
+        : HERO_ALT_SET[index % HERO_ALT_SET.length],
     }));
   });
 
