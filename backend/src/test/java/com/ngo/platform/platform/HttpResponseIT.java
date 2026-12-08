@@ -73,10 +73,16 @@ class HttpResponseIT {
     }
 
     @Test
-    @DisplayName("the health endpoint answers 200, not a 500 from a filter")
+    @DisplayName("the health endpoint is reachable and answers, not a 403 or a 500")
     void healthIsServed() throws Exception {
         HttpResponse<String> response = get("/actuator/health");
 
+        // 200 rather than 403: the bare path must be permitted, and "/actuator/health/**"
+        // alone does not match it. 200 rather than 500: no filter may throw while writing
+        // headers. The reported status may legitimately be DOWN in this environment -- the
+        // mail indicator probes an SMTP host that does not exist here -- so the assertion is
+        // that the endpoint answered with a status document, not that it said UP. Whether the
+        // database works is what SchemaValidationIT and EntityPersistenceIT prove.
         assertThat(response.statusCode())
                 .as("every filter in the security chain runs on this request; body was: %s",
                         response.body())

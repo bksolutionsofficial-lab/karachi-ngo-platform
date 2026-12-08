@@ -138,6 +138,14 @@ management:
       probes:
         enabled: true
       show-details: never
+  health:
+    # SMTP is optional: with mail disabled the application is fully functional, and it must
+    # not report itself DOWN because no SMTP host happens to be running. Without this the
+    # MailHealthIndicator probes spring.mail.host (localhost:1025) on every health check,
+    # fails, and turns the whole endpoint DOWN -- which also fails the container HEALTHCHECK
+    # and marks a perfectly working stack "unhealthy" in `docker compose ps`.
+    mail:
+      enabled: false
 
 logging:
   level:
