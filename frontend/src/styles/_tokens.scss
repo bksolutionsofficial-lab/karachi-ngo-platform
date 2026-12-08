@@ -183,6 +183,10 @@
   /* Section rhythm. Public pages use --section-gap between blocks; admin
      uses --stack-gap between cards in a column. */
   --section-gap: clamp(3.5rem, 7vw, 6.5rem);
+  /* A block that continues the one above it rather than opening a new topic: the impact
+     band after the hero, a footnote after a grid. Half the main gap, so the grouping is
+     visible without the page looking padded. */
+  --section-gap-tight: clamp(2rem, 4vw, 3.25rem);
   --stack-gap: var(--space-4);
   --stack-gap-lg: var(--space-6);
   --gutter: clamp(1.25rem, 4vw, 2.75rem);

@@ -86,7 +86,8 @@
           },
           "defaultConfiguration": "development",
           "options": {
-            "proxyConfig": "src/proxy.conf.json"
+            "proxyConfig": "src/proxy.conf.json",
+            "allowedHosts": ["localhost", "127.0.0.1", ".e2b.app"]
           }
         },
         "test": {

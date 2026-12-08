@@ -1,4 +1,4 @@
-import { DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -19,6 +19,7 @@ import {
   Campaign,
   HomepageSection,
   ImpactMetric,
+  NewsArticle,
   Program,
   Project,
   ReportDocument,
@@ -26,7 +27,7 @@ import {
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
-import { PHOTO, PHOTO_ALT, fallbackPhoto } from '../../utils/photo-fallback';
+import { PHOTO, PHOTO_ALT, fallbackPhoto, withPhoto } from '../../utils/photo-fallback';
 
 /**
  * The hero's photographs, in slide order.
@@ -87,7 +88,7 @@ interface StoryQuote {
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DecimalPipe, ButtonComponent, SkeletonComponent, IconComponent],
+  imports: [RouterLink, DatePipe, DecimalPipe, ButtonComponent, SkeletonComponent, IconComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
@@ -103,6 +104,7 @@ export class HomeComponent implements OnDestroy {
   protected readonly campaigns = signal<Campaign[]>([]);
   protected readonly metrics = signal<ImpactMetric[]>([]);
   protected readonly reports = signal<ReportDocument[]>([]);
+  protected readonly news = signal<NewsArticle[]>([]);
 
   protected readonly settings = this.settingsService.settings;
   protected readonly photo = PHOTO;
@@ -438,6 +440,22 @@ export class HomeComponent implements OnDestroy {
 
   protected readonly reportItems = computed(() => this.reports().slice(0, 4));
 
+  /**
+   * The three most recent articles.
+   *
+   * The API already returns newest first. Sliced here rather than in the request so the
+   * homepage makes one call for the whole site's cache, and so a fourth article does not
+   * silently push a section onto a phone screen.
+   */
+  protected readonly newsCards = computed(() =>
+    this.news()
+      .slice(0, 3)
+      .map((article) => ({
+        ...article,
+        ...withPhoto(article, article.title),
+      })),
+  );
+
   protected readonly hasEvidence = computed(
     () => this.reportItems().length > 0 || this.quotes().length > 0,
   );
@@ -461,13 +479,15 @@ export class HomeComponent implements OnDestroy {
       reports: this.content
         .reports('ANNUAL_REPORT')
         .pipe(catchError(() => of([] as ReportDocument[]))),
-    }).subscribe(({ sections, programs, projects, campaigns, metrics, reports }) => {
+      news: this.content.news().pipe(catchError(() => of([] as NewsArticle[]))),
+    }).subscribe(({ sections, programs, projects, campaigns, metrics, reports, news }) => {
       this.sections.set(sections);
       this.programs.set(programs);
       this.projects.set(projects);
       this.campaigns.set(campaigns);
       this.metrics.set(metrics);
       this.reports.set(reports);
+      this.news.set(news);
       this.loading.set(false);
       // Sections arrive asynchronously, so autoplay cannot start in the constructor: there
       // is one slide (the fallback) and nothing to rotate to.

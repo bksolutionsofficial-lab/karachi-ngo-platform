@@ -3,7 +3,11 @@
 .hero {
   position: relative;
   isolation: isolate;
-  padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3rem, 6vw, 5rem);
+  /* Was clamp(2.5rem, 5vw, 4.5rem) on top — 72px on a 1560px screen, which reads as a gap
+     between the navigation and the content rather than as padding around it. The header
+     already carries its own bottom padding, so the two were adding up. 2.75rem at the top is
+     enough to separate the blocks and no more; the photograph supplies the visual weight. */
+  padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(2.5rem, 5vw, 4rem);
   background: var(--surface-page);
   overflow: clip;
 }
@@ -25,25 +29,26 @@
   opacity: 0.7;
 }
 
-.hero__ring {
-  position: absolute;
-  inset-block-start: 8%;
-  inset-inline-start: -12rem;
-  width: 30rem;
-  height: 30rem;
-  z-index: -1;
-  border-radius: 50%;
-  border: 1px solid var(--brand-primary-soft);
-}
+/* The 30rem hairline ring that used to sit here was removed, not resized.
+   At -12rem inline-start it was 192px outside the viewport, so two thirds of a 480px
+   circle showed against the page edge with nothing on it: on the screenshot it read as a
+   stray graphic bleeding off the left of the layout. `overflow: clip` on .hero kept it from
+   causing a scrollbar, which is exactly why it survived — the bug was invisible to any
+   automated check and obvious to a person looking at the page. Nothing replaces it; the
+   photograph and the wash are enough weight on the right, and the left column is text. */
 
 .hero__inner {
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-  /* Start, not centre. The photograph is tall and the copy block is not, so centring it left
-     a band of empty page above the eyebrow — visible as a blank gap under the header. Both
-     columns now begin at the same line, which is also the line the eye reads from. */
-  align-items: start;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  /* The photograph was the smaller column, so the frame never got the width it deserved.
+     Giving it slightly more than half keeps it the visual anchor without making the
+     headline look like a sidebar. */
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  /* Centre, so the two columns share a baseline. With `start`, a ~490px copy column beside a
+     ~447px photograph left the shorter one hanging above the other's bottom edge — the step
+     visible under the buttons. Centring removes the step; the columns are close enough in
+     height that nothing is pushed off-screen. */
+  align-items: center;
+  gap: clamp(2rem, 4.5vw, 4rem);
 }
 
 .hero__copy {
@@ -307,7 +312,7 @@
 /* ---------------------------------------------------------------- 2. impact */
 
 .impact {
-  padding-block: clamp(2.5rem, 5vw, 4rem);
+  padding-block: var(--section-gap-tight);
   background: var(--brand-primary);
   color: var(--paper);
 }
@@ -388,18 +393,46 @@
 
 /* ---------------------------------------------------------------- 3./5. cards */
 
-.program-card__media {
+.program-card__media,
+.news-card__media {
   aspect-ratio: 16 / 11;
 }
 
-.program-card__body {
+.news-card__media {
+  /* Overrides the shared 16/11 above. Same specificity, declared later, which is the
+     order-dependent rule Sass will keep warning about if it is moved. */
+  aspect-ratio: 16 / 9;
+}
+
+.news-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  font-size: var(--text-xs);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* A middot between the category and the date, only when both are present. */
+.news-card__meta > * + *::before {
+  content: '·';
+  margin-inline-end: var(--space-2);
+  color: var(--line-300);
+}
+
+.program-card__body,
+.news-card__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   padding: clamp(1.25rem, 2.5vw, 1.6rem);
 }
 
-.program-card__title {
+.program-card__title,
+.news-card__title {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--text-xl);
@@ -408,16 +441,19 @@
   color: var(--text-strong);
 }
 
-.program-card__title a {
+.program-card__title a,
+.news-card__title a {
   color: inherit;
   text-decoration: none;
 }
 
-.program-card__title a:hover {
+.program-card__title a:hover,
+.news-card__title a:hover {
   color: var(--brand-primary);
 }
 
-.program-card__text {
+.program-card__text,
+.news-card__text {
   margin: 0;
   font-size: var(--text-base);
   line-height: 1.65;
@@ -609,22 +645,29 @@
 /* ---------------------------------------------------------------- 6. story */
 
 .story {
-  padding-block: clamp(3.5rem, 7vw, 6.5rem);
+  /* Tight, not full. It continues the hero rather than opening a new topic, which is the
+     same reasoning as the impact band below it. */
+  padding-block: var(--section-gap-tight) var(--section-gap);
   background: var(--surface-page);
 }
 
 .story__inner {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  /* Mirrors the hero's arrangement, photograph on the left. 0.95/1.05 gives the text a
+     little more room than the picture, which is the opposite of the hero — the hero sells
+     the mission with an image, this section explains it in words. */
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 4.5rem);
+  gap: clamp(2rem, 4.5vw, 4rem);
 }
 
 .story__media {
   margin: 0;
   border-radius: var(--radius-card);
   overflow: hidden;
-  aspect-ratio: 4 / 5;
+  /* 4/5 became 5/4. A portrait here made the section taller than the hero above it and put
+     two photographs in opposite orientations on the same screen. */
+  aspect-ratio: 5 / 4;
   background: var(--surface-muted);
   box-shadow: var(--shadow-md);
 }
@@ -700,7 +743,7 @@
 /* ---------------------------------------------------------------- 7. voices */
 
 .voices {
-  padding-block: clamp(3.5rem, 7vw, 6rem);
+  padding-block: var(--section-gap);
 }
 
 .voice {
@@ -762,7 +805,7 @@
 /* ---------------------------------------------------------------- 8. transparency */
 
 .transparency {
-  padding-block: clamp(3rem, 6vw, 5rem);
+  padding-block: var(--section-gap);
   background: var(--surface-raised);
   border-block: 1px solid var(--border-subtle);
 }
@@ -1000,11 +1043,12 @@
     inset-block-end: var(--space-4);
   }
 
+  /* Removed, not clipped. In one column the photograph spans the container, so
+     there is no space beside it for a decorative shape — and the -18% inset put
+     one outside the viewport, where a strip of it showed against the page edge
+     with nothing on it. */
   .hero__wash {
-    width: min(30rem, 90vw);
-    inset-block: -6% 55%;
-    inset-inline-end: -18%;
-    opacity: 0.55;
+    display: none;
   }
 
   .story__media {
@@ -1069,10 +1113,6 @@
 @media (max-width: 420px) {
   .impact__grid {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .hero__ring {
-    display: none;
   }
 
   .section-head__title {
@@ -1273,7 +1313,6 @@
    the content, drop the decoration and the shadows. */
 @media print {
   .hero__wash,
-  .hero__ring,
   .hero__caption {
     display: none;
   }
