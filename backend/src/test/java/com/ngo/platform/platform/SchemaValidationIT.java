@@ -45,12 +45,15 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
     }
 
     @Test
-    @DisplayName("every migration V1–V4 applied successfully")
+    @DisplayName("every migration applied successfully")
     void migrationsApplied() {
         var versions = jdbc.queryForList(
                 "select version from flyway_schema_history where success = true order by installed_rank",
                 String.class);
-        assertThat(versions).contains("1", "2", "3", "4");
+        // Named versions, not a count: a count passes when a migration is replaced by a
+        // different one, and this assertion exists to catch a migration that silently
+        // did not run. V5 added impact metrics; V6 corrects seeded navigation URLs.
+        assertThat(versions).contains("1", "2", "3", "4", "5", "6");
         assertThat(jdbc.queryForObject(
                 "select count(*) from flyway_schema_history where success = false", Integer.class))
                 .isZero();
@@ -101,5 +104,42 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
                 .extracting(com.ngo.platform.settings.SiteSetting::getSettingKey)
                 .contains("site.name", "contact.email", "site.color_primary")
                 .doesNotContain("security.max_failed_logins");
+    }
+
+    @Test
+    @DisplayName("no seeded navigation or CTA points at a path the frontend does not route")
+    void seededUrlsAreRoutable() {
+        // V4 seeded five paths that were never routed: /our-impact, /reports,
+        // /become-a-partner and two /legal/* URLs. They were invisible in a browser
+        // because the SPA answers 200 for every path and renders the not-found page,
+        // so nothing failed. V6 rewrites them.
+        //
+        // This test checks the outcome rather than the intent: after every migration,
+        // the rows a reader can actually click must name a path that exists. The list
+        // is duplicated from frontend/src/app/app.routes.ts by hand, which is a seam —
+        // it will not notice a new route, only a broken link. check:routes covers the
+        // other direction, and runs without a database.
+        var routable = java.util.Set.of(
+                "/", "/about", "/mission-vision", "/our-story", "/our-team",
+                "/programs", "/projects", "/campaigns", "/success-stories",
+                "/impact", "/volunteer", "/partner", "/news", "/events", "/gallery",
+                "/annual-reports", "/financial-transparency", "/donation-information",
+                "/contact", "/privacy-policy", "/terms-and-conditions", "/search");
+
+        var ctaUrls = jdbc.queryForList(
+                "select primary_cta_url from homepage_section where primary_cta_url is not null "
+                        + "union all select secondary_cta_url from homepage_section "
+                        + "where secondary_cta_url is not null",
+                String.class);
+        var navUrls = jdbc.queryForList(
+                "select url from navigation_item where url like '/%'", String.class);
+
+        var all = new java.util.ArrayList<String>(ctaUrls);
+        all.addAll(navUrls);
+
+        assertThat(all)
+                .as("every seeded link must resolve to a route")
+                .isNotEmpty()
+                .allMatch(routable::contains);
     }
 }
