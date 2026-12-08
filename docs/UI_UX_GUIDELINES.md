@@ -247,54 +247,55 @@ skeleton shimmer. A fourth is a redesign.
    `PublicContentService`.
 4. Run `npm run check:tokens` and `npm run build`.
 
-## 12. Identity: the crest and the site palette are two different things
+## 12. Identity: the badge and the site palette are two different things
 
-The organisation's crest is a quartered shield — blue `#0b76a0` and slate `#3b475f`, carrying
-an open book, a globe, a lamp and a pencil, with laurel branches and a ribbon. The public site
-is deep teal, warm cream and gold. These do not contradict each other, and the rule that keeps
-them apart is worth stating:
+The organisation's logo is a **circular badge**: its name set around the rim, and inside it the
+outline of Sindh filled with a desert scene. The public site is deep teal, warm cream and gold.
+These do not contradict each other, and the rule that keeps them apart is worth stating:
 
-**The crest carries its own colours. The site palette is not changed to match it.**
+**The badge carries its own colours. The site palette is not changed to match it.**
 
-Repainting `site.color_primary` to the crest's blue would recolour every button, link, focus
-ring and admin surface on the platform, to make one 40-pixel image look more at home. The
-reverse is correct: the crest is drawn to sit on a light ground, and where it lands on a dark
-one (the footer) it gets a cream tile rather than a recolour.
+Repainting `site.color_primary` to the badge's blue would recolour every button, link, focus
+ring and admin surface on the platform, to make one 42-pixel image look more at home. The
+reverse is correct: where the badge lands on a dark ground (the footer) it gets a cream disc
+rather than a recolour.
 
 ### What exists, and where
 
 | File | Use | Notes |
 | --- | --- | --- |
-| `frontend/public/brand/crest.svg` | The mark alone | 400×420. Favicon, avatar, stamp. |
-| `frontend/public/brand/lockup-horizontal.svg` | Header, letterhead | Crest left, name stacked right. |
-| `frontend/public/brand/lockup-stacked.svg` | Posters, certificates | Centred, name below. |
-| `frontend/public/favicon.svg` / `.ico` | Browser tab | Shield only — see below. |
+| `frontend/public/brand/badge.svg` | The badge | 1000×1000. Anything above ~90 px. |
+| `frontend/public/favicon.svg` / `.ico` | Browser tab | A different drawing — see below. |
 | `frontend/public/apple-touch-icon.png` | iOS home screen | 180 px. |
-| `docs/brand-exports/*.png` | Anything that refuses SVG | Word, WhatsApp, Drive preview. |
+| `docs/brand-exports/*` | Anything that refuses SVG | Word, WhatsApp, Drive preview. |
 
-The lockups embed a **subset of their fonts as base64** (≈44 kB each). Without that, a lockup
-rendered on a machine that has neither Georgia nor the site's display face falls back to
-whatever sans-serif is installed, and the name changes shape between the person who made it
-and the person who opens it. A logo that renders differently on the recipient's screen is not
-a logo. The crest itself carries no text, so it needs no embedding.
+### The rim lettering is placed, not laid out
 
-### The tab icon is not the crest
+Each glyph is positioned and rotated by calculation, not with `<textPath>`. Text on a path is
+laid out differently by different renderers — `textLength`, `letter-spacing` and `startOffset`
+interact in ways browsers disagree about — and a badge is exactly the case where a few degrees
+of drift is visible around a circle. Placing glyphs one at a time removes the question.
 
-Below about 40 px the laurel branches and the ribbon stop resolving; the crest becomes a dark
-smudge with a white cross in it. `favicon.svg` is therefore **the shield alone, redrawn on the
-brand blue with heavier strokes**. It is a different drawing, not a scaled copy, and that is
-deliberate — the alternative is an icon that is technically the logo and practically illegible.
+The glyphs are rotated by `centre + 90` and **never flipped**. That angle already points each
+letter's own "up" radially outward at every position. Adding 180° on the lower half — the
+obvious-looking fix — reverses the reading direction and makes the name read backwards.
 
-### The ribbon is blank
+### The province is real geometry
 
-The reference crest had the organisation's name inside the ribbon. At 32 px that name is
-texture, and at 300 px it competes with the name already set beside the mark. The ribbon stays
-empty and the name lives in type, where it stays sharp at every size.
+The outline of Sindh is 115 points from Natural Earth. A hand-drawn province is the first thing
+a reader from Sindh notices is wrong, and an outline that is only roughly right undermines
+everything else in the mark.
+
+### The tab icon is a different drawing
+
+Below about 90 px the rim lettering stops resolving. At 16 px it is noise. `favicon.svg`
+therefore drops the lettering and **enlarges the province to fill the disc** — the outline is
+the part that still reads. It is a separate drawing, not the badge scaled down.
 
 ### Don't
 
-- Don't recolour the shield on a dark ground — use the cream tile the footer uses.
-- Don't put the full crest on a dark ground without a container; the blue quartering and the
-  teal are nearly the same value.
-- Don't scale the crest below 32 px and expect the laurel to read.
-- Don't set the name in a different face inside the lockups; they ship with their own.
+- Don't recolour the badge on a dark ground — seat it on a cream disc, as the footer does.
+- Don't stretch it; the rim lettering distorts before anything else does.
+- Don't use the badge below ~90 px and expect the name to be readable.
+- Don't replace the province with an approximation. It is the one part of the mark that a
+  local reader will check first.

@@ -54,16 +54,14 @@
   }
 }
 
-/* The crest carries its own colour and needs no tile behind it.
-   It was a 2.4rem rounded box with a soft teal fill and a flat glyph inside — a generic
-   favicon rather than an identity. The crest is drawn to read on its own, so the box is
-   gone, and the tinted square is no longer doing work the drawing can do itself. */
-.brand__crest {
-  height: 2.5rem;
-  width: auto;
+/* The badge is a full circle with its own blue field, so it needs no tile behind it — the
+   drawing provides its own edge. It is square, unlike the 400x420 crest it replaced. */
+.brand__badge {
+  height: 2.6rem;
+  width: 2.6rem;
   flex: none;
-  /* A crest has more visual weight than a glyph, so it sits a hair above centre to look
-     optically centred against the two lines of type beside it. */
+  /* A disc has more visual weight than a rectangle of the same height, so it sits a hair
+     above centre to look optically centred against the two lines of type beside it. */
   transform: translateY(-1px);
 }
 
@@ -339,25 +337,25 @@
   padding-bottom: var(--space-8);
 }
 
-/* The footer crest sits on a cream tile. The shield's blue quartering is nearly the same
-   value as the deep teal ground, so placed directly on it the crest would read as a smudge
-   with a white cross floating in it. */
-.footer-brand__crest {
+/* The footer badge sits on a cream disc, not a rounded square: the badge is itself a circle,
+   and a square tile behind a circle reads as a mistake. The badge's blue is nearly the same
+   value as the footer's deep teal, so without the cream the rim vanishes. */
+.footer-brand__badge {
   display: inline-grid;
   place-items: center;
-  width: 4rem;
-  height: 4rem;
-  margin-inline-end: 0;
+  width: 4.5rem;
+  height: 4.5rem;
   margin-bottom: var(--space-4);
-  padding: 0.4rem;
+  padding: 0.35rem;
   background: var(--brand-primary-soft);
-  border-radius: var(--radius-card);
+  border-radius: 50%;
 }
 
-.footer-brand__crest img {
+.footer-brand__badge img {
   width: 100%;
   height: auto;
   display: block;
+  border-radius: 50%;
 }
 
 .footer-brand__logo {

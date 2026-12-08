@@ -15,20 +15,19 @@
           <img class="brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
         } @else {
           <!--
-            The crest, as an <img> rather than inline SVG. It is 6kB of paths — a quartered
-            shield, four emblems, two laurel branches and a ribbon — and inlining that into
-            every page would cost more than the one cached request it saves. It is also drawn
-            at 400x420, so it cannot degrade to the 30px glyph an inline path would.
+            The badge, as an <img> rather than inline SVG: it is 13kB of geometry (the Sindh
+            outline alone is 115 points from Natural Earth), and inlining that into every
+            page would cost more than the one cached request it saves.
 
             settings().logoUrl still wins above this: an operator who uploads a logo in the
-            admin panel replaces the crest with no code change.
+            admin panel replaces the badge with no code change.
           -->
           <img
-            class="brand__crest"
-            src="brand/crest.svg"
+            class="brand__badge"
+            src="brand/badge.svg"
             [alt]="settings().siteName"
-            width="38"
-            height="40"
+            width="42"
+            height="42"
           />
         }
         <span class="brand__text">
@@ -145,11 +144,12 @@
         @if (settings().logoUrl) {
           <img class="footer-brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
         } @else {
-          <!-- The same crest as the header, on the footer's deep ground. The shield is drawn
-               for light grounds, so it sits on a cream tile here rather than floating: on teal
-               its blue quartering would disappear into the background. -->
-          <span class="footer-brand__crest">
-            <img src="brand/crest.svg" alt="" width="48" height="50" />
+          <!-- The same badge as the header, on the footer's deep ground. It is a blue disc
+               against a teal one, so it sits on a cream circle rather than floating: without
+               that separation the rim disappears into the background and the badge reads as a
+               smudge with lettering scattered around it. -->
+          <span class="footer-brand__badge">
+            <img src="brand/badge.svg" alt="" width="56" height="56" />
           </span>
         }
         <p class="footer-brand__name">{{ settings().siteName }}</p>

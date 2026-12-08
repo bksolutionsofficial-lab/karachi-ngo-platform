@@ -13,7 +13,7 @@
   body{margin:0;background:var(--paper);color:var(--ink);
        font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
        padding:2.5rem 1.25rem 5rem;line-height:1.55}
-  .wrap{max-width:60rem;margin-inline:auto}
+  .wrap{max-width:58rem;margin-inline:auto}
   h1{font-family:Georgia,"Times New Roman",serif;font-size:2rem;margin:0 0 .25rem;letter-spacing:-.015em}
   h2{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
      margin:3rem 0 .9rem;font-weight:700}
@@ -21,12 +21,9 @@
   .lede{color:var(--muted);max-width:56ch}
   .card{background:var(--surface);border:1px solid var(--line);border-radius:.9rem;padding:1.75rem}
   .center{display:grid;place-items:center}
-  .bg-soft{background:var(--paper)}
   .bg-blue{background:var(--blue)}
   .bg-ash{background:var(--ash)}
-  .row{display:flex;gap:1rem;flex-wrap:wrap}
-  .row>*{flex:1 1 240px}
-  .sizes{display:flex;align-items:flex-end;gap:1.5rem;flex-wrap:wrap}
+  .sizes{display:flex;align-items:center;gap:1.75rem;flex-wrap:wrap}
   .sizes figure{margin:0;text-align:center}
   .sizes img{display:block;margin:0 auto .5rem}
   figcaption{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
@@ -36,106 +33,108 @@
   .sw__meta{padding:.6rem .7rem;background:var(--surface)}
   .sw__name{font-size:.8rem;font-weight:600}
   .sw__hex{font-size:.74rem;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
-  .dont{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem}
+  .dont{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem}
   .dont figure{margin:0}
   .bad{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;
-       padding:1rem;display:grid;place-items:center;min-height:120px;position:relative;overflow:hidden}
+       padding:1rem;display:grid;place-items:center;min-height:130px;position:relative;overflow:hidden}
   .bad::after{content:"";position:absolute;inset:0;
        background:linear-gradient(to top right,transparent calc(50% - 1px),#d64545 calc(50% - 1px),
-                  #d64545 calc(50% + 1px),transparent calc(50% + 1px));opacity:.55}
+                  #d64545 calc(50% + 1px),transparent calc(50% + 1px));opacity:.5}
   .dont figcaption{margin-top:.5rem;font-size:.76rem;color:#b03a3a}
   table{width:100%;border-collapse:collapse;font-size:.86rem}
   th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line)}
   th{font-size:.68rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
   code{background:#eef3f6;padding:.12em .4em;border-radius:.3em;font-size:.86em}
+  .pair{display:flex;gap:1.5rem;flex-wrap:wrap;align-items:center}
 </style>
 </head>
 <body>
 <div class="wrap">
 
   <h1>Sindh Desert Development Organization</h1>
-  <p class="lede">The crest is a shield quartered in blue and slate, carrying four emblems of
-    what the organisation does — an open book, a globe, a lamp, and a pencil — flanked by
-    laurel and closed by a ribbon.</p>
+  <p class="lede">A circular badge. The organisation's name is set around the rim, starting at
+    the lower left and reading clockwise. Inside, the outline of Sindh is filled with a desert
+    scene: a low sun over dunes.</p>
 
-  <h2>The crest</h2>
+  <h2>The badge</h2>
   <div class="card center">
-    <img src="assets/crest.svg" alt="SDDO crest" width="300">
-  </div>
-  <p style="margin-top:.9rem">Used alone: favicons, social avatars, the stamp on a document,
-    anywhere the name is already present. The ribbon is deliberately blank — at 32 pixels a
-    full organisation name inside it becomes texture rather than words.</p>
-
-  <h2>Horizontal lockup — the header</h2>
-  <div class="card center">
-    <img src="assets/lockup-horizontal.svg" alt="SDDO horizontal lockup" width="560">
-  </div>
-
-  <h2>Stacked lockup — print, signature, seal</h2>
-  <div class="card center">
-    <img src="assets/lockup-stacked.svg" alt="SDDO stacked lockup" width="290">
+    <img src="assets/badge.svg" alt="SDDO badge" width="360">
   </div>
 
   <h2>Sizes</h2>
   <div class="card">
     <div class="sizes">
-      <figure><img src="assets/crest.svg" width="160" alt=""><figcaption>160 px</figcaption></figure>
-      <figure><img src="assets/crest.svg" width="96"  alt=""><figcaption>96 px</figcaption></figure>
-      <figure><img src="assets/crest.svg" width="64"  alt=""><figcaption>64 px</figcaption></figure>
-      <figure><img src="assets/crest.svg" width="40"  alt=""><figcaption>40 px</figcaption></figure>
-      <figure><img src="assets/favicon.svg"  width="16"  alt=""><figcaption>16 px · tab</figcaption></figure>
+      <figure><img src="assets/badge.svg" width="180" alt=""><figcaption>180 px</figcaption></figure>
+      <figure><img src="assets/badge.svg" width="110" alt=""><figcaption>110 px</figcaption></figure>
+      <figure><img src="assets/badge.svg" width="72"  alt=""><figcaption>72 px</figcaption></figure>
+      <figure><img src="assets/badge.svg" width="48"  alt=""><figcaption>48 px</figcaption></figure>
+      <figure><img src="assets/favicon.svg" width="16" alt=""><figcaption>16 px · tab</figcaption></figure>
     </div>
   </div>
-  <p style="margin-top:.9rem">Below 40 pixels the laurel and ribbon stop being readable, which is
-    why the browser-tab icon uses the shield alone rather than the whole crest.</p>
+  <p style="margin-top:.9rem">The rim lettering stops resolving below about 90 px. That is why
+    the browser-tab icon drops the lettering and enlarges the province — the outline is the
+    part that still reads at 16 px, so the tab icon is a different drawing rather than the
+    badge scaled down.</p>
 
   <h2>On the two brand grounds</h2>
-  <div class="row">
-    <div class="card center bg-soft"><img src="assets/crest.svg" width="200" alt=""></div>
-    <div class="card center bg-blue"><img src="assets/lockup-stacked.svg" width="200" alt=""></div>
+  <div class="pair">
+    <div class="card center" style="flex:1 1 240px"><img src="assets/badge.svg" width="200" alt=""></div>
+    <div class="card center bg-blue" style="flex:1 1 240px">
+      <img src="assets/badge.svg" width="200" alt="" style="filter:brightness(0) invert(1)">
+    </div>
   </div>
-  <p style="margin-top:.9rem">The crest is built for light grounds. On blue, use the lockup with
-    its type set in white — do not recolour the shield, or the blue quartering disappears into
-    the background.</p>
+  <p style="margin-top:.9rem">On blue, use a one-colour version — the badge's own blue is nearly
+    the same value as the ground, and the rim would disappear. The footer on the site solves
+    this by seating the badge on a cream disc rather than recolouring it.</p>
 
   <h2>Colour</h2>
   <div class="swatches">
     <div class="sw"><div class="sw__chip" style="background:#0b76a0"></div>
       <div class="sw__meta"><div class="sw__name">Desert blue</div><div class="sw__hex">#0b76a0</div></div></div>
-    <div class="sw"><div class="sw__chip" style="background:#3b475f"></div>
-      <div class="sw__meta"><div class="sw__name">Slate</div><div class="sw__hex">#3b475f</div></div></div>
-    <div class="sw"><div class="sw__chip" style="background:#095f82"></div>
-      <div class="sw__meta"><div class="sw__name">Deep blue (ribbon)</div><div class="sw__hex">#095f82</div></div></div>
-    <div class="sw"><div class="sw__chip" style="background:#ffffff;border-bottom:1px solid var(--line)"></div>
-      <div class="sw__meta"><div class="sw__name">Paper</div><div class="sw__hex">#ffffff</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#f6b544"></div>
+      <div class="sw__meta"><div class="sw__name">Sand</div><div class="sw__hex">#f6b544</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#d9b374"></div>
+      <div class="sw__meta"><div class="sw__name">Dune</div><div class="sw__hex">#d9b374</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#a9753f"></div>
+      <div class="sw__meta"><div class="sw__name">Clay</div><div class="sw__hex">#a9753f</div></div></div>
+    <div class="sw"><div class="sw__chip" style="background:#1d1a12"></div>
+      <div class="sw__meta"><div class="sw__name">Outline</div><div class="sw__hex">#1d1a12</div></div></div>
   </div>
-  <p style="margin-top:.9rem">Blue and slate are taken from the two references. Deep blue exists
-    only to give the ribbon a bottom edge; it is never a type colour.</p>
+  <p style="margin-top:.9rem">Blue is the field. Sand, dune and clay are the scene inside the
+    province, graded so the sun reads warm and the foreground reads cool. Outline is used only
+    on the province border, never as a type colour.</p>
 
   <h2>Don't</h2>
   <div class="dont">
-    <figure><div class="bad"><img src="assets/crest.svg" width="80" style="transform:scaleX(1.45)" alt=""></div>
-      <figcaption>Don't stretch or squash it</figcaption></figure>
-    <figure><div class="bad"><img src="assets/crest.svg" width="80" style="filter:hue-rotate(140deg)" alt=""></div>
+    <figure><div class="bad"><img src="assets/badge.svg" width="90" style="transform:scaleX(1.35)" alt=""></div>
+      <figcaption>Don't stretch it — the rim text distorts first</figcaption></figure>
+    <figure><div class="bad"><img src="assets/badge.svg" width="90" style="filter:hue-rotate(150deg)" alt=""></div>
       <figcaption>Don't rotate the colours</figcaption></figure>
-    <figure><div class="bad"><img src="assets/crest.svg" width="80" style="filter:brightness(.35)" alt=""></div>
+    <figure><div class="bad"><img src="assets/badge.svg" width="90" style="filter:brightness(.3)" alt=""></div>
       <figcaption>Don't darken it on a dark ground</figcaption></figure>
-    <figure><div class="bad"><img src="assets/crest.svg" width="80" style="filter:blur(.6px) drop-shadow(2px 2px 2px #0006)" alt=""></div>
-      <figcaption>Don't add shadows or effects</figcaption></figure>
+    <figure><div class="bad"><img src="assets/badge.svg" width="90" style="filter:blur(.7px)" alt=""></div>
+      <figcaption>Don't add shadows or blur</figcaption></figure>
   </div>
 
   <h2>Files</h2>
   <table>
     <tr><th>File</th><th>Use</th></tr>
-    <tr><td><code>brand/crest.svg</code></td><td>Crest alone — avatars, stamps, small placements</td></tr>
-    <tr><td><code>brand/lockup-horizontal.svg</code></td><td>Header, letterhead, email signature</td></tr>
-    <tr><td><code>brand/lockup-stacked.svg</code></td><td>Posters, certificates, centred layouts</td></tr>
-    <tr><td><code>favicon.svg</code> / <code>favicon.ico</code></td><td>Browser tab</td></tr>
-    <tr><td><code>apple-touch-icon.png</code></td><td>iOS home screen</td></tr>
-    <tr><td><code>docs/brand-exports/*</code></td><td>Anywhere SVG is refused — Word, WhatsApp, Google Drive preview</td></tr>
+    <tr><td><code>brand/badge.svg</code></td><td>The badge — anything above 90 px</td></tr>
+    <tr><td><code>favicon.svg</code> / <code>favicon.ico</code></td><td>Browser tab — a different drawing</td></tr>
+    <tr><td><code>apple-touch-icon.png</code></td><td>iOS home screen, 180 px</td></tr>
+    <tr><td><code>docs/brand-exports/01-badge-white-1600.png</code></td><td><b>Send this one.</b> White ground, 1600 px</td></tr>
+    <tr><td><code>docs/brand-exports/01-badge-white-1600.jpg</code></td><td>WhatsApp, email — same artwork</td></tr>
+    <tr><td><code>docs/brand-exports/02-badge-transparent-1600.png</code></td><td>For a designer placing it on their own ground</td></tr>
+    <tr><td><code>docs/brand-exports/03-icon-white-512.png</code></td><td>The tab icon, enlarged</td></tr>
   </table>
-  <p style="margin-top:.9rem">The lockups embed a subset of their fonts, so they render the same
-    on a machine that has none of them installed. Use the PNGs when a program cannot read SVG.</p>
+
+  <h2>About the province outline</h2>
+  <p>The shape of Sindh is real geometry — 115 points from Natural Earth, not a hand-drawn
+    approximation. A hand-drawn province is the first thing a reader from Sindh notices is
+    wrong, and an outline that is only roughly right undermines everything else in the mark.</p>
+  <p>The lettering around the rim is placed one glyph at a time rather than with an SVG
+    <code>&lt;textPath&gt;</code>. Text on a path is laid out inconsistently between renderers,
+    and a badge is exactly the case where a few degrees of drift is visible.</p>
 
 </div>
 </body>

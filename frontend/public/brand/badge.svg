@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-labelledby="t">
+  <title id="t">Sindh Desert Development Organization</title>
+  <desc>A circular badge. The organisation's name is set around the rim; inside, the
+        province of Sindh is filled with a desert scene — a low sun over dunes.</desc>
+
+  <defs>
+    <clipPath id="province"><path d="M 227.2,649.8 L 246.4,635.0 L 255.8,633.8 L 265.9,623.7 L 266.3,615.9 L 279.5,604.3 L 282.7,585.8 L 298.8,563.0 L 309.3,555.4 L 317.0,537.6 L 316.2,520.6 L 319.1,500.2 L 283.7,444.4 L 281.0,428.5 L 283.0,417.3 L 280.6,404.1 L 282.5,391.1 L 278.8,355.0 L 284.2,337.9 L 285.8,323.3 L 292.4,316.5 L 295.8,306.0 L 307.4,295.1 L 312.8,280.0 L 343.2,275.8 L 376.1,263.8 L 382.7,254.0 L 420.1,227.7 L 433.8,222.1 L 445.5,208.8 L 462.7,206.4 L 484.3,207.9 L 557.8,205.2 L 571.4,200.0 L 584.7,205.4 L 601.8,207.9 L 609.8,215.7 L 610.5,224.8 L 621.5,251.3 L 629.0,262.7 L 639.3,271.2 L 659.9,279.6 L 647.6,294.2 L 636.3,320.3 L 626.4,327.0 L 617.2,339.2 L 592.9,358.0 L 582.1,368.6 L 574.0,387.0 L 570.4,413.1 L 574.3,421.3 L 619.3,441.0 L 642.5,438.7 L 655.1,444.7 L 657.1,452.7 L 652.3,492.3 L 644.5,503.8 L 646.2,519.8 L 656.3,535.3 L 668.9,549.9 L 683.8,554.5 L 700.7,553.0 L 710.7,549.3 L 718.6,554.9 L 717.8,588.5 L 729.2,603.9 L 745.0,618.9 L 751.3,644.8 L 771.4,676.3 L 758.2,686.4 L 759.0,705.8 L 772.8,707.2 L 763.9,717.5 L 757.9,715.9 L 734.1,733.0 L 715.4,732.7 L 705.4,729.3 L 703.6,708.7 L 680.1,716.8 L 649.0,724.6 L 641.6,736.7 L 631.7,740.1 L 600.2,738.9 L 584.9,726.1 L 572.5,729.0 L 548.9,726.3 L 535.2,731.4 L 522.0,727.2 L 510.5,732.6 L 503.0,724.5 L 496.7,727.8 L 489.0,722.4 L 481.3,725.4 L 479.4,765.2 L 438.2,765.4 L 428.1,764.1 L 414.9,776.0 L 412.4,788.4 L 406.2,800.0 L 400.0,795.2 L 399.2,784.4 L 383.6,786.0 L 369.8,777.5 L 350.4,787.3 L 319.3,763.7 L 305.5,750.7 L 299.0,734.1 L 297.2,708.7 L 289.2,698.9 L 281.6,678.7 L 287.9,671.7 L 281.4,662.5 L 248.1,655.1 L 230.2,656.0 L 227.2,649.8 Z"/></clipPath>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#f9cd6d"/>
+      <stop offset="0.40" stop-color="#f6b544"/>
+      <stop offset="0.62" stop-color="#e9a95a"/>
+      <stop offset="1"    stop-color="#d9b374"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0"   stop-color="#fff8dc" stop-opacity="0.98"/>
+      <stop offset="0.5" stop-color="#ffe07a" stop-opacity="0.5"/>
+      <stop offset="1"   stop-color="#ffe07a" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="500" cy="500" r="496" fill="#0b76a0"/>
+  <circle cx="500" cy="500" r="476" fill="none" stroke="#ffffff" stroke-width="7"/>
+  <circle cx="500" cy="500" r="392"   fill="#0b76a0"/>
+
+  <g clip-path="url(#province)">
+    <rect x="0" y="0" width="1000" height="1000" fill="url(#sky)"/>
+    <circle cx="500" cy="640" r="230" fill="url(#glow)"/>
+    <circle cx="500" cy="640" r="104" fill="#ffe58c"/>
+    <path d="M 60,700 Q 240,610 420,700 Q 540,760 680,690 Q 790,632 950,720 L 950,980 L 60,980 Z" fill="#e8c98f"/>
+    <path d="M 60,790 Q 250,720 430,800 Q 570,865 710,785 Q 820,725 950,800 L 950,980 L 60,980 Z" fill="#d9b374"/>
+    <path d="M 60,880 Q 280,820 470,890 Q 640,950 950,880 L 950,980 L 60,980 Z" fill="#a9753f"/>
+  </g>
+
+  <path d="M 227.2,649.8 L 246.4,635.0 L 255.8,633.8 L 265.9,623.7 L 266.3,615.9 L 279.5,604.3 L 282.7,585.8 L 298.8,563.0 L 309.3,555.4 L 317.0,537.6 L 316.2,520.6 L 319.1,500.2 L 283.7,444.4 L 281.0,428.5 L 283.0,417.3 L 280.6,404.1 L 282.5,391.1 L 278.8,355.0 L 284.2,337.9 L 285.8,323.3 L 292.4,316.5 L 295.8,306.0 L 307.4,295.1 L 312.8,280.0 L 343.2,275.8 L 376.1,263.8 L 382.7,254.0 L 420.1,227.7 L 433.8,222.1 L 445.5,208.8 L 462.7,206.4 L 484.3,207.9 L 557.8,205.2 L 571.4,200.0 L 584.7,205.4 L 601.8,207.9 L 609.8,215.7 L 610.5,224.8 L 621.5,251.3 L 629.0,262.7 L 639.3,271.2 L 659.9,279.6 L 647.6,294.2 L 636.3,320.3 L 626.4,327.0 L 617.2,339.2 L 592.9,358.0 L 582.1,368.6 L 574.0,387.0 L 570.4,413.1 L 574.3,421.3 L 619.3,441.0 L 642.5,438.7 L 655.1,444.7 L 657.1,452.7 L 652.3,492.3 L 644.5,503.8 L 646.2,519.8 L 656.3,535.3 L 668.9,549.9 L 683.8,554.5 L 700.7,553.0 L 710.7,549.3 L 718.6,554.9 L 717.8,588.5 L 729.2,603.9 L 745.0,618.9 L 751.3,644.8 L 771.4,676.3 L 758.2,686.4 L 759.0,705.8 L 772.8,707.2 L 763.9,717.5 L 757.9,715.9 L 734.1,733.0 L 715.4,732.7 L 705.4,729.3 L 703.6,708.7 L 680.1,716.8 L 649.0,724.6 L 641.6,736.7 L 631.7,740.1 L 600.2,738.9 L 584.9,726.1 L 572.5,729.0 L 548.9,726.3 L 535.2,731.4 L 522.0,727.2 L 510.5,732.6 L 503.0,724.5 L 496.7,727.8 L 489.0,722.4 L 481.3,725.4 L 479.4,765.2 L 438.2,765.4 L 428.1,764.1 L 414.9,776.0 L 412.4,788.4 L 406.2,800.0 L 400.0,795.2 L 399.2,784.4 L 383.6,786.0 L 369.8,777.5 L 350.4,787.3 L 319.3,763.7 L 305.5,750.7 L 299.0,734.1 L 297.2,708.7 L 289.2,698.9 L 281.6,678.7 L 287.9,671.7 L 281.4,662.5 L 248.1,655.1 L 230.2,656.0 L 227.2,649.8 Z" fill="none" stroke="#1d1a12" stroke-width="9" stroke-linejoin="round"/>
+
+  <text x="250.13" y="867.01" transform="rotate(214.25 250.13 867.01)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">S</text>
+  <text x="215.88" y="841.19" transform="rotate(219.79 215.88 841.19)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">I</text>
+  <text x="183.37" y="811.26" transform="rotate(225.49 183.37 811.26)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">N</text>
+  <text x="146.94" y="769.23" transform="rotate(232.67 146.94 769.23)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">D</text>
+  <text x="116.05" y="722.98" transform="rotate(239.85 116.05 722.98)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">H</text>
+  <text x="95.79" y="683.71" transform="rotate(245.56 95.79 683.71)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central"></text>
+  <text x="79.53" y="642.62" transform="rotate(251.26 79.53 642.62)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">D</text>
+  <text x="65.26" y="590.21" transform="rotate(258.28 65.26 590.21)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">E</text>
+  <text x="57.61" y="537.75" transform="rotate(265.12 57.61 537.75)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">S</text>
+  <text x="56.26" y="484.74" transform="rotate(271.97 56.26 484.74)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">E</text>
+  <text x="61.45" y="430.67" transform="rotate(278.98 61.45 430.67)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">R</text>
+  <text x="72.77" y="379.14" transform="rotate(285.80 72.77 379.14)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">T</text>
+  <text x="85.86" y="339.94" transform="rotate(291.13 85.86 339.94)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central"></text>
+  <text x="103.82" y="299.56" transform="rotate(296.84 103.82 299.56)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">D</text>
+  <text x="131.26" y="252.68" transform="rotate(303.85 131.26 252.68)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">E</text>
+  <text x="163.37" y="210.49" transform="rotate(310.70 163.37 210.49)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">V</text>
+  <text x="200.28" y="172.43" transform="rotate(317.54 200.28 172.43)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">E</text>
+  <text x="239.14" y="140.71" transform="rotate(324.02 239.14 140.71)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">L</text>
+  <text x="283.83" y="112.18" transform="rotate(330.86 283.83 112.18)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">O</text>
+  <text x="334.25" y="88.10" transform="rotate(338.08 334.25 88.10)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">P</text>
+  <text x="388.55" y="70.22" transform="rotate(345.46 388.55 70.22)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">M</text>
+  <text x="444.70" y="59.46" transform="rotate(352.85 444.70 59.46)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">E</text>
+  <text x="498.91" y="56.00" transform="rotate(359.86 498.91 56.00)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">N</text>
+  <text x="551.58" y="59.01" transform="rotate(366.67 551.58 59.01)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">T</text>
+  <text x="592.37" y="65.71" transform="rotate(372.01 592.37 65.71)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central"></text>
+  <text x="636.57" y="77.52" transform="rotate(377.91 636.57 77.52)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">O</text>
+  <text x="689.72" y="98.58" transform="rotate(385.30 689.72 98.58)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">R</text>
+  <text x="739.73" y="126.28" transform="rotate(392.68 739.73 126.28)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">G</text>
+  <text x="784.77" y="159.35" transform="rotate(399.89 784.77 159.35)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">A</text>
+  <text x="824.23" y="196.67" transform="rotate(406.91 824.23 196.67)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">N</text>
+  <text x="852.78" y="230.41" transform="rotate(412.61 852.78 230.41)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">I</text>
+  <text x="876.32" y="264.38" transform="rotate(417.95 876.32 264.38)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">Z</text>
+  <text x="901.06" y="309.51" transform="rotate(424.59 901.06 309.51)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">A</text>
+  <text x="920.41" y="357.20" transform="rotate(431.24 920.41 357.20)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">T</text>
+  <text x="931.87" y="396.91" transform="rotate(436.57 931.87 396.91)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">I</text>
+  <text x="940.18" y="441.90" transform="rotate(442.48 940.18 441.90)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">O</text>
+  <text x="944.00" y="498.94" transform="rotate(449.86 944.00 498.94)" font-family="Arial, Helvetica, sans-serif" font-size="52" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="central">N</text>
+</svg>

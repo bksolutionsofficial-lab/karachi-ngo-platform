@@ -31,7 +31,7 @@ UPDATE site_setting
 -- Point the logo setting at the crest so the admin panel shows the same mark the header
 -- draws, and so an operator uploading a replacement knows which file it replaces.
 UPDATE site_setting
-   SET setting_value = 'brand/crest.svg'
+   SET setting_value = 'brand/badge.svg'
  WHERE setting_key = 'site.logo_url';
 
 UPDATE site_setting
