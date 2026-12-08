@@ -144,12 +144,17 @@ Two components exist because a pattern had already been written by hand several 
 
 ### Fonts, colours, spacing
 
-Nothing declares a colour. `styles/_tokens.scss` defines 138 tokens; `npm run check:tokens` fails the
+Nothing declares a colour. `styles/_tokens.scss` defines 160 tokens; `npm run check:tokens` fails the
 build narrative if a `var(--…)` resolves to nothing. The two ladders worth knowing:
 
 - `--sidebar-*` for the admin sidebar on `--surface-inverse`.
-- `--footer-*` for the public footer, on the same forest. The footer previously used four literal hex
-  values and the fourth failed contrast — a ladder catches that, four literals do not.
+- `--footer-*` and `--on-dark-*` for anything light on the forest: the public footer, the hero
+  photograph, the CTA band, the auth panel, the home band. Light-on-forest had been written five
+  times with five different inks before these existed. The footer's fourth literal failed contrast;
+  a ladder catches that, four literals do not.
+- `--scrim` / `--scrim-strong` for darkening what is behind a drawer, a sidebar or a modal.
+- `--focus-ring-color*` for the ring, at the two weights a field needs.
+- `--hero-scrim-*` for the three stops of the photograph gradient.
 
 Gradients are allowed in exactly three places: the page-hero scrim, the CTA band glow, and the
 skeleton shimmer. A fourth is a redesign.

@@ -33,7 +33,7 @@ cd frontend && npm run build
   → Application bundle generation complete. 0 errors, 0 NG8113 warnings.
 
 cd frontend && npm run check:tokens
-  → CSS tokens: 138 defined, 110 referenced, all resolve.
+  → CSS tokens: 160 defined, 135 referenced, all resolve.
 
 cd frontend && npx ng test --watch=false
   → Test Files 3 passed, Tests 23 passed
@@ -62,7 +62,7 @@ strength of this pass.
 
 ### Structural work that a command did verify
 
-- 138 tokens, 110 referenced, none dangling — every colour in the product resolves through the token
+- 160 tokens, 135 referenced, none dangling — every colour in the product resolves through the token
   layer except the three permitted gradient stops, the scrim, and shadow tints.
 - The build is warning-free. Stale component imports (five on the detail pages) were pruned by
   iterating until `NG8113` stopped appearing, so "no warnings" here means the compiler said nothing,
