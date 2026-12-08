@@ -126,42 +126,87 @@ deployment by accident.
 
 ---
 
-## Path B — Manual (backend without Docker)
+## Path B — Your JDK, container only for the database
 
-Useful when you are changing Java and want `mvn spring-boot:run` rather than an image rebuild.
+**Use this if you have Java and want the API on your machine.** It is the fastest loop while
+changing Java: `spring-boot:run` restarts in seconds, where the Docker path rebuilds an image.
+The only container is PostgreSQL.
+
+Requires **JDK 21** (the build sets `<release>21</release>`, so a 17 will not compile it) and
+Maven, or the Maven wrapper if one is present.
+
+### One command
 
 ```bash
-# 1. PostgreSQL 16 — either Docker just for the database...
-docker compose -f infrastructure/docker/docker-compose.yml up -d postgres
-
-# ...or a local install. Then create the database:
-createdb -U postgres ngo_platform
+./backend/run-local.sh
 ```
 
-```bash
-# 2. Backend.
-cd backend
-cp .env.example .env        # then edit the values you care about
-set -a && . ./.env && set +a
+It checks your JDK and Maven, starts only Postgres, waits for it, creates the database if the
+volume is older than the compose file, and runs the API with the right environment. The first run
+executes Flyway V1–V6, which takes a few seconds.
 
+Variants:
+
+```bash
+./backend/run-local.sh --db-only     # start Postgres and stop — for running the app from your IDE
+./backend/run-local.sh --no-docker   # use a PostgreSQL you already run on 5432
+```
+
+For the IDE path: run `NgoPlatformApplication` with the `local` profile and these values —
+
+| | |
+|---|---|
+| URL | `jdbc:postgresql://localhost:5432/ngo_platform` |
+| User | `ngo_app` |
+| Password | `change-me-local-only` |
+
+**The user is `ngo_app`, not `postgres`.** The compose file creates `ngo_app`
+(`POSTGRES_USER`), and connecting as `postgres` gives `password authentication failed` — which
+reads like a database fault and is really a wrong username. If you create the database yourself
+with `createdb`, create the role too:
+
+```sql
+CREATE ROLE ngo_app LOGIN PASSWORD 'change-me-local-only';
+CREATE DATABASE ngo_platform OWNER ngo_app;
+```
+
+### What the script sets
+
+For reference, if you would rather run Maven yourself, these are the variables it exports:
+
+```bash
+export SPRING_PROFILES_ACTIVE=local
 export SPRING_DATASOURCE_URL=jdbc:postgresql://localhost:5432/ngo_platform
-export SPRING_DATASOURCE_USERNAME=postgres
-export SPRING_DATASOURCE_PASSWORD=postgres
+export SPRING_DATASOURCE_USERNAME=ngo_app
+export SPRING_DATASOURCE_PASSWORD=change-me-local-only
 export BOOTSTRAP_ADMIN_EMAIL=admin@ngo.local
 export BOOTSTRAP_ADMIN_PASSWORD='ChangeMe-Local-Only-1!'
+export JWT_SECRET=          # blank is correct locally; see below
 
-mvn spring-boot:run
-# profile `local` is the default (application.yml sets app.profiles.default: local)
+cd backend && mvn spring-boot:run
 ```
 
+`JWT_SECRET` blank is not a mistake: `JwtService` generates an ephemeral 48-byte key and logs
+`Using an ephemeral JWT signing key — development only`. Restarting the API invalidates issued
+tokens, which you notice as a re-login. `prod` and `staging` refuse to start without a real
+secret, so this cannot reach a deployment by accident.
+
+### Frontend
+
 ```bash
-# 3. Frontend.
 cd frontend && npm ci && npm start   # http://localhost:4200
 ```
 
 The dev server proxies `/api` → `http://localhost:8080` (`src/proxy.conf.json`), and
 `apiBaseUrl` is the relative `/api/v1` in every environment, so there is no CORS traffic and no
 URL to edit.
+
+### Running the backend tests
+
+`mvn test` needs only the JDK. `mvn verify` additionally runs the `*IT` integration tests, and
+those need a **running Docker daemon** — not just the CLI — because they start `postgres:16-alpine`
+rather than using H2. The schema relies on `jsonb`, partial indexes and check constraints, which an
+in-memory database would not validate.
 
 ---
 
@@ -234,10 +279,6 @@ was true four separate times that a dead link looked healthy.
 navigation and CTA path, and the paths a Settings row can hold. It exits 1 on a URL that would land
 on the 404 page. Break a link deliberately and run it to see that it does.
 
-`mvn verify` needs Docker: the integration test starts a `postgres:16-alpine` container rather than
-using H2, because the schema relies on `jsonb`, partial indexes and check constraints that an
-in-memory database would not validate.
-
 ---
 
 ## Troubleshooting
@@ -251,6 +292,10 @@ in-memory database would not validate.
 | `curl /actuator/health` never answers | First build resolves every Maven dependency and pulls `maven:3.9-eclipse-temurin-21-alpine` and `eclipse-temurin:21-jre-alpine` — several hundred MB on a cold machine. `docker compose logs -f api` to watch it. |
 | Login says invalid credentials | The seed only runs on an empty `app_user` table. Change the values, then `docker compose down -v` (deletes the database) and start again. |
 | `npm start` loads but every request 404s | The backend is not up, or is on a different port than `src/proxy.conf.json` expects. |
+| `password authentication failed for user "postgres"` | The database role is `ngo_app`, not `postgres`. Compose creates it from `POSTGRES_USER`. See Path B. |
+| `release version 21 not supported` / `invalid target release: 21` | Your JDK is older than 21. `java -version` in the same terminal you run Maven from — a JDK on `PATH` from another terminal is not the one Maven sees. |
+| `FATAL: database "ngo_platform" does not exist` | The Postgres volume predates the compose file and the entrypoint only creates the database on first boot: `docker compose -f infrastructure/docker/docker-compose.yml exec postgres createdb -U ngo_app ngo_platform`. |
+| `mvn verify` fails for a container-starting test | Testcontainers needs a running daemon, not just the CLI. `docker info` must print `Server:` as well as `Client:`. |
 | Uploads disappear after a restart | `STORAGE_PROVIDER: LOCAL` writes into the container. Known issue KI-06 — mount a volume, or configure S3. |
 | Password reset email never arrives | `MAIL_ENABLED=false` logs the link to the console instead of sending it. Look in `docker compose logs api`. |
 | `mvn verify` fails starting a container | Docker is not running, or the daemon socket is unavailable to your user. |
