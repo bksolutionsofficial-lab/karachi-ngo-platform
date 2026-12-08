@@ -85,7 +85,7 @@
   &:focus {
     outline: none;
     border-color: var(--brand-primary);
-    box-shadow: 0 0 0 3px rgb(15 92 78 / 16%);
+    box-shadow: 0 0 0 3px var(--focus-ring-color-soft);
   }
 }
 

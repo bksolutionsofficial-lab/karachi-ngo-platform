@@ -111,9 +111,9 @@
   z-index: -1;
   background: linear-gradient(
     to top,
-    rgb(10 28 25 / 82%) 12%,
-    rgb(10 28 25 / 32%) 58%,
-    rgb(10 28 25 / 10%) 100%
+    var(--hero-scrim-strong) 12%,
+    var(--hero-scrim-mid) 58%,
+    var(--hero-scrim-soft) 100%
   );
 }
 
@@ -122,7 +122,7 @@
 }
 
 .page-hero--image .page-hero__subtitle {
-  color: rgb(251 252 250 / 82%);
+  color: var(--on-dark-muted);
 }
 
 .page-hero--image .eyebrow {

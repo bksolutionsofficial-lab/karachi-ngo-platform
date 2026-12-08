@@ -151,6 +151,11 @@
   }
 }
 
+/* The users table has a wider collapse point than .data-table--stack (760px, not
+   640px) and a two-column identity/actions grid rather than a single labelled stack:
+   the avatar and the name must stay on one line while the role chips and the actions
+   sit beside them. That is a real difference in reading order, so it keeps its own
+   rules — but it is the only table that does. */
 @media (max-width: 760px) {
   .data-table {
     thead {

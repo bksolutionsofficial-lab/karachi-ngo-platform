@@ -105,7 +105,7 @@
   overflow-y: auto;
   padding: var(--space-3) var(--space-2) var(--space-4);
   scrollbar-width: thin;
-  scrollbar-color: rgb(255 255 255 / 18%) transparent;
+  scrollbar-color: var(--sidebar-scrollbar) transparent;
 }
 
 .nav-group {
@@ -155,7 +155,7 @@
 }
 
 .nav-link--active {
-  background: rgb(201 146 42 / 14%);
+  background: var(--sidebar-active-accent);
   color: var(--sidebar-text);
   font-weight: 600;
   box-shadow: inset 2px 0 0 var(--brand-secondary);
@@ -246,7 +246,7 @@
   gap: var(--space-3);
   min-height: 4.5rem;
   padding: var(--space-2) clamp(1rem, 2.5vw, 2rem);
-  background: rgb(253 252 249 / 94%);
+  background: var(--topbar-bg);
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -636,7 +636,7 @@
     position: fixed;
     inset: 0;
     z-index: 105;
-    background: rgb(16 31 28 / 45%);
+    background: var(--scrim);
     border: 0;
   }
 }

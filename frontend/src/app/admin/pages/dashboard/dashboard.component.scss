@@ -9,7 +9,7 @@
   padding: var(--space-3) var(--space-4);
   margin-bottom: var(--space-5);
   background: var(--brand-primary-soft);
-  border: 1px solid #cfe3dd;
+  border: 1px solid var(--brand-primary-border);
   border-radius: var(--radius-control);
   font-size: var(--text-sm);
   color: var(--brand-primary-strong);
@@ -148,7 +148,7 @@
   padding: 0 0.4rem;
   border-radius: var(--radius-sm);
   background: var(--brand-secondary);
-  color: #1c1508;
+  color: var(--text-on-accent);
   font-size: var(--text-sm);
   font-weight: 700;
   font-variant-numeric: tabular-nums;

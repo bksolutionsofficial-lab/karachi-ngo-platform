@@ -71,11 +71,11 @@
    ghost is designed for paper. */
 .cta-band__actions :where(.btn--ghost) {
   color: var(--text-inverse);
-  border-color: rgb(251 252 250 / 38%);
+  border-color: var(--on-dark-border);
 }
 
 .cta-band__actions :where(.btn--ghost):hover {
-  background: rgb(251 252 250 / 12%);
+  background: var(--on-dark-hover);
   border-color: var(--text-inverse);
   color: var(--text-inverse);
 }

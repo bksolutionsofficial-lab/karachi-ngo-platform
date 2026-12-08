@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgb(253 252 249 / 92%);
+  background: var(--header-bg);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid transparent;
   transition:
@@ -12,7 +12,7 @@
 
 .site-header--scrolled {
   border-bottom-color: var(--border-subtle);
-  box-shadow: 0 8px 24px -18px rgb(18 59 54 / 45%);
+  box-shadow: var(--header-shadow);
 }
 
 .announcement {
@@ -282,7 +282,7 @@
   position: fixed;
   inset: 0;
   z-index: 125;
-  background: rgb(16 31 28 / 45%);
+  background: var(--scrim);
   border: 0;
   cursor: pointer;
 }

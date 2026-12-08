@@ -10,7 +10,11 @@
   --brand-primary: #0f5c4e;
   --brand-primary-strong: #0a453a;
   --brand-primary-soft: #e6f2ef;
+  --brand-primary-border: #cfe3dd;
   --brand-secondary: #c9922a;
+  /* Ink that sits on the gold accent. Gold is a light colour, so this must be
+     dark — using --paper here would be invisible. */
+  --text-on-accent: #1c1508;
   --brand-secondary-strong: #a8781f;
   --brand-secondary-soft: #fbf3e2;
   --brand-accent: #123b36;
@@ -45,6 +49,7 @@
   --danger: #b3261e;
   --danger-strong: #8f1d17;
   --danger-soft: #fbeaea;
+  --danger-border: #f0cfcd;
   --info: #1f5f8b;
   --info-soft: #e8f1f8;
 
@@ -146,6 +151,10 @@
 
   /* Interaction. */
   --focus-ring-color: rgb(15 92 78 / 35%);
+  /* The same ring at the weight an inset field can take: a form control already
+     has a border competing with it. Three components had picked three alphas. */
+  --focus-ring-color-soft: rgb(15 92 78 / 16%);
+  --focus-ring-color-danger: rgb(179 38 30 / 18%);
   --focus-ring-offset: 2px;
   --disabled-opacity: 0.55;
 
@@ -199,6 +208,11 @@
   --sidebar-hover: rgb(251 252 250 / 9%);
   --sidebar-active: rgb(251 252 250 / 14%);
   --sidebar-border: rgb(251 252 250 / 12%);
+  --sidebar-scrollbar: rgb(251 252 250 / 18%);
+  --sidebar-active-accent: rgb(201 146 42 / 14%);
+  /* The admin topbar is translucent so the page scrolls beneath it; the value is
+     the paper surface at 94%, which is a surface and not a text colour. */
+  --topbar-bg: rgb(253 252 249 / 94%);
 
   /* The site footer sits on the same dark forest as the sidebar, so it needs the
      same ladder. These were four hand-picked hex values in one stylesheet; the
@@ -209,6 +223,31 @@
   --footer-text-faint: rgb(251 252 250 / 60%);
   --footer-border: rgb(251 252 250 / 14%);
   --footer-hover: rgb(251 252 250 / 9%);
+
+  /* The same 'light-on-forest' needs recur outside the footer: behind a hero
+     photograph, inside the CTA band, on the sticky public header. They are the
+     footer ladder's cousins, so they live beside it rather than as literals. */
+  --on-dark-border: rgb(251 252 250 / 38%);
+  --on-dark-hover: rgb(251 252 250 / 12%);
+  --on-dark-muted: rgb(251 252 250 / 82%);
+  --on-dark-caption: rgb(251 252 250 / 74%);
+  --on-dark-faint: rgb(251 252 250 / 62%);
+  --on-dark-body: rgb(251 252 250 / 86%);
+  --on-dark-rule: rgb(251 252 250 / 9%);
+  --on-dark-chip: rgb(251 252 250 / 12%);
+  /* The auth panel's deep end: the gradient must land somewhere darker than
+     --brand-accent or the sign-in card has no edge to sit against. */
+  --brand-primary-deep: #08211d;
+
+  /* Photograph scrims. The hero darkens the left third for the headline, the
+     drawer scrim darkens everything. Three stops, one decision. */
+  --hero-scrim-strong: rgb(10 28 25 / 82%);
+  --hero-scrim-mid: rgb(10 28 25 / 32%);
+  --hero-scrim-soft: rgb(10 28 25 / 10%);
+
+  /* The public header is the paper surface at 92% so the page slides beneath it. */
+  --header-bg: rgb(253 252 249 / 92%);
+  --header-shadow: 0 8px 24px -18px rgb(18 59 54 / 45%);
 
   /* Warning chips: the amber pair is distinct from --warning because it is used
      on a tinted row rather than on plain paper. */

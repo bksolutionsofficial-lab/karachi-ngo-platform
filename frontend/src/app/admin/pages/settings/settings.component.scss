@@ -109,7 +109,7 @@ app-form-field.settings-card__field {
   height: 2rem;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  box-shadow: inset 0 0 0 2px #fff;
+  box-shadow: inset 0 0 0 2px var(--surface-raised);
 }
 
 /* toggle */
@@ -142,8 +142,8 @@ app-form-field.settings-card__field {
   width: 0.85rem;
   height: 0.85rem;
   border-radius: 50%;
-  background: #fff;
-  box-shadow: 0 1px 2px rgb(0 0 0 / 25%);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-sm);
   transition: transform 160ms ease;
 }
 .toggle input:checked + .toggle__track {

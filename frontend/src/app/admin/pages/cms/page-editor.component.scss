@@ -123,8 +123,8 @@ app-alert {
   background: var(--surface-muted);
 }
 .side-card--danger {
-  border-color: #f0cfcd;
-  background: #fdf6f5;
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
 }
 
 .side-card__title {
