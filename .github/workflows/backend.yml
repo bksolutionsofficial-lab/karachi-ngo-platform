@@ -66,6 +66,9 @@ jobs:
           mvn -B -ntp verify > /tmp/mvn.log 2>&1
           status=$?
           if [ $status -ne 0 ]; then
+            # Annotations are readable over the API even when the log stream is not.
+            grep -nE '^\[ERROR\]' /tmp/mvn.log | head -8 | \
+              while IFS= read -r line; do echo "::error::${line}"; done
             # Run logs are streamed from storage some environments cannot reach, and the job
             # summary is not exposed by the REST API, so on failure the diagnostic is posted
             # as a pull-request comment, which is plain JSON over api.github.com.
