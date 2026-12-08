@@ -5,6 +5,44 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); version
 
 ## [Unreleased]
 
+### Changed — one design system, applied
+
+The homepage language (deep forest, warm cream, gold, editorial display type) was previously a
+homepage. It now governs every public page and the admin panel, from one token file.
+
+- **One copy of each decision.** `.data-table` existed four times across the admin modules — same
+  header, same paddings, same hover, one of them already drifted to a different border colour. It is
+  now a global primitive in `styles/_layout.scss`, carrying the stacked mobile variant as well, so a
+  table has one responsive answer instead of four. Five content editors (programmes, projects,
+  campaigns, news, events) were byte-identical stylesheets that shipped the same defect five times;
+  they are one `admin/styles/_editor-form.scss` now. The bug: `1fr 10rem` needs 336px and cannot fit
+  a 320px screen. It is `min(10rem, 100%)`.
+- **The footer's contrast failure.** Four hand-picked hex values sat on the dark forest; the fourth
+  (`#8fa39d`, small print) did not meet contrast against it. Replaced by a `--footer-*` ladder beside
+  the `--sidebar-*` ladder it mirrors. Form controls likewise pick up the shared `--control-*` scale
+  (and a 44px floor), so an input, a select and a button on one row share a baseline without nudging.
+- **Consolidated prose.** `.prose` and `.sr-only` were defined twice (once globally, once in
+  `styles.scss` with different content). `.prose` in `_layout.scss` is now the only definition and it
+  gained `hr`, `code`, `figure`, `figcaption` and the first-heading rule the CMS pages needed. Every
+  CMS-rendered page (`about`, `our-story`, `mission-vision`, `our-team`, `partner`,
+  `success-stories`, the legal pages) renders through `.prose`.
+- **Five detail pages share one layout.** Programmes, projects, campaigns and events had each grown
+  their own breadcrumb string, CTA card and fact list. They now use `DetailLayoutComponent` — reading
+  column plus a rail — and the campaign's bespoke progress card fills the rail's `[aside]` slot, so
+  the exception is expressed instead of duplicated. Articles keep their single-column reading measure
+  (44rem) and take breadcrumbs only, which is what long-form needs.
+- **404 rebuilt.** It offered four bare text links. It now uses the hero's warm wash and watermark
+  numeral, offers four icon-led destinations, and stacks its buttons on a phone.
+- **Emoji removed from the last nine surfaces** (dashboard bell, denial, gallery and media
+  placeholders, user enablement, staff sign-in, and others) in favour of `app-icon`. An emoji renders
+  in the platform's font, not the brand's.
+
+### Removed
+
+- **An unattributed quotation on the staff sign-in panel.** It was written to fill the panel; nobody
+  said it. The panel now states what it is instead. Publishing an invented voice is the same failure
+  as publishing an invented statistic, whether or not the public sees it.
+
 ### Fixed
 
 - **Responsive** — `grid-template-columns` used bare rem floors (`minmax(20rem, 1fr)`), which never

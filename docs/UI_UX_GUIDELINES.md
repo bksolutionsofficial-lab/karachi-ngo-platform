@@ -92,7 +92,7 @@ Breakpoints, in the order the page collapses:
 | 900px  | Impact page aside un-sticks.                                                                                     |
 | 768px  | Nav collapses to the drawer.                                                                                     |
 | 720px  | Hero actions stack; impact band goes 2-up; transparency actions stack.                                           |
-| 640px  | `.grid-2/3/4` collapse; admin tables keep their `40rem` min-width and scroll inside `:host`.                     |
+| 640px  | `.grid-2/3/4` collapse; `.data-table--stack` turns labelled rows into a stack; plain tables keep `40rem` and scroll. |
 | 560px  | Two-column forms become one.                                                                                     |
 | 480px  | Container gutter drops to 1rem.                                                                                  |
 | 420px  | Impact band goes 1-up so long labels never hyphenate; the decorative hero ring is dropped.                       |
@@ -100,8 +100,16 @@ Breakpoints, in the order the page collapses:
 Test at **320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920**. 320 is the one that breaks
 things; test it first.
 
-Tables scroll inside their own container (`:host { overflow-x: auto }` on the list shell), never
-the page. Dialogs are capped with `min(…, calc(100vw - 2rem))`.
+Tables scroll inside their own container, never the page. `.table-scroll` is the wrapper for a bare
+table; `app-content-list-shell` does it itself. A table that would read badly at 320px gets
+`.data-table--stack` and its cells carry `data-label`, which the hidden `<thead>` can no longer
+provide — a labelled stack beats four words per line.
+
+Dialogs are capped with `min(…, calc(100vw - 2rem))`.
+
+Any `grid-template-columns` floor is written `min(N, 100%)`, never a bare `Nrem`. A bare floor is
+wider than a 320px viewport by definition and the page scrolls sideways; this bug has now been
+found in twenty-five places, which is why it is a rule and not a tip.
 
 ## 6. Interaction
 
@@ -122,7 +130,31 @@ the page. Dialogs are capped with `min(…, calc(100vw - 2rem))`.
   so a screen reader does not hear the same title twice. The link itself carries an `sr-only`
   disambiguator ("Learn more about …").
 
-## 8. Adding a section
+## 8. Reusable pieces
+
+Two components exist because a pattern had already been written by hand several times.
+
+| Piece | Use it for |
+| --- | --- |
+| `DetailLayoutComponent` | Any detail page: breadcrumbs above a reading column, a rail carrying the CTA card, facts and back links. Programmes, projects, campaigns, events and articles use it. The campaign's progress card is projected into `[aside]` — it is an exception, and it looks like one. |
+| `BreadcrumbComponent` | The trail itself, if you need it outside a detail layout. `Crumb {label, link?}`, last crumb linkless, `aria-current="page"` on it. |
+| `.prose` | Any CMS-rendered HTML. It is the only definition of prose typography — do not add a second. |
+| `.data-table` | Every admin list. Add `--stack` when cells can be labelled. |
+| `app-icon` | Every glyph. `IconName` is a closed union; if you need a new one, add the path to `icon.component.ts` rather than pasting an SVG. |
+
+### Fonts, colours, spacing
+
+Nothing declares a colour. `styles/_tokens.scss` defines 138 tokens; `npm run check:tokens` fails the
+build narrative if a `var(--…)` resolves to nothing. The two ladders worth knowing:
+
+- `--sidebar-*` for the admin sidebar on `--surface-inverse`.
+- `--footer-*` for the public footer, on the same forest. The footer previously used four literal hex
+  values and the fourth failed contrast — a ladder catches that, four literals do not.
+
+Gradients are allowed in exactly three places: the page-hero scrim, the CTA band glow, and the
+skeleton shimmer. A fourth is a redesign.
+
+## 9. Adding a section
 
 1. Add a `homepage_section` row (type + key) so an editor can control the copy.
 2. Add the block to `home.component.html` wrapped in `@if (data.length) { … }`.

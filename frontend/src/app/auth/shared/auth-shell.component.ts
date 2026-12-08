@@ -26,8 +26,8 @@ import { RouterLink } from '@angular/router';
 
         <div class="auth__quote">
           <p class="auth__quote-text">
-            This panel holds the records behind every public page — programmes, campaigns,
-            donations and the audit trail of who changed what.
+            This panel holds the records behind every public page — programmes, campaigns, donations
+            and the audit trail of who changed what.
           </p>
           <p class="auth__quote-caption">Authorised staff only</p>
         </div>

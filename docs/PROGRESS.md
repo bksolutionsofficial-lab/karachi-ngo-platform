@@ -18,6 +18,60 @@ observed.
 | CI workflows (4) | ✅ | ✅ Triggered on every push; Backend, Security and CodeQL all green |
 | Deployment artifacts (Dockerfile, compose, `_redirects`) | ✅ | ✅ Image built and started in CI (`backend.yml`, `image` job) |
 
+
+## Design-system pass — what was verified, and what was not
+
+The redesign claims are separated here because the acceptance standard includes a visual audit at
+ten widths and that audit **has not been run**: Playwright's browser download is blocked in the
+environment this work was done in, so `scripts/check-responsive.mjs` exists, is committed, and is
+unrunnable. Everything below distinguishes what a command proved from what only reasoning supports.
+
+### Verified by command
+
+```
+cd frontend && npm run build
+  → Application bundle generation complete. 0 errors, 0 NG8113 warnings.
+
+cd frontend && npm run check:tokens
+  → CSS tokens: 138 defined, 110 referenced, all resolve.
+
+cd frontend && npx ng test --watch=false
+  → Test Files 3 passed, Tests 23 passed
+
+grep -rn 'icon="[^a-z]' src/app            → no results (no glyph named as a raw character)
+grep -rn 'minmax([0-9]' src/app             → no results (no bare rem grid floor)
+```
+
+Route coverage was checked by walking `app.routes.ts` and requesting every public route from the
+dev server through the mock API: 22 routes, all HTTP 200, 16 `routerLink`s all resolving to a
+declared route.
+
+### Not verified — and must not be described as done
+
+| Claim | Why it is unverified |
+| --- | --- |
+| No overflow at 320 / 360 / 375 / 390 / 430 / 768 / 1024 / 1280 / 1440 / 1920 | No layout engine ran. jsdom computes no geometry, so a unit test cannot answer this. The screenshots the acceptance criteria ask for do not exist. |
+| No overlap or clipping at those widths | Same. |
+| Contrast meets WCAG 2.2 AA on every pair | The token values were chosen against the ratios, and the two known failures (soft-text chips, footer small print) were fixed, but no automated contrast sweep was run. |
+| Keyboard traversal of dropdowns, drawer and dialogs | Focus management was written and reviewed; it was not driven by a keyboard in a browser. |
+| Charts resize | The dashboard charts use a resize observer; resizing was not observed. |
+
+The honest summary is: the code is built, tested and token-checked; the visual audit is outstanding
+and should be run wherever a browser can be installed. Do not close the responsive criterion on the
+strength of this pass.
+
+### Structural work that a command did verify
+
+- 138 tokens, 110 referenced, none dangling — every colour in the product resolves through the token
+  layer except the three permitted gradient stops, the scrim, and shadow tints.
+- The build is warning-free. Stale component imports (five on the detail pages) were pruned by
+  iterating until `NG8113` stopped appearing, so "no warnings" here means the compiler said nothing,
+  not that nobody looked.
+- `.prose` and `.sr-only` each have exactly one definition; the duplicate in `styles.scss` was
+  deleted, not overridden.
+- `.data-table` has one definition and five consumers; `_editor-form.scss` has one definition and
+  five consumers. Both were previously copy-pasted, and both copies had already drifted.
+
 ## Verification log
 
 Commands actually run, with their real outcomes.
