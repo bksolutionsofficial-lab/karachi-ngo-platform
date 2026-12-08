@@ -127,7 +127,7 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
                 "/contact", "/privacy-policy", "/terms-and-conditions", "/search");
 
         var ctaUrls = jdbc.queryForList(
-                "select primary_cta_url from homepage_section where primary_cta_url is not null "
+                "select cta_url from homepage_section where cta_url is not null "
                         + "union all select secondary_cta_url from homepage_section "
                         + "where secondary_cta_url is not null",
                 String.class);

@@ -34,8 +34,8 @@
 -- =====================================================================
 
 UPDATE homepage_section
-   SET primary_cta_url = '/impact'
- WHERE primary_cta_url = '/our-impact';
+   SET cta_url = '/impact'
+ WHERE cta_url = '/our-impact';
 
 UPDATE homepage_section
    SET secondary_cta_url = '/annual-reports'
