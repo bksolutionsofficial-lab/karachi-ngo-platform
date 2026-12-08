@@ -44,7 +44,7 @@ app-alert {
 
 .settings-card__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
   gap: var(--space-1) var(--space-5);
   padding: var(--space-4) var(--space-5);
 }

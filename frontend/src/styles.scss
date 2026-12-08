@@ -282,3 +282,96 @@ textarea {
 .has-error {
   border-color: var(--danger) !important;
 }
+
+/* ============================================================ responsiveness
+
+   Layouts in this project are mostly grid with auto-fit, which reflows on its own. The
+   failures on a phone come from a handful of things auto-fit cannot fix: an explicit
+   minmax() wider than the viewport, a table that refuses to shrink, a form row laid out
+   with fixed fractions, and any media element without a max-width. Those are addressed
+   together here rather than page by page, so a new page inherits the behaviour. */
+
+/* Nothing may force the document wider than the screen. `min-width: 0` does the real work
+   inside flex and grid children, whose default minimum is their content size. */
+*,
+*::before,
+*::after {
+  min-width: 0;
+}
+
+img,
+svg,
+video,
+canvas,
+iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Tables are the one thing that genuinely cannot reflow on a 360px screen without becoming
+   unreadable, so they scroll sideways inside their own box instead of pushing the page. */
+.table-scroll,
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Long unbroken strings — product codes, emails, URLs in a table cell — must wrap rather
+   than set the width of their column. */
+td,
+th,
+p,
+li,
+h1,
+h2,
+h3,
+h4 {
+  overflow-wrap: anywhere;
+}
+
+/* Touch targets. 44px is the smallest size that is reliably hittable with a thumb, and the
+   project's buttons are 40px at their default size. */
+@media (pointer: coarse) {
+  .btn,
+  button,
+  [role='button'] {
+    min-height: 2.75rem;
+  }
+}
+
+/* On a phone, any two- or three-column split that is not already a grid collapses to one
+   column. This covers the inline grids written in TS templates. */
+@media (max-width: 640px) {
+  .grid-2,
+  .grid-3,
+  .grid-4 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* A horizontal action row at the bottom of a form becomes full-width stacked buttons,
+     which is what a thumb expects. */
+  .form-actions {
+    flex-direction: column-reverse;
+    align-items: stretch;
+
+    > * {
+      width: 100%;
+    }
+  }
+
+  /* Section headings with a trailing "view all" link stack instead of squeezing the title. */
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
+  }
+}
+
+/* Horizontal padding on the page edges is smaller on a phone so content uses the width it
+   has, but never zero: text touching the bezel is unreadable. */
+@media (max-width: 480px) {
+  .container,
+  .container--narrow {
+    padding-inline: 1rem;
+  }
+}

@@ -9,7 +9,9 @@ app-alert {
 
 .profile-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(22rem, 1fr));
+  /* 22rem is 352px: wider than a 360px phone minus its gutters, so this overflowed
+     instead of stacking. 17rem still gives two columns on a tablet. */
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
   gap: var(--space-4);
   align-items: start;
 }

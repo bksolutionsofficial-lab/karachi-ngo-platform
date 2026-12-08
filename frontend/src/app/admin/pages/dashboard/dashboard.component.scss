@@ -55,7 +55,9 @@
 
 .panels {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  /* min() keeps the floor below the viewport width, so a phone gets one full-width
+     panel rather than a horizontally scrolling one. */
+  grid-template-columns: repeat(auto-fit, minmax(min(20rem, 100%), 1fr));
   gap: var(--space-4);
   margin-top: var(--space-6);
 }

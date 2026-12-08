@@ -1,5 +1,9 @@
 :host {
   display: block;
+  /* The table below is wider than a phone. Containing the overflow here means the page
+     itself never scrolls sideways -- only the table does. */
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .filter-bar {
@@ -43,8 +47,13 @@ app-alert {
 }
 
 /* Shared table styling available to projected content. */
+/* A data table cannot reflow onto a 360px screen without becoming unreadable, so it gets
+   its own horizontal scroll area instead of widening the whole admin page. The min-width
+   keeps the columns legible at the cost of scrolling, which is the trade this layout
+   wants; the alternative is four words per line. */
 :host ::ng-deep .data-table {
   width: 100%;
+  min-width: 40rem;
   border-collapse: collapse;
   font-size: var(--text-sm);
 
