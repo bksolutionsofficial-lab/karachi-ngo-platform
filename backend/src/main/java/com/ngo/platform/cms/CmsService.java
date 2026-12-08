@@ -216,6 +216,77 @@ public class CmsService {
                 .toList();
     }
 
+    /**
+     * Create an additional homepage section.
+     *
+     * <p>The table allows many rows of one type — a hero, a second hero, a third — because
+     * {@code section_key} is unique but {@code section_type} is not. A visitor should see one
+     * headline at a time and scroll through the rest, which is what the public page does with
+     * every enabled HERO row.
+     *
+     * <p>Only HERO may be created this way. The other types are structural: the homepage
+     * renders exactly one programmes block, one news block, and so on, driven by the sections
+     * the seed defines. Letting an editor add a second NEWS block would create a section
+     * nothing renders, and a form that saves data no one can see is worse than no form.
+     */
+    @Transactional
+    public HomepageSectionDto createSection(HomepageSectionDto request, UserPrincipal actor) {
+        if (!"HERO".equals(request.sectionType())) {
+            throw new IllegalArgumentException(
+                    "Only HERO sections can be added. Every other type is a single structural "
+                            + "block; edit the existing one instead.");
+        }
+        String key = uniqueSectionKey(request.sectionKey());
+        HomepageSection section = new HomepageSection();
+        section.setSectionKey(key);
+        section.setSectionType("HERO");
+        section.setTitle(trim(request.title()));
+        section.setSubtitle(trim(request.subtitle()));
+        section.setBody(htmlSanitizer.sanitize(request.body()));
+        section.setImageId(request.imageId());
+        section.setCtaLabel(trim(request.ctaLabel()));
+        section.setCtaUrl(trim(request.ctaUrl()));
+        section.setSecondaryCtaLabel(trim(request.secondaryCtaLabel()));
+        section.setSecondaryCtaUrl(trim(request.secondaryCtaUrl()));
+        section.setSortOrder(request.sortOrder() == null ? 0 : request.sortOrder());
+        section.setEnabled(request.enabled());
+        sectionRepository.save(section);
+        auditService.record(AuditAction.CONTENT_CREATED, AuditModule.CMS, "HomepageSection",
+                section.getId(), "Created homepage section " + key, null);
+        return HomepageSectionDto.from(section, contentMapper.mediaUrl(section.getImageId()));
+    }
+
+    @Transactional
+    public void deleteSection(Long id, UserPrincipal actor) {
+        HomepageSection section = sectionRepository.findById(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Homepage section", id));
+        if (!"HERO".equals(section.getSectionType())) {
+            throw new IllegalArgumentException(
+                    "Only HERO sections can be deleted. The other sections are structural.");
+        }
+        // The homepage must always have a headline. Allowing the last hero to be removed
+        // would leave the top of the site blank with no explanation in the UI.
+        long heroes = sectionRepository.findBySectionTypeOrderBySortOrderAsc("HERO").size();
+        if (heroes <= 1) {
+            throw new IllegalArgumentException(
+                    "This is the only hero slide. Add another before deleting this one.");
+        }
+        sectionRepository.delete(section);
+        auditService.record(AuditAction.CONTENT_DELETED, AuditModule.CMS, "HomepageSection", id,
+                "Deleted homepage section " + section.getSectionKey(), null);
+    }
+
+    /** Suffix a key until it is free, so an editor never sees a constraint violation. */
+    private String uniqueSectionKey(String requested) {
+        String base = (requested == null || requested.isBlank()) ? "hero" : requested.trim();
+        String candidate = base;
+        int suffix = 2;
+        while (sectionRepository.findBySectionKey(candidate).isPresent()) {
+            candidate = base + "-" + suffix++;
+        }
+        return candidate;
+    }
+
     @Transactional
     public HomepageSectionDto updateSection(Long id, HomepageSectionDto request, UserPrincipal actor) {
         HomepageSection section = sectionRepository.findById(id)

@@ -1,5 +1,14 @@
 import { DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  OnDestroy,
+  computed,
+  inject,
+  signal,
+  viewChild,
+} from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
@@ -15,6 +24,7 @@ import {
   ReportDocument,
 } from '../../../core/models/content.models';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 
 /**
@@ -37,7 +47,8 @@ const PHOTO = {
 /** Cycled through cards that have no CMS image, offset so neighbours differ. */
 const PHOTO_SET = [PHOTO.literacy, PHOTO.girls, PHOTO.training, PHOTO.teacher, PHOTO.community];
 
-interface HeroContent {
+interface HeroSlide {
+  id: number;
   eyebrow: string;
   title: string;
   body: string;
@@ -46,6 +57,7 @@ interface HeroContent {
   secondaryLabel: string;
   secondaryUrl: string;
   imageUrl: string;
+  imageAlt: string;
 }
 
 interface StoryQuote {
@@ -76,11 +88,11 @@ interface StoryQuote {
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DecimalPipe, ButtonComponent, SkeletonComponent],
+  imports: [RouterLink, DecimalPipe, ButtonComponent, SkeletonComponent, IconComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
+export class HomeComponent implements OnDestroy {
   private readonly content = inject(PublicContentService);
   private readonly settingsService = inject(SettingsService);
   private readonly seo = inject(SeoService);
@@ -100,34 +112,129 @@ export class HomeComponent {
     return this.sections().find((candidate) => candidate.sectionKey === key && candidate.enabled);
   }
 
-  protected readonly hero = computed<HeroContent>(() => {
-    const section = this.section('hero');
-    return {
-      eyebrow: section?.subtitle || 'Education, built with Karachi',
-      title: section?.title || 'Every child deserves a classroom worth walking to.',
-      body:
-        section?.body ||
-        'We work alongside communities across Karachi so that quality education is reachable — ' +
-          'safe classrooms, trained teachers, and learning that starts where each child actually is.',
-      primaryLabel: section?.ctaLabel || 'Explore our programmes',
-      primaryUrl: section?.ctaUrl || '/programs',
-      secondaryLabel: section?.secondaryCtaLabel || 'Volunteer with us',
-      secondaryUrl: section?.secondaryCtaUrl || '/volunteer',
-      imageUrl: section?.imageUrl || PHOTO.hero,
-    };
+  /**
+   * Every enabled HERO section, in the order an editor set.
+   *
+   * This used to read the one key `hero`. The table always allowed more — `section_key` is
+   * unique, `section_type` is not — so a second and third row of type HERO were always
+   * legal; the page simply never looked for them. Reading the type instead of the key means
+   * adding a slide is an editorial decision, not a deployment.
+   *
+   * If no HERO row is enabled the page still needs a headline, so the bundled default is
+   * returned as a single slide. A blank top of homepage is not a design.
+   */
+  protected readonly heroSlides = computed<HeroSlide[]>(() => {
+    const heroes = this.sections()
+      .filter((section) => section.sectionType === 'HERO' && section.enabled)
+      .sort((a, b) => a.sortOrder - b.sortOrder);
+
+    if (heroes.length === 0) {
+      return [
+        {
+          id: 0,
+          eyebrow: 'Education, built with Karachi',
+          title: 'Every child deserves a classroom worth walking to.',
+          body:
+            'We work alongside communities across Karachi so that quality education is reachable — ' +
+            'safe classrooms, trained teachers, and learning that starts where each child actually is.',
+          primaryLabel: 'Explore our programmes',
+          primaryUrl: '/programs',
+          secondaryLabel: 'Volunteer with us',
+          secondaryUrl: '/volunteer',
+          imageUrl: PHOTO.hero,
+          imageAlt: 'A classroom of students working together at their desks',
+        },
+      ];
+    }
+
+    return heroes.map((section, index) => ({
+      id: section.id,
+      eyebrow: section.subtitle || 'Education, built with Karachi',
+      title: section.title || 'Every child deserves a classroom worth walking to.',
+      body: section.body || '',
+      primaryLabel: section.ctaLabel || 'Explore our programmes',
+      primaryUrl: section.ctaUrl || '/programs',
+      secondaryLabel: section.secondaryCtaLabel || 'Volunteer with us',
+      secondaryUrl: section.secondaryCtaUrl || '/volunteer',
+      imageUrl: section.imageUrl || PHOTO_SET[index % PHOTO_SET.length],
+      // A CMS photograph is described by its title, which the editor controls; the bundled
+      // fallback is described here, because it is a picture of children and "classroom" is
+      // not an adequate description of it.
+      imageAlt: section.imageUrl
+        ? section.title || 'Our classroom'
+        : 'A classroom of students working together at their desks',
+    }));
   });
 
+  /** The visible slide. One slide means no timer and no controls. */
+  protected readonly activeSlide = signal(0);
+  protected readonly slideCount = computed(() => this.heroSlides().length);
+  protected readonly hasSlides = computed(() => this.slideCount() > 1);
+
+  protected readonly currentSlide = computed(
+    () => this.heroSlides()[this.activeSlide()] ?? this.heroSlides()[0],
+  );
+
+  protected goToSlide(index: number): void {
+    const count = this.slideCount();
+    if (count === 0) return;
+    this.activeSlide.set(((index % count) + count) % count);
+    this.restartAutoplay();
+  }
+
+  protected nextSlide(): void {
+    this.goToSlide(this.activeSlide() + 1);
+  }
+
+  protected previousSlide(): void {
+    this.goToSlide(this.activeSlide() - 1);
+  }
+
   /**
-   * The hero image's alt text. A CMS-uploaded photograph is described by its editor; the bundled
-   * fallback is described here, because it is a picture of children and "classroom" is not an
-   * adequate description of it.
+   * Autoplay, paused whenever a person is interacting.
+   *
+   * WCAG 2.2.2 asks that anything moving for more than five seconds can be paused; the
+   * hover/focus pause plus the explicit controls satisfy that. It also stops on
+   * `prefers-reduced-motion`, where an auto-advancing headline is exactly the motion the
+   * setting exists to suppress.
    */
-  protected readonly heroAlt = computed(() => {
-    const section = this.section('hero');
-    return section?.imageUrl
-      ? section.title || 'Our classroom'
-      : 'A classroom of students working together at their desks';
-  });
+  private autoplayHandle: ReturnType<typeof setInterval> | null = null;
+  private readonly motionQuery =
+    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+      ? window.matchMedia('(prefers-reduced-motion: reduce)')
+      : null;
+
+  protected readonly autoplayPaused = signal(false);
+
+  private startOrStopAutoplay(): void {
+    this.stopAutoplay();
+    if (!this.hasSlides() || this.autoplayPaused() || this.motionQuery?.matches) return;
+    this.autoplayHandle = setInterval(() => {
+      this.activeSlide.update((current) => (current + 1) % this.slideCount());
+    }, 7000);
+  }
+
+  private stopAutoplay(): void {
+    if (this.autoplayHandle !== null) {
+      clearInterval(this.autoplayHandle);
+      this.autoplayHandle = null;
+    }
+  }
+
+  /** A manual interaction resets the clock, so a click never causes an immediate jump. */
+  private restartAutoplay(): void {
+    this.startOrStopAutoplay();
+  }
+
+  protected pauseAutoplay(): void {
+    this.autoplayPaused.set(true);
+    this.stopAutoplay();
+  }
+
+  protected resumeAutoplay(): void {
+    this.autoplayPaused.set(false);
+    this.startOrStopAutoplay();
+  }
 
   // ---- 2. Impact ------------------------------------------------------------------------
 
@@ -140,12 +247,95 @@ export class HomeComponent {
    * Programmes to show: featured ones first, then fill from the rest, capped at three. An editor
    * who has not ticked "featured" on anything still gets a populated section.
    */
+  /**
+   * Every programme, featured first.
+   *
+   * This used to end in `.slice(0, 3)`, which meant a fourth programme existed in the
+   * database, was editable in the admin panel, and never appeared on the homepage — the
+   * section silently cap'd at three with nothing in the UI to say so. A row of cards that
+   * scrolls sideways shows all of them without making a phone scroll through seven.
+   */
   protected readonly programCards = computed(() => {
     const all = this.programs();
     const featured = all.filter((program) => program.featured);
     const rest = all.filter((program) => !program.featured);
-    return [...featured, ...rest].slice(0, 3);
+    return [...featured, ...rest];
   });
+
+  // ---- programmes carousel ---------------------------------------------------------------
+
+  /** How many cards fit at once. Read from the scroll container rather than assumed. */
+  protected readonly programPages = computed(() => {
+    const total = this.programCards().length;
+    const perView = this.programsPerView();
+    return Math.max(1, Math.ceil(total / perView));
+  });
+
+  protected readonly programsPerView = signal(3);
+  protected readonly programPage = signal(0);
+
+  /** The scroll track, so the measurement and resize handling have something to measure. */
+  private readonly programsTrack = viewChild<ElementRef<HTMLElement>>('track');
+
+  /** Page indices for the dots. A computed, so the template does not build an array per check. */
+  protected readonly programPageIndexes = computed(() =>
+    Array.from({ length: this.programPages() }, (_, index) => index),
+  );
+
+  /**
+   * Measure the card width and the container width, so "a page" is however many cards the
+   * current viewport actually shows. Hard-coding 3 breaks at 320px, where one card is wider
+   * than the screen.
+   *
+   * Bound to the track after render and on resize. Reading layout in the template would be
+   * one forced reflow per change-detection pass; this runs once per size change.
+   */
+  protected measurePrograms(track: HTMLElement): void {
+    const card = track.querySelector<HTMLElement>('.program-card');
+    if (!card) return;
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || '0') || 0;
+    const perView = Math.max(1, Math.round((track.clientWidth + gap) / (card.offsetWidth + gap)));
+    this.programsPerView.set(perView);
+    this.programPage.set(0);
+  }
+
+  protected scrollPrograms(track: HTMLElement, direction: 1 | -1): void {
+    const card = track.querySelector<HTMLElement>('.program-card');
+    if (!card) return;
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || '0') || 0;
+    const step = (card.offsetWidth + gap) * direction;
+
+    const maxScroll = track.scrollWidth - track.clientWidth;
+    const target = Math.max(0, Math.min(maxScroll, track.scrollLeft + step));
+    track.scrollTo({ left: target, behavior: this.motionQuery?.matches ? 'auto' : 'smooth' });
+  }
+
+  /** Keep the dots in step with momentum scrolling, not only with the buttons. */
+  protected onProgramsScroll(track: HTMLElement): void {
+    const card = track.querySelector<HTMLElement>('.program-card');
+    if (!card) return;
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || '0') || 0;
+    const step = (card.offsetWidth + gap) * this.programsPerView();
+    this.programPage.set(step > 0 ? Math.round(track.scrollLeft / step) : 0);
+  }
+
+  /** Re-measure when the viewport crosses a breakpoint, so the dots match the cards. */
+  private readonly onResize = (): void => {
+    const track = this.programsTrack()?.nativeElement;
+    if (track) this.measurePrograms(track);
+  };
+
+  protected goToProgramPage(track: HTMLElement, page: number): void {
+    const card = track.querySelector<HTMLElement>('.program-card');
+    if (!card) return;
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || '0') || 0;
+    const step = (card.offsetWidth + gap) * this.programsPerView();
+    track.scrollTo({ left: page * step, behavior: this.motionQuery?.matches ? 'auto' : 'smooth' });
+  }
 
   protected programImage(index: number, program: Program): string {
     return program.coverImageUrl || PHOTO_SET[index % PHOTO_SET.length];
@@ -273,6 +463,23 @@ export class HomeComponent {
       this.metrics.set(metrics);
       this.reports.set(reports);
       this.loading.set(false);
+      // Sections arrive asynchronously, so autoplay cannot start in the constructor: there
+      // is one slide (the fallback) and nothing to rotate to.
+      this.startOrStopAutoplay();
+      // The programmes strip is created by the same change detection that just ran, so the
+      // ViewChild is not populated until the next tick.
+      queueMicrotask(() => this.onResize());
     });
+
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', this.onResize, { passive: true });
+    }
+  }
+
+  ngOnDestroy(): void {
+    this.stopAutoplay();
+    if (typeof window !== 'undefined') {
+      window.removeEventListener('resize', this.onResize);
+    }
   }
 }

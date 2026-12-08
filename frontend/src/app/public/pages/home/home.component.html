@@ -6,27 +6,51 @@
 -->
 
 <!-- ================================================================= 1. HERO -->
-<section class="hero" aria-labelledby="hero-title">
+<!--
+  A headline slideshow. Each enabled HERO section in the CMS is one slide; editors add and
+  order them in the admin panel, so rotating the top of the site is an editorial decision.
+
+  Accessibility choices, because an auto-advancing hero is the most common way to fail
+  WCAG 2.2.2:
+    - The region is a live region only when it rotates, so a screen reader is told the
+      headline changed instead of hearing it once and losing it.
+    - Hover and keyboard focus both pause it, and the pause is not a hidden setting.
+    - prefers-reduced-motion stops it entirely — an auto-advancing headline is exactly the
+      motion that setting exists to suppress.
+    - Every control is a real button with a name; the dots carry "Show slide N of M".
+-->
+<section
+  class="hero"
+  [class.hero--single]="!hasSlides()"
+  aria-labelledby="hero-title"
+  (mouseenter)="pauseAutoplay()"
+  (mouseleave)="resumeAutoplay()"
+  (focusin)="pauseAutoplay()"
+  (focusout)="resumeAutoplay()"
+>
   <span class="hero__wash" aria-hidden="true"></span>
   <span class="hero__ring" aria-hidden="true"></span>
 
   <div class="hero__inner container">
-    <div class="hero__copy">
+    <div class="hero__copy" [attr.aria-live]="hasSlides() ? 'polite' : null">
       <p class="eyebrow hero__eyebrow">
         <span class="hero__dot" aria-hidden="true"></span>
-        {{ hero().eyebrow }}
+        {{ currentSlide().eyebrow }}
       </p>
 
-      <h1 class="hero__title" id="hero-title">{{ hero().title }}</h1>
+      <!-- One h1 for the document; the slide counter tells a reader there are more. -->
+      <h1 class="hero__title" id="hero-title">{{ currentSlide().title }}</h1>
 
-      <p class="hero__body">{{ hero().body }}</p>
+      @if (currentSlide().body) {
+        <p class="hero__body">{{ currentSlide().body }}</p>
+      }
 
       <div class="hero__actions">
-        <app-button [link]="hero().primaryUrl" size="lg" variant="primary">
-          {{ hero().primaryLabel }}
+        <app-button [link]="currentSlide().primaryUrl" size="lg" variant="primary">
+          {{ currentSlide().primaryLabel }}
         </app-button>
-        <app-button [link]="hero().secondaryUrl" size="lg" variant="ghost">
-          {{ hero().secondaryLabel }}
+        <app-button [link]="currentSlide().secondaryUrl" size="lg" variant="ghost">
+          {{ currentSlide().secondaryLabel }}
         </app-button>
       </div>
 
@@ -57,16 +81,37 @@
 
     <div class="hero__media">
       <figure class="hero__frame">
-        @if (hero().imageUrl) {
+        @for (slide of heroSlides(); track slide.id; let i = $index) {
           <img
             class="hero__image"
-            [src]="hero().imageUrl"
-            [alt]="heroAlt()"
+            [class.hero__image--active]="i === activeSlide()"
+            [src]="slide.imageUrl"
+            [alt]="i === activeSlide() ? slide.imageAlt : ''"
             width="760"
             height="860"
-            fetchpriority="high"
+            [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+            [attr.loading]="i === 0 ? 'eager' : 'lazy'"
             decoding="async"
           />
+        }
+
+        @if (hasSlides()) {
+          <button
+            type="button"
+            class="hero__arrow hero__arrow--prev"
+            (click)="previousSlide()"
+            aria-label="Previous slide"
+          >
+            <app-icon name="chevron-right" [size]="20" />
+          </button>
+          <button
+            type="button"
+            class="hero__arrow hero__arrow--next"
+            (click)="nextSlide()"
+            aria-label="Next slide"
+          >
+            <app-icon name="chevron-right" [size]="20" />
+          </button>
         }
       </figure>
 
@@ -75,6 +120,21 @@
         <span aria-hidden="true"></span>
         Classroom, Karachi
       </p>
+
+      @if (hasSlides()) {
+        <div class="hero__dots" role="group" aria-label="Choose a slide">
+          @for (slide of heroSlides(); track slide.id; let i = $index) {
+            <button
+              type="button"
+              class="hero__dot-btn"
+              [class.hero__dot-btn--active]="i === activeSlide()"
+              [attr.aria-current]="i === activeSlide() ? 'true' : null"
+              [attr.aria-label]="'Show slide ' + (i + 1) + ' of ' + slideCount()"
+              (click)="goToSlide(i)"
+            ></button>
+          }
+        </div>
+      }
     </div>
   </div>
 </section>
@@ -137,40 +197,85 @@
           </p>
         </header>
 
-        <ul class="grid grid-3" role="list">
-          @for (program of programCards(); track program.id; let i = $index) {
-            <li class="card program-card">
-              <a
-                class="program-card__media"
-                [routerLink]="['/programs', program.slug]"
-                tabindex="-1"
-                aria-hidden="true"
-              >
-                <img
-                  [src]="programImage(i, program)"
-                  alt=""
-                  width="640"
-                  height="460"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </a>
-              <div class="program-card__body">
-                <h3 class="program-card__title">
-                  <a [routerLink]="['/programs', program.slug]">{{ program.title }}</a>
-                </h3>
-                @if (program.shortDescription) {
-                  <p class="program-card__text">{{ program.shortDescription }}</p>
-                }
-                <a class="text-link" [routerLink]="['/programs', program.slug]">
-                  Learn more
-                  <span class="sr-only">about {{ program.title }}</span>
-                  <span aria-hidden="true">→</span>
+        <!--
+          A scrolling strip, not a three-column grid. Every programme is here; the strip is
+          what keeps seven of them from turning a phone into a five-screen scroll.
+          The track is focusable and scrollable by keyboard, and the arrows are an
+          affordance rather than the only way through.
+        -->
+        <div class="programs-carousel">
+          <ul
+            class="programs-track"
+            role="list"
+            tabindex="0"
+            aria-label="Programmes"
+            (scroll)="onProgramsScroll(track)"
+            #track
+          >
+            @for (program of programCards(); track program.id; let i = $index) {
+              <li class="card program-card">
+                <a
+                  class="program-card__media"
+                  [routerLink]="['/programs', program.slug]"
+                  tabindex="-1"
+                  aria-hidden="true"
+                >
+                  <img
+                    [src]="programImage(i, program)"
+                    alt=""
+                    width="640"
+                    height="460"
+                    loading="lazy"
+                    decoding="async"
+                  />
                 </a>
-              </div>
-            </li>
+                <div class="program-card__body">
+                  <h3 class="program-card__title">
+                    <a [routerLink]="['/programs', program.slug]">{{ program.title }}</a>
+                  </h3>
+                  @if (program.shortDescription) {
+                    <p class="program-card__text">{{ program.shortDescription }}</p>
+                  }
+                  <a class="text-link" [routerLink]="['/programs', program.slug]">
+                    Learn more
+                    <span class="sr-only">about {{ program.title }}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </li>
+            }
+          </ul>
+
+          @if (programCards().length > programsPerView()) {
+            <button
+              type="button"
+              class="programs-arrow programs-arrow--prev"
+              (click)="scrollPrograms(track, -1)"
+              aria-label="Previous programmes"
+            >
+              <app-icon name="chevron-right" [size]="20" />
+            </button>
+            <button
+              type="button"
+              class="programs-arrow programs-arrow--next"
+              (click)="scrollPrograms(track, 1)"
+              aria-label="More programmes"
+            >
+              <app-icon name="chevron-right" [size]="20" />
+            </button>
+            <div class="programs-dots" role="group" aria-label="Programme pages">
+              @for (page of programPageIndexes(); track page) {
+                <button
+                  type="button"
+                  class="programs-dot"
+                  [class.programs-dot--active]="page === programPage()"
+                  [attr.aria-label]="'Show programmes, page ' + (page + 1)"
+                  (click)="goToProgramPage(track, page)"
+                ></button>
+              }
+            </div>
           }
-        </ul>
+        </div>
 
         <p class="section-foot">
           <a class="text-link text-link--strong" routerLink="/programs">

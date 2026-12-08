@@ -14,6 +14,7 @@ import jakarta.validation.Valid;
 import java.util.List;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -118,6 +119,25 @@ public class CmsAdminController {
                                                             @Valid @RequestBody HomepageSectionDto request,
                                                             @AuthenticationPrincipal UserPrincipal actor) {
         return ResponseEntity.ok(cmsService.updateSection(id, request, actor));
+    }
+
+    @PostMapping("/homepage")
+    @PreAuthorize("hasAuthority('MANAGE_HOMEPAGE')")
+    @Operation(summary = "Add a hero slide")
+    public ResponseEntity<HomepageSectionDto> createSection(
+            @Valid @RequestBody HomepageSectionDto request,
+            @AuthenticationPrincipal UserPrincipal actor) {
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(cmsService.createSection(request, actor));
+    }
+
+    @DeleteMapping("/homepage/{id}")
+    @PreAuthorize("hasAuthority('MANAGE_HOMEPAGE')")
+    @Operation(summary = "Remove a hero slide")
+    public ResponseEntity<Void> deleteSection(@PathVariable Long id,
+                                              @AuthenticationPrincipal UserPrincipal actor) {
+        cmsService.deleteSection(id, actor);
+        return ResponseEntity.noContent().build();
     }
 
     // ---- Navigation ----

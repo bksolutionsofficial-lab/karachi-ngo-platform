@@ -79,6 +79,16 @@ export class CmsAdminService {
     return this.api.put<HomepageSection>(`/admin/cms/homepage/${id}`, payload);
   }
 
+  /** Add a hero slide. Only HERO is accepted; the server rejects the other types. */
+  createSection(payload: Partial<HomepageSection>): Observable<HomepageSection> {
+    return this.api.post<HomepageSection>('/admin/cms/homepage', payload);
+  }
+
+  /** Remove a hero slide. The server refuses to delete the last one. */
+  deleteSection(id: number): Observable<void> {
+    return this.api.delete<void>(`/admin/cms/homepage/${id}`);
+  }
+
   navigation(location: string): Observable<NavItem[]> {
     return this.api.get<NavItem[]>('/admin/cms/navigation', { location });
   }

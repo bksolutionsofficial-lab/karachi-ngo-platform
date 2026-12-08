@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { catchError, of } from 'rxjs';
 import { HomepageSection } from '../../../core/models/content.models';
 import { CmsAdminService, MediaAdminService } from '../../../core/services/content-admin.service';
 import { ToastService } from '../../../core/services/toast.service';
+import { ConfirmService } from '../../../core/services/confirm.service';
+import { AuthStore } from '../../../core/auth/auth.store';
 import { PageHeaderComponent } from '../../../shared/components/page-header/page-header.component';
 import { FormFieldComponent } from '../../../shared/components/form-field/form-field.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
@@ -40,7 +42,19 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
       eyebrow="Website content"
     >
       <app-button variant="ghost" size="sm" link="/admin/cms/pages">← Pages</app-button>
+      @if (store.can('MANAGE_HOMEPAGE')) {
+        <app-button size="sm" [loading]="addingSlide()" (pressed)="addSlide()">
+          Add a hero slide
+        </app-button>
+      }
     </app-page-header>
+
+    @if (heroCount() < 2) {
+      <app-alert tone="info" title="The hero shows one slide">
+        Add a second slide to make the headline rotate. The public page shows every visible HERO
+        section, in this order, one at a time.
+      </app-alert>
+    }
 
     <app-impact-metrics-editor />
 
@@ -89,6 +103,16 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
                 >
                   ↓
                 </button>
+                @if (section.sectionType === 'HERO' && heroCount() > 1) {
+                  <button
+                    type="button"
+                    class="remove"
+                    (click)="removeSlide(section)"
+                    [attr.aria-label]="'Delete slide ' + section.sectionKey"
+                  >
+                    Delete
+                  </button>
+                }
               </div>
             </header>
 
@@ -231,6 +255,25 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
         border-color: var(--brand-primary);
         color: var(--brand-primary);
       }
+      .remove {
+        padding: 0 0.7rem;
+        height: 1.9rem;
+        border: 1px solid var(--border-subtle);
+        border-radius: var(--radius-sm);
+        background: var(--surface-raised);
+        color: var(--danger-text-on-soft);
+        font-size: var(--text-xs);
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .remove:hover {
+        border-color: var(--danger);
+        background: var(--danger-soft);
+      }
+      .remove:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
       .move:disabled {
         opacity: 0.35;
         cursor: not-allowed;
@@ -257,6 +300,15 @@ export class HomepageEditorComponent {
   private readonly media = inject(MediaAdminService);
   private readonly toast = inject(ToastService);
   private readonly fb = inject(FormBuilder);
+  private readonly confirm = inject(ConfirmService);
+  protected readonly store = inject(AuthStore);
+
+  protected readonly addingSlide = signal(false);
+
+  /** How many HERO rows exist. The hero must keep at least one, and the hint depends on it. */
+  protected readonly heroCount = computed(
+    () => this.sections().filter((section) => section.sectionType === 'HERO').length,
+  );
 
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
@@ -347,6 +399,68 @@ export class HomepageEditorComponent {
         error: (error: ApiError) => this.toast.error('Upload failed', error.message),
       });
     };
+  }
+
+  /**
+   * Add a hero slide.
+   *
+   * The new slide starts hidden, with no copy and no photograph. Creating it visible would
+   * put an empty headline at the top of the live site the moment an editor clicked once;
+   * starting hidden means the sequence is "add, write, upload, then show" and nothing is
+   * published by accident. sortOrder places it after every existing hero.
+   */
+  protected addSlide(): void {
+    this.addingSlide.set(true);
+    const lastHeroOrder = this.sections()
+      .filter((section) => section.sectionType === 'HERO')
+      .reduce((max, section) => Math.max(max, section.sortOrder), 0);
+
+    this.cms
+      .createSection({
+        sectionType: 'HERO',
+        sectionKey: 'hero',
+        title: '',
+        subtitle: '',
+        body: '',
+        sortOrder: lastHeroOrder + 1,
+        enabled: false,
+      } as Partial<HomepageSection>)
+      .subscribe({
+        next: () => {
+          this.addingSlide.set(false);
+          this.toast.success('Slide added — it is hidden until you show it');
+          this.load();
+        },
+        error: (error: ApiError) => {
+          this.addingSlide.set(false);
+          this.toast.error('Could not add the slide', error.message);
+        },
+      });
+  }
+
+  /**
+   * Delete a hero slide.
+   *
+   * The button is hidden when it is the only slide, and the server refuses as well — a UI
+   * rule is not a guarantee when the API can be called directly.
+   */
+  protected async removeSlide(section: HomepageSection): Promise<void> {
+    const confirmed = await this.confirm.ask({
+      title: 'Delete this slide?',
+      message: 'The slide is removed from the homepage. The rest of the hero is unchanged.',
+      confirmLabel: 'Delete slide',
+      tone: 'danger',
+    });
+    if (!confirmed) {
+      return;
+    }
+    this.cms.deleteSection(section.id).subscribe({
+      next: () => {
+        this.toast.success('Slide deleted');
+        this.load();
+      },
+      error: (error: ApiError) => this.toast.error('Could not delete the slide', error.message),
+    });
   }
 
   private load(): void {
