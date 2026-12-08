@@ -8,8 +8,9 @@
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
     "check:tokens": "node scripts/check-css-tokens.mjs",
-    "verify": "npm run check:tokens && npm run build",
-    "mock:api": "node scripts/mock-api.mjs"
+    "verify": "npm run check:tokens && npm run check:routes && npm run build",
+    "mock:api": "node scripts/mock-api.mjs",
+    "check:routes": "node scripts/check-routes.mjs"
   },
   "private": true,
   "packageManager": "npm@10.9.8",

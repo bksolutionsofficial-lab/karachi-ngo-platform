@@ -579,6 +579,18 @@ export const routes: Routes = [
           ),
         data: { slug: 'terms-and-conditions' },
       },
+      // Legacy legal URLs. The seeded footer navigation points at /legal/privacy-policy
+      // and /legal/terms-and-conditions, while the routes above serve the same pages
+      // at the root. Both must work: the seed is data an editor can edit, and a
+      // link that 404s is not a palette problem.
+      {
+        path: 'legal/:slug',
+        title: 'Legal',
+        loadComponent: () =>
+          import('./public/pages/legal-page/legal-page.component').then(
+            (m) => m.LegalPageComponent,
+          ),
+      },
       // Any further CMS page an editor creates is served by this generic template.
       {
         path: 'pages/:slug',
