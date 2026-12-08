@@ -11,6 +11,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { ImageUploadComponent } from '../../../shared/components/image-upload/image-upload.component';
 import { ApiError } from '../../../core/models/api.models';
+import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component';
 
 /**
  * Homepage section editor.
@@ -30,6 +31,7 @@ import { ApiError } from '../../../core/models/api.models';
     AlertComponent,
     SkeletonComponent,
     ImageUploadComponent,
+    ImpactMetricsEditorComponent,
   ],
   template: `
     <app-page-header
@@ -39,6 +41,8 @@ import { ApiError } from '../../../core/models/api.models';
     >
       <app-button variant="ghost" size="sm" link="/admin/cms/pages">← Pages</app-button>
     </app-page-header>
+
+    <app-impact-metrics-editor />
 
     @if (error()) {
       <app-alert tone="danger" title="Sections could not be loaded">{{ error() }}</app-alert>

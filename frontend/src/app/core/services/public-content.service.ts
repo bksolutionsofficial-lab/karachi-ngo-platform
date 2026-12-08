@@ -6,6 +6,7 @@ import {
   EventItem,
   GalleryAlbum,
   HomepageSection,
+  ImpactMetric,
   NavItem,
   NewsArticle,
   NewsCategory,
@@ -41,6 +42,14 @@ export class PublicContentService {
 
   homepage(): Observable<HomepageSection[]> {
     return this.cache('homepage', () => this.api.get<HomepageSection[]>('/public/cms/homepage'));
+  }
+
+  /**
+   * Verified headline metrics. Empty until an editor publishes them with a source — the
+   * homepage hides the section in that case rather than showing zeroes.
+   */
+  impactMetrics(): Observable<ImpactMetric[]> {
+    return this.cache('impact-metrics', () => this.api.get<ImpactMetric[]>('/public/impact'));
   }
 
   navigation(location: 'HEADER' | 'FOOTER' | 'FOOTER_LEGAL'): Observable<NavItem[]> {

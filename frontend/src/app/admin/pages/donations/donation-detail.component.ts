@@ -179,7 +179,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
       }
       .detail-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(19rem, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
         gap: var(--space-4);
         align-items: start;
       }

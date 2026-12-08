@@ -144,7 +144,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
     `
       .album-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
         gap: var(--space-4);
         margin: 0;
         padding: 0;

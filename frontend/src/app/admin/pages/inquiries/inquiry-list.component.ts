@@ -192,7 +192,7 @@ import { FormFieldComponent } from '../../../shared/components/form-field/form-f
       .facts {
         margin: 0 0 var(--space-4);
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
         gap: var(--space-3);
         padding: var(--space-4);
         background: var(--surface-sunken);

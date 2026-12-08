@@ -176,7 +176,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
       }
       .image-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(12rem, 100%), 1fr));
         gap: var(--space-3);
         margin: 0;
         padding: 0;
@@ -237,7 +237,7 @@ import { ModalComponent } from '../../../shared/components/modal/modal.component
       }
       .picker-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
         gap: var(--space-2);
         margin: 0;
         padding: 0;

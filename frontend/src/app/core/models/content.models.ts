@@ -31,6 +31,20 @@ export interface HomepageSection {
   enabled: boolean;
 }
 
+/**
+ * A headline number on the homepage.
+ *
+ * The backend returns only metrics that an editor published AND recorded a source for, so an
+ * empty array means "nothing configured yet", not "zero". The homepage treats those two cases
+ * differently: it hides the section entirely rather than printing 0 students supported.
+ */
+export interface ImpactMetric {
+  key: string;
+  label: string;
+  value: number;
+  unit: string | null;
+}
+
 export interface CmsPage {
   id: number;
   slug: string;

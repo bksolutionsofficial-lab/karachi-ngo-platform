@@ -38,7 +38,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-5);
-  min-height: 4.5rem;
+  min-height: 4.75rem;
 }
 
 .brand {
@@ -78,6 +78,8 @@
 
 .brand__name {
   font-family: var(--font-display);
+  letter-spacing: -0.01em;
+  font-family: var(--font-display);
   font-size: 1.02rem;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -110,24 +112,53 @@
 }
 
 .primary-nav__link {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  padding: 0.5rem 0.65rem;
-  border-radius: var(--radius-sm);
+  padding: 0.5rem 0.7rem;
   font-size: var(--text-sm);
   font-weight: 550;
   color: var(--ink-700);
   text-decoration: none;
   white-space: nowrap;
+  transition: color var(--transition);
 
-  &:hover {
-    background: var(--surface-sunken);
-    color: var(--ink-900);
+  /* The rule is a pseudo-element so it can grow without moving the label. */
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0.7rem;
+    inset-block-end: 0.15rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--brand-secondary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform var(--transition);
   }
 
+  &:hover {
+    color: var(--ink-900);
+
+    &::after {
+      transform: scaleX(0.45);
+    }
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Active state carries weight as well as colour, so it is not colour-only. */
   &.is-active {
     color: var(--brand-primary-strong);
-    background: var(--brand-primary-soft);
+    font-weight: 650;
+
+    &::after {
+      transform: scaleX(1);
+    }
   }
 }
 
@@ -176,8 +207,10 @@
 .header-bar__actions {
   display: flex;
   align-items: center;
-  gap: var(--space-3);
+  gap: var(--space-4);
   flex: none;
+  padding-inline-start: var(--space-4);
+  border-inline-start: 1px solid var(--line-200);
 }
 
 .header-bar__secondary {
@@ -185,9 +218,16 @@
   font-weight: 550;
   color: var(--ink-600);
   text-decoration: none;
+  transition: color var(--transition);
 
   &:hover {
     color: var(--brand-primary);
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: var(--radius-sm);
   }
 }
 

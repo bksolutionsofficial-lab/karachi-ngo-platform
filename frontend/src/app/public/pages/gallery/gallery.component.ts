@@ -146,7 +146,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
       }
       .album__grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
         gap: var(--space-3);
         margin: 0;
         padding: 0;

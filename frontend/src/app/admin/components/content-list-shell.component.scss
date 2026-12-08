@@ -8,7 +8,7 @@
 
 .filter-bar {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) repeat(auto-fit, minmax(9rem, 12rem)) auto;
+  grid-template-columns: minmax(0, 1.5fr) repeat(auto-fit, minmax(min(9rem, 100%), 12rem)) auto;
   gap: var(--space-3);
   align-items: start;
   padding: var(--space-4) var(--space-5) var(--space-1);

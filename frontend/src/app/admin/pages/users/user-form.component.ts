@@ -162,7 +162,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       }
       .role-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+        grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr));
         gap: var(--space-2);
         margin-bottom: var(--space-4);
       }

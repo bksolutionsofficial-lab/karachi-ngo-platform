@@ -385,7 +385,9 @@
 }
 
 .dropdown--wide {
-  width: 20rem;
+  /* 20rem is wider than a 320px phone's content box; cap it so the panel never
+     pushes the page sideways on the narrowest screens. */
+  width: min(20rem, calc(100vw - 2rem));
   padding: 0;
 }
 
