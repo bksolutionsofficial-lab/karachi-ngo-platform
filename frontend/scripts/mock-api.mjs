@@ -500,33 +500,31 @@ const navigation = {
 };
 
 /**
- * Settings, in the shape the admin API uses (`key` / `value`) because `SettingsService` maps that
- * into its view model. Only the keys the public shell reads are supplied; everything else falls
- * back to the client-side defaults.
+ * Settings.
+ *
+ * The public endpoint returns a flat `{ "key": "value" }` map, not an array of rows — that shape
+ * belongs to the admin catalogue. The keys here are the ones `SettingsService.mapToPublic` reads;
+ * anything absent falls back to the client's neutral defaults, which is why the address lives in
+ * `contact.address_line1` / `_line2` rather than a single `contact.address`.
  */
-const settings = [
-  { key: 'site.name', value: 'Roshan Taleem Foundation' },
-  { key: 'site.tagline', value: 'Education, built with Karachi' },
-  {
-    key: 'site.description',
-    value: 'An education charity working with partner schools across Karachi.',
-  },
-  {
-    key: 'site.footer_about',
-    value:
-      'We support safe classrooms, trained teachers and children who are the first in their family to finish school.',
-  },
-  { key: 'contact.email', value: 'hello@roshantaleem.org' },
-  { key: 'contact.phone', value: '+92 21 3456 7890' },
-  { key: 'contact.address', value: '2nd Floor, 14-C, Shahrah-e-Faisal' },
-  { key: 'contact.city', value: 'Karachi' },
-  { key: 'contact.country', value: 'Pakistan' },
-  { key: 'contact.office_hours', value: 'Mon–Fri, 9am–5pm PKT' },
-  { key: 'footer.copyright', value: 'Registered charity. All rights reserved.' },
-  { key: 'social.facebook', value: 'https://facebook.com/' },
-  { key: 'social.instagram', value: 'https://instagram.com/' },
-  { key: 'social.linkedin', value: 'https://linkedin.com/' },
-];
+const settings = {
+  'site.name': 'Roshan Taleem Foundation',
+  'site.tagline': 'Education, built with Karachi',
+  'site.description': 'An education charity working with partner schools across Karachi.',
+  'site.footer_about':
+    'We support safe classrooms, trained teachers and children who are the first in their family to finish school.',
+  'contact.email': 'hello@roshantaleem.org',
+  'contact.phone': '+92 21 3456 7890',
+  'contact.address_line1': '2nd Floor, 14-C, Shahrah-e-Faisal',
+  'contact.address_line2': 'Sindhi Muslim Society',
+  'contact.city': 'Karachi',
+  'contact.country': 'Pakistan',
+  'contact.office_hours': 'Mon–Fri, 9am–5pm PKT',
+  'footer.copyright': 'Registered charity. All rights reserved.',
+  'social.facebook': 'https://facebook.com/',
+  'social.instagram': 'https://instagram.com/',
+  'social.linkedin': 'https://linkedin.com/',
+};
 
 /* ------------------------------------------------------------------ routing */
 
