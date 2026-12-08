@@ -130,7 +130,34 @@ found in twenty-five places, which is why it is a rule and not a tip.
   so a screen reader does not hear the same title twice. The link itself carries an `sr-only`
   disambiguator ("Learn more about …").
 
-## 8. Reusable pieces
+## 8. Two carousels, and why they are not one component
+
+The homepage has a hero slideshow and a programmes strip. They look similar and share two
+attributes — they scroll horizontally and they have dots — so the tempting move is one
+`CarouselComponent`. They are deliberately separate.
+
+| | Hero | Programmes |
+| --- | --- | --- |
+| Content | One slide at a time, full-bleed | As many cards as fit, peeking |
+| Advances | On a 7s timer, pausing on hover/focus | Only when the reader swipes or clicks |
+| Fails if it stops | Nothing is lost; it is one slide showing | Nothing is lost; the strip still scrolls |
+| A11y weight | Heavy: auto-advancing text is WCAG 2.2.2 territory | Light |
+
+The hero's complexity is almost entirely its pause, resume, reduced-motion and live-region
+behaviour. A programmes strip needs none of it. Merging them would put that machinery behind
+a flag, and a flag is how a component ends up doing both jobs badly.
+
+**Rules both follow**
+
+- Position is measured from rendered elements, never assumed. `programsPerView` reads the
+  card width and container width, so the dots stay truthful at 320px where one card fills
+  the screen. Hard-coding 3 was the original bug.
+- Dots are 8px with a 44px hit area from a pseudo-element. A dot you cannot tap is decoration.
+- Arrows appear on hover/focus, and are hidden on touch where the swipe is the affordance and
+  the arrows only cover the content.
+- `prefers-reduced-motion` stops the hero timer and disables smooth scrolling.
+
+## 9. Reusable pieces
 
 Two components exist because a pattern had already been written by hand several times.
 
@@ -140,6 +167,7 @@ Two components exist because a pattern had already been written by hand several 
 | `BreadcrumbComponent` | The trail itself, if you need it outside a detail layout. `Crumb {label, link?}`, last crumb linkless, `aria-current="page"` on it. |
 | `.prose` | Any CMS-rendered HTML. It is the only definition of prose typography — do not add a second. |
 | `.data-table` | Every admin list. Add `--stack` when cells can be labelled. |
+| `hero slides` | Not a component: every enabled `homepage_section` of type `HERO`, in `sort_order`. Adding one is a POST to `/admin/cms/homepage`; the public page reads the type, not a key, so no code change is needed. |
 | `app-icon` | Every glyph. `IconName` is a closed union; if you need a new one, add the path to `icon.component.ts` rather than pasting an SVG. |
 
 ### Fonts, colours, spacing
@@ -159,7 +187,7 @@ build narrative if a `var(--…)` resolves to nothing. The two ladders worth kno
 Gradients are allowed in exactly three places: the page-hero scrim, the CTA band glow, and the
 skeleton shimmer. A fourth is a redesign.
 
-## 9. Adding a section
+## 10. Adding a section
 
 1. Add a `homepage_section` row (type + key) so an editor can control the copy.
 2. Add the block to `home.component.html` wrapped in `@if (data.length) { … }`.

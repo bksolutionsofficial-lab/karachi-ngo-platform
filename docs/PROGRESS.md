@@ -59,6 +59,8 @@ dead links (see the CHANGELOG). That is the only route evidence in this document
 | Contrast meets WCAG 2.2 AA on every pair | The token values were chosen against the ratios, and the two known failures (soft-text chips, footer small print) were fixed, but no automated contrast sweep was run. |
 | Keyboard traversal of dropdowns, drawer and dialogs | Focus management was written and reviewed; it was not driven by a keyboard in a browser. |
 | Charts resize | The dashboard charts use a resize observer; resizing was not observed. |
+| Hero slideshow advances, pauses, and stops under reduced motion | The timer, the hover/focus pause and the media-query check are written and reviewed. None of them was watched running. |
+| Programmes strip scrolls, snaps, and its dots track position | `programsPerView` reads `offsetWidth` and `clientWidth` at runtime; those numbers were never measured in a browser, so a layout that reports zero or an unexpected card width would be discovered at runtime, not here. This is the one most likely to need a tweak. |
 
 The honest summary is: the code is built, tested and token-checked; the visual audit is outstanding
 and should be run wherever a browser can be installed. Do not close the responsive criterion on the

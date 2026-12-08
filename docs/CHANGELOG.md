@@ -46,6 +46,20 @@ homepage. It now governs every public page and the admin panel, from one token f
   print-only border, `#226246` as a caption ink that already had a token, and a 160 + 160 + 16 grid
   in the page editor that cannot fit 320px.
 
+### Added — a hero that rotates, and every programme reachable
+
+- **Hero slideshow.** The public page read one row by key: the single `hero` section. The table
+  never required that — `section_key` is unique, `section_type` is not — so a second and third
+  HERO row were always legal; the page simply never looked. It now renders every enabled HERO
+  section in `sort_order`. `V7` seeds `hero-2` and `hero-3` **disabled** with placeholder copy:
+  a migration should not publish a headline.
+- **Programmes carousel.** `programCards()` ended in `.slice(0, 3)`, so a fourth programme
+  existed in the database, was editable in the admin panel, and never appeared on the homepage.
+  The section capped silently at three with nothing in the UI to say so. It is a scroll-snap
+  strip now, with the cards-per-view measured rather than assumed.
+- **Admin.** `POST` and `DELETE` on `/admin/cms/homepage`, restricted to HERO. A new slide
+  starts hidden and last; the server refuses to delete the final one.
+
 ### Fixed — links that went nowhere
 
 The dev server serves `index.html` for every path, so a dead link returns **200** and renders the
