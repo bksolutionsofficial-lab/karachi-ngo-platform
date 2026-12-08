@@ -1,18 +1,25 @@
 #!/usr/bin/env bash
 #
-# Clear a failed Flyway migration so the API can start again.
+# Clear the rows that stop Flyway from starting, then restart the API.
 #
-# Flyway never rolls a migration back. A statement that fails half-way leaves the
-# rows it already wrote in place and records the attempt as `success = false`.
-# From then on every start aborts at validation, because Flyway cannot tell
-# whether the schema is in a state its script expects.
+# Two different failures look the same from outside — the container restarts
+# forever and the health endpoint sends no data — and they need different rows
+# deleted:
 #
-# `flyway repair` removes those rows. This runs the same deletion directly,
-# because the repair goal is not configured in this project and shelling into a
-# Maven image to run it would need a second container.
+#   1. "Detected failed migration to version N"
+#      A statement failed part-way. Flyway never rolls back, so it records the
+#      attempt with success = false and refuses every later start.
 #
-# Every statement in V9 is keyed on a slug, so a half-applied run is safe to
-# repeat: the re-run updates the rows it already wrote and leaves the rest.
+#   2. "Migration checksum mismatch for migration N"
+#      A file was edited after it had been applied. Flyway compares the checksum
+#      it recorded against the one the file has now, and stops when they differ,
+#      because the schema no longer matches the history that describes it.
+#
+# Case 2 has no repair that keeps the data honest: the correct fix is to put the
+# file back and add a new migration, which is what this repository does. Deleting
+# the history row and re-running would re-apply statements against rows that
+# already exist — the migrations are guarded, so it is usually harmless, but it is
+# not the right first move and this script does not do it silently.
 #
 #   ./scripts/repair-failed-migration.sh
 #
@@ -22,24 +29,46 @@ DB_USER="${POSTGRES_USER:-ngo_app}"
 DB_NAME="${POSTGRES_DB:-ngo_platform}"
 CONTAINER="${POSTGRES_CONTAINER:-ngo-postgres}"
 
-echo "Failed migrations before repair:"
-docker exec "$CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" \
-  -c "select installed_rank, version, description, success
-        from flyway_schema_history
-       where success = false
-       order by installed_rank;"
+psql_run() {
+  docker exec "$CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" "$@"
+}
 
-read -r -p "Delete these rows and let Flyway re-run them? [y/N] " reply
+echo "=== failed migrations ==="
+psql_run -c "select installed_rank, version, description, success
+               from flyway_schema_history
+              where not success
+              order by installed_rank;"
+
+FAILED=$(psql_run -tAc "select count(*) from flyway_schema_history where not success;")
+
+if [ "$FAILED" = "0" ]; then
+  echo
+  echo "No failed migrations."
+  echo
+  echo "If the API is still restarting, the log will say why. The two messages worth"
+  echo "looking for are:"
+  echo
+  echo "  Migration checksum mismatch for migration N"
+  echo "      A file was edited after it was applied. Put the file back the way it was"
+  echo "      applied and add a new migration instead — do not delete the history row."
+  echo "      The current file is V9; see V10 for how the same fix was done properly."
+  echo
+  echo "  anything else"
+  echo "      ./scripts/why-is-the-api-down.sh prints the last 50 log lines."
+  exit 0
+fi
+
+echo
+read -r -p "Delete the $FAILED failed row(s) and re-run those migrations? [y/N] " reply
 case "$reply" in
   [yY]*) ;;
   *) echo "Nothing changed."; exit 0 ;;
 esac
 
-docker exec "$CONTAINER" psql -U "$DB_USER" -d "$DB_NAME" -c \
-  "delete from flyway_schema_history where success = false;"
+psql_run -c "delete from flyway_schema_history where not success;"
 
 echo
-echo "Removed. Restart the API so it re-runs the migration:"
+echo "Removed. Restart the API so the migrations run again:"
 echo "  docker compose -f infrastructure/docker/docker-compose.yml up -d --build api"
 echo
 echo "Then watch it come up:"

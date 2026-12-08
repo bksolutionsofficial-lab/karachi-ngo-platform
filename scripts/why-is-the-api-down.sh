@@ -24,18 +24,27 @@ docker logs "$CONTAINER" --tail 50 2>&1 || {
 }
 
 echo
-echo "=== failed migrations in flyway_schema_history ==="
+echo "=== migrations in flyway_schema_history ==="
+# The two failures that stop a start read differently and need different fixes:
+#   success = f   a statement failed part-way; the row must be deleted
+#   checksum mismatch   a file was edited after it was applied; the file must be
+#                       restored and a new migration written instead
+# Printing the whole table distinguishes them in one look.
 # Flyway marks a migration as failed rather than rolling it back. Until that row
 # is removed, every subsequent start aborts with "Validate failed: Detected
 # failed migration" — which is why repairing is a documented command rather than
 # a thing to discover from a stack trace.
 docker exec ngo-postgres psql -U ngo_app -d ngo_platform -c \
-  "select installed_rank, version, description, success
+  "select installed_rank, version, description, success, checksum
      from flyway_schema_history
-    where success = false
     order by installed_rank;" 2>/dev/null ||
   echo "(could not query — is ngo-postgres running?)"
 
 echo
-echo "If a failed row is listed above:"
-echo "  ./scripts/repair-failed-migration.sh"
+echo "Reading the table:"
+echo "  success = f                    -> ./scripts/repair-failed-migration.sh"
+echo "  a gap, or a version missing    -> the migration did not run; check the log above"
+echo "  all success, but the API still restarts"
+echo "                                 -> "checksum mismatch" in the log means a file was"
+echo "                                    edited after it was applied. Restore the file and"
+echo "                                    add a new migration; do not delete the row."

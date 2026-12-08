@@ -12,6 +12,12 @@ import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.jdbc.core.JdbcTemplate;
 
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.Objects;
+import java.util.zip.CRC32;
+
 /**
  * Proves the application context starts against a real PostgreSQL with the hand-written migrations,
  * and that the seed data the RBAC design depends on is actually present.
@@ -53,7 +59,7 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
         // Named versions, not a count: a count passes when a migration is replaced by a
         // different one, and this assertion exists to catch a migration that silently
         // did not run. V5 added impact metrics; V6 corrects seeded navigation URLs.
-        assertThat(versions).contains("1", "2", "3", "4", "5", "6", "7", "8", "9");
+        assertThat(versions).contains("1", "2", "3", "4", "5", "6", "7", "8", "9", "10");
         assertThat(jdbc.queryForObject(
                 "select count(*) from flyway_schema_history where success = false", Integer.class))
                 .isZero();
@@ -141,6 +147,66 @@ class SchemaValidationIT extends PostgresIntegrationTestBase {
                 .as("every seeded link must resolve to a route")
                 .isNotEmpty()
                 .allMatch(routable::contains);
+    }
+
+    @Test
+    @DisplayName("no migration file was edited after it was applied")
+    void appliedChecksumsMatch() throws Exception {
+        // Flyway refuses to start when a migration file changes after it has been applied:
+        //
+        //   Migration checksum mismatch for migration version 9
+        //   -> Applied to database : 1378699896
+        //   -> Resolved locally    : 1642777118
+        //
+        // and the API restarts instead of serving. This really happened on this branch: V9
+        // was corrected in place after a machine had already applied it.
+        //
+        // CI cannot find this alone. Every run starts from an empty database, applies and
+        // validates in the same pass, so a file always matches itself. The failure appears
+        // only on a machine that ran the earlier version — the machine the site is
+        // demonstrated on. Hence a test rather than a note.
+        var applied = jdbc.queryForList(
+                "select version, checksum from flyway_schema_history "
+                        + "where success and version is not null order by installed_rank");
+        assertThat(applied).as("applied migrations").isNotEmpty();
+
+        for (var row : applied) {
+            String version = String.valueOf(row.get("version"));
+            Integer recorded = (Integer) row.get("checksum");
+            Integer onDisk = flywayChecksum(version);
+
+            assertThat(onDisk).as("V%s is on the classpath", version).isNotNull();
+            assertThat(onDisk)
+                    .as("V%s was edited after it was applied — add a new migration, do not "
+                            + "change one that has run", version)
+                    .isEqualTo(recorded);
+        }
+    }
+
+    /**
+     * The checksum Flyway records: CRC32 over each line of the file, decoded as UTF-8, with
+     * the line terminator removed and not re-added.
+     *
+     * <p>Checked against a real history row before being written here — the arithmetic
+     * reproduces {@code 1378699896}, the checksum this project's database recorded for the V9
+     * it applied.
+     */
+    private Integer flywayChecksum(String version) throws Exception {
+        Path dir = Path.of(Objects.requireNonNull(getClass().getResource("/db/migration")).toURI());
+        try (var files = Files.list(dir)) {
+            Path file = files
+                    .filter(path -> path.getFileName().toString().startsWith("V" + version + "__"))
+                    .findFirst()
+                    .orElse(null);
+            if (file == null) {
+                return null;
+            }
+            CRC32 crc = new CRC32();
+            for (String line : Files.readAllLines(file, StandardCharsets.UTF_8)) {
+                crc.update(line.getBytes(StandardCharsets.UTF_8));
+            }
+            return (int) crc.getValue();
+        }
     }
 
     @Test

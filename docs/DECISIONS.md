@@ -193,3 +193,43 @@ so nothing anywhere in the codebase or the database asserts an identity the clie
 not a find-and-replace across two codebases.
 
 **Revisit if.** Never. Coupling a template to one client's copy is how templates stop being reusable.
+
+---
+
+## ADR-013 — Fix a migration by adding another one, never by editing it
+
+**Decision.** A migration file that has been applied anywhere is frozen. A bug in it is fixed by
+writing the next migration, even when the fix is one statement and the file is one commit old.
+
+**Why.** Flyway records a checksum for every applied migration and compares it with the file on
+every start. When they differ it refuses to migrate:
+
+```
+Migration checksum mismatch for migration version 9
+-> Applied to database : 1378699896
+-> Resolved locally    : 1642777118
+```
+
+This is not pedantry. The schema in a database is the result of the file *as it stood*, so a
+changed file is no longer a description of what happened there, and the next database built from
+the same history will not match the first. Flyway has no way to tell a harmless edit from a
+dangerous one, so it stops.
+
+**What it cost.** V9 was corrected in place on this branch. Every machine that had run it got a
+crash loop on the next start: `restart: unless-stopped` restarted the API, Flyway refused
+validation, and the health endpoint sent no data. The build reported success at every step.
+
+**The part that hides it.** CI starts from an empty database, applies the file and validates it
+in the same run, so a file always matches itself. **A migration can pass in CI and fail on a
+laptop with identical code**, and the difference is a volume that remembers the old checksum.
+There is now a test, `SchemaValidationIT.appliedChecksumsMatch`, that recomputes Flyway's
+checksum for every applied version and fails when a file has moved.
+
+**Correcting a database that already has the bad checksum.** Restoring the file is the whole fix
+if the edit was never applied anywhere else. If a database applied the *edited* file and another
+applied the *original*, the row cannot be reconciled for both by editing; add a forward migration
+that makes the end state correct and identical on each, which is what V10 does.
+
+**Revisit if.** Never. The alternative — `validate-on-migrate: false` — turns off the one check
+that catches this, and moves the failure from "will not start" to "started and ran the wrong
+schema".
