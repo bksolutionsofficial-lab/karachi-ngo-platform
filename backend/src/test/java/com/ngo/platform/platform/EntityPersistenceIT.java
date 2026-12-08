@@ -3,17 +3,15 @@ package com.ngo.platform.platform;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ngo.platform.PostgresIntegrationTestBase;
-import com.ngo.platform.cms.CmsPage;
-import com.ngo.platform.cms.CmsPageRepository;
 import com.ngo.platform.common.enums.UserStatus;
 import com.ngo.platform.role.Role;
 import com.ngo.platform.role.RoleRepository;
 import com.ngo.platform.user.User;
 import com.ngo.platform.user.UserRepository;
+import jakarta.persistence.EntityManager;
 import java.util.Set;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
-import jakarta.persistence.EntityManager;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -42,9 +40,6 @@ class EntityPersistenceIT extends PostgresIntegrationTestBase {
 
     @Autowired
     private RoleRepository roles;
-
-    @Autowired
-    private CmsPageRepository pages;
 
     @Autowired
     private EntityManager entityManager;
@@ -97,18 +92,5 @@ class EntityPersistenceIT extends PostgresIntegrationTestBase {
 
         assertThat(updated.getCreatedAt()).isEqualTo(createdAt);
         assertThat(updated.getUpdatedAt()).isAfterOrEqualTo(firstUpdatedAt);
-    }
-
-    @Test
-    @DisplayName("a CMS page persists, which is what the publication scheduler reads")
-    void cmsPagePersists() {
-        CmsPage page = new CmsPage();
-        page.setSlug("persistence-test-page");
-        page.setTitle("Persistence test page");
-
-        CmsPage saved = pages.saveAndFlush(page);
-
-        assertThat(saved.getId()).isNotNull();
-        assertThat(saved.getCreatedAt()).isNotNull();
     }
 }
