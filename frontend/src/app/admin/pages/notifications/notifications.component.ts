@@ -114,7 +114,7 @@ import { PaginationComponent } from '../../../shared/components/pagination/pagin
       }
       .notification--unread {
         border-left: 3px solid var(--brand-secondary);
-        background: #fffdf8;
+        background: #f7f8fa;
       }
       .notification__marker {
         flex: none;

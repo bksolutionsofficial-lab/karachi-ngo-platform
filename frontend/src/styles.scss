@@ -46,6 +46,18 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* Angular route hosts are custom elements. Keep each shell and routed page host as a
+   full-width block with a shrinkable minimum; otherwise a host can size itself to a wide
+   child on phones and expose an empty sideways strip outside the visible content. */
+app-root,
+app-public-layout,
+app-admin-layout,
+router-outlet + * {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
 h1,
 h2,
 h3,

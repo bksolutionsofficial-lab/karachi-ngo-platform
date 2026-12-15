@@ -7,39 +7,38 @@
    ========================================================================= */
 :root {
   /* Brand */
-  --brand-primary: #0f5c4e;
-  --brand-primary-strong: #0a453a;
-  --brand-primary-soft: #e6f2ef;
-  --brand-primary-border: #cfe3dd;
-  --brand-secondary: #c9922a;
-  /* Ink that sits on the gold accent. Gold is a light colour, so this must be
-     dark — using --paper here would be invisible. */
-  --text-on-accent: #1c1508;
-  --brand-secondary-strong: #a8781f;
-  --brand-secondary-soft: #fbf3e2;
-  --brand-accent: #123b36;
+  --brand-primary: #1e5f9a;
+  --brand-primary-strong: #174a78;
+  --brand-primary-soft: #e8f1f8;
+  --brand-primary-border: #c9dbea;
+  --brand-secondary: #66727e;
+  /* Text on the ash-grey secondary surface; white keeps the contrast legible. */
+  --text-on-accent: #ffffff;
+  --brand-secondary-strong: #4f5b67;
+  --brand-secondary-soft: #eef1f4;
+  --brand-accent: #193b5a;
 
   /* Neutrals */
-  --ink-900: #101f1c;
-  --ink-800: #1c2b27;
-  --ink-700: #33443f;
-  --ink-600: #4a5b56;
-  --ink-500: #6b7c76;
-  --ink-400: #93a09b;
+  --ink-900: #17212b;
+  --ink-800: #26323d;
+  --ink-700: #3c4a57;
+  --ink-600: #53616e;
+  --ink-500: #6c7884;
+  --ink-400: #909ba6;
   /* --ink-300 sits between the lightest text colour and the hairline borders: dividers,
      disabled glyphs, chart gridlines. */
-  --ink-300: #b6c1bd;
-  --line-300: #d5dcd9;
-  --line-200: #e3e8e5;
-  --line-100: #eff3f1;
-  --paper: #fbfcfa;
+  --ink-300: #b8c0c8;
+  --line-300: #d1d7de;
+  --line-200: #e2e6eb;
+  --line-100: #eff1f4;
+  --paper: #f7f8fa;
   --surface: #ffffff;
-  --surface-sunken: #f4f7f5;
+  --surface-sunken: #eef0f3;
   /* The page background. Components referenced this from the start; it was never defined,
      so `background: var(--surface-page)` was dropped and those sections inherited whatever
      their parent had -- which is why the home page read as flat white in places and green
      in others instead of the intended warm paper. */
-  --surface-page: #fbfcfa;
+  --surface-page: #f7f8fa;
 
   /* Feedback */
   --success: #1f7a4d;
@@ -121,7 +120,7 @@
      Semantic layer.
      The scales above are primitives — a palette and a ruler. These name the
      decisions, so a component says "this is a muted surface" rather than
-     "this is #f4f7f5". Admin and public both read from here, which is what
+     "this is an ash-grey surface". Admin and public both read from here, which is what
      keeps them one product.
      ====================================================================== */
 
@@ -150,10 +149,10 @@
   --border-strong: var(--line-300);
 
   /* Interaction. */
-  --focus-ring-color: rgb(15 92 78 / 35%);
+  --focus-ring-color: rgb(30 95 154 / 38%);
   /* The same ring at the weight an inset field can take: a form control already
      has a border competing with it. Three components had picked three alphas. */
-  --focus-ring-color-soft: rgb(15 92 78 / 16%);
+  --focus-ring-color-soft: rgb(30 95 154 / 18%);
   --focus-ring-color-danger: rgb(179 38 30 / 18%);
   --focus-ring-offset: 2px;
   --disabled-opacity: 0.55;
@@ -213,12 +212,12 @@
   --sidebar-active: rgb(251 252 250 / 14%);
   --sidebar-border: rgb(251 252 250 / 12%);
   --sidebar-scrollbar: rgb(251 252 250 / 18%);
-  --sidebar-active-accent: rgb(201 146 42 / 14%);
+  --sidebar-active-accent: rgb(143 155 168 / 16%);
   /* The admin topbar is translucent so the page scrolls beneath it; the value is
      the paper surface at 94%, which is a surface and not a text colour. */
-  --topbar-bg: rgb(253 252 249 / 94%);
+  --topbar-bg: rgb(247 248 250 / 94%);
 
-  /* The site footer sits on the same dark forest as the sidebar, so it needs the
+  /* The site footer sits on the same deep blue as the sidebar, so it needs the
      same ladder. These were four hand-picked hex values in one stylesheet; the
      fourth (#8fa39d) failed contrast against the footer background for the
      small print, which is the kind of thing a shared ramp catches once. */
@@ -228,7 +227,7 @@
   --footer-border: rgb(251 252 250 / 14%);
   --footer-hover: rgb(251 252 250 / 9%);
 
-  /* The same 'light-on-forest' needs recur outside the footer: behind a hero
+  /* The same 'light-on-navy' needs recur outside the footer: behind a hero
      photograph, inside the CTA band, on the sticky public header. They are the
      footer ladder's cousins, so they live beside it rather than as literals. */
   --on-dark-border: rgb(251 252 250 / 38%);
@@ -241,17 +240,17 @@
   --on-dark-chip: rgb(251 252 250 / 12%);
   /* The auth panel's deep end: the gradient must land somewhere darker than
      --brand-accent or the sign-in card has no edge to sit against. */
-  --brand-primary-deep: #08211d;
+  --brand-primary-deep: #102a43;
 
   /* Photograph scrims. The hero darkens the left third for the headline, the
      drawer scrim darkens everything. Three stops, one decision. */
-  --hero-scrim-strong: rgb(10 28 25 / 82%);
-  --hero-scrim-mid: rgb(10 28 25 / 32%);
-  --hero-scrim-soft: rgb(10 28 25 / 10%);
+  --hero-scrim-strong: rgb(13 35 57 / 84%);
+  --hero-scrim-mid: rgb(13 35 57 / 34%);
+  --hero-scrim-soft: rgb(13 35 57 / 12%);
 
   /* The public header is the paper surface at 92% so the page slides beneath it. */
-  --header-bg: rgb(253 252 249 / 92%);
-  --header-shadow: 0 8px 24px -18px rgb(18 59 54 / 45%);
+  --header-bg: rgb(247 248 250 / 94%);
+  --header-shadow: 0 8px 24px -18px rgb(25 59 90 / 30%);
 
   /* Warning chips: the amber pair is distinct from --warning because it is used
      on a tinted row rather than on plain paper. */
@@ -265,5 +264,5 @@
   /* Focus ring used by every interactive element. Defined once so keyboard users get the
      same visible affordance everywhere; without it those outlines were dropped entirely,
      which is an accessibility failure and not only a cosmetic one. */
-  --focus-ring: 0 0 0 3px rgb(15 92 78 / 35%);
+  --focus-ring: 0 0 0 3px rgb(30 95 154 / 38%);
 }

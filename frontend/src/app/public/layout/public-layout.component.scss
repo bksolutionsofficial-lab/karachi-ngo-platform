@@ -1,3 +1,9 @@
+:host {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+}
+
 .site-header {
   position: sticky;
   top: 0;
