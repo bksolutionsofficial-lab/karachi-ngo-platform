@@ -92,8 +92,40 @@
 
 <!-- Keep the fixed drawer outside the blurred sticky header: backdrop-filter creates a fixed-position containing block. -->
 @if (menuOpen()) {
-  <div class="mobile-nav" id="mobile-nav">
+  <section
+    class="mobile-nav"
+    id="mobile-nav"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Site navigation"
+  >
     <nav aria-label="Mobile">
+      <div class="mobile-nav__header">
+        <a routerLink="/" class="brand" (click)="closeMenu()" aria-label="Home">
+          @if (settings().logoUrl) {
+            <img class="brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
+          } @else {
+            <img
+              class="brand__badge"
+              src="brand/badge.svg"
+              [alt]="settings().siteName"
+              width="42"
+              height="42"
+            />
+          }
+          <span class="brand__text">
+            <span class="brand__name">{{ settings().siteName }}</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="mobile-nav__close"
+          aria-label="Close menu"
+          (click)="closeMenu(true)"
+        >
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
       <ul class="mobile-nav__list">
         @for (link of topLevel(); track link.id + link.url) {
           <li>
@@ -119,13 +151,7 @@
         </app-button>
       </div>
     </nav>
-  </div>
-  <button
-    class="mobile-nav__scrim"
-    type="button"
-    aria-label="Close menu"
-    (click)="closeMenu()"
-  ></button>
+  </section>
 }
 
 <main id="main-content" tabindex="-1">
@@ -225,6 +251,9 @@
           © {{ year }} {{ settings().siteName }}.
         }
         {{ settings().footerCopyright }}
+      </p>
+      <p class="footer-build" aria-label="Site build identifier">
+        Build {{ buildInfo.version }} · {{ buildInfo.builtAt }}
       </p>
       <ul class="footer-bottom__links">
         <li><a routerLink="/privacy-policy">Privacy Policy</a></li>

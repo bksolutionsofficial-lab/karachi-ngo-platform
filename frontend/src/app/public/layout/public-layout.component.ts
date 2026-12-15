@@ -14,6 +14,7 @@ import { SeoService } from '../../core/services/seo.service';
 import { StructuredDataService } from '../../core/services/structured-data.service';
 import { NavItem } from '../../core/models/content.models';
 import { ButtonComponent } from '../../shared/components/button/button.component';
+import { BUILD_INFO } from '../../build-info';
 
 /**
  * Public site shell: sticky header with mega-ish navigation, and a rich footer.
@@ -37,11 +38,13 @@ export class PublicLayoutComponent {
 
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
+  private bodyOverflowBeforeMenu: string | null = null;
   protected readonly navItems = signal<NavItem[]>(FALLBACK_NAV);
   protected readonly footerItems = signal<NavItem[]>(FALLBACK_FOOTER);
 
   protected readonly settings = this.settingsService.settings;
   protected readonly year = new Date().getFullYear();
+  protected readonly buildInfo = BUILD_INFO;
 
   /** Only top-level visible items; children render as a dropdown group. */
   protected readonly topLevel = computed(() =>
@@ -84,17 +87,54 @@ export class PublicLayoutComponent {
     this.scrolled.set(window.scrollY > 12);
   }
 
-  @HostListener('document:keydown.escape')
-  onEscape(): void {
-    this.menuOpen.set(false);
+  @HostListener('document:keydown', ['$event'])
+  onMenuKeydown(event: KeyboardEvent): void {
+    if (!this.menuOpen()) return;
+
+    if (event.key === 'Escape') {
+      this.closeMenu(true);
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+
+    const focusable = document.querySelectorAll<HTMLElement>(
+      '#mobile-nav a[href], #mobile-nav button:not([disabled])',
+    );
+    const first = focusable.item(0);
+    const last = focusable.item(focusable.length - 1);
+    if (!first || !last) return;
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   toggleMenu(): void {
-    this.menuOpen.update((open) => !open);
+    if (this.menuOpen()) {
+      this.closeMenu(true);
+      return;
+    }
+
+    this.bodyOverflowBeforeMenu = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    this.menuOpen.set(true);
+    requestAnimationFrame(() => document.querySelector<HTMLElement>('.mobile-nav__close')?.focus());
   }
 
-  closeMenu(): void {
+  closeMenu(restoreFocus = false): void {
     this.menuOpen.set(false);
+    if (this.bodyOverflowBeforeMenu !== null) {
+      document.body.style.overflow = this.bodyOverflowBeforeMenu;
+      this.bodyOverflowBeforeMenu = null;
+    }
+    if (restoreFocus) {
+      requestAnimationFrame(() => document.querySelector<HTMLElement>('.menu-toggle')?.focus());
+    }
   }
 }
 
