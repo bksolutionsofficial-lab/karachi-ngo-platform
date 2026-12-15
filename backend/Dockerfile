@@ -15,11 +15,12 @@ FROM maven:3.9-eclipse-temurin-21-alpine AS build
 WORKDIR /build
 
 # Copy only the POM first so dependency resolution is cached across source changes.
+# Explicit id is required by Railway's Docker builder; both steps share this cache.
 COPY pom.xml .
-RUN --mount=type=cache,target=/root/.m2 mvn -B -q dependency:go-offline
+RUN --mount=type=cache,id=m2,target=/root/.m2 mvn -B -q dependency:go-offline
 
 COPY src ./src
-RUN --mount=type=cache,target=/root/.m2 mvn -B -q clean package -DskipTests
+RUN --mount=type=cache,id=m2,target=/root/.m2 mvn -B -q clean package -DskipTests
 
 # =====================================================================
 # Runtime stage — JRE only, non-root, read-only-ish filesystem.
