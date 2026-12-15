@@ -31,8 +31,8 @@
             ],
             "styles": ["src/styles.scss"],
             "define": {
-              "__APP_BUILD_VERSION__": "\"local\"",
-              "__APP_BUILD_TIME__": "\"development build\""
+              "__APP_BUILD_VERSION__": "\"unversioned\"",
+              "__APP_BUILD_TIME__": "\"build metadata missing\""
             }
           },
           "configurations": {
@@ -70,7 +70,11 @@
             "development": {
               "optimization": false,
               "extractLicenses": false,
-              "sourceMap": true
+              "sourceMap": true,
+              "define": {
+                "__APP_BUILD_VERSION__": "\"local\"",
+                "__APP_BUILD_TIME__": "\"development build\""
+              }
             }
           },
           "defaultConfiguration": "production"
