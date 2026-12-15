@@ -1200,6 +1200,11 @@
   position: relative;
   margin-inline: calc(-1 * var(--gutter));
   padding-inline: var(--gutter);
+  /* The track is intentionally wider than its viewport and scrolls internally. Without a
+     clipping boundary here, Chromium includes the grid's off-screen columns in the page's
+     scrollable overflow as well, letting the whole document pan sideways on phones. Clip the
+     bleed at this carousel boundary; the track itself remains the horizontal scroller. */
+  overflow-x: clip;
 }
 
 .programs-track {

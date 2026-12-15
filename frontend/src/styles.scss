@@ -290,8 +290,12 @@ h4 {
 /* Horizontal padding on the page edges is smaller on a phone so content uses the width it
    has, but never zero: text touching the bezel is unreadable. */
 @media (max-width: 480px) {
+  :root {
+    --gutter: 1rem;
+  }
+
   .container,
   .container--narrow {
-    padding-inline: 1rem;
+    padding-inline: var(--gutter);
   }
 }
