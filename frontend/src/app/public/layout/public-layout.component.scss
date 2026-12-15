@@ -524,6 +524,34 @@
 }
 
 @media (max-width: 620px) {
+  .header-bar__inner {
+    gap: var(--space-2);
+  }
+
+  /* Keep the organisation mark and the two header controls inside even a 320px
+     viewport. A long organisation name may wrap, but it must not force the page
+     wider and make the first half of the header disappear on sideways scroll. */
+  .brand {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .brand__text {
+    min-width: 0;
+  }
+
+  .brand__name {
+    max-width: 11ch;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .header-bar__actions {
+    gap: var(--space-2);
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
   .footer-grid {
     grid-template-columns: 1fr;
   }

@@ -1082,7 +1082,29 @@
 
 @media (max-width: 720px) {
   .hero {
+    inline-size: 100%;
+    max-inline-size: 100%;
     padding-block: var(--space-8) var(--space-10);
+  }
+
+  .hero__inner {
+    inline-size: 100%;
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__media,
+  .hero__frame {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  /* On phones let the image follow the column width. The desktop minimum height
+     can otherwise fight the aspect ratio and push the media column wider than
+     the viewport on the narrowest screens. */
+  .hero__frame {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
   .hero__title {
