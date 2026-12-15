@@ -151,7 +151,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
           box-shadow var(--transition);
       }
       .event-card:hover {
-        border-color: var(--line-300, #d8cfbd);
+        border-color: var(--line-300, #d1d7de);
         box-shadow: var(--shadow-sm);
       }
       .event-card--past {

@@ -102,7 +102,7 @@ function validatorsFor(item: SettingItem): FieldValidator[] {
       return /^#[0-9a-f]{6}$/i.test(value)
         ? null
         : ({
-            invalidColor: { message: 'Use a six-digit hex colour, for example #0f5c4e.' },
+            invalidColor: { message: 'Use a six-digit hex colour, for example #1e5f9a.' },
           } satisfies ValidationErrors);
     });
   }

@@ -56,7 +56,7 @@ jobs:
         working-directory: frontend
         # This is the real compile gate: TypeScript alone does not type-check Angular templates or
         # verify that styleUrl files exist.
-        run: npx ng build
+        run: npm run build
 
       - name: Unit tests
         working-directory: frontend

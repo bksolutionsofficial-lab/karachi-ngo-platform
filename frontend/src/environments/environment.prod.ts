@@ -2,13 +2,12 @@
  * Production configuration, swapped in for `environment.ts` by the `production` build
  * configuration (`angular.json` › `fileReplacements`).
  *
- * <p>Before deploying, confirm that the API is reachable at `/api/v1` on the same origin — either
- * through the edge rewrite described in `docs/DEPLOYMENT.md` or by setting this to the API's
- * absolute URL. A relative base is the better default: it keeps the refresh cookie first-party.
+ * <p>The API is hosted separately for the client preview, so use its HTTPS public URL here.
+ * For a same-origin production deployment, switch back to `/api/v1` behind the edge rewrite.
  */
 export const environment = {
   production: true,
-  apiBaseUrl: '/api/v1',
+  apiBaseUrl: 'https://karachi-ngo-platform-production.up.railway.app/api/v1',
   /** Turnstile site key — public by design. Empty renders no widget; the API still verifies tokens. */
   captchaSiteKey: '',
   siteName: 'NGO Platform',

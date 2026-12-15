@@ -80,7 +80,9 @@ npm run build          # outputs dist/frontend/browser
 
 Point `src/environments/environment.prod.ts` (used by `ng build` via the `production`
 configuration) at the API's public URL, then deploy
-`dist/frontend/browser` to Cloudflare Pages.
+`dist/frontend/browser` to Cloudflare Pages. The public footer includes the short source commit and
+UTC build time. Cloudflare Pages should use `npm run build` as its build command; the footer changes
+when a new source revision has actually been built and deployed, rather than merely pushed.
 
 `frontend/public/_redirects` provides the SPA fallback:
 

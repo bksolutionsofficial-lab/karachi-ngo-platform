@@ -1082,7 +1082,29 @@
 
 @media (max-width: 720px) {
   .hero {
+    inline-size: 100%;
+    max-inline-size: 100%;
     padding-block: var(--space-8) var(--space-10);
+  }
+
+  .hero__inner {
+    inline-size: 100%;
+    min-inline-size: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__media,
+  .hero__frame {
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  /* On phones let the image follow the column width. The desktop minimum height
+     can otherwise fight the aspect ratio and push the media column wider than
+     the viewport on the narrowest screens. */
+  .hero__frame {
+    min-height: 0;
+    aspect-ratio: 4 / 3;
   }
 
   .hero__title {
@@ -1178,6 +1200,11 @@
   position: relative;
   margin-inline: calc(-1 * var(--gutter));
   padding-inline: var(--gutter);
+  /* The track is intentionally wider than its viewport and scrolls internally. Without a
+     clipping boundary here, Chromium includes the grid's off-screen columns in the page's
+     scrollable overflow as well, letting the whole document pan sideways on phones. Clip the
+     bleed at this carousel boundary; the track itself remains the horizontal scroller. */
+  overflow-x: clip;
 }
 
 .programs-track {
