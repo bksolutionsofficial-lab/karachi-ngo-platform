@@ -281,6 +281,7 @@
   box-shadow: var(--shadow-lg);
   padding: var(--space-6) var(--space-5);
   overflow-y: auto;
+  overscroll-behavior-y: contain;
   animation: slide-in 200ms ease-out;
 }
 
