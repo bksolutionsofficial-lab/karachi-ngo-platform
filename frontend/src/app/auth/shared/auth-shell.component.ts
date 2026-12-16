@@ -13,14 +13,13 @@ import { RouterLink } from '@angular/router';
     <div class="auth">
       <aside class="auth__aside" aria-hidden="true">
         <a routerLink="/" class="auth__brand">
-          <span class="auth__mark">
-            <svg viewBox="0 0 32 32" width="26" height="26" role="presentation">
-              <path
-                d="M16 3 3 9.5v4.2L16 7.4l13 6.3V9.5L16 3Zm0 7.6L6.8 15.2v2.1L16 12.7l9.2 4.6v-2.1L16 10.6ZM8.9 19v6.2c2 2 4.5 3.3 7.1 3.3s5.1-1.3 7.1-3.3V19l-7.1-3.5L8.9 19Z"
-                fill="currentColor"
-              />
-            </svg>
-          </span>
+          <img
+            class="auth__mark"
+            [src]="logoUrl() || 'brand/badge.svg'"
+            alt=""
+            width="44"
+            height="44"
+          />
           <span>{{ siteName() }}</span>
         </a>
 
@@ -59,4 +58,5 @@ export class AuthShellComponent {
   readonly heading = input.required<string>();
   readonly subheading = input('');
   readonly siteName = input('Administration');
+  readonly logoUrl = input('');
 }
