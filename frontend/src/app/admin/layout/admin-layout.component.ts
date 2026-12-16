@@ -14,6 +14,7 @@ import { SettingsService } from '../../core/services/settings.service';
 import { OperationsAdminService } from '../../core/services/content-admin.service';
 import { ConfirmService } from '../../core/services/confirm.service';
 import { IconComponent, IconName } from '../../shared/components/icon/icon.component';
+import { BUILD_INFO } from '../../build-info';
 
 interface NavGroup {
   label: string;
@@ -62,6 +63,7 @@ export class AdminLayoutComponent {
   private readonly confirm = inject(ConfirmService);
   protected readonly store = inject(AuthStore);
   protected readonly settingsService = inject(SettingsService);
+  protected readonly buildInfo = BUILD_INFO;
 
   protected readonly sidebarCollapsed = signal(false);
   protected readonly mobileNavOpen = signal(false);
