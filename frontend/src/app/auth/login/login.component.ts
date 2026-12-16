@@ -48,6 +48,7 @@ const REASON_MESSAGES: Record<string, string> = {
       heading="Staff sign in"
       subheading="Use the credentials issued to you by an administrator."
       [siteName]="settingsService.siteName()"
+      [logoUrl]="settingsService.settings().logoUrl"
     >
       @if (reasonMessage()) {
         <app-alert [tone]="reasonTone()">{{ reasonMessage() }}</app-alert>
