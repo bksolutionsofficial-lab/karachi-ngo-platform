@@ -59,6 +59,15 @@
         <span aria-hidden="true">↗</span>
         <span class="sidebar__exit-label">View public site</span>
       </a>
+      <p
+        class="sidebar__build"
+        [attr.aria-label]="'Build ' + buildInfo.version + ', built ' + buildInfo.builtAt"
+        [attr.title]="'Built ' + buildInfo.builtAt"
+      >
+        <span class="sidebar__build-label">Build</span>
+        <code>{{ buildInfo.version }}</code>
+        <span class="sidebar__build-time">{{ buildInfo.builtAt }}</span>
+      </p>
     </div>
   </aside>
 
