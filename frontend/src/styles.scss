@@ -63,11 +63,17 @@ h2,
 h3,
 h4 {
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.18;
   color: var(--ink-900);
   letter-spacing: -0.015em;
   text-wrap: balance;
+}
+
+/* Component title classes have their own font-weight rules. Keep every semantic heading
+   firmly bold throughout the public site and admin, regardless of those local styles. */
+:root :is(h1, h2, h3, h4)[class] {
+  font-weight: 700;
 }
 
 h1 {
