@@ -315,7 +315,8 @@
   }
 
   .hero__arrow,
-  .hero__dot-btn {
+  .hero__dot-btn,
+  .hero__dot-btn::before {
     transition: none;
   }
 }
@@ -1247,6 +1248,15 @@
   .programs-track {
     --card-w: min(78vw, 20rem);
   }
+
+  .programs-dots {
+    gap: 0;
+    margin-top: 0;
+  }
+
+  .programs-carousel + .section-foot {
+    margin-top: 0.75rem;
+  }
 }
 
 .programs-arrow {
@@ -1304,33 +1314,39 @@
 }
 
 .programs-dot {
-  position: relative;
-  width: 0.5rem;
-  height: 0.5rem;
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
   padding: 0;
   border: 0;
-  border-radius: 999px;
-  background: var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
   cursor: pointer;
-  transition:
-    width var(--transition),
-    background var(--transition);
+  -webkit-tap-highlight-color: transparent;
 
-  /* 8px dot, 44px target. */
-  &::after {
+  /* Keep the visible indicator small; the button itself provides a 44px touch target. */
+  &::before {
     content: '';
-    position: absolute;
-    inset: -18px;
+    display: block;
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--border-strong);
+    transition:
+      width var(--transition),
+      background var(--transition);
   }
 
   &:focus-visible {
     outline: none;
     box-shadow: var(--focus-ring);
-    border-radius: 999px;
   }
 }
 
-.programs-dot--active {
+.programs-dot--active::before {
   width: 1.5rem;
   background: var(--brand-primary);
 }
@@ -1341,7 +1357,8 @@
   }
 
   .programs-arrow,
-  .programs-dot {
+  .programs-dot,
+  .programs-dot::before {
     transition: none;
   }
 }
