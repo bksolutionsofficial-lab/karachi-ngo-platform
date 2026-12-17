@@ -199,16 +199,17 @@
   translate: 0 -50%;
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  min-height: 2.75rem;
   padding: 0;
-  border: 1px solid rgb(255 255 255 / 30%);
+  border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 24%);
-  color: rgb(255 255 255 / 96%);
-  box-shadow: 0 1px 8px rgb(18 36 52 / 12%);
-  -webkit-backdrop-filter: blur(7px);
-  backdrop-filter: blur(7px);
+  background: transparent;
+  color: #fff;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
   opacity: 0;
@@ -217,16 +218,17 @@
     background var(--transition);
 
   app-icon {
-    filter: drop-shadow(0 1px 1.5px rgb(18 36 52 / 42%));
+    filter: drop-shadow(0 1px 1.5px rgb(18 36 52 / 55%));
   }
 
   &:hover {
-    background: rgb(255 255 255 / 42%);
+    background: transparent;
   }
 
   &:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring), 0 1px 8px rgb(18 36 52 / 12%);
+    outline: 2px solid rgb(255 255 255 / 90%);
+    outline-offset: 2px;
+    box-shadow: none;
     opacity: 1;
   }
 }
