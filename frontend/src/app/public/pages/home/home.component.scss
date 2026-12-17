@@ -202,9 +202,9 @@
   width: 2.5rem;
   height: 2.5rem;
   padding: 0;
-  border: 1px solid rgb(255 255 255 / 58%);
+  border: 1px solid rgb(255 255 255 / 38%);
   border-radius: 50%;
-  background: rgb(255 255 255 / 76%);
+  background: rgb(255 255 255 / 52%);
   color: var(--text-heading);
   box-shadow: 0 2px 12px rgb(18 36 52 / 16%);
   -webkit-backdrop-filter: blur(7px);
@@ -217,7 +217,7 @@
     background var(--transition);
 
   &:hover {
-    background: rgb(255 255 255 / 94%);
+    background: rgb(255 255 255 / 74%);
   }
 
   &:focus-visible {
@@ -251,9 +251,9 @@
 .hero__meta {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
   gap: 0.75rem;
-  margin-top: 0.85rem;
+  margin-top: 0.5rem;
 }
 
 .hero__dots {
@@ -314,30 +314,6 @@
   .hero__dot-btn {
     transition: none;
   }
-}
-
-.hero__caption {
-  position: static;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0.6rem 1rem;
-  border-radius: var(--radius-pill);
-  background: var(--surface-raised);
-  box-shadow: var(--shadow-md);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
-
-.hero__caption span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--brand-secondary);
 }
 
 /* ---------------------------------------------------------------- 2. impact */
@@ -1094,16 +1070,6 @@
 }
 
 @media (max-width: 720px) {
-  .hero__meta {
-    flex-direction: column;
-    justify-content: center;
-    gap: 0.2rem;
-  }
-
-  .hero__dots {
-    align-self: center;
-  }
-
   .hero {
     inline-size: 100%;
     max-inline-size: 100%;
@@ -1169,17 +1135,6 @@
 /* Smallest phones (320px): one statistic per row so the labels never hyphenate
    into unreadability, and the decorative ring is dropped — it only crowds. */
 @media (max-width: 420px) {
-  .hero__meta {
-    gap: 0.5rem;
-  }
-
-  .hero__caption {
-    gap: 0.4rem;
-    padding: 0.55rem 0.7rem;
-    font-size: 0.62rem;
-    letter-spacing: 0.06em;
-  }
-
   .hero__dots {
     gap: 0;
   }
@@ -1390,8 +1345,7 @@
 /* Printing the homepage is a real use — funding applications ask for it. Show
    the content, drop the decoration and the shadows. */
 @media print {
-  .hero__wash,
-  .hero__caption {
+  .hero__wash {
     display: none;
   }
 
