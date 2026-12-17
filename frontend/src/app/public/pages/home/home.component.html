@@ -114,26 +114,28 @@
         }
       </figure>
 
-      <!-- A quiet annotation over the photograph, not a statistic. -->
-      <p class="hero__caption">
-        <span aria-hidden="true"></span>
-        Classroom, Karachi
-      </p>
+      <div class="hero__meta">
+        <!-- A quiet annotation below the photograph, not a statistic. -->
+        <p class="hero__caption">
+          <span aria-hidden="true"></span>
+          Classroom, Karachi
+        </p>
 
-      @if (hasSlides()) {
-        <div class="hero__dots" role="group" aria-label="Choose a slide">
-          @for (slide of heroSlides(); track slide.id; let i = $index) {
-            <button
-              type="button"
-              class="hero__dot-btn"
-              [class.hero__dot-btn--active]="i === activeSlide()"
-              [attr.aria-current]="i === activeSlide() ? 'true' : null"
-              [attr.aria-label]="'Show slide ' + (i + 1) + ' of ' + slideCount()"
-              (click)="goToSlide(i)"
-            ></button>
-          }
-        </div>
-      }
+        @if (hasSlides()) {
+          <div class="hero__dots" role="group" aria-label="Choose a slide">
+            @for (slide of heroSlides(); track slide.id; let i = $index) {
+              <button
+                type="button"
+                class="hero__dot-btn"
+                [class.hero__dot-btn--active]="i === activeSlide()"
+                [attr.aria-current]="i === activeSlide() ? 'true' : null"
+                [attr.aria-label]="'Show slide ' + (i + 1) + ' of ' + slideCount()"
+                (click)="goToSlide(i)"
+              ></button>
+            }
+          </div>
+        }
+      </div>
     </div>
   </div>
 </section>

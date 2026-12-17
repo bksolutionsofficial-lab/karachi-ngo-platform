@@ -241,11 +241,25 @@
   }
 }
 
+.hero__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
 .hero__dots {
   display: flex;
+  flex: none;
+  align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  margin-top: var(--space-4);
+  margin: 0;
+  padding: 0.5rem 0.65rem;
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-xs);
 }
 
 .hero__dot-btn {
@@ -295,11 +309,7 @@
 }
 
 .hero__caption {
-  position: absolute;
-  inset-block-end: var(--space-5);
-  /* Was `calc(-1 * var(--space-5))`, which pushed the label into the column gutter where
-     there is no photograph behind it. Inside the frame, in the bottom-left corner. */
-  inset-inline-start: var(--space-5);
+  position: static;
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -1051,11 +1061,6 @@
     aspect-ratio: 16 / 11;
   }
 
-  .hero__caption {
-    inset-inline-start: var(--space-4);
-    inset-block-end: var(--space-4);
-  }
-
   /* Removed, not clipped. In one column the photograph spans the container, so
      there is no space beside it for a decorative shape — and the -18% inset put
      one outside the viewport, where a strip of it showed against the page edge
@@ -1146,6 +1151,26 @@
 /* Smallest phones (320px): one statistic per row so the labels never hyphenate
    into unreadability, and the decorative ring is dropped — it only crowds. */
 @media (max-width: 420px) {
+  .hero__meta {
+    gap: 0.5rem;
+  }
+
+  .hero__caption {
+    gap: 0.4rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .hero__dots {
+    gap: 0.3rem;
+    padding-inline: 0.45rem;
+  }
+
+  .hero__dot-btn--active {
+    width: 1.15rem;
+  }
+
   .impact__grid {
     grid-template-columns: minmax(0, 1fr);
   }
