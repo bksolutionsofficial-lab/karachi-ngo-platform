@@ -37,8 +37,6 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  /* Keep horizontal overflow contained at the source; do not clip vertical content. */
-  overflow-x: clip;
   font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: var(--lh-body);
@@ -65,61 +63,80 @@ h2,
 h3,
 h4 {
   margin: 0;
-  font-family: var(--font-head);
-  line-height: var(--lh-head);
+  font-family: var(--font-heading);
   letter-spacing: -0.015em;
-  color: var(--ink);
+  color: var(--color-heading);
   text-wrap: balance;
 }
 
-h1,
+h1 {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: var(--line-page-title);
+}
 h2 {
+  font-size: var(--fs-h2);
+  font-weight: 750;
+  line-height: var(--line-section-title);
+}
+h3 {
+  font-size: var(--fs-h3);
   font-weight: 700;
+  line-height: var(--line-subsection);
 }
-
-h3,
 h4 {
-  font-weight: 600;
-}
-
-h1 { font-size: var(--fs-h1); }
-h2 { font-size: var(--fs-h2); }
-h3 { font-size: var(--fs-h3); }
-h4 { font-size: var(--fs-h4); }
-
-/* Semantic levels override legacy component selectors without changing their markup. */
-:root body h1[class] { font-size: var(--fs-h1); font-weight: 700; }
-:root body h2[class] { font-size: var(--fs-h2); font-weight: 700; }
-:root body h3[class] { font-size: var(--fs-h3); font-weight: 600; }
-:root body h4[class] { font-size: var(--fs-h4); font-weight: 600; }
-
-/* Semantic heading resets should not make narrow sidebar labels as large as page headings. */
-:root body aside h2[class],
-:root body aside h3[class] {
   font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: var(--line-card-title);
 }
 
-/* Report rows use a compact card-title scale, even though their title is an h3 in the outline. */
-:root body h3.report-row__title {
-  font-size: var(--text-md);
+/* Semantic levels establish consistent defaults while component classes may refine roles. */
+:root body h1[class] { font-size: var(--fs-h1); font-weight: 800; line-height: var(--line-page-title); }
+:root body h2[class] { font-size: var(--fs-h2); font-weight: 750; line-height: var(--line-section-title); }
+:root body h3[class] { font-size: var(--fs-h3); font-weight: 700; line-height: var(--line-subsection); }
+:root body h4[class] { font-size: var(--fs-h4); font-weight: 700; line-height: var(--line-card-title); }
+
+/* Compact titles inside constrained supporting layouts and content cards. */
+:root body aside :is(h2, h3)[class] {
+  font-size: var(--fs-h4);
+  line-height: var(--line-card-title);
+}
+
+:root body h3:is(
+    .program-card__title,
+    .news-card__title,
+    .project-card__title,
+    .campaign__title,
+    .involve__title,
+    .card__title,
+    .report-row__title
+  ) {
+  font-size: var(--fs-card-title);
+  font-weight: 700;
+  line-height: var(--line-card-title);
+}
+
+:root body h3.news-card__title {
+  font-size: var(--fs-news-title);
+  line-height: var(--line-news-title);
 }
 
 :root body h1.display,
 .display {
-  font-family: var(--font-head);
+  font-family: var(--font-heading);
   font-size: var(--fs-display);
-  font-weight: 700;
-  line-height: var(--lh-tight);
+  font-weight: 800;
+  line-height: var(--line-display);
   letter-spacing: -0.02em;
   color: var(--ink);
 }
 :root body .site-footer h2.footer-col__title[class] {
   font-family: var(--font-body);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: 0.04em;
-  color: var(--footer-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0;
+  color: var(--text-inverse);
 }
 
 p {
@@ -168,9 +185,9 @@ p {
   gap: var(--s-2);
   margin: 0 0 var(--s-3);
   font-family: var(--font-body);
-  font-size: var(--fs-xs);
+  font-size: var(--fs-eyebrow);
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: var(--brand);
 }
@@ -235,32 +252,41 @@ textarea {
 }
 
 /* ---------- layout helpers ---------- */
-/* The gutter is padding, not a subtraction from width.
- *
- * The first version was `width: min(100% - 2.5rem, var(--container))`, and --container was
- * never defined. An undefined custom property makes the whole declaration invalid at
- * computed-value time, so `width` fell back to auto, margin-inline: auto did nothing, and
- * every page ran edge to edge. With padding the box is always 100% wide and always has a
- * gutter, whatever the tokens do; max-width and margin then centre it. */
+/* The container width includes its responsive gutter and remains a single centered box. */
 .container {
-  width: 100%;
-  max-width: var(--container);
+  width: min(
+    var(--container-max),
+    calc(100% - var(--container-gutter) - var(--container-gutter))
+  );
+  max-width: var(--container-max);
+  min-width: 0;
   margin-inline: auto;
-  padding-inline: var(--gutter);
 }
 
 .container--narrow {
-  width: 100%;
-  max-width: 52rem;
+  width: min(
+    var(--content-narrow),
+    calc(100% - var(--container-gutter) - var(--container-gutter))
+  );
+  max-width: var(--content-narrow);
+  min-width: 0;
   margin-inline: auto;
-  padding-inline: var(--gutter);
 }
 
 .section {
   /* Preserve `.container`'s inline auto margins when both utilities are applied. */
   margin-block: 0;
-  padding-block: var(--section-y);
-  scroll-margin-top: calc(var(--header-height) + var(--s-4));
+  padding-block: var(--section-padding);
+  scroll-margin-top: calc(var(--header-height) + var(--space-4));
+}
+
+.section--featured {
+  padding-block: var(--section-padding-featured);
+}
+
+.section--compact,
+.section--tight {
+  padding-block: var(--section-padding-compact);
 }
 
 .section--sunken,
@@ -395,15 +421,17 @@ textarea {
   display: block;
   width: 100%;
   min-width: 0;
-  min-height: max(var(--control-height), 48px);
-  padding: var(--s-3) var(--control-padding-inline);
-  border: 1.5px solid var(--control-border);
+  height: var(--input-height);
+  min-height: var(--input-height);
+  padding: 12px 14px;
+  border: 1px solid var(--control-border);
   border-radius: var(--control-radius);
   background-color: var(--control-bg);
   color: var(--text-strong);
-  font: inherit;
-  font-size: var(--text-base);
-  line-height: 1.4;
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 20px;
   transition:
     border-color var(--transition),
     box-shadow var(--transition);
@@ -428,6 +456,7 @@ textarea {
 }
 
 .field__control textarea {
+  height: auto;
   min-height: 7.5rem;
   resize: vertical;
   line-height: 1.55;

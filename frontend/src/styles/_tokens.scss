@@ -5,21 +5,44 @@
    ========================================================================= */
 :root {
   /* Canonical public design-system tokens. Legacy names below alias these values. */
-  --font-head: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Canonical SDDO visual direction; legacy tokens below alias these roles. */
+  --color-primary: #123d58;
+  --color-secondary: #236a92;
+  --color-accent: #e6aa47;
+  --color-background: #ffffff;
+  --color-surface: #f5f7f8;
+  --color-heading: #182630;
+  --color-text: #52616b;
+  --color-border: #dfe5e9;
+  --color-success: #287a53;
+  --color-error: #b42318;
+
+  --font-heading: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: var(--font-heading);
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fs-display: clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);
-  --fs-h1: clamp(2rem, 1.5rem + 2.4vw, 2.75rem);
-  --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
-  --fs-h3: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
-  --fs-h4: 1.0625rem;
-  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --fs-display: 3rem;
+  --fs-h1: 2.75rem;
+  --fs-h2: 2.25rem;
+  --fs-h3: 1.75rem;
+  --fs-h4: 1.375rem;
+  --fs-card-title: 1.375rem;
+  --fs-news-title: 1.25rem;
+  --fs-card-description: 0.9375rem;
+  --line-news-title: 28px;
+  --fs-lead: 1.125rem;
   --fs-body: 1rem;
   --fs-small: 0.875rem;
   --fs-xs: 0.8125rem;
-  --fs-eyebrow: var(--fs-xs);
-  --lh-tight: 1.15;
+  --fs-eyebrow: 0.75rem;
+  --lh-tight: 1.1667;
   --lh-head: 1.25;
-  --lh-body: 1.65;
+  --lh-body: 1.625;
+  --line-display: 56px;
+  --line-page-title: 52px;
+  --line-section-title: 44px;
+  --line-subsection: 36px;
+  --line-card-title: 30px;
+  --line-body: 26px;
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -33,39 +56,51 @@
   --s-24: 96px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  --brand-primary: #1f5fa8;
+  --brand-primary: var(--color-primary);
   --brand: var(--brand-primary);
-  --brand-primary-strong: #174a84;
+  --brand-primary-strong: #0d3046;
   --brand-dark: var(--brand-primary-strong);
-  --brand-primary-soft: #e8f0fa;
+  --brand-primary-soft: #e8eff3;
   --brand-soft: var(--brand-primary-soft);
-  --brand-primary-border: #c9dbea;
-  --accent: #e8a33d;
-  --accent-dark: #c9861f;
-  --accent-soft: #fdf3e3;
-  --brand-secondary: var(--accent);
-  --text-on-accent: var(--ink);
+  --brand-primary-border: #c6d5df;
+  --accent: var(--color-accent);
+  --accent-dark: #c78a29;
+  --accent-soft: #fbf1e0;
+  /* Historical brand-secondary is the warm CTA/accent role; the blue secondary
+     brand color is exposed as --color-secondary for explicit use. */
+  --brand-secondary: var(--color-accent);
+  --text-on-accent: var(--color-primary);
   --brand-secondary-strong: var(--accent-dark);
   --brand-secondary-soft: var(--accent-soft);
-  --brand-accent: #0f1a24;
+  --brand-accent: var(--color-primary);
 
-  --ink: #17212b;
-  --text: #4a5563;
-  --muted: #6b7280;
-  --line: #e3e7ec;
-  --bg: #ffffff;
-  --bg-alt: #f5f7fa;
-  --bg-dark: #0f1a24;
-  /* Section rhythm stays deliberate instead of scaling to 86px at common desktop widths.
-     Standard sections land around 48px at 1366px and clamp to 32–56px overall. */
-  --section-y: clamp(2rem, 1.5rem + 1.75vw, 3.5rem);
-  --container: 75rem;
-  --radius-lg: 20px;
-  --radius: 16px;
-  --radius-sm: 10px;
-  --shadow-sm: 0 1px 2px rgb(16 24 40 / 6%);
-  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 4px 16px rgb(16 24 40 / 6%);
-  --shadow-hover: 0 10px 30px rgb(16 24 40 / 12%);
+  --ink: var(--color-heading);
+  --text: var(--color-text);
+  --muted: #667680;
+  --line: var(--color-border);
+  --bg: var(--color-background);
+  --bg-alt: var(--color-surface);
+  --bg-dark: var(--color-primary);
+  --section-padding: 48px;
+  --section-padding-featured: 64px;
+  --section-padding-compact: 32px;
+  --section-y: var(--section-padding);
+  --container-max: 80rem;
+  --container: var(--container-max);
+  --container-gutter: 32px;
+  --input-height: 48px;
+  --button-height: 44px;
+  --field-gap: 20px;
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-lg: var(--radius-card);
+  --radius: var(--radius-card);
+  --radius-sm: 8px;
+  --shadow-card: 0 2px 12px rgb(18 61 88 / 5%);
+  --shadow-card-hover: 0 6px 20px rgb(18 61 88 / 9%);
+  --shadow-sm: 0 1px 3px rgb(18 61 88 / 6%);
+  --shadow: var(--shadow-card);
+  --shadow-hover: var(--shadow-card-hover);
 
   /* Legacy aliases retained so existing templates keep working while they adopt the tokens. */
   --ink-900: var(--ink);
@@ -84,15 +119,15 @@
   --surface-page: var(--bg);
 
   /* Feedback */
-  --success: #1e7b3c;
-  --success-soft: #e7f6ec;
+  --success: var(--color-success);
+  --success-soft: #e8f3ed;
   --warning: #b07514;
   --warning-soft: #fdf4e3;
-  --danger: #b42318;
+  --danger: var(--color-error);
   --danger-strong: #8f1d17;
   --danger-soft: #feeceb;
   --danger-border: #f0cfcd;
-  --info: #1f5f8b;
+  --info: var(--color-secondary);
   --info-soft: #e8f1f8;
 
   /* Compatibility aliases for older templates. */
@@ -104,45 +139,44 @@
   --text-base: var(--fs-body);
   --text-md: var(--fs-body);
   --text-lg: var(--fs-lead);
-  --text-xl: var(--fs-h3);
-  --text-2xl: var(--fs-h2);
-  --text-3xl: var(--fs-h1);
-  --text-4xl: clamp(2.5rem, 2rem + 3vw, 3.5rem);
-  --text-5xl: clamp(2.5rem, 2rem + 4vw, 4rem);
+  --text-xl: var(--fs-card-title);
+  --text-2xl: var(--fs-h3);
+  --text-3xl: var(--fs-h2);
+  --text-4xl: var(--fs-h1);
+  --text-5xl: var(--fs-display);
 
   --leading-tight: 1.15;
   --leading-snug: var(--lh-head);
   --leading-normal: var(--lh-body);
 
   /* Space */
-  --section-gap: var(--section-y);
-  --section-gap-tight: clamp(1.5rem, 1rem + 1vw, 2rem);
-  --stack-gap: var(--s-6);
-  --stack-gap-lg: var(--s-8);
-  --gutter: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
-  --content-max: var(--container);
-  --content-narrow: 46rem;
+  --section-gap: var(--section-padding);
+  --section-gap-tight: var(--section-padding-compact);
+  --stack-gap: var(--space-6);
+  --stack-gap-lg: var(--space-8);
+  --gutter: var(--container-gutter);
+  --content-max: var(--container-max);
+  --content-narrow: 47.5rem;
 
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  /* --space-7 fills the gap between 6 and 8; the scale skipped it and the home page used it
-     for the hero action row, so that margin silently did not apply. */
-  --space-7: 1.75rem;
-  --space-8: 2rem;
-  --space-10: 2.5rem;
-  --space-12: 3rem;
-  --space-16: 4rem;
-  --space-20: 5rem;
-  --space-24: 6rem;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 40px;
+  --space-8: 48px;
+  --space-9: 64px;
+  --space-10: 64px;
+  --space-12: 64px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
 
   /* Radius / elevation */
-  --radius-sm: 10px;
-  --radius-md: 10px;
-  --radius-xl: 24px;
+  --radius-sm: var(--radius-button);
+  --radius-md: var(--radius-button);
+  --radius-xl: 16px;
   --radius-pill: 999px;
 
   --shadow-xs: var(--shadow-sm);
@@ -150,7 +184,7 @@
   --shadow-lg: 0 20px 40px -20px rgb(16 24 40 / 20%);
 
   /* Layout */
-  --header-height: 72px;
+  --header-height: 80px;
 
   --transition: 200ms var(--ease);
   --transition-slow: 300ms var(--ease);
@@ -187,15 +221,15 @@
   --border-strong: var(--line-300);
 
   /* Interaction. */
-  --focus-ring-color: rgb(232 163 61 / 72%);
-  --focus-ring-color-soft: rgb(232 163 61 / 38%);
+  --focus-ring-color: rgb(230 170 71 / 72%);
+  --focus-ring-color-soft: rgb(230 170 71 / 38%);
   --focus-ring-color-danger: rgb(179 38 30 / 18%);
   --focus-ring-offset: 2px;
   --disabled-opacity: 0.55;
 
   /* Overlay/scrim for dialogs and the mobile drawer. */
-  --scrim: rgb(16 31 28 / 52%);
-  --scrim-strong: rgb(16 31 28 / 74%);
+  --scrim: rgb(18 61 88 / 52%);
+  --scrim-strong: rgb(18 61 88 / 74%);
 
   /* Card elevation: a hairline, a soft shadow, and the lift used on hover.
      One definition so a program card, a dashboard tile and a news card sit on
@@ -208,19 +242,19 @@
   /* Form controls. Height is shared so a text input, a select and a button in
      the same row line up on their baselines without per-form nudging. */
   --control-height-sm: 2.75rem;
-  --control-height: 3rem;
-  --control-height-lg: 3.25rem;
-  --control-radius: var(--radius-md);
-  --control-border: var(--line);
-  --control-bg: var(--surface);
-  --control-padding-inline: var(--space-3);
+  --control-height: var(--input-height);
+  --control-height-lg: 52px;
+  --control-radius: var(--radius-button);
+  --control-border: var(--color-border);
+  --control-bg: var(--color-background);
+  --control-padding-inline: 14px;
 
   /* Section and stack rhythm aliases are defined above from the shared spacing scale. */
   /* Radius roles, so "a card" and "a pill button" are the same decision
      everywhere. */
-  --radius-card: var(--radius);
-  --radius-control: var(--radius-md);
-  --radius-panel: var(--radius-xl);
+  --radius-card: 12px;
+  --radius-control: var(--radius-button);
+  --radius-panel: 16px;
 
   /* Icon sizing. */
   --icon-sm: 1rem;
@@ -268,7 +302,7 @@
   --on-dark-chip: rgb(251 252 250 / 12%);
   /* The auth panel's deep end: the gradient must land somewhere darker than
      --brand-accent or the sign-in card has no edge to sit against. */
-  --brand-primary-deep: #102a43;
+  --brand-primary-deep: #0d3046;
 
   /* Photograph scrims. The hero darkens the left third for the headline, the
      drawer scrim darkens everything. Three stops, one decision. */
@@ -277,8 +311,8 @@
   --hero-scrim-soft: rgb(13 35 57 / 12%);
 
   /* The public header is the paper surface at 92% so the page slides beneath it. */
-  --header-bg: rgb(247 248 250 / 94%);
-  --header-shadow: 0 8px 24px -18px rgb(25 59 90 / 30%);
+  --header-bg: rgb(255 255 255 / 96%);
+  --header-shadow: 0 6px 18px -14px rgb(18 61 88 / 32%);
 
   /* Warning chips: the amber pair is distinct from --warning because it is used
      on a tinted row rather than on plain paper. */
@@ -290,17 +324,48 @@
   --warning-text-on-soft: #7d5308;
 
   /* Focus ring used by every interactive element. */
-  --focus-ring: 0 0 0 3px rgb(232 163 61 / 72%);
+  --focus-ring: 0 0 0 3px rgb(230 170 71 / 72%);
 }
 
-@media (min-width: 1024px) {
+@media (max-width: 1023px) {
   :root {
-    --fs-body: 1.0625rem;
+    --container-gutter: 24px;
+    --fs-display: 2.5rem;
+    --fs-h1: 2.25rem;
+    --fs-h2: 1.875rem;
+    --fs-card-title: 1.25rem;
+    --line-display: 48px;
+    --line-page-title: 44px;
+    --line-section-title: 38px;
+    --line-subsection: 32px;
+    --line-card-title: 28px;
+    --header-height: 72px;
+    --section-padding: 40px;
+    --section-padding-featured: 48px;
   }
 }
 
 @media (max-width: 767px) {
   :root {
+    --container-gutter: 16px;
+    --fs-display: 2rem;
+    --fs-h1: 1.875rem;
+    --fs-h2: 1.625rem;
+    --fs-h3: 1.375rem;
+    --fs-card-title: 1.125rem;
+    --fs-news-title: 1.125rem;
+    --fs-card-description: 0.875rem;
+    --line-news-title: 26px;
+    --line-display: 40px;
+    --line-page-title: 38px;
+    --line-section-title: 34px;
+    --line-subsection: 30px;
+    --line-card-title: 26px;
+    --line-body: 25px;
+    --lh-body: 1.5625;
     --header-height: 64px;
+    --section-padding: 32px;
+    --section-padding-featured: 32px;
+    --section-padding-compact: 32px;
   }
 }

@@ -40,6 +40,20 @@ export class PublicLayoutComponent {
   private bodyOverflowBeforeMenu: string | null = null;
   protected readonly navItems = signal<NavItem[]>(FALLBACK_NAV);
   protected readonly footerItems = signal<NavItem[]>(FALLBACK_FOOTER);
+  protected readonly footerExploreItems = computed(() =>
+    this.footerItems().filter(
+      (link) =>
+        ![
+          '/volunteer',
+          '/partner',
+          '/donation-information',
+          '/contact',
+          '/privacy-policy',
+          '/terms-and-conditions',
+          '/admin/login',
+        ].includes(link.url),
+    ),
+  );
 
   protected readonly settings = this.settingsService.settings;
   protected readonly year = new Date().getFullYear();
@@ -138,37 +152,55 @@ export class PublicLayoutComponent {
 
 /** Used before the CMS call returns, and as a permanent fallback if the API is down. */
 const FALLBACK_NAV: NavItem[] = [
-  item('About', '/about'),
-  item('Programs', '/programs'),
-  item('Projects', '/projects'),
-  item('Campaigns', '/campaigns'),
-  item('Impact', '/impact'),
-  item('News', '/news'),
-  item('Events', '/events'),
-  item('Gallery', '/gallery'),
-  item('Contact', '/contact'),
+  item('Home', '/'),
+  item('About Us', '/about'),
+  group('Our Work', '/programs', [
+    item('Programmes', '/programs'),
+    item('Projects', '/projects'),
+    item('Campaigns', '/campaigns'),
+  ]),
+  group('Our Impact', '/impact', [
+    item('Annual Reports', '/annual-reports'),
+    item('Financial Transparency', '/financial-transparency'),
+  ]),
+  group('News & Events', '/news', [item('Events', '/events')]),
+  group('Get Involved', '/donation-information', [
+    item('Volunteer', '/volunteer'),
+    item('Partner', '/partner'),
+    item('Contact', '/contact'),
+  ]),
 ];
 
 const FALLBACK_FOOTER: NavItem[] = [
+  item('About Us', '/about'),
+  item('Programmes', '/programs'),
+  item('Projects', '/projects'),
+  item('Our Impact', '/impact'),
+  item('News & Events', '/news'),
   item('Annual Reports', '/annual-reports'),
   item('Financial Transparency', '/financial-transparency'),
-  item('Donation Information', '/donation-information'),
-  item('Volunteer', '/volunteer'),
-  item('Partner With Us', '/partner'),
-  item('Privacy Policy', '/privacy-policy'),
-  item('Terms & Conditions', '/terms-and-conditions'),
 ];
+
+let fallbackNavigationId = 1;
 
 function item(label: string, url: string): NavItem {
   return {
-    id: 0,
+    id: fallbackNavigationId++,
     location: 'HEADER',
     parentId: null,
     label,
     url,
-    sortOrder: 0,
+    sortOrder: fallbackNavigationId,
     visible: true,
     openNewTab: false,
     children: [],
+  };
+}
+
+function group(label: string, url: string, children: NavItem[]): NavItem {
+  const parent = item(label, url);
+  return {
+    ...parent,
+    children: children.map((child) => ({ ...child, parentId: parent.id })),
   };
 }

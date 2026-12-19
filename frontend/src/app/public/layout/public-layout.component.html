@@ -50,6 +50,9 @@
                 class="primary-nav__link"
               >
                 {{ link.label }}
+                @if (link.children.length) {
+                  <span class="primary-nav__caret" aria-hidden="true">⌄</span>
+                }
               </a>
               @if (link.children.length) {
                 <ul class="primary-nav__sub">
@@ -205,9 +208,9 @@
       </div>
 
       <nav class="footer-col" aria-labelledby="footer-explore">
-        <h2 class="footer-col__title" id="footer-explore">Explore</h2>
+        <h2 class="footer-col__title" id="footer-explore">Our organization &amp; work</h2>
         <ul>
-          @for (link of footerItems(); track link.id + link.url) {
+          @for (link of footerExploreItems(); track link.id + link.url) {
             <li>
               <a [routerLink]="link.url">{{ link.label }}</a>
             </li>
@@ -218,10 +221,9 @@
       <div class="footer-col">
         <h2 class="footer-col__title">Get involved</h2>
         <ul>
-          <li><a routerLink="/volunteer">Become a volunteer</a></li>
-          <li><a routerLink="/partner">Become a partner</a></li>
-          <li><a routerLink="/donation-information">Ways to give</a></li>
-          <li><a routerLink="/contact">Contact us</a></li>
+          <li><a routerLink="/donation-information">Donate</a></li>
+          <li><a routerLink="/volunteer">Volunteer</a></li>
+          <li><a routerLink="/partner">Partner with us</a></li>
         </ul>
       </div>
 

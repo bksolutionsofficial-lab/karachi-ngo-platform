@@ -98,52 +98,6 @@
   margin-top: var(--space-7);
 }
 
-/* The credibility line. Deliberately a link to the transparency page rather than
-   a claim, so the visitor can check it. */
-.hero__note {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  align-items: start;
-  gap: var(--s-4);
-  margin-top: var(--s-6);
-  padding: var(--s-5);
-  border: 0;
-  border-radius: var(--radius-sm);
-  background: var(--brand-soft);
-  font-size: var(--fs-small);
-  line-height: var(--lh-body);
-  color: var(--text);
-  text-decoration: none;
-  transition: color var(--transition);
-}
-
-.hero__note strong {
-  display: block;
-  font-weight: 600;
-  color: var(--text-heading);
-}
-
-.hero__note:hover strong {
-  color: var(--brand-primary);
-}
-
-.hero__note-mark {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--bg);
-  color: var(--brand-primary);
-}
-
-.hero__note:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-  border-radius: var(--radius-sm);
-}
-
 .hero__media {
   position: relative;
   display: flex;
@@ -682,108 +636,6 @@
   color: var(--text-inverse);
 }
 
-/* ---------------------------------------------------------------- 6. story */
-
-.story {
-  /* Tight, not full. It continues the hero rather than opening a new topic, which is the
-     same reasoning as the impact band below it. */
-  padding-block: var(--section-gap-tight) var(--section-gap);
-  background: var(--surface-page);
-}
-
-.story__inner {
-  display: grid;
-  /* Mirrors the hero's arrangement, photograph on the left. 0.95/1.05 gives the text a
-     little more room than the picture, which is the opposite of the hero — the hero sells
-     the mission with an image, this section explains it in words. */
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  align-items: center;
-  gap: var(--s-12);
-}
-
-.story__media {
-  margin: 0;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  /* 4/5 became 5/4. A portrait here made the section taller than the hero above it and put
-     two photographs in opposite orientations on the same screen. */
-  aspect-ratio: 5 / 4;
-  background: var(--surface-muted);
-  box-shadow: var(--shadow-md);
-}
-
-.story__media img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.story__copy,
-.transparency__copy {
-  min-width: 0;
-}
-
-.story__title {
-  margin: var(--space-3) 0 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  line-height: 1.14;
-  letter-spacing: -0.015em;
-  color: var(--text-strong);
-  text-wrap: balance;
-}
-
-.story__body {
-  margin: var(--space-4) 0 0;
-  font-size: var(--text-md);
-  line-height: 1.72;
-  color: var(--text-body);
-  text-wrap: pretty;
-}
-
-.story__pillars {
-  display: grid;
-  gap: var(--space-5);
-  margin: var(--s-8) 0;
-  padding: 0;
-  list-style: none;
-}
-
-.story__pillars li {
-  display: grid;
-  grid-template-columns: var(--icon-box) minmax(0, 1fr);
-  gap: var(--space-4);
-}
-
-.story__pillar-mark {
-  display: grid;
-  place-items: center;
-  width: var(--icon-box);
-  height: var(--icon-box);
-  border-radius: 50%;
-  background: var(--brand-soft);
-  font-family: var(--font-head);
-  font-size: var(--fs-small);
-  font-weight: 700;
-  color: var(--brand);
-}
-
-.story__pillars h3 {
-  margin: 0;
-  font-family: var(--font-head);
-  font-size: var(--fs-h3);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.story__pillars p {
-  margin: var(--s-1) 0 0;
-  font-size: var(--fs-body);
-  line-height: 1.65;
-  color: var(--text);
-}
-
 /* ---------------------------------------------------------------- 7. voices */
 
 .voices {
@@ -844,220 +696,6 @@
 .voice__role {
   font-size: var(--text-xs);
   color: var(--text-muted);
-}
-
-/* ---------------------------------------------------------------- 8. transparency */
-
-.transparency {
-  padding-block: var(--section-gap);
-  background: var(--surface-raised);
-  border-block: 1px solid var(--border-subtle);
-}
-
-.transparency__inner {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
-  align-items: center;
-  gap: var(--s-12);
-}
-
-.transparency__title {
-  margin: var(--space-3) 0 0;
-  font-family: var(--font-display);
-  font-size: var(--fs-h2);
-  font-weight: 600;
-  line-height: 1.16;
-  letter-spacing: -0.015em;
-  color: var(--text-strong);
-  text-wrap: balance;
-}
-
-.transparency__body {
-  margin: var(--space-4) 0 0;
-  font-size: var(--text-md);
-  line-height: 1.7;
-  color: var(--text-muted);
-}
-
-.transparency__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-top: var(--space-6);
-}
-
-.transparency__empty {
-  margin: 0;
-  padding: var(--s-6);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--bg);
-  box-shadow: var(--shadow);
-  font-size: var(--fs-body);
-  line-height: 1.65;
-  color: var(--text);
-}
-
-.doc-list {
-  display: grid;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.doc {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius-control);
-  background: var(--surface-muted);
-  text-decoration: none;
-  transition: background var(--transition);
-}
-
-.doc:hover {
-  background: var(--brand-primary-soft);
-}
-
-.doc:focus-visible {
-  outline: none;
-  box-shadow: var(--focus-ring);
-}
-
-.doc__icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: var(--radius-sm);
-  background: var(--surface-raised);
-  color: var(--brand-primary);
-}
-
-.doc__text {
-  display: grid;
-  gap: var(--s-1);
-  min-width: 0;
-}
-
-.doc__title {
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--text-strong);
-  overflow-wrap: anywhere;
-}
-
-.doc__meta {
-  font-size: var(--text-xs);
-  color: var(--text-muted);
-  text-transform: capitalize;
-}
-
-.doc__arrow {
-  margin-left: auto;
-  color: var(--text-faint);
-  transition:
-    transform var(--transition),
-    color var(--transition);
-}
-
-.doc:hover .doc__arrow {
-  transform: translateY(2px);
-  color: var(--brand-primary);
-}
-
-/* ---------------------------------------------------------------- 9. get involved */
-
-.involve {
-  background: var(--surface-page);
-}
-
-/* One card carries the accent so the eye lands there first: donating is the
-   action the page is built to earn. */
-.involve__card--accent {
-  background: var(--brand-primary);
-  border-color: var(--brand-primary);
-}
-
-.involve__card--accent .involve__title,
-.involve__card--accent .text-link {
-  color: var(--paper);
-}
-
-.involve__card--accent .involve__text {
-  color: var(--on-dark-body);
-}
-
-.involve__card--accent .involve__card {
-  gap: var(--space-3);
-  padding: var(--s-8);
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition),
-    transform var(--transition);
-}
-
-.involve__card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--card-shadow-hover);
-  transform: translateY(var(--card-lift));
-}
-
-.involve__icon {
-  background: var(--on-dark-chip);
-  color: var(--brand-secondary-soft);
-}
-
-.involve__card--accent .text-link:hover {
-  color: var(--brand-secondary-soft);
-}
-
-.involve__card {
-  gap: var(--space-3);
-  padding: var(--s-8);
-  transition:
-    border-color var(--transition),
-    box-shadow var(--transition),
-    transform var(--transition);
-}
-
-.involve__card:hover {
-  border-color: var(--border-strong);
-  box-shadow: var(--card-shadow-hover);
-  transform: translateY(var(--card-lift));
-}
-
-.involve__icon {
-  display: grid;
-  place-items: center;
-  width: 3rem;
-  height: 3rem;
-  border-radius: var(--radius-control);
-  background: var(--brand-primary-soft);
-  color: var(--brand-primary);
-}
-
-.involve__title {
-  margin: var(--space-2) 0 0;
-  font-family: var(--font-display);
-  font-size: var(--text-xl);
-  font-weight: 600;
-  color: var(--text-strong);
-}
-
-.involve__text {
-  margin: 0;
-  font-size: var(--text-base);
-  line-height: 1.65;
-  color: var(--text-muted);
-}
-
-.involve__card .text-link {
-  margin-top: auto;
-  padding-top: var(--space-3);
 }
 
 /* ---------------------------------------------------------------- responsive */
@@ -1229,224 +867,527 @@
   }
 }
 
-/* ---- programmes carousel ------------------------------------------------------------ */
+/* Design-handoff overrides: visual roles stay token-driven; card content remains CMS-driven. */
+.hero {
+  padding-block: 0;
+  background: var(--color-primary);
+  color: var(--text-inverse);
+}
 
-/*
- * A scrolling strip. The cards are the same cards; what changes is that they live on a
- * track instead of in a three-column grid, so a fourth and fifth programme are reachable by
- * a swipe rather than by scrolling the whole page.
- *
- * Sizing uses `--card-w` in one place. At 320px the card is most of the viewport with the
- * next one peeking — that sliver is the affordance that says "there is more", which is
- * cheaper than an instruction.
- */
+.hero__wash {
+  display: none;
+}
+
+.hero__inner {
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  align-items: stretch;
+  gap: 0;
+  min-height: 500px;
+}
+
+.hero__copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: none;
+  padding-block: 48px;
+  padding-inline-end: 48px;
+}
+
+.hero__eyebrow {
+  color: var(--text-inverse-muted);
+}
+
+.hero__dot {
+  background: var(--color-accent);
+}
+
+.hero__title {
+  margin-top: 12px;
+  font-family: var(--font-heading);
+  font-size: var(--fs-display);
+  font-weight: 800;
+  line-height: var(--line-display);
+  color: var(--text-inverse);
+}
+
+.hero__body {
+  max-width: 54ch;
+  margin-top: 20px;
+  font-size: var(--fs-body);
+  line-height: var(--line-body);
+  color: var(--on-dark-body);
+}
+
+.hero__actions {
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.hero__media {
+  min-width: 0;
+  align-self: stretch;
+}
+
+.hero__frame {
+  height: 100%;
+  min-height: 500px;
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.hero__meta {
+  position: absolute;
+  inset-inline-end: 16px;
+  inset-block-end: 16px;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: var(--radius-button);
+  background: rgb(18 61 88 / 78%);
+  backdrop-filter: blur(8px);
+}
+
+.story {
+  padding-block: var(--section-padding);
+  background: var(--color-background);
+}
+
+.story__inner {
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: 48px;
+}
+
+.story__media {
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+.story__title {
+  margin-top: 12px;
+  font-size: var(--fs-h2);
+  font-weight: 750;
+  line-height: var(--line-section-title);
+}
+
+.story__body {
+  margin-top: 16px;
+  font-size: var(--fs-body);
+  line-height: var(--line-body);
+}
+
+.programmes-head {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: none;
+  margin: 0 0 32px;
+  text-align: center;
+}
+
+.programmes-head > div {
+  max-width: 680px;
+}
+
+.programmes-head .section-head__title {
+  margin: 0;
+  font-size: var(--fs-h2);
+  line-height: var(--line-section-title);
+}
+
+.programmes-head .section-head__note {
+  max-width: 680px;
+  margin: 12px auto 0;
+}
+
+.programmes-head > .link-arrow {
+  min-height: 44px;
+  align-content: center;
+}
+
 .programs-carousel {
-  position: relative;
-  margin-inline: calc(-1 * var(--gutter));
-  padding-inline: var(--gutter);
-  /* The track is intentionally wider than its viewport and scrolls internally. Without a
-     clipping boundary here, Chromium includes the grid's off-screen columns in the page's
-     scrollable overflow as well, letting the whole document pan sideways on phones. Clip the
-     bleed at this carousel boundary; the track itself remains the horizontal scroller. */
-  overflow-x: clip;
+  margin-inline: 0;
+  padding-inline: 0;
+  overflow: visible;
 }
 
 .programs-track {
-  --card-w: clamp(15rem, 30%, 22rem);
-  --card-gap: var(--space-4);
-
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: var(--card-w);
-  gap: var(--card-gap);
-  margin: 0;
-  padding: 0 0 var(--space-4);
-  list-style: none;
-
-  overflow-x: auto;
-  overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory;
-  scroll-padding-inline: var(--gutter);
-  -webkit-overflow-scrolling: touch;
-
-  /* A visible scrollbar is noise under a designed strip; the dots carry the position. */
-  scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-    border-radius: var(--radius-card);
-  }
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  gap: 24px;
+  overflow: visible;
+  padding-bottom: 0;
+  scroll-snap-type: none;
 }
 
 .programs-track > .program-card {
-  scroll-snap-align: start;
   min-width: 0;
+  scroll-snap-align: none;
 }
 
-/* At 320–640 the card takes most of the width so the next one peeks; above that the strip
-   shows three and the percentage stops being the right unit. */
-@media (max-width: 640px) {
-  .programs-track {
-    --card-w: min(85vw, 20rem);
-  }
-
-  .programs-dots {
-    gap: 0;
-    margin-top: 0;
-  }
-
-  .programs-carousel + .section-foot {
-    margin-top: var(--s-3);
-  }
-}
-
-.programs-arrow {
-  position: absolute;
-  top: 38%;
-  translate: 0 -50%;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border: 1px solid var(--border-subtle);
-  border-radius: 50%;
-  background: var(--surface-raised);
-  color: var(--text-heading);
-  box-shadow: var(--shadow-md);
-  cursor: pointer;
-  transition:
-    background var(--transition),
-    color var(--transition);
-
-  &:hover {
-    background: var(--brand-primary);
-    color: var(--text-inverse);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-  }
-}
-
-.programs-arrow--prev {
-  inset-inline-start: calc(var(--gutter) - 1.375rem);
-  rotate: 180deg;
-}
-
-.programs-arrow--next {
-  inset-inline-end: calc(var(--gutter) - 1.375rem);
-}
-
-@media (min-width: 1024px) {
-  .programs-arrow {
-    top: -3.5rem;
-    translate: 0 0;
-  }
-
-  .programs-arrow--prev {
-    inset-inline-start: auto;
-    inset-inline-end: calc(var(--gutter) + 3.5rem);
-  }
-
-  .programs-arrow--next {
-    inset-inline-end: var(--gutter);
-  }
-}
-
-@media (min-width: 1200px) {
-  .programs-track {
-    --card-w: calc(25% - 0.75rem);
-  }
-}
-
-/* On a touch screen the swipe is the affordance and the arrows only crowd the cards. */
-@media (hover: none) and (max-width: 640px) {
-  .programs-arrow {
-    display: none;
-  }
-}
-
+.programs-arrow,
 .programs-dots {
-  display: flex;
-  justify-content: center;
-  gap: var(--s-2);
-  margin-top: var(--s-4);
+  display: none;
 }
 
-.programs-dot {
+.program-card__media,
+.news-card__media,
+.project-card__media,
+.campaign__media {
+  aspect-ratio: 16 / 9;
+}
+
+.program-card__body {
+  gap: 10px;
+  padding: 24px;
+}
+
+.program-card__title,
+.news-card__title,
+.project-card__title,
+.campaign__title {
+  font-size: var(--fs-card-title);
+  font-weight: 700;
+  line-height: var(--line-card-title);
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.program-card__text,
+.news-card__text,
+.project-card__text,
+.campaign__summary {
+  font-size: var(--fs-card-description);
+  line-height: 24px;
+  text-wrap: pretty;
+}
+
+.program-card__body .text-link,
+.project-card__body .text-link {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+.project-card__body {
+  gap: 12px;
+  padding: 24px;
+}
+
+.project-card__meta {
+  gap: 8px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  text-transform: none;
+}
+
+.status-dot {
+  min-height: 24px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: #e8f3ed;
+  color: #1d6544;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status-dot::before {
+  display: none;
+}
+
+.project-card__category + .project-card__location::before {
+  margin-inline: 0 8px;
+}
+
+.section--campaigns {
+  background: var(--color-primary);
+  color: var(--text-inverse);
+}
+
+.section--campaigns .section-head__title,
+.section--campaigns .section-head__note,
+.section--campaigns .section-head__all {
+  color: var(--text-inverse);
+}
+
+.section--campaigns .eyebrow {
+  color: var(--color-accent);
+}
+
+.section--campaigns .campaign {
+  background: var(--color-background);
+  color: var(--color-heading);
+}
+
+.campaign__media {
+  aspect-ratio: 16 / 9;
+}
+
+.campaign__body {
+  gap: 16px;
+  padding: 24px;
+}
+
+.campaign__title {
+  font-size: var(--fs-card-title);
+}
+
+.campaign__body app-button {
+  display: block;
+  width: 100%;
+  margin-top: auto;
+}
+
+.campaign__body .btn {
+  width: 100%;
+  min-height: var(--button-height);
+  border-radius: var(--radius-button);
+}
+
+.transparency {
+  padding-block: var(--section-padding-compact);
+  background: var(--color-background);
+  border: 0;
+}
+
+.transparency__header {
+  max-width: none;
+  margin-bottom: 24px;
+}
+
+.transparency__header .section-head__title {
+  margin: 0;
+}
+
+.transparency-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.transparency-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-content: start;
+  gap: 16px;
+  min-width: 0;
+  min-height: 190px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-background);
+  box-shadow: var(--shadow-card);
+}
+
+.transparency-card__icon {
   display: grid;
   place-items: center;
-  flex: none;
-  width: 2.75rem;
-  height: 2.75rem;
-  min-height: 2.75rem;
-  padding: 0;
-  border: 0;
-  border-radius: 50%;
-  background: transparent;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-
-  /* Keep the visible indicator small; the button itself provides a 44px touch target. */
-  &::before {
-    content: '';
-    display: block;
-    width: 10px;
-    height: 10px;
-    border-radius: var(--radius-pill);
-    background: var(--line);
-    transition:
-      width var(--transition),
-      background var(--transition);
-  }
-
-  &:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
-  }
+  width: 36px;
+  height: 36px;
+  color: var(--color-secondary);
 }
 
-.programs-dot--active::before {
-  width: 28px;
-  background: var(--brand);
+.transparency-card__content {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  gap: 8px;
 }
 
-@media (prefers-reduced-motion: reduce) {
+.transparency-card__content h3 {
+  margin: 0;
+  font-size: var(--fs-card-title);
+  font-weight: 700;
+  line-height: var(--line-card-title);
+}
+
+.transparency-card__content p {
+  margin: 0;
+  font-size: var(--fs-card-description);
+  line-height: 24px;
+}
+
+.transparency-card__status {
+  color: var(--text-muted);
+  font-size: 13px !important;
+}
+
+.transparency-card__content .text-link {
+  min-height: 44px;
+  margin-top: auto;
+  align-content: center;
+  font-weight: 600;
+}
+
+.news-card__body {
+  gap: 12px;
+  padding: 20px;
+}
+
+.news-card__meta {
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.news-card__title {
+  font-size: 20px;
+  line-height: 28px;
+}
+
+.involve {
+  padding-block: var(--section-padding);
+  background: var(--color-accent);
+}
+
+.involve__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.involve__copy {
+  max-width: 620px;
+}
+
+.involve__copy .eyebrow {
+  color: var(--color-primary);
+}
+
+.involve__band-title {
+  margin: 0;
+  font-size: var(--fs-h2);
+  font-weight: 750;
+  line-height: var(--line-section-title);
+  color: var(--color-primary);
+}
+
+.involve__band-text {
+  margin-top: 12px;
+  font-size: var(--fs-body);
+  line-height: var(--line-body);
+  color: var(--color-primary);
+}
+
+.involve__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.involve__actions app-button {
+  min-width: 132px;
+}
+
+@media (max-width: 1023px) {
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .hero__copy {
+    padding-block: 40px;
+    padding-inline-end: 0;
+  }
+
+  .hero__media {
+    min-height: 0;
+  }
+
+  .hero__frame {
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 16 / 10;
+  }
+
+  .story__inner {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+
+  .story__media {
+    width: 100%;
+    max-width: none;
+    aspect-ratio: 16 / 10;
+  }
+
   .programs-track {
-    scroll-behavior: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .programs-arrow,
-  .programs-dot,
-  .programs-dot::before {
-    transition: none;
+  .involve__inner {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .involve__actions {
+    justify-content: flex-start;
   }
 }
 
-/* Printing the homepage is a real use — funding applications ask for it. Show
-   the content, drop the decoration and the shadows. */
-@media print {
-  .hero__wash {
-    display: none;
+@media (max-width: 767px) {
+  .hero__copy {
+    padding-block: 32px;
   }
 
-  .hero__frame,
-  .story__media,
-  .program-card,
-  .project-card,
-  .campaign,
-  .voice,
-  .involve__card {
-    box-shadow: none;
-    border: 1px solid var(--border-strong);
-    break-inside: avoid;
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__media,
+  .hero__frame {
+    width: 100%;
+  }
+
+  .story,
+  .involve {
+    padding-block: var(--section-padding);
+  }
+
+  .programmes-head {
+    margin-bottom: 24px;
+  }
+
+  .programs-track {
+    gap: 16px;
+  }
+
+  .program-card__body,
+  .project-card__body,
+  .campaign__body {
+    padding: 16px;
+  }
+
+  .transparency-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .transparency-card {
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .involve__actions {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+  }
+
+  .involve__actions app-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 479px) {
+  .programs-track {
+    grid-template-columns: 1fr;
   }
 }

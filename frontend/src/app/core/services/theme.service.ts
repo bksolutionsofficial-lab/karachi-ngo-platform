@@ -36,17 +36,27 @@ export class ThemeService {
   private applyColours(primary: string, secondary: string, accent: string): void {
     const root = this.document.documentElement;
     if (isHex(primary)) {
+      root.style.setProperty('--color-primary', primary);
       root.style.setProperty('--brand-primary', primary);
       root.style.setProperty('--brand-primary-strong', shade(primary, -0.18));
       root.style.setProperty('--brand-primary-soft', tint(primary, 0.9));
+      root.style.setProperty('--brand-primary-border', tint(primary, 0.72));
+      root.style.setProperty('--brand-accent', primary);
+      root.style.setProperty('--bg-dark', primary);
+      root.style.setProperty('--text-on-accent', primary);
     }
     if (isHex(secondary)) {
-      root.style.setProperty('--brand-secondary', secondary);
-      root.style.setProperty('--brand-secondary-strong', shade(secondary, -0.18));
-      root.style.setProperty('--brand-secondary-soft', tint(secondary, 0.88));
+      root.style.setProperty('--color-secondary', secondary);
+      root.style.setProperty('--info', secondary);
     }
     if (isHex(accent)) {
-      root.style.setProperty('--brand-accent', accent);
+      root.style.setProperty('--color-accent', accent);
+      root.style.setProperty('--accent', accent);
+      root.style.setProperty('--brand-secondary', accent);
+      root.style.setProperty('--accent-dark', shade(accent, -0.18));
+      root.style.setProperty('--brand-secondary-strong', shade(accent, -0.18));
+      root.style.setProperty('--accent-soft', tint(accent, 0.88));
+      root.style.setProperty('--brand-secondary-soft', tint(accent, 0.88));
     }
   }
 

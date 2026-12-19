@@ -60,34 +60,11 @@
         <app-button [link]="currentSlide().primaryUrl" size="lg" variant="primary">
           {{ currentSlide().primaryLabel }}
         </app-button>
-        <app-button [link]="currentSlide().secondaryUrl" size="lg" variant="secondary">
+        <app-button [link]="currentSlide().secondaryUrl" size="lg" variant="ghost-light">
           {{ currentSlide().secondaryLabel }}
         </app-button>
       </div>
 
-      <a class="hero__note" routerLink="/financial-transparency">
-        <span class="hero__note-mark" aria-hidden="true">
-          <svg
-            viewBox="0 0 20 20"
-            width="16"
-            height="16"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.6"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M10 2.5 3.5 5.6v4.1c0 3.7 2.6 7.1 6.5 8.3 3.9-1.2 6.5-4.6 6.5-8.3V5.6L10 2.5Z"
-            />
-            <path d="m7.4 9.9 1.9 1.9 3.4-3.6" />
-          </svg>
-        </span>
-        <span>
-          <strong>Every figure we publish is traceable.</strong>
-          Where a number does not exist yet, we leave the space empty rather than estimate it.
-        </span>
-      </a>
     </div>
 
     <div class="hero__media">
@@ -99,7 +76,7 @@
             [src]="slide.imageUrl"
             [alt]="i === activeSlide() ? slide.imageAlt : ''"
             width="760"
-            height="860"
+            height="475"
             [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
             [attr.loading]="i === 0 ? 'eager' : 'lazy'"
             decoding="async"
@@ -187,121 +164,52 @@
     page instead of the second, and the homepage explained what it did before it said who it
     was.
   -->
-  <section class="story" aria-labelledby="story-title">
-    <div class="container story__inner">
-      <figure class="story__media">
-        <img
-          [src]="story().imageUrl"
-          alt="A community meeting in a Karachi neighbourhood"
-          width="700"
-          height="760"
-          loading="lazy"
-          decoding="async"
-        />
-      </figure>
+  @if (story(); as aboutContent) {
+    <section class="story" aria-labelledby="story-title">
+      <div class="container story__inner">
+        <figure class="story__media">
+          <img
+            [src]="aboutContent.imageUrl"
+            alt=""
+            width="700"
+            height="525"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
 
-      <div class="story__copy">
-        <p class="eyebrow">{{ story().eyebrow }}</p>
-        <h2 class="story__title" id="story-title">{{ story().title }}</h2>
-        <p class="story__body">{{ story().body }}</p>
-
-        <ul class="story__pillars" role="list">
-          <li>
-            <span class="story__pillar-mark" aria-hidden="true">01</span>
-            <div>
-              <h3>Built with families</h3>
-              <p>
-                School committees and parents shape what a programme looks like before we open it.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="story__pillar-mark" aria-hidden="true">02</span>
-            <div>
-              <h3>Measured in classrooms</h3>
-              <p>
-                What we report is collected by the people teaching, not reconstructed afterwards.
-              </p>
-            </div>
-          </li>
-          <li>
-            <span class="story__pillar-mark" aria-hidden="true">03</span>
-            <div>
-              <h3>Published in full</h3>
-              <p>Reports, spending and setbacks go into the public library each year.</p>
-            </div>
-          </li>
-        </ul>
-
-        <app-button [link]="story().ctaUrl" variant="secondary">{{ story().ctaLabel }}</app-button>
-      </div>
-    </div>
-  </section>
-
-  <!-- =============================================================== 3. IMPACT -->
-  @if (hasMetrics()) {
-    <section class="impact" aria-labelledby="impact-title">
-      <div class="container impact__inner">
-        <div class="impact__lead">
-          <p class="eyebrow">At a glance</p>
-          <h2 class="impact__title" id="impact-title">Our impact, in numbers we can defend.</h2>
-          <p class="impact__note">
-            Each figure below is drawn from a record we maintain and can show on request. They are
-            updated when the underlying counts are verified, not when the page needs a refresh.
-          </p>
-        </div>
-
-        <dl class="impact__grid">
-          @for (metric of metrics(); track metric.key) {
-            <div class="impact__stat">
-              <dt class="impact__label">{{ metric.label }}</dt>
-              <dd class="impact__value">
-                {{ metric.value | number }}
-                @if (metric.unit) {
-                  <span class="impact__unit">{{ metric.unit }}</span>
-                }
-              </dd>
-            </div>
+        <div class="story__copy">
+          @if (aboutContent.eyebrow) {
+            <p class="eyebrow">{{ aboutContent.eyebrow }}</p>
           }
-        </dl>
+          <h2 class="story__title" id="story-title">{{ aboutContent.title }}</h2>
+          <p class="story__body">{{ aboutContent.body }}</p>
+          @if (aboutContent.ctaLabel && aboutContent.ctaUrl) {
+            <app-button [link]="aboutContent.ctaUrl" variant="outline">
+              {{ aboutContent.ctaLabel }}
+            </app-button>
+          }
+        </div>
       </div>
     </section>
   }
 
-  <!-- =============================================================== 4. PROGRAMMES -->
+  <!-- =============================================================== 3. PROGRAMMES -->
   @if (programCards().length) {
-    <section class="section section--alt" aria-labelledby="programs-title">
+    <section class="section" aria-labelledby="programs-title">
       <div class="container">
-        <header class="section-head section-head--row">
+        <header class="programmes-head">
           <div>
-            <p class="eyebrow">What we do</p>
-            <h2 class="section-head__title" id="programs-title">
-              Programmes built around the child
-            </h2>
+            <h2 class="section-head__title" id="programs-title">Our educational programmes</h2>
             <p class="section-head__note">
-              Each one removes a specific barrier to learning — from foundational literacy to
-              keeping girls in school through secondary.
+              Explore the programmes currently published by SDDO.
             </p>
           </div>
-          <a class="link-arrow section-head__all" routerLink="/programs">All programmes</a>
+          <a class="link-arrow" routerLink="/programs">View all programmes</a>
         </header>
 
-        <!--
-          A scrolling strip, not a three-column grid. Every programme is here; the strip is
-          what keeps seven of them from turning a phone into a five-screen scroll.
-          The track is focusable and scrollable by keyboard, and the arrows are an
-          affordance rather than the only way through.
-        -->
-        <div class="programs-carousel">
-          <ul
-            class="programs-track"
-            role="list"
-            tabindex="0"
-            aria-label="Programmes"
-            (scroll)="onProgramsScroll(track)"
-            #track
-          >
-            @for (program of programCards(); track program.id; let i = $index) {
+        <ul class="programs-track" role="list" aria-label="Programmes">
+          @for (program of programCards(); track program.id) {
               <li class="card program-card">
                 <a
                   class="program-card__media"
@@ -335,51 +243,21 @@
             }
           </ul>
 
-          @if (programCards().length > programsPerView()) {
-            <button
-              type="button"
-              class="icon-btn programs-arrow programs-arrow--prev"
-              (click)="scrollPrograms(track, -1)"
-              aria-label="Previous programmes"
-            >
-              <app-icon name="chevron-right" [size]="20" />
-            </button>
-            <button
-              type="button"
-              class="icon-btn programs-arrow programs-arrow--next"
-              (click)="scrollPrograms(track, 1)"
-              aria-label="More programmes"
-            >
-              <app-icon name="chevron-right" [size]="20" />
-            </button>
-            <div class="programs-dots" role="group" aria-label="Programme pages">
-              @for (page of programPageIndexes(); track page) {
-                <button
-                  type="button"
-                  class="programs-dot"
-                  [class.programs-dot--active]="page === programPage()"
-                  [attr.aria-label]="'Show programmes, page ' + (page + 1)"
-                  (click)="goToProgramPage(track, page)"
-                ></button>
-              }
-            </div>
-          }
-          <p class="section-foot section-foot--mobile">
-            <a class="link-arrow" routerLink="/programs">All programmes</a>
-          </p>
-        </div>
+        <p class="section-foot section-foot--mobile">
+          <a class="link-arrow" routerLink="/programs">All programmes</a>
+        </p>
       </div>
     </section>
   }
 
-  <!-- =============================================================== 5. PROJECTS -->
+  <!-- =============================================================== 4. PROJECTS -->
   @if (projectCards().length) {
-    <section class="section" aria-labelledby="projects-title">
+    <section class="section section--alt" aria-labelledby="projects-title">
       <div class="container">
         <header class="section-head section-head--row">
           <div>
             <p class="eyebrow">On the ground</p>
-            <h2 class="section-head__title" id="projects-title">Where the work is happening</h2>
+            <h2 class="section-head__title" id="projects-title">Projects in action</h2>
             <p class="section-head__note">
               Live and completed projects, with the status our programme team has published — not a
               rounded-up progress bar.
@@ -388,7 +266,7 @@
           <a class="link-arrow section-head__all" routerLink="/projects">All projects</a>
         </header>
 
-        <ul class="grid grid-2 scroll-row" role="list">
+        <ul class="grid grid-3" role="list">
           @for (project of projectCards(); track project.id; let i = $index) {
             <li class="card project-card">
               <a
@@ -443,14 +321,83 @@
     </section>
   }
 
+  <!-- =============================================================== 5. STORIES AND APPROACH -->
+  @if (quotes().length) {
+    <section class="voices section" aria-labelledby="voices-title">
+      <div class="container">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow">Stories of impact</p>
+            <h2 class="section-head__title" id="voices-title">In their own words</h2>
+          </div>
+        </header>
+
+        <ul class="grid grid-2" role="list">
+          @for (item of quotes(); track item.attribution) {
+            <li>
+              <figure class="voice">
+                <blockquote class="voice__quote">
+                  <p>{{ item.quote }}</p>
+                </blockquote>
+                <figcaption class="voice__by">
+                  <span class="voice__name">{{ item.attribution }}</span>
+                  @if (item.role) {
+                    <span class="voice__role">{{ item.role }}</span>
+                  }
+                </figcaption>
+              </figure>
+            </li>
+          }
+        </ul>
+
+        <p class="section-foot section-foot--center">
+          <a class="text-link text-link--strong" routerLink="/success-stories">
+            More stories <span aria-hidden="true">→</span>
+          </a>
+        </p>
+      </div>
+    </section>
+  }
+
+
+  <!-- Verified impact measures, shown only when published records exist. -->
+  @if (hasMetrics()) {
+    <section class="impact" aria-labelledby="impact-title">
+      <div class="container impact__inner">
+        <div class="impact__lead">
+          <p class="eyebrow">Published measures</p>
+          <h2 class="impact__title" id="impact-title">Our impact, in published figures.</h2>
+          <p class="impact__note">
+            Figures appear here only when they are available in the organization’s published records.
+          </p>
+        </div>
+
+        <dl class="impact__grid">
+          @for (metric of metrics(); track metric.key) {
+            <div class="impact__stat">
+              <dt class="impact__label">{{ metric.label }}</dt>
+              <dd class="impact__value">
+                {{ metric.value | number }}
+                @if (metric.unit) {
+                  <span class="impact__unit">{{ metric.unit }}</span>
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </section>
+  }
+
+
   <!-- =============================================================== 6. CAMPAIGNS -->
   @if (campaignCards().length) {
-    <section class="section section--alt" aria-labelledby="campaigns-title">
+    <section class="section section--campaigns" aria-labelledby="campaigns-title">
       <div class="container">
         <header class="section-head section-head--row">
           <div>
             <p class="eyebrow">Support a cause</p>
-            <h2 class="section-head__title" id="campaigns-title">Campaigns making progress</h2>
+            <h2 class="section-head__title" id="campaigns-title">Support a cause</h2>
             <p class="section-head__note">
               Progress is calculated from recorded contributions only. A pledge is not money until
               it arrives, so it does not move these bars.
@@ -529,105 +476,45 @@
     </section>
   }
 
-  <!-- =============================================================== 7. STORIES OF IMPACT -->
-  @if (quotes().length) {
-    <section class="voices section" aria-labelledby="voices-title">
-      <div class="container">
-        <header class="section-head">
-          <div>
-            <p class="eyebrow">Stories of impact</p>
-            <h2 class="section-head__title" id="voices-title">In their own words</h2>
-          </div>
-        </header>
-
-        <ul class="grid grid-2" role="list">
-          @for (item of quotes(); track item.attribution) {
-            <li class="voice">
-              <blockquote class="voice__quote">
-                <p>{{ item.quote }}</p>
-              </blockquote>
-              <figcaption class="voice__by">
-                <span class="voice__name">{{ item.attribution }}</span>
-                @if (item.role) {
-                  <span class="voice__role">{{ item.role }}</span>
-                }
-              </figcaption>
-            </li>
-          }
-        </ul>
-
-        <p class="section-foot section-foot--center">
-          <a class="text-link text-link--strong" routerLink="/success-stories">
-            More stories <span aria-hidden="true">→</span>
-          </a>
-        </p>
-      </div>
-    </section>
-  }
-
-  <!-- =============================================================== 8. TRANSPARENCY -->
-  <section class="transparency" aria-labelledby="transparency-title">
-    <div class="container transparency__inner">
-      <div class="transparency__copy">
-        <p class="eyebrow">Transparency</p>
-        <h2 class="transparency__title" id="transparency-title">
-          Judge us on the documents, not the adjectives.
-        </h2>
-        <p class="transparency__body">
-          Annual reports, audited statements and programme evaluations are published as PDFs. They
-          include the parts that did not go to plan.
-        </p>
-        <div class="transparency__actions">
-          <app-button link="/annual-reports" variant="secondary">Report library</app-button>
-          <app-button link="/financial-transparency" variant="ghost">How funds are used</app-button>
+  <!-- =============================================================== 7. TRANSPARENCY -->
+  <section class="transparency section section--compact" aria-labelledby="transparency-title">
+    <div class="container">
+      <header class="section-head section-head--row transparency__header">
+        <div>
+          <p class="eyebrow">Transparency</p>
+          <h2 class="section-head__title" id="transparency-title">Transparency and accountability</h2>
         </div>
-      </div>
+      </header>
 
-      @if (reportItems().length) {
-        <ul class="doc-list" role="list">
-          @for (report of reportItems(); track report.id) {
-            <li>
-              <a [routerLink]="['/annual-reports']" class="doc">
-                <span class="doc__icon" aria-hidden="true">
-                  <svg
-                    viewBox="0 0 24 24"
-                    width="20"
-                    height="20"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z" />
-                    <path d="M14 3v5h5" />
-                  </svg>
-                </span>
-                <span class="doc__text">
-                  <span class="doc__title">{{ report.title }}</span>
-                  <span class="doc__meta">
-                    @if (report.periodYear) {
-                      {{ report.periodYear }} ·
-                    }
-                    {{ report.reportType.split('_').join(' ').toLowerCase() }}
-                  </span>
-                </span>
-                <span class="doc__arrow" aria-hidden="true">↓</span>
-              </a>
-            </li>
-          }
-        </ul>
-      } @else {
-        <app-empty-state
-          icon="document"
-          title="No reports have been published yet."
-          message="When they are, they will appear here and in the report library — we would rather show an empty shelf than a broken link."
-        />
-      }
+      <ul class="transparency-grid" role="list">
+        <li class="transparency-card">
+          <span class="transparency-card__icon" aria-hidden="true">
+            <app-icon name="document" [size]="32" />
+          </span>
+          <div class="transparency-card__content">
+            <h3>Annual Reports</h3>
+            <p>Browse reports that have been approved and published.</p>
+            @if (!reportItems().length) {
+              <p class="transparency-card__status">No reports have been published yet.</p>
+            }
+            <a class="text-link" routerLink="/annual-reports">View annual reports <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+        <li class="transparency-card">
+          <span class="transparency-card__icon" aria-hidden="true">
+            <app-icon name="receipt" [size]="32" />
+          </span>
+          <div class="transparency-card__content">
+            <h3>Financial Transparency</h3>
+            <p>View financial documents made available for publication.</p>
+            <a class="text-link" routerLink="/financial-transparency">View published documents <span aria-hidden="true">→</span></a>
+          </div>
+        </li>
+      </ul>
     </div>
   </section>
 
-  <!-- =============================================================== 9. NEWS -->
+  <!-- =============================================================== 8. NEWS -->
   <!--
     The last editorial block before the footer. TCF closes its homepage the same way: news,
     then the invitation to give. Placed here rather than above the story because a visitor who
@@ -640,10 +527,8 @@
         <header class="section-head section-head--row">
           <div>
             <p class="eyebrow">Latest</p>
-            <h2 class="section-head__title" id="news-title">News and updates</h2>
-            <p class="section-head__note">
-              Programme notes, volunteer intakes and what changed in a classroom this term.
-            </p>
+            <h2 class="section-head__title" id="news-title">Latest news and updates</h2>
+            <p class="section-head__note">Updates published by the organization.</p>
           </div>
           <a class="link-arrow section-head__all" routerLink="/news">All news</a>
         </header>
@@ -699,98 +584,19 @@
     </section>
   }
 
-  <!-- =============================================================== 10. GET INVOLVED -->
+  <!-- =============================================================== 9. GET INVOLVED -->
   <section class="involve section" aria-labelledby="involve-title">
-    <div class="container">
-      <header class="section-head">
-        <div>
-          <p class="eyebrow">Get involved</p>
-          <h2 class="section-head__title" id="involve-title">Three ways to change a classroom</h2>
-        </div>
-      </header>
-
-      <ul class="grid grid-3" role="list">
-        <li class="card involve__card">
-          <span class="involve__icon" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9.5" cy="7" r="4" />
-              <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
-            </svg>
-          </span>
-          <h3 class="involve__title">Volunteer</h3>
-          <p class="involve__text">
-            Tutor after school, mentor a student through exams, or help run a sports day. A few
-            hours a month is enough to matter.
-          </p>
-          <a class="text-link" routerLink="/volunteer">
-            Start volunteering <span aria-hidden="true">→</span>
-          </a>
-        </li>
-
-        <li class="card involve__card involve__card--accent">
-          <span class="involve__icon" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path
-                d="M20.8 5.6a5.4 5.4 0 0 0-7.6 0L12 6.8l-1.2-1.2a5.4 5.4 0 1 0-7.6 7.6L12 22l8.8-8.8a5.4 5.4 0 0 0 0-7.6Z"
-              />
-            </svg>
-          </span>
-          <h3 class="involve__title">Donate</h3>
-          <p class="involve__text">
-            Fund a child's fees, a teacher's training, or a school's library. Every contribution is
-            recorded against a programme and reported.
-          </p>
-          <app-button link="/donation-information" variant="accent" block>
-            Ways to give
-          </app-button>
-        </li>
-
-        <li class="card involve__card">
-          <span class="involve__icon" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="24"
-              height="24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-              <circle cx="9" cy="7" r="4" />
-              <path d="M19 8v6M22 11h-6" />
-            </svg>
-          </span>
-          <h3 class="involve__title">Partner</h3>
-          <p class="involve__text">
-            Schools, companies and community organisations can lend space, expertise or funding to a
-            specific programme.
-          </p>
-          <a class="text-link" routerLink="/partner">
-            Partner with us <span aria-hidden="true">→</span>
-          </a>
-        </li>
-      </ul>
+    <div class="container involve__inner">
+      <div class="involve__copy">
+        <p class="eyebrow">Get involved</p>
+        <h2 class="involve__band-title" id="involve-title">Get involved with SDDO</h2>
+        <p class="involve__band-text">Choose a way to support the organisation’s work.</p>
+      </div>
+      <div class="involve__actions" aria-label="Ways to get involved">
+        <app-button link="/donation-information" variant="secondary">Donate</app-button>
+        <app-button link="/volunteer" variant="secondary">Volunteer</app-button>
+        <app-button link="/partner" variant="secondary">Partner with us</app-button>
+      </div>
     </div>
   </section>
 }

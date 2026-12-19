@@ -1,7 +1,8 @@
 .field {
   display: grid;
+  min-width: 0;
   gap: var(--space-2);
-  margin-bottom: var(--space-5);
+  margin-bottom: var(--field-gap);
 }
 
 .field__label {

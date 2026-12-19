@@ -1,8 +1,8 @@
 .contact-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
   align-items: start;
-  gap: var(--s-12);
+  gap: 40px;
 }
 
 .form-heading {
@@ -29,11 +29,12 @@ app-alert {
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
 
   @media (max-width: 620px) {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
 }
 

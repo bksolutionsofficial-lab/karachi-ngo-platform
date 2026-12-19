@@ -1,7 +1,7 @@
 .volunteer-layout {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: var(--s-12);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  gap: 40px;
   align-items: start;
 }
 
@@ -39,11 +39,12 @@
 
 .form-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
 
   @media (max-width: 620px) {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
 }
 

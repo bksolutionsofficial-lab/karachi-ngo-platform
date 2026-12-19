@@ -53,7 +53,8 @@
   gap: var(--space-3);
   color: var(--text-strong);
   text-decoration: none;
-  flex: none;
+  flex: 0 0 276px;
+  min-width: 0;
 
   &:hover {
     color: var(--text-strong);
@@ -63,8 +64,8 @@
 /* The badge is a full circle with its own blue field, so it needs no tile behind it — the
    drawing provides its own edge. It is square, unlike the 400x420 crest it replaced. */
 .brand__badge {
-  height: 2.75rem;
-  width: 2.75rem;
+  height: 3.25rem;
+  width: 3.25rem;
   flex: none;
   /* A disc has more visual weight than a rectangle of the same height, so it sits a hair
      above centre to look optically centred against the two lines of type beside it. */
@@ -72,24 +73,31 @@
 }
 
 .brand__logo {
-  height: 2.75rem;
+  height: 3.25rem;
+  max-width: 3.25rem;
   width: auto;
   object-fit: contain;
 }
 
 .brand__text {
   display: grid;
+  min-width: 0;
   line-height: 1.15;
 }
 
 .brand__name {
-  max-width: 24ch;
-  font-family: var(--font-head);
-  font-size: var(--fs-body);
+  max-width: 27ch;
+  font-family: var(--font-heading);
+  font-size: 1rem;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: -0.01em;
   overflow-wrap: anywhere;
+  text-wrap: pretty;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .brand__short {
@@ -101,14 +109,14 @@
 }
 
 .brand__tagline {
-  font-size: var(--fs-xs);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-faint);
-  font-weight: 600;
+  font-size: 0.6875rem;
+  letter-spacing: 0.02em;
+  color: var(--text-muted);
+  font-weight: 500;
 }
 
 .primary-nav {
+  flex: 1 1 auto;
   min-width: 0;
   margin-left: auto;
 }
@@ -116,8 +124,9 @@
 .primary-nav__list {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   flex-wrap: nowrap;
-  gap: var(--s-2);
+  gap: var(--space-1);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -134,8 +143,8 @@
   align-items: center;
   min-height: 44px;
   padding: var(--s-2) var(--s-2);
-  font-size: var(--text-sm);
-  font-weight: 550;
+  font-size: 0.9375rem;
+  font-weight: 600;
   color: var(--text-heading);
   text-decoration: none;
   white-space: nowrap;
@@ -178,6 +187,12 @@
       transform: scaleX(1);
     }
   }
+}
+
+.primary-nav__caret {
+  margin-inline-start: 0.35rem;
+  font-size: 0.75em;
+  line-height: 1;
 }
 
 .primary-nav__sub {
@@ -227,10 +242,15 @@
 .header-bar__actions {
   display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-3);
   flex: none;
-  padding-inline-start: var(--space-4);
+  padding-inline-start: var(--space-3);
   border-inline-start: 1px solid var(--border-subtle);
+}
+
+.header-bar__actions app-button {
+  min-width: 100px;
+  flex: none;
 }
 
 .header-bar__secondary {
@@ -388,16 +408,16 @@
 /* ---------------------------------------------------------------- footer */
 .site-footer {
   margin-top: 0;
-  padding-top: var(--s-16);
-  background: var(--bg-dark);
+  padding-top: 48px;
+  background: var(--color-primary);
   color: var(--footer-text-muted);
 }
 
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
-  gap: var(--s-12);
-  padding-bottom: var(--space-8);
+  grid-template-columns: 1.4fr 1.1fr 1fr 1.2fr;
+  gap: 32px;
+  padding-bottom: 24px;
 }
 
 /* The footer badge sits on a cream disc, not a rounded square: the badge is itself a circle,
@@ -423,9 +443,11 @@
 
 .footer-brand__logo {
   display: block;
-  max-width: 11rem;
-  height: auto;
+  width: 80px;
+  height: 80px;
+  max-width: 80px;
   margin-bottom: var(--space-4);
+  object-fit: contain;
   /* Uploaded logos are commonly dark artwork on transparency; the tile keeps them legible
      against the footer's deep ground without recolouring anybody's brand. */
   background: var(--brand-primary-soft);
@@ -478,13 +500,13 @@
 }
 
 .footer-col__title {
-  margin: 0 0 var(--space-3);
+  margin: 0 0 12px;
   font-family: var(--font-body);
-  font-size: var(--fs-small);
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--footer-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--text-inverse);
 }
 
 .footer-col ul {
@@ -499,7 +521,8 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  font-size: var(--fs-small);
+  font-size: 0.875rem;
+  line-height: 24px;
   color: var(--footer-link);
   text-decoration: none;
 
@@ -592,35 +615,19 @@
   }
 }
 
-@media (min-width: 1441px) {
-  /* Keep every header item in its own flex allocation. The desktop content shell is
-     capped at 1200px, so reclaim whitespace from gaps and label padding before the
-     navigation can paint over the fixed Donate action. */
-  .brand__name {
-    max-width: 20ch;
-  }
-
+@media (min-width: 1151px) {
   .primary-nav {
-    flex: 1 1 0;
+    flex: 1 1 auto;
+    min-width: 0;
     margin-left: 0;
   }
 
   .primary-nav__list {
     justify-content: flex-end;
-    gap: 0;
-  }
-
-  .primary-nav__link {
-    padding-inline: 0.35rem;
-  }
-
-  .header-bar__actions {
-    gap: var(--space-2);
-    padding-inline-start: var(--space-2);
   }
 }
 
-@media (max-width: 1440px) {
+@media (max-width: 1150px) {
   .primary-nav,
   .header-bar__secondary {
     display: none;
