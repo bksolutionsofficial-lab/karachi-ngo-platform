@@ -56,10 +56,10 @@
     font-size: var(--text-base);
     color: var(--text-strong);
     background: var(--control-bg);
-    border: 1px solid var(--control-border);
+    border: 1.5px solid var(--control-border);
     border-radius: var(--control-radius);
     padding-inline: var(--control-padding-inline);
-    padding-block: 0.6rem;
+    padding-block: var(--s-3);
     /* The shared control height, and never below the 44px touch target. */
     min-height: max(var(--control-height), 44px);
     transition:
@@ -73,7 +73,7 @@
     &:focus {
       outline: none;
       border-color: var(--brand-primary);
-      box-shadow: 0 0 0 3px var(--focus-ring-color);
+      box-shadow: 0 0 0 4px var(--brand-soft);
     }
 
     &:disabled {
@@ -84,7 +84,7 @@
   }
 
   textarea {
-    min-height: 7rem;
+    min-height: 120px;
     resize: vertical;
     line-height: 1.55;
   }
@@ -94,7 +94,7 @@
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7c76' d='M1.4 0 6 4.6 10.6 0 12 1.4 6 7.4 0 1.4z'/%3E%3C/svg%3E");
     background-repeat: no-repeat;
     background-position: right 0.85rem center;
-    padding-right: 2.2rem;
+    padding-right: var(--s-10);
   }
 
   input[type='checkbox'],
@@ -107,7 +107,7 @@
   }
 
   input[type='color'] {
-    padding: 0.2rem;
+    padding: var(--s-1);
     height: 2.75rem;
     cursor: pointer;
   }

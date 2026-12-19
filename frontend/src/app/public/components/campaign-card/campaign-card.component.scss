@@ -36,7 +36,7 @@
   position: absolute;
   inset-block-start: var(--space-3);
   inset-inline-start: var(--space-3);
-  padding: 0.25rem 0.7rem;
+  padding: var(--s-1) var(--s-3);
   border-radius: var(--radius-pill);
   background: var(--success);
   color: var(--text-inverse);
@@ -71,7 +71,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
   transition: width var(--transition-slow);
 }
 
@@ -79,7 +79,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: var(--s-2);
   margin: var(--space-2) 0 0;
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -97,21 +97,9 @@
   color: var(--text-faint);
 }
 
-.campaign-card__cta {
-  display: flex;
-  justify-content: center;
-  min-height: 3rem;
+app-button.campaign-card__cta {
+  display: block;
   margin-top: auto;
-  padding: 0.5rem 1rem;
-  border-radius: var(--radius-pill);
-  background: var(--brand);
-  color: #fff;
-  text-align: center;
-}
-
-.campaign-card__cta:hover {
-  background: var(--brand-dark);
-  color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {

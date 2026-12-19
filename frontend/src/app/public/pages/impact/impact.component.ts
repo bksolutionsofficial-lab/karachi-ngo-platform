@@ -74,7 +74,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       .impact-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: clamp(2rem, 5vw, 4rem);
+        gap: var(--s-12);
         align-items: start;
       }
       .impact-grid__aside {
@@ -87,7 +87,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       }
       .impact-grid__aside-title {
         margin: 0 0 var(--space-2);
-        font-size: 1.05rem;
+        font-size: var(--fs-h4);
       }
       .impact-grid__aside-note {
         margin: 0 0 var(--space-4);

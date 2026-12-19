@@ -3,6 +3,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { RouterLink } from '@angular/router';
 import { Campaign } from '../../../core/models/content.models';
 import { withPhoto } from '../../utils/photo-fallback';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 /**
  * Campaign card with a progress meter.
@@ -14,7 +15,7 @@ import { withPhoto } from '../../utils/photo-fallback';
 @Component({
   selector: 'app-campaign-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DecimalPipe],
+  imports: [RouterLink, DecimalPipe, ButtonComponent],
   template: `
     <article class="card campaign-card">
       <a
@@ -75,19 +76,28 @@ import { withPhoto } from '../../utils/photo-fallback';
             <span class="meter__fill" [style.width.%]="percent()"></span>
           </div>
           <div class="campaign-card__figures">
-            <span class="campaign-card__raised">
-              {{ campaign().currency }} {{ campaign().raisedAmount | number: '1.0-0' }}
-            </span>
-            <span class="campaign-card__goal">
-              of {{ campaign().currency }} {{ campaign().goalAmount | number: '1.0-0' }} goal
-            </span>
+            @if (campaign().raisedAmount > 0) {
+              <span class="campaign-card__raised">
+                {{ campaign().currency }} {{ campaign().raisedAmount | number: '1.0-0' }}
+              </span>
+              <span class="campaign-card__goal">
+                of {{ campaign().currency }} {{ campaign().goalAmount | number: '1.0-0' }} goal ·
+                {{ percent() }}%
+              </span>
+            } @else {
+              <span class="campaign-card__first-gift">Be the first to give</span>
+            }
           </div>
         </div>
 
-        <a class="text-link campaign-card__cta" [routerLink]="['/campaigns', campaign().slug]">
+        <app-button
+          class="campaign-card__cta"
+          [link]="'/campaigns/' + campaign().slug"
+          variant="primary"
+          block
+        >
           View campaign
-          <span aria-hidden="true">→</span>
-        </a>
+        </app-button>
       </div>
     </article>
   `,

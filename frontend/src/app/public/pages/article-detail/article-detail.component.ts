@@ -20,6 +20,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { BreadcrumbComponent } from '../../../shared/components/breadcrumb/breadcrumb.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 /** News article with byline, tags and share links. */
 @Component({
@@ -34,6 +35,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
     SkeletonComponent,
     BreadcrumbComponent,
     NotFoundComponent,
+    ButtonComponent,
   ],
   template: `
     @if (loading()) {
@@ -80,7 +82,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
 
           <nav class="article__nav" aria-label="Article navigation">
             <a routerLink="/news">← Back to all news</a>
-            <button type="button" class="share" (click)="share()">Share this article</button>
+            <app-button variant="secondary" (pressed)="share()">Share this article</app-button>
           </nav>
           @if (shareNote()) {
             <p class="article__note" role="status">{{ shareNote() }}</p>
@@ -106,7 +108,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
       .article__meta {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.5rem;
+        gap: var(--s-2);
         align-items: center;
         margin-bottom: var(--space-5);
         padding-bottom: var(--space-3);
@@ -124,7 +126,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
       }
       .article__tags a {
         display: inline-block;
-        padding: 0.2rem 0.6rem;
+        padding: var(--s-1) var(--s-3);
         border-radius: var(--radius-pill);
         background: var(--surface-muted);
         font-size: var(--text-xs);
@@ -153,20 +155,6 @@ import { NotFoundComponent } from '../not-found/not-found.component';
       }
       .article__nav a:hover {
         color: var(--brand-primary);
-      }
-      .share {
-        border: 1px solid var(--border-subtle);
-        background: var(--surface-raised);
-        border-radius: var(--radius-pill);
-        padding: 0.4rem 1rem;
-        font-size: var(--text-sm);
-        font-weight: 600;
-        color: var(--brand-primary);
-        cursor: pointer;
-      }
-      .share:hover {
-        border-color: var(--brand-primary);
-        background: var(--brand-primary-soft);
       }
       .article__note {
         font-size: var(--text-xs);

@@ -16,7 +16,7 @@ export type BadgeTone = 'neutral' | 'success' | 'warning' | 'danger' | 'info' | 
         display: inline-flex;
         align-items: center;
         gap: 0.35em;
-        padding: 0.2rem 0.6rem;
+        padding: var(--s-1) var(--s-3);
         border-radius: var(--radius-pill);
         font-size: var(--text-xs);
         font-weight: 600;

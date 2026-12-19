@@ -89,11 +89,12 @@ const PATHS: Record<EmptyIcon, string> = {
         display: grid;
         justify-items: center;
         gap: var(--space-2);
-        padding: clamp(2rem, 6vw, 3.5rem) var(--space-4);
+        padding: var(--s-16) var(--s-4);
         text-align: center;
-        background: var(--surface-raised);
-        border: 1px dashed var(--border-strong);
-        border-radius: var(--radius-card);
+        background: var(--bg-alt);
+        border: 0;
+        border-radius: var(--radius);
+        box-shadow: var(--shadow-sm);
       }
 
       .empty__icon {
@@ -102,16 +103,16 @@ const PATHS: Record<EmptyIcon, string> = {
         width: var(--icon-box-lg);
         height: var(--icon-box-lg);
         border-radius: 50%;
-        background: var(--surface-muted);
-        color: var(--text-faint);
+        background: var(--brand-soft);
+        color: var(--brand);
       }
 
       .empty__title {
         margin: var(--space-1) 0 0;
         font-family: var(--font-display);
-        font-size: var(--text-lg);
+        font-size: var(--fs-h4);
         font-weight: 600;
-        color: var(--text-heading);
+        color: var(--ink);
         text-wrap: balance;
       }
 

@@ -198,7 +198,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
       .donation-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 21rem;
-        gap: clamp(2rem, 5vw, 4rem);
+        gap: var(--s-12);
         align-items: start;
       }
       .donation-grid__aside {
@@ -215,17 +215,17 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
       }
       .block__title {
         margin: 0 0 var(--space-4);
-        font-size: 1.4rem;
+        font-size: var(--fs-h2);
       }
       .ways {
         display: grid;
         gap: var(--space-4);
         margin: 0;
-        padding-left: 1.2rem;
+        padding-left: var(--s-5);
       }
       .ways h3,
       .steps h3 {
-        margin: 0 0 0.15rem;
+        margin: 0 0 var(--s-1);
         font-family: var(--font-body);
         font-size: var(--text-md);
       }
@@ -257,13 +257,13 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
         height: 2rem;
         border-radius: 50%;
         background: var(--brand-primary);
-        color: #fff;
+        color: var(--text-inverse);
         font-size: var(--text-sm);
         font-weight: 700;
       }
       .policy {
         margin: 0;
-        padding-left: 1.2rem;
+        padding-left: var(--s-5);
         display: grid;
         gap: var(--space-3);
         font-size: var(--text-sm);
@@ -287,7 +287,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
       .bank-card__title,
       .support-card__title {
         margin: 0;
-        font-size: 1.02rem;
+        font-size: var(--fs-h4);
       }
       .bank {
         margin: 0;
@@ -310,7 +310,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
         color: var(--text-heading);
       }
       .bank__number {
-        font-family: var(--font-mono);
+        font-family: var(--font-body);
         letter-spacing: 0.02em;
       }
       .bank-card__note {

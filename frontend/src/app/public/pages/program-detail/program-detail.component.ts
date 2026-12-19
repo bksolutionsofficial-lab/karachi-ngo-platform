@@ -34,8 +34,8 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
     @if (loading()) {
       <div class="container section">
         <app-skeleton height="2.6rem" width="min(24rem, 100%)" />
-        <div style="margin-top: 2rem; display: grid; gap: .6rem">
-          <app-skeleton height="1rem" /><app-skeleton height="1rem" width="90%" />
+        <div class="program-detail__loading-copy">
+          <app-skeleton height="var(--s-4)" /><app-skeleton height="var(--s-4)" width="90%" />
         </div>
       </div>
     } @else if (missing()) {
@@ -69,6 +69,11 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
     `
       .layout__main {
         min-width: 0;
+      }
+      .program-detail__loading-copy {
+        display: grid;
+        gap: var(--s-3);
+        margin-top: var(--s-8);
       }
     `,
   ],

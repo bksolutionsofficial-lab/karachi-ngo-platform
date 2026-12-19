@@ -6,23 +6,10 @@
   position: relative;
   overflow: hidden;
   border-radius: var(--radius-panel);
-  background: var(--surface-inverse);
+  background: var(--brand);
   color: var(--text-inverse);
 }
 
-/* The glow is a flat radial with no falloff across the text, kept to the bottom
-   right corner where nothing sits. */
-.cta-band::after {
-  content: '';
-  position: absolute;
-  inset-block-end: -60%;
-  inset-inline-end: -6%;
-  width: 24rem;
-  height: 24rem;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgb(174 187 200 / 20%), transparent 66%);
-  pointer-events: none;
-}
 
 .cta-band__inner {
   position: relative;
@@ -31,10 +18,10 @@
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: clamp(1.5rem, 4vw, 3rem);
+  gap: var(--s-8);
   /* The band supplies its own padding; `.page-container` would add the page
      gutter a second time and push the text off-centre. */
-  padding: clamp(2rem, 5vw, 3.25rem);
+  padding: var(--s-12);
 }
 
 .cta-band__text {
@@ -45,7 +32,7 @@
 .cta-band__title {
   margin: var(--space-2) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-size: var(--fs-h2);
   font-weight: 600;
   line-height: var(--leading-tight);
   letter-spacing: -0.015em;
@@ -67,18 +54,6 @@
   gap: var(--space-3);
 }
 
-/* A ghost button on a dark band needs light text and a light border; the default
-   ghost is designed for paper. */
-.cta-band__actions :where(.btn--ghost) {
-  color: var(--text-inverse);
-  border-color: var(--on-dark-border);
-}
-
-.cta-band__actions :where(.btn--ghost):hover {
-  background: var(--on-dark-hover);
-  border-color: var(--text-inverse);
-  color: var(--text-inverse);
-}
 
 @media (max-width: 860px) {
   .cta-band__actions {
@@ -91,6 +66,11 @@
 }
 
 @media (max-width: 520px) {
+  .cta-band {
+    margin-inline: calc(-1 * var(--gutter));
+    border-radius: 0;
+  }
+
   .cta-band__actions {
     flex-direction: column;
     align-items: stretch;

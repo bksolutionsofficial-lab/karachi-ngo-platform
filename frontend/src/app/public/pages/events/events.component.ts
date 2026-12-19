@@ -123,7 +123,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
     `
       .group-title {
         margin: var(--space-6) 0 var(--space-4);
-        font-size: 1.3rem;
+        font-size: var(--fs-h3);
       }
       .group-title:first-child {
         margin-top: 0;
@@ -151,7 +151,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
           box-shadow var(--transition);
       }
       .event-card:hover {
-        border-color: var(--line-300, #d1d7de);
+        border-color: var(--line);
         box-shadow: var(--shadow-sm);
       }
       .event-card--past {
@@ -162,7 +162,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         place-items: center;
         flex: none;
         width: 3.6rem;
-        padding: 0.45rem 0;
+        padding: var(--s-2) 0;
         border-radius: var(--radius-control);
         background: var(--brand-primary-soft);
         color: var(--brand-primary-strong);
@@ -170,11 +170,11 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
       }
       .event-card__day {
         font-family: var(--font-display);
-        font-size: 1.35rem;
+        font-size: var(--fs-h3);
         font-weight: 600;
       }
       .event-card__month {
-        font-size: 0.65rem;
+        font-size: var(--fs-xs);
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
@@ -184,7 +184,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         min-width: 0;
       }
       .event-card__title {
-        margin: 0 0 0.2rem;
+        margin: 0 0 var(--s-1);
         font-family: var(--font-body);
         font-size: var(--text-md);
       }
@@ -198,7 +198,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
       .event-card__meta {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.4rem;
+        gap: var(--s-2);
         margin: 0;
         font-size: var(--text-xs);
         color: var(--text-muted);

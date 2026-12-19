@@ -11,7 +11,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: calc(var(--header-height) + var(--s-4));
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -28,9 +28,9 @@ html {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
   }
 }
 
@@ -41,7 +41,7 @@ body {
   overflow-x: clip;
   font-family: var(--font-body);
   font-size: var(--fs-body);
-  line-height: 1.65;
+  line-height: var(--lh-body);
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
@@ -66,8 +66,8 @@ h3,
 h4 {
   margin: 0;
   font-family: var(--font-head);
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: var(--lh-head);
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -84,15 +84,24 @@ h4 {
 
 h1 { font-size: var(--fs-h1); }
 h2 { font-size: var(--fs-h2); }
-h3,
-h4 { font-size: var(--fs-h3); }
+h3 { font-size: var(--fs-h3); }
+h4 { font-size: var(--fs-h4); }
 
-/* Component selectors may carry their own sizes. Semantic levels still share one scale. */
-:root body :is(h1)[class][class] { font-size: var(--fs-h1); }
-:root body :is(h2)[class][class] { font-size: var(--fs-h2); }
-:root body :is(h3, h4)[class][class] { font-size: var(--fs-h3); }
-:root body :is(h1, h2)[class][class] { font-weight: 700; }
-:root body :is(h3, h4)[class][class] { font-weight: 600; }
+/* Semantic levels override legacy component selectors without changing their markup. */
+:root body h1[class] { font-size: var(--fs-h1); font-weight: 700; }
+:root body h2[class] { font-size: var(--fs-h2); font-weight: 700; }
+:root body h3[class] { font-size: var(--fs-h3); font-weight: 600; }
+:root body h4[class] { font-size: var(--fs-h4); font-weight: 600; }
+
+:root body h1.display,
+.display {
+  font-family: var(--font-head);
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
 :root body .site-footer h2.footer-col__title[class] {
   font-family: var(--font-body);
   font-size: var(--fs-small);
@@ -103,8 +112,10 @@ h4 { font-size: var(--fs-h3); }
 }
 
 p {
+  max-width: 65ch;
   margin: 0;
   font-size: var(--fs-body);
+  line-height: var(--lh-body);
   color: var(--text);
   text-wrap: pretty;
 }
@@ -141,24 +152,37 @@ p {
 }
 
 .eyebrow {
-  display: inline-block;
-  margin: 0 0 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-3);
   font-family: var(--font-body);
-  font-size: var(--fs-eyebrow);
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brand);
 }
 
+.eyebrow::before {
+  content: '';
+  width: 18px;
+  height: 2px;
+  flex: none;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+}
+
 .lead {
   max-width: 40rem;
   font-size: var(--fs-lead);
+  line-height: 1.6;
   color: var(--text);
 }
 
 .meta {
   font-size: var(--fs-small);
+  font-weight: 400;
   color: var(--muted);
 }
 
@@ -196,7 +220,7 @@ textarea {
 
 ::selection {
   background: var(--brand-primary);
-  color: #fff;
+  color: var(--text-inverse);
 }
 
 /* ---------- layout helpers ---------- */
@@ -222,12 +246,83 @@ textarea {
 }
 
 .section {
+  margin: 0;
   padding-block: var(--section-y);
-  scroll-margin-top: 80px;
+  scroll-margin-top: calc(var(--header-height) + var(--s-4));
 }
 
-.section--sunken {
+.section--sunken,
+.section--alt,
+.section--tint {
   background: var(--bg-alt);
+}
+
+.section--dark {
+  background: var(--bg-dark);
+  color: var(--on-dark-body);
+}
+
+.section--dark :is(h2, h3, h4) {
+  color: var(--text-inverse);
+}
+
+:root body .section--dark :is(h2, h3, h4)[class] {
+  color: var(--text-inverse);
+}
+
+.section--dark p,
+.section--dark .meta {
+  color: var(--on-dark-body);
+}
+
+.section--dark .eyebrow {
+  color: var(--text-inverse);
+}
+
+.section--dark a {
+  color: var(--text-inverse);
+}
+
+.section--dark a:hover {
+  color: var(--accent);
+}
+
+.section > .container > :last-child {
+  margin-bottom: 0;
+}
+
+.section-head {
+  max-width: 40rem;
+  margin: 0 0 var(--s-10);
+  text-align: left;
+}
+
+.section-head h2 {
+  margin-bottom: var(--s-3);
+}
+
+.section-head--row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--s-6);
+  max-width: none;
+}
+
+.section-head--row > div {
+  max-width: 40rem;
+}
+
+.section-head--center {
+  text-align: left;
+}
+
+.section-head__note {
+  max-width: 65ch;
+  font-size: var(--fs-lead);
+  line-height: 1.6;
+  color: var(--text);
 }
 
 .stack > * + * {
@@ -359,12 +454,20 @@ h4 {
 
 /* Horizontal padding on the page edges is smaller on a phone so content uses the width it
    has, but never zero: text touching the bezel is unreadable. */
+@media (max-width: 479px) {
+  .form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--s-3);
+  }
+}
+
 @media (max-width: 640px) {
   input,
   select,
   textarea {
     min-height: 48px;
-    font-size: 16px;
+    font-size: var(--fs-body);
   }
 
   .container,

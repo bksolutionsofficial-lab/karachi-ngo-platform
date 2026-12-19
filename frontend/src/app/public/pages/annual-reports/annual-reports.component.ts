@@ -109,7 +109,7 @@ interface ReportGroup {
       }
       .report-group__title {
         margin: 0 0 var(--space-3);
-        font-size: 1.25rem;
+        font-size: var(--fs-h3);
       }
       .report-list {
         margin: 0;
@@ -135,7 +135,7 @@ interface ReportGroup {
         height: 2.5rem;
         border-radius: var(--radius-control);
         background: var(--surface-muted);
-        font-size: 1.1rem;
+        font-size: var(--fs-small);
       }
       .report-row__body {
         flex: 1;
@@ -147,14 +147,14 @@ interface ReportGroup {
         font-size: var(--text-md);
       }
       .report-row__description {
-        margin: 0.2rem 0 0;
+        margin: var(--s-1) 0 0;
         font-size: var(--text-sm);
         color: var(--text-muted);
       }
       .report-row__meta {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.35rem;
+        gap: var(--s-2);
         margin: var(--space-2) 0 0;
         font-size: var(--text-xs);
         color: var(--text-faint);
@@ -165,7 +165,7 @@ interface ReportGroup {
         align-items: center;
         gap: 0.3em;
         align-self: center;
-        padding: 0.45rem 1rem;
+        padding: var(--s-2) var(--s-4);
         border-radius: var(--radius-pill);
         background: var(--brand-primary-soft);
         color: var(--brand-primary-strong);
@@ -175,14 +175,14 @@ interface ReportGroup {
       }
       .report-row__download:hover {
         background: var(--brand-primary);
-        color: #fff;
+        color: var(--text-inverse);
       }
       @media (max-width: 640px) {
         .report-row {
           flex-wrap: wrap;
         }
         .report-row__download {
-          margin-left: calc(2.5rem + var(--space-4));
+          margin-left: calc(var(--s-10) + var(--space-4));
         }
       }
     `,

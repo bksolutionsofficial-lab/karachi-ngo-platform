@@ -1,3 +1,7 @@
+.loading-grid {
+  margin-top: var(--s-8);
+}
+
 /* ---------------------------------------------------------------- 1. hero */
 
 .hero {
@@ -11,7 +15,7 @@
      so this and the header's padding were stacking into ~120px of nothing between the
      navigation and the first line of the headline. 20px at the bottom of the bar is enough to
      separate them; the photograph supplies the weight. */
-  padding-block: clamp(1rem, 1.8vw, 1.75rem) clamp(2rem, 4vw, 3rem);
+  padding-block: var(--s-8) var(--s-12);
   background: var(--surface-page);
   overflow: clip;
 }
@@ -48,7 +52,7 @@
      headline look like a sidebar. */
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.98fr);
   align-items: center;
-  gap: clamp(2rem, 4.5vw, 4rem);
+  gap: var(--s-12);
 }
 
 .hero__copy {
@@ -58,7 +62,7 @@
 .hero__eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
+  gap: var(--s-2);
 }
 
 .hero__dot {
@@ -69,19 +73,19 @@
 }
 
 .hero__title {
-  margin: var(--space-4) 0 0;
-  font-family: var(--font-display);
-  font-size: clamp(2.1rem, 4.6vw, 3.85rem);
-  font-weight: 600;
-  line-height: 1.06;
-  letter-spacing: -0.025em;
+  margin: var(--s-4) 0 0;
+  font-family: var(--font-head);
+  font-size: var(--fs-display);
+  font-weight: 700;
+  line-height: var(--lh-tight);
+  letter-spacing: -0.02em;
   color: var(--text-strong);
   text-wrap: balance;
 }
 
 .hero__body {
   margin: var(--space-5) 0 0;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-size: var(--fs-lead);
   line-height: 1.7;
   color: var(--text-body);
   text-wrap: pretty;
@@ -97,14 +101,18 @@
 /* The credibility line. Deliberately a link to the transparency page rather than
    a claim, so the visitor can check it. */
 .hero__note {
-  display: flex;
-  gap: var(--space-3);
-  margin-top: clamp(2rem, 4vw, 3rem);
-  padding-top: var(--space-5);
-  border-top: 1px solid var(--border-subtle);
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--text-muted);
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-4);
+  margin-top: var(--s-6);
+  padding: var(--s-5);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--brand-soft);
+  font-size: var(--fs-small);
+  line-height: var(--lh-body);
+  color: var(--text);
   text-decoration: none;
   transition: color var(--transition);
 }
@@ -123,10 +131,10 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
-  background: var(--brand-primary-soft);
+  background: var(--bg);
   color: var(--brand-primary);
 }
 
@@ -155,7 +163,7 @@
      of the copy beside it; `min-height` keeps the picture from collapsing when the copy is
      short, and the image covers the rest. Was 4/5, which made the hero ~900px tall on a
      laptop with the headline occupying a third of it. */
-  aspect-ratio: 5 / 4;
+  aspect-ratio: 4 / 5;
   min-height: clamp(20rem, 34vw, 30rem);
   background: var(--brand-primary-soft);
 }
@@ -189,38 +197,40 @@
 
 .hero__arrow {
   position: absolute;
-  top: 50%;
-  translate: 0 -50%;
+  top: auto;
+  bottom: var(--s-4);
+  translate: 0 0;
   display: grid;
   place-items: center;
   width: 2.75rem;
   height: 2.75rem;
   min-height: 2.75rem;
   padding: 0;
-  border: 0;
+  border: 1px solid var(--line);
   border-radius: 50%;
-  background: transparent;
-  color: #fff;
-  box-shadow: none;
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   -webkit-tap-highlight-color: transparent;
   cursor: pointer;
-  opacity: 0;
+  opacity: 1;
   transition:
     opacity var(--transition),
     background var(--transition);
 
   app-icon {
-    filter: drop-shadow(0 1px 1.5px rgb(18 36 52 / 55%));
   }
 
   &:hover {
-    background: transparent;
+    background: var(--brand);
+    border-color: var(--brand);
+    color: var(--text-inverse);
   }
 
   &:focus-visible {
-    outline: 2px solid rgb(255 255 255 / 90%);
+    outline: 2px solid var(--text-inverse);
     outline-offset: 2px;
     box-shadow: none;
     opacity: 1;
@@ -228,12 +238,13 @@
 }
 
 .hero__arrow--prev {
-  inset-inline-start: var(--space-3);
+  inset-inline-start: auto;
+  inset-inline-end: calc(var(--s-4) + 3.25rem);
   rotate: 180deg;
 }
 
 .hero__arrow--next {
-  inset-inline-end: var(--space-3);
+  inset-inline-end: var(--s-4);
 }
 
 /* Revealed on hover or keyboard focus, and always on touch where there is no hover. */
@@ -252,8 +263,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 0.5rem;
+  gap: var(--s-3);
+  margin-top: var(--s-4);
 }
 
 .hero__dots {
@@ -261,7 +272,7 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  gap: 0.1rem;
+  gap: var(--s-1);
   margin: 0;
 }
 
@@ -284,10 +295,10 @@
   &::before {
     content: '';
     display: block;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: var(--border-strong);
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background: var(--line);
     transition:
       width var(--transition),
       background var(--transition);
@@ -295,8 +306,8 @@
 }
 
 .hero__dot-btn--active::before {
-  width: 1.1rem;
-  background: var(--brand-primary);
+  width: 28px;
+  background: var(--brand);
 }
 
 .hero__dot-btn:focus-visible {
@@ -329,7 +340,7 @@
   display: grid;
   grid-template-columns: minmax(0, 24rem) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
+  gap: var(--section-y);
 }
 
 .impact__lead .eyebrow {
@@ -340,7 +351,7 @@
 .impact__title {
   margin: var(--space-3) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.8vw, 2.1rem);
+  font-size: var(--fs-h2);
   font-weight: 600;
   line-height: 1.18;
   color: var(--paper);
@@ -357,7 +368,7 @@
 .impact__grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
-  gap: 1px;
+  gap: var(--s-1);
   margin: 0;
   background: var(--on-dark-chip);
   border-radius: var(--radius-card);
@@ -365,13 +376,13 @@
 }
 
 .impact__stat {
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  padding: var(--s-6);
   background: var(--brand-primary);
 }
 
 .impact__label {
   margin: 0;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -381,7 +392,7 @@
 .impact__value {
   margin: var(--space-2) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: var(--fs-h2);
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
@@ -445,7 +456,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: 1.5rem;
+  padding: var(--s-6);
 }
 
 .program-card__title,
@@ -492,16 +503,16 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: 1.5rem;
+  padding: var(--s-6);
 }
 
 .project-card__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1rem;
+  gap: var(--s-2) var(--s-4);
   margin: 0;
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -511,8 +522,8 @@
 .status-dot {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  padding: 0.25rem 0.625rem;
+  gap: var(--s-2);
+  padding: var(--s-1) var(--s-3);
   border-radius: var(--radius-pill);
   background: var(--bg-alt);
   color: var(--muted);
@@ -529,8 +540,8 @@
 }
 
 .status-dot[data-status='ACTIVE'] {
-  background: #e7f6ec;
-  color: #1e7b3c;
+  background: var(--success-soft);
+  color: var(--success);
 }
 
 .status-dot[data-status='COMPLETED'] {
@@ -539,14 +550,14 @@
 }
 
 .status-dot[data-status='ON_HOLD'] {
-  background: #fdf4e3;
+  background: var(--warning-soft);
   color: var(--warning-strong);
 }
 
 .project-card__category::after,
 .project-card__location::before {
   content: '·';
-  margin-left: 1rem;
+  margin-left: var(--s-4);
   color: var(--ink-300);
 }
 
@@ -559,13 +570,13 @@
    there is no location it would dangle, so it is only drawn when one exists. */
 .project-card__category + .project-card__location::before {
   content: '·';
-  margin-right: 1rem;
+  margin-right: var(--s-4);
 }
 
 .project-card__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  font-size: var(--fs-h3);
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;
@@ -599,7 +610,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: 1.5rem;
+  padding: var(--s-6);
 }
 
 .campaign__title {
@@ -637,7 +648,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--accent);
+  background: linear-gradient(90deg, var(--accent), var(--accent-dark));
   transition: width var(--transition-slow);
 }
 
@@ -645,7 +656,7 @@
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: var(--s-2);
   margin: 0;
   font-size: var(--text-sm);
   color: var(--text-muted);
@@ -667,16 +678,16 @@
   width: 100%;
   min-height: 3rem;
   margin-top: auto;
-  padding: 0.5rem 1rem;
+  padding: var(--s-2) var(--s-4);
   border-radius: var(--radius-pill);
   background: var(--brand);
-  color: #fff;
+  color: var(--text-inverse);
   text-align: center;
 }
 
 .campaign__body .text-link:hover {
   background: var(--brand-dark);
-  color: #fff;
+  color: var(--text-inverse);
 }
 
 /* ---------------------------------------------------------------- 6. story */
@@ -695,7 +706,7 @@
      the mission with an image, this section explains it in words. */
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
   align-items: center;
-  gap: clamp(2rem, 4.5vw, 4rem);
+  gap: var(--s-12);
 }
 
 .story__media {
@@ -723,7 +734,7 @@
 .story__title {
   margin: var(--space-3) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+  font-size: var(--fs-h2);
   font-weight: 600;
   line-height: 1.14;
   letter-spacing: -0.015em;
@@ -742,25 +753,25 @@
 .story__pillars {
   display: grid;
   gap: var(--space-5);
-  margin: clamp(1.75rem, 4vw, 2.5rem) 0;
+  margin: var(--s-8) 0;
   padding: 0;
   list-style: none;
 }
 
 .story__pillars li {
   display: grid;
-  grid-template-columns: 2.5rem minmax(0, 1fr);
+  grid-template-columns: var(--icon-box) minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 .story__pillar-mark {
   display: grid;
   place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
+  width: var(--icon-box);
+  height: var(--icon-box);
   border-radius: 50%;
-  background: color-mix(in srgb, var(--brand) 10%, transparent);
-  font-family: var(--font-body);
+  background: var(--brand-soft);
+  font-family: var(--font-head);
   font-size: var(--fs-small);
   font-weight: 700;
   color: var(--brand);
@@ -775,7 +786,7 @@
 }
 
 .story__pillars p {
-  margin: 0.3rem 0 0;
+  margin: var(--s-1) 0 0;
   font-size: var(--fs-body);
   line-height: 1.65;
   color: var(--text);
@@ -793,7 +804,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: var(--space-6);
-  padding: clamp(1.75rem, 3vw, 2.5rem);
+  padding: var(--s-8);
   border-radius: var(--radius-card);
   background: var(--surface-raised);
   border: 1px solid var(--border-subtle);
@@ -817,7 +828,7 @@
   position: relative;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.15rem, 2vw, 1.45rem);
+  font-size: var(--fs-lead);
   font-weight: 500;
   line-height: 1.5;
   color: var(--text-heading);
@@ -827,7 +838,7 @@
 .voice__by {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: var(--s-1);
   padding-top: var(--space-4);
   border-top: 1px solid var(--border-subtle);
 }
@@ -855,13 +866,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 28rem);
   align-items: center;
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: var(--s-12);
 }
 
 .transparency__title {
   margin: var(--space-3) 0 0;
   font-family: var(--font-display);
-  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-size: var(--fs-h2);
   font-weight: 600;
   line-height: 1.16;
   letter-spacing: -0.015em;
@@ -885,7 +896,7 @@
 
 .transparency__empty {
   margin: 0;
-  padding: 1.5rem;
+  padding: var(--s-6);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: var(--bg);
@@ -936,7 +947,7 @@
 
 .doc__text {
   display: grid;
-  gap: 0.1rem;
+  gap: var(--s-1);
   min-width: 0;
 }
 
@@ -990,7 +1001,7 @@
 
 .involve__card--accent .involve__card {
   gap: var(--space-3);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: var(--s-8);
   transition:
     border-color var(--transition),
     box-shadow var(--transition),
@@ -1014,7 +1025,7 @@
 
 .involve__card {
   gap: var(--space-3);
-  padding: clamp(1.5rem, 3vw, 2.25rem);
+  padding: var(--s-8);
   transition:
     border-color var(--transition),
     box-shadow var(--transition),
@@ -1136,8 +1147,20 @@
     aspect-ratio: 4 / 3;
   }
 
-  .hero__title {
-    font-size: clamp(1.95rem, 7.5vw, 2.6rem);
+  .hero__arrow {
+    display: none;
+  }
+
+  .hero__meta {
+    margin-top: var(--s-4);
+  }
+
+  .story__copy {
+    order: 0;
+  }
+
+  .story__media {
+    order: 1;
   }
 
   .hero__actions {
@@ -1158,7 +1181,7 @@
   }
 
   .impact__value {
-    font-size: 1.75rem;
+    font-size: var(--fs-h2);
   }
 
   .story__pillars li {
@@ -1183,9 +1206,6 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .section-head__title {
-    font-size: 1.55rem;
-  }
 }
 
 /* ---------------------------------------------------------------- motion */
@@ -1290,7 +1310,7 @@
   }
 
   .programs-carousel + .section-foot {
-    margin-top: 0.75rem;
+    margin-top: var(--s-3);
   }
 }
 
@@ -1366,8 +1386,8 @@
 .programs-dots {
   display: flex;
   justify-content: center;
-  gap: 0.4rem;
-  margin-top: var(--space-2);
+  gap: var(--s-2);
+  margin-top: var(--s-4);
 }
 
 .programs-dot {
@@ -1388,10 +1408,10 @@
   &::before {
     content: '';
     display: block;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 999px;
-    background: var(--border-strong);
+    width: 10px;
+    height: 10px;
+    border-radius: var(--radius-pill);
+    background: var(--line);
     transition:
       width var(--transition),
       background var(--transition);
@@ -1404,8 +1424,8 @@
 }
 
 .programs-dot--active::before {
-  width: 1.5rem;
-  background: var(--brand-primary);
+  width: 28px;
+  background: var(--brand);
 }
 
 @media (prefers-reduced-motion: reduce) {

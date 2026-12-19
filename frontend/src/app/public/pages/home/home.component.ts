@@ -27,6 +27,7 @@ import {
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { PHOTO, PHOTO_ALT, fallbackPhoto, withPhoto } from '../../utils/photo-fallback';
 
 /**
@@ -88,7 +89,15 @@ interface StoryQuote {
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe, DecimalPipe, ButtonComponent, SkeletonComponent, IconComponent],
+  imports: [
+    RouterLink,
+    DatePipe,
+    DecimalPipe,
+    ButtonComponent,
+    SkeletonComponent,
+    IconComponent,
+    EmptyStateComponent,
+  ],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
@@ -189,6 +198,26 @@ export class HomeComponent implements OnDestroy {
 
   protected previousSlide(): void {
     this.goToSlide(this.activeSlide() - 1);
+  }
+
+  private touchStartX: number | null = null;
+
+  protected onTouchStart(event: TouchEvent): void {
+    this.pauseAutoplay();
+    this.touchStartX = event.changedTouches.item(0)?.clientX ?? null;
+  }
+
+  protected onTouchEnd(event: TouchEvent): void {
+    const startX = this.touchStartX;
+    const endX = event.changedTouches.item(0)?.clientX;
+    this.touchStartX = null;
+    if (startX !== null && endX !== undefined) {
+      const delta = endX - startX;
+      if (Math.abs(delta) >= 48) {
+        delta < 0 ? this.nextSlide() : this.previousSlide();
+      }
+    }
+    this.resumeAutoplay();
   }
 
   /**

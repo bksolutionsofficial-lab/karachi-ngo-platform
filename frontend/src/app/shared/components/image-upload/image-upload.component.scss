@@ -50,7 +50,7 @@
 }
 
 .uploader__glyph {
-  font-size: 2rem;
+  font-size: var(--fs-h1);
   opacity: 0.5;
 }
 
@@ -77,7 +77,7 @@
   width: 100%;
   font: inherit;
   font-size: var(--text-sm);
-  padding: 0.55rem 0.7rem;
+  padding: var(--s-2) var(--s-3);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-control);
   background: var(--surface-raised);

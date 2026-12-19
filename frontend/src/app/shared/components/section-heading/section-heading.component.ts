@@ -26,14 +26,14 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
         align-items: flex-end;
         justify-content: space-between;
         gap: var(--space-4);
-        margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+        margin-bottom: var(--s-8);
       }
       .section-heading__text {
         max-width: 62ch;
       }
       .section-heading__title {
         margin: 0;
-        font-size: clamp(1.6rem, 3vw, 2.2rem);
+        font-size: var(--fs-h2);
       }
       .section-heading__description {
         margin: var(--space-3) 0 0;

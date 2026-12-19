@@ -15,11 +15,11 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
           <p class="cta-band__body">{{ body() }}</p>
         </div>
         <div class="cta-band__actions">
-          <app-button [link]="primaryLink()" variant="secondary" size="lg">
+          <app-button [link]="primaryLink()" variant="accent" size="lg">
             {{ primaryLabel() }}
           </app-button>
           @if (secondaryLabel()) {
-            <app-button [link]="secondaryLink()" variant="ghost" size="lg">
+            <app-button [link]="secondaryLink()" variant="ghost-light" size="lg">
               {{ secondaryLabel() }}
             </app-button>
           }

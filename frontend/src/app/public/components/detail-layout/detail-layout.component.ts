@@ -154,7 +154,7 @@ export interface AsideAction {
 
       .rail-facts__row {
         display: grid;
-        gap: 0.1rem;
+        gap: var(--s-1);
       }
 
       .rail-facts dt {

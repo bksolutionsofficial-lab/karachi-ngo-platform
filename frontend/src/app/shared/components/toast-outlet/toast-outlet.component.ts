@@ -76,7 +76,7 @@ import { ToastService } from '../../../core/services/toast.service';
         color: var(--text-strong);
       }
       .toast__message {
-        margin: 0.15rem 0 0;
+        margin: var(--s-1) 0 0;
         font-size: var(--text-xs);
         color: var(--text-muted);
         line-height: 1.5;
@@ -86,7 +86,7 @@ import { ToastService } from '../../../core/services/toast.service';
         border: 0;
         cursor: pointer;
         color: var(--text-faint);
-        font-size: 1.15rem;
+        font-size: var(--fs-h4);
         line-height: 1;
         padding: 0;
       }

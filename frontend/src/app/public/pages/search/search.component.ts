@@ -105,7 +105,7 @@ interface SearchResult extends ContentCardData {
         flex: 1;
       }
       .search-form app-button {
-        margin-top: 1.65rem;
+        margin-top: var(--s-6);
       }
       .results-count {
         margin: 0 0 var(--space-5);
@@ -115,7 +115,7 @@ interface SearchResult extends ContentCardData {
       .results-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
-        gap: clamp(1rem, 2.5vw, 1.75rem);
+        gap: var(--s-6);
       }
       @media (max-width: 980px) {
         .results-grid {

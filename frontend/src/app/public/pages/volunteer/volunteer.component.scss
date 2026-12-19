@@ -1,13 +1,13 @@
 .volunteer-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
-  gap: clamp(2rem, 5vw, 4rem);
+  gap: var(--s-12);
   align-items: start;
 }
 
 .form-heading {
   margin: 0 0 var(--space-2);
-  font-size: clamp(1.4rem, 2.6vw, 1.85rem);
+  font-size: var(--fs-h2);
 }
 
 .form-intro {
@@ -32,7 +32,7 @@
 .form-section__legend {
   padding: 0 var(--space-2);
   font-family: var(--font-display);
-  font-size: 1.05rem;
+  font-size: var(--fs-h4);
   font-weight: 600;
   color: var(--text-strong);
 }
@@ -65,7 +65,7 @@
   color: var(--text-body);
 
   input {
-    margin-top: 0.15rem;
+    margin-top: var(--s-1);
     width: 1.15rem;
     height: 1.15rem;
     accent-color: var(--brand-primary);
@@ -101,7 +101,7 @@ app-alert {
   display: grid;
   justify-items: start;
   gap: var(--space-3);
-  padding: clamp(1.5rem, 4vw, 2.5rem);
+  padding: var(--s-8);
   border: 1px solid var(--success);
   background: var(--success-soft);
   border-radius: var(--radius-card);
@@ -112,12 +112,12 @@ app-alert {
 }
 
 .success-panel__icon {
-  font-size: 1.6rem;
+  font-size: var(--fs-h2);
 }
 
 .success-panel__title {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: var(--fs-h2);
   color: var(--success-text-on-soft);
 }
 
@@ -150,7 +150,7 @@ app-alert {
 
 .info-card__title {
   margin: 0 0 var(--space-3);
-  font-size: 1.02rem;
+  font-size: var(--fs-h4);
 }
 
 .info-card__body {
@@ -174,7 +174,7 @@ app-alert {
   }
 
   h3 {
-    margin: 0 0 0.15rem;
+    margin: 0 0 var(--s-1);
     font-family: var(--font-body);
     font-size: var(--text-sm);
     font-weight: 650;

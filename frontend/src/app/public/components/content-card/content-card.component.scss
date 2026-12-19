@@ -58,10 +58,10 @@
 }
 
 .card__tags li {
-  padding: 0.15rem 0.5rem;
+  padding: var(--s-1) var(--s-2);
   border-radius: var(--radius-pill);
   background: var(--surface-muted);
-  font-size: 0.68rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;

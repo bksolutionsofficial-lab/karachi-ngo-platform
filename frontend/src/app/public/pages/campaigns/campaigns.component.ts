@@ -41,7 +41,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       </app-alert>
 
       @if (loading()) {
-        <div class="grid grid-3" style="margin-top: 2rem">
+        <div class="grid grid-3 campaigns__loading">
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
@@ -84,7 +84,13 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       />
     </div>
   `,
-  styles: [``],
+  styles: [
+    `
+      .campaigns__loading {
+        margin-top: var(--s-8);
+      }
+    `,
+  ],
 })
 export class CampaignsComponent {
   private readonly content = inject(PublicContentService);

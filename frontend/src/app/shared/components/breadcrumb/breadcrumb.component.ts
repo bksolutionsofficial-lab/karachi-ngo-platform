@@ -46,7 +46,7 @@ export interface Crumb {
         display: flex;
         flex-wrap: wrap;
         align-items: center;
-        gap: 0.4rem;
+        gap: var(--s-2);
         margin: 0;
         padding: 0;
         list-style: none;
@@ -56,7 +56,7 @@ export interface Crumb {
       .crumbs__item {
         display: inline-flex;
         align-items: center;
-        gap: 0.4rem;
+        gap: var(--s-2);
         min-width: 0;
       }
 
@@ -72,6 +72,9 @@ export interface Crumb {
       }
 
       .crumbs__link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         color: var(--text-muted);
         text-decoration: none;
         transition: color var(--transition);

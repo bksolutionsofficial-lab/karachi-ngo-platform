@@ -79,12 +79,16 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
 
         <div class="progress-card" aside>
           <p class="progress-card__eyebrow">Verified so far</p>
-          <p class="progress-card__raised">
-            {{ campaign()!.currency }} {{ campaign()!.raisedAmount | number: '1.0-0' }}
-          </p>
-          <p class="progress-card__goal">
-            of {{ campaign()!.currency }} {{ campaign()!.goalAmount | number: '1.0-0' }} goal
-          </p>
+          @if (campaign()!.raisedAmount > 0) {
+            <p class="progress-card__raised">
+              {{ campaign()!.currency }} {{ campaign()!.raisedAmount | number: '1.0-0' }}
+            </p>
+            <p class="progress-card__goal">
+              of {{ campaign()!.currency }} {{ campaign()!.goalAmount | number: '1.0-0' }} goal
+            </p>
+          } @else {
+            <p class="progress-card__goal">Be the first to give</p>
+          }
 
           <div
             class="progress-card__meter"
@@ -138,7 +142,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       .campaign-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 22rem;
-        gap: clamp(2rem, 5vw, 4rem);
+        gap: var(--s-12);
         align-items: start;
       }
       .progress-card {
@@ -161,7 +165,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       .progress-card__raised {
         margin: 0;
         font-family: var(--font-display);
-        font-size: clamp(1.6rem, 3vw, 2rem);
+        font-size: var(--fs-h2);
         font-weight: 600;
         color: var(--text-strong);
         font-variant-numeric: tabular-nums;
@@ -172,7 +176,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         color: var(--text-faint);
       }
       .progress-card__meter {
-        height: 0.6rem;
+        height: 8px;
         margin-top: var(--space-3);
         border-radius: var(--radius-pill);
         background: var(--surface-muted);
@@ -182,8 +186,8 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         display: block;
         height: 100%;
         border-radius: inherit;
-        background: var(--brand-secondary);
-        transition: width 700ms cubic-bezier(0.2, 0.7, 0.3, 1);
+        background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        transition: width var(--transition-slow);
       }
       .progress-card__percent {
         margin: 0;
@@ -220,7 +224,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         color: var(--text-heading);
       }
       .bank__number {
-        font-family: var(--font-mono);
+        font-family: var(--font-body);
         letter-spacing: 0.02em;
       }
       .progress-card__contact {
@@ -236,7 +240,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       }
       .give__title {
         margin: 0 0 var(--space-4);
-        font-size: 1.4rem;
+        font-size: var(--fs-h2);
       }
     `,
   ],

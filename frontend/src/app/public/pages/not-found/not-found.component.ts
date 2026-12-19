@@ -78,7 +78,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
         display: grid;
         place-items: center;
         min-height: min(78vh, 46rem);
-        padding-block: clamp(3rem, 9vw, 6rem);
+        padding-block: var(--section-y);
         overflow: clip;
       }
 
@@ -107,7 +107,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
       .not-found__code {
         margin: var(--space-2) 0 calc(-1 * var(--space-4));
         font-family: var(--font-display);
-        font-size: clamp(5rem, 18vw, 9rem);
+        font-size: var(--fs-display);
         font-weight: 600;
         line-height: 0.9;
         letter-spacing: -0.04em;
@@ -118,7 +118,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
       .not-found__title {
         margin: 0;
         font-family: var(--font-display);
-        font-size: clamp(1.6rem, 3.8vw, 2.4rem);
+        font-size: var(--fs-h1);
         font-weight: 600;
         line-height: var(--leading-tight);
         letter-spacing: -0.02em;
@@ -144,7 +144,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
       }
 
       .not-found__nav {
-        margin-top: clamp(2rem, 5vw, 3.5rem);
+        margin-top: var(--s-12);
         padding-top: var(--space-5);
         border-top: 1px solid var(--border-subtle);
         width: min(38rem, 100%);
@@ -173,7 +173,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
         display: inline-flex;
         align-items: center;
         gap: var(--space-2);
-        padding: 0.5rem 1rem;
+        padding: var(--s-2) var(--s-4);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius-pill);
         background: var(--surface-raised);

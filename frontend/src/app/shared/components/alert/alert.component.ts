@@ -25,7 +25,7 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
         <div class="alert__content"><ng-content /></div>
       </div>
       @if (dismissible()) {
-        <button type="button" class="alert__close" aria-label="Dismiss" (click)="dismiss.emit()">
+        <button type="button" class="icon-btn alert__close" aria-label="Dismiss" (click)="dismiss.emit()">
           <span aria-hidden="true">×</span>
         </button>
       }
@@ -63,36 +63,28 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
         margin: var(--space-2) 0 0;
       }
       .alert__close {
-        background: transparent;
-        border: 0;
-        cursor: pointer;
-        padding: 0;
-        font-size: 1.25rem;
+        flex: none;
+        font-size: var(--icon-lg);
         line-height: 1;
-        color: inherit;
-        opacity: 0.7;
-      }
-      .alert__close:hover {
-        opacity: 1;
       }
       .alert--info {
         background: var(--info-soft);
-        border-color: #cfe2f0;
+        border-color: var(--info-soft);
         color: var(--info-text-on-soft);
       }
       .alert--success {
         background: var(--success-soft);
-        border-color: #cbe8d7;
+        border-color: var(--success-soft);
         color: var(--success-text-on-soft);
       }
       .alert--warning {
         background: var(--warning-soft);
-        border-color: #f0dfb8;
+        border-color: var(--warning-border);
         color: var(--warning-text-on-soft);
       }
       .alert--danger {
         background: var(--danger-soft);
-        border-color: #f0cfcd;
+        border-color: var(--danger-border);
         color: var(--danger-text-on-soft);
       }
     `,

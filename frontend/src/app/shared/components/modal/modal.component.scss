@@ -54,12 +54,9 @@
   flex: none;
   display: grid;
   place-items: center;
-  width: 2.25rem;
-  height: 2.25rem;
-  border: 0;
-  border-radius: var(--radius-pill);
-  background: transparent;
-  font-size: 1.5rem;
+  width: 44px;
+  height: 44px;
+  font-size: var(--icon-lg);
   line-height: 1;
   color: var(--text-muted);
   cursor: pointer;

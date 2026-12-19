@@ -58,8 +58,8 @@ import { NotFoundComponent } from '../not-found/not-found.component';
     `
       .cms-skeleton {
         display: grid;
-        gap: 0.65rem;
-        margin-top: 2rem;
+        gap: var(--s-3);
+        margin-top: var(--s-8);
       }
       /* The prose primitive supplies the measure and rhythm; the page only
          needs to centre that measure. */

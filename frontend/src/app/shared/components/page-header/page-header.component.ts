@@ -40,7 +40,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
       }
       .page-header__title {
         margin: 0;
-        font-size: clamp(1.5rem, 2.4vw, 1.9rem);
+        font-size: var(--fs-h2);
         font-family: var(--font-display);
       }
       .page-header__subtitle {

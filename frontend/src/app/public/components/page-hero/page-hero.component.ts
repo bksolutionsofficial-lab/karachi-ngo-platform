@@ -10,7 +10,16 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
   template: `
     <section class="page-hero" [class.page-hero--image]="!!imageUrl()">
       @if (imageUrl()) {
-        <img class="page-hero__image" [src]="imageUrl()!" [alt]="imageAlt()" />
+        <img
+          class="page-hero__image"
+          [src]="imageUrl()!"
+          [alt]="imageAlt()"
+          width="1600"
+          height="900"
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+        />
         <div class="page-hero__wash" aria-hidden="true"></div>
       }
       <div class="container page-hero__inner">

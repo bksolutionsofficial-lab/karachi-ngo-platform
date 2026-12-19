@@ -26,7 +26,9 @@
 
 /* Vertical rhythm between page blocks. */
 .section {
-  padding-block: var(--section-gap);
+  margin: 0;
+  padding-block: var(--section-y);
+  scroll-margin-top: calc(var(--header-height) + var(--s-4));
 }
 
 /* `--tight` for a section that follows another closely, `--flush` when the
@@ -41,12 +43,13 @@
 
 /* Alternating surfaces, so consecutive blocks of similar content do not blur
    into one another. */
-.section--tint {
-  background: var(--surface-muted);
+.section--tint,
+.section--alt {
+  background: var(--bg-alt);
 }
 
 .section--raised {
-  background: var(--surface-raised);
+  background: var(--bg);
 }
 
 /* A section that sits on the brand colour. Text inside inherits the inverse
@@ -65,17 +68,17 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: 0.75rem;
+  gap: var(--s-3);
   max-width: 40rem;
-  margin: 0 0 2.5rem;
-  text-align: start;
+  margin: 0 0 var(--s-10);
+  text-align: left;
 }
 
 .section-head--row {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 1.5rem;
+  gap: var(--s-6);
   max-width: none;
 }
 
@@ -90,12 +93,12 @@
 }
 
 .section-head__title {
-  margin: 0 0 0.75rem;
+  margin: 0 0 var(--s-3);
   font-family: var(--font-head);
   font-size: var(--fs-h2);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: var(--lh-head);
+  letter-spacing: -0.015em;
   color: var(--ink);
   text-wrap: balance;
 }
@@ -111,20 +114,19 @@
 
 /* The trailing link under a grid. */
 .section-foot {
-  margin: 1.5rem 0 0;
+  margin: var(--s-4) 0 0;
+}
+
+.section-foot--mobile {
+  display: none;
 }
 
 .section-foot .text-link {
   min-height: 44px;
-  padding-inline: 1.25rem;
-  border: 1.5px solid var(--brand);
-  border-radius: var(--radius-pill);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
   color: var(--brand);
-}
-
-.section-foot .text-link:hover {
-  background: var(--brand);
-  color: #fff;
 }
 
 .section-foot--center {
@@ -138,15 +140,15 @@
    load-bearing — see docs/UI_UX_GUIDELINES.md. */
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18.75rem), 1fr));
-  gap: 1.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--s-6);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .grid-2 {
-  grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
 }
 
 .grid-3 {
@@ -165,6 +167,39 @@
 
 .grid-3-fixed {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 767px) {
+  .section-head__all {
+    display: none;
+  }
+
+  .section-foot--mobile {
+    display: block;
+  }
+
+  .scroll-row {
+    display: flex;
+    gap: var(--s-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(-1 * var(--gutter));
+    padding: var(--s-1) var(--gutter) var(--s-4);
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scroll-row::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-row > * {
+    flex: 0 0 85%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
 }
 
 @media (max-width: 900px) {
@@ -203,7 +238,7 @@
   inset-block-start: calc(var(--header-height) + var(--space-4));
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .split,
   .split--wide-rail,
   .split--balanced {
@@ -303,7 +338,7 @@
 
   .data-table--stack tbody tr {
     display: grid;
-    gap: 0.35rem;
+    gap: var(--s-2);
     padding: var(--space-3) var(--space-4);
     border-bottom: 1px solid var(--border-subtle);
   }
@@ -354,7 +389,7 @@
 
 .prose h2 {
   margin-top: 2em;
-  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  font-size: var(--fs-h2);
 }
 
 .prose h3 {
@@ -469,6 +504,7 @@
 .card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   min-width: 0;
   border: var(--card-border);
   border-radius: var(--radius-card);
@@ -532,7 +568,7 @@ a.card:hover .card__media img {
   flex-direction: column;
   gap: var(--space-3);
   flex: 1;
-  padding: 1.5rem;
+  padding: var(--s-6);
 }
 
 .card__title {
@@ -540,7 +576,7 @@ a.card:hover .card__media img {
   font-family: var(--font-head);
   font-size: var(--fs-h3);
   font-weight: 600;
-  line-height: 1.24;
+  line-height: var(--lh-head);
   color: var(--ink);
   text-wrap: balance;
 }
@@ -573,7 +609,7 @@ a.card:hover .card__media img {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem 0.5rem;
+  gap: var(--s-2);
   margin: 0;
   font-size: var(--fs-small);
   font-weight: 600;
@@ -581,7 +617,7 @@ a.card:hover .card__media img {
 }
 
 .card__meta > * {
-  padding: 0.25rem 0.625rem;
+  padding: var(--s-1) var(--s-3);
   border-radius: var(--radius-pill);
   background: var(--bg-alt);
 }
@@ -595,15 +631,115 @@ a.card:hover .card__media img {
   padding-top: var(--space-2);
 }
 
+/* Icon-only control: menu, carousel arrows and modal close buttons. */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
+  background: var(--bg);
+  color: var(--ink);
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  transition: border-color var(--transition), color var(--transition), background var(--transition);
+}
+
+.icon-btn:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.icon-btn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------- tags and status */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 26px;
+  padding-inline: var(--s-3);
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+}
+
+.tag--active {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.tag--active::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tag--done {
+  background: var(--bg-alt);
+  color: var(--muted);
+}
+
+.tag--brand {
+  background: var(--brand-soft);
+  color: var(--brand);
+}
+
+.status-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: 26px;
+  padding-inline: var(--s-3);
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.status-dot::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.status-dot[data-status='ACTIVE'] {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.status-dot[data-status='COMPLETED'] {
+  background: var(--bg-alt);
+  color: var(--muted);
+}
+
 /* ---------------------------------------------------------------- text links */
 
 /* The arrow link used at the end of cards and under sections. */
-.text-link {
+.text-link,
+.link-arrow {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  gap: 0.4rem;
-  font-size: var(--fs-body);
+  gap: var(--s-2);
+  font-size: var(--fs-small);
   font-weight: 600;
   color: var(--text-link);
   text-decoration: none;
@@ -612,9 +748,19 @@ a.card:hover .card__media img {
     color var(--transition);
 }
 
-.text-link:hover {
-  gap: 0.65rem;
+.link-arrow::after {
+  content: '→';
+  transition: transform var(--transition);
+}
+
+.text-link:hover,
+.link-arrow:hover {
+  gap: var(--s-3);
   color: var(--text-link-hover);
+}
+
+.link-arrow:hover::after {
+  transform: translateX(var(--s-1));
 }
 
 .text-link:focus-visible {
@@ -641,7 +787,7 @@ a.card:hover .card__media img {
    one class rather than a component. */
 .eyebrow {
   margin: 0;
-  font-size: 0.72rem;
+  font-size: var(--fs-xs);
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;

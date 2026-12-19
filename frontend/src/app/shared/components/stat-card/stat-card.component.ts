@@ -80,14 +80,14 @@ import { IconComponent, IconName } from '../icon/icon.component';
       .stat__value {
         margin: 0;
         font-family: var(--font-display);
-        font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+        font-size: var(--fs-h2);
         font-weight: 600;
         line-height: 1.1;
         color: var(--text-strong);
         font-variant-numeric: tabular-nums;
       }
       .stat__prefix {
-        font-size: 0.62em;
+        font-size: inherit;
         font-weight: 500;
         color: var(--text-muted);
         margin-right: 0.2em;

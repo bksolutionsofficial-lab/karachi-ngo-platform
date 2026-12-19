@@ -17,7 +17,7 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
         content: '';
         position: absolute;
         inset: 0;
-        background: linear-gradient(90deg, transparent, rgb(255 255 255 / 65%), transparent);
+        background: linear-gradient(90deg, transparent, var(--bg), transparent);
         animation: shimmer 1.4s infinite;
       }
       @keyframes shimmer {

@@ -115,7 +115,8 @@ import { withPhoto } from '../../utils/photo-fallback';
         margin-bottom: var(--space-6);
       }
       .chip {
-        padding: 0.4rem 0.9rem;
+        min-height: 44px;
+        padding: var(--s-2) var(--s-4);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius-pill);
         background: var(--surface-raised);
@@ -132,10 +133,10 @@ import { withPhoto } from '../../utils/photo-fallback';
       .chip--active {
         background: var(--brand-primary);
         border-color: var(--brand-primary);
-        color: #fff;
+        color: var(--text-inverse);
       }
       .lead {
-        margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+        margin-bottom: var(--s-8);
       }
     `,
   ],

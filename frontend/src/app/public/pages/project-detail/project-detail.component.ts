@@ -71,7 +71,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       .layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 19rem;
-        gap: clamp(2rem, 5vw, 4rem);
+        gap: var(--s-12);
         align-items: start;
       }
       .layout__aside {
@@ -88,7 +88,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       }
       .facts__title {
         margin: 0 0 var(--space-3);
-        font-size: 1rem;
+        font-size: var(--fs-body);
       }
       .facts__list {
         margin: 0;

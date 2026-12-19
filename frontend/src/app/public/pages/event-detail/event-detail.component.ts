@@ -60,7 +60,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       .layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: clamp(2rem, 5vw, 4rem);
+        gap: var(--s-12);
         align-items: start;
       }
       .layout__aside {
@@ -77,7 +77,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       }
       .details__title {
         margin: 0;
-        font-size: 1.05rem;
+        font-size: var(--fs-h4);
       }
       .details__list {
         margin: 0;
@@ -86,7 +86,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       }
       .details__list > div {
         display: grid;
-        gap: 0.1rem;
+        gap: var(--s-1);
       }
       .details__list dt {
         font-size: var(--text-xs);

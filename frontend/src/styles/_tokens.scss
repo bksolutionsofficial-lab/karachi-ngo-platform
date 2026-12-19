@@ -4,28 +4,49 @@
    elevation system. Brand primary may be overridden at runtime by ThemeService.
    ========================================================================= */
 :root {
-  /* Primary design-system tokens. */
+  /* Canonical public design-system tokens. Legacy names below alias these values. */
   --font-head: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --fs-h1: clamp(2.125rem, 1.5rem + 3vw, 3.25rem);
+  --fs-display: clamp(2.25rem, 1.6rem + 3.2vw, 3.5rem);
+  --fs-h1: clamp(2rem, 1.5rem + 2.4vw, 2.75rem);
   --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
   --fs-h3: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  --fs-h4: 1.0625rem;
   --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
-  --fs-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --fs-body: 1rem;
   --fs-small: 0.875rem;
-  --fs-eyebrow: 0.8125rem;
+  --fs-xs: 0.8125rem;
+  --fs-eyebrow: var(--fs-xs);
+  --lh-tight: 1.15;
+  --lh-head: 1.25;
+  --lh-body: 1.65;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-24: 96px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   --brand-primary: #1f5fa8;
   --brand: var(--brand-primary);
   --brand-primary-strong: #174a84;
   --brand-dark: var(--brand-primary-strong);
-  --brand-primary-soft: #e8f1f8;
+  --brand-primary-soft: #e8f0fa;
+  --brand-soft: var(--brand-primary-soft);
   --brand-primary-border: #c9dbea;
   --accent: #e8a33d;
+  --accent-dark: #c9861f;
+  --accent-soft: #fdf3e3;
   --brand-secondary: var(--accent);
   --text-on-accent: var(--ink);
-  --brand-secondary-strong: #bd7922;
-  --brand-secondary-soft: #fbf1e2;
+  --brand-secondary-strong: var(--accent-dark);
+  --brand-secondary-soft: var(--accent-soft);
   --brand-accent: #0f1a24;
 
   --ink: #17212b;
@@ -35,12 +56,14 @@
   --bg: #ffffff;
   --bg-alt: #f5f7fa;
   --bg-dark: #0f1a24;
-  --section-y: clamp(4rem, 3rem + 4vw, 6rem);
+  --section-y: clamp(3rem, 2rem + 4vw, 6rem);
   --container: 75rem;
+  --radius-lg: 20px;
   --radius: 16px;
   --radius-sm: 10px;
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / 6%);
   --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 4px 16px rgb(16 24 40 / 6%);
-  --shadow-hover: 0 8px 28px rgb(16 24 40 / 12%);
+  --shadow-hover: 0 10px 30px rgb(16 24 40 / 12%);
 
   /* Legacy aliases retained so existing templates keep working while they adopt the tokens. */
   --ink-900: var(--ink);
@@ -63,9 +86,9 @@
   --success-soft: #e7f6ec;
   --warning: #b07514;
   --warning-soft: #fdf4e3;
-  --danger: #b3261e;
+  --danger: #b42318;
   --danger-strong: #8f1d17;
-  --danger-soft: #fbeaea;
+  --danger-soft: #feeceb;
   --danger-border: #f0cfcd;
   --info: #1f5f8b;
   --info-soft: #e8f1f8;
@@ -74,7 +97,7 @@
   --font-display: var(--font-head);
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
 
-  --text-xs: var(--fs-small);
+  --text-xs: var(--fs-xs);
   --text-sm: var(--fs-small);
   --text-base: var(--fs-body);
   --text-md: var(--fs-body);
@@ -86,14 +109,14 @@
   --text-5xl: clamp(2.5rem, 2rem + 4vw, 4rem);
 
   --leading-tight: 1.15;
-  --leading-snug: 1.35;
-  --leading-normal: 1.6;
+  --leading-snug: var(--lh-head);
+  --leading-normal: var(--lh-body);
 
   /* Space */
   --section-gap: var(--section-y);
   --section-gap-tight: var(--section-y);
-  --stack-gap: 1.5rem;
-  --stack-gap-lg: 2rem;
+  --stack-gap: var(--s-6);
+  --stack-gap-lg: var(--s-8);
   --gutter: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
   --content-max: var(--container);
   --content-narrow: 46rem;
@@ -117,20 +140,18 @@
   /* Radius / elevation */
   --radius-sm: 10px;
   --radius-md: 10px;
-  --radius-lg: var(--radius);
   --radius-xl: 24px;
   --radius-pill: 999px;
 
-  --shadow-xs: 0 1px 2px rgb(16 24 40 / 6%);
-  --shadow-sm: var(--shadow);
+  --shadow-xs: var(--shadow-sm);
   --shadow-md: var(--shadow-hover);
   --shadow-lg: 0 20px 40px -20px rgb(16 24 40 / 20%);
 
   /* Layout */
   --header-height: 72px;
 
-  --transition: 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
-  --transition-slow: 320ms cubic-bezier(0.2, 0.7, 0.3, 1);
+  --transition: 200ms var(--ease);
+  --transition-slow: 300ms var(--ease);
 
   /* ==========================================================================
      Semantic layer.
@@ -180,7 +201,7 @@
   --card-border: 1px solid var(--border-subtle);
   --card-shadow: var(--shadow-xs);
   --card-shadow-hover: var(--shadow-md);
-  --card-lift: -2px;
+  --card-lift: -3px;
 
   /* Form controls. Height is shared so a text input, a select and a button in
      the same row line up on their baselines without per-form nudging. */
@@ -188,14 +209,14 @@
   --control-height: 3rem;
   --control-height-lg: 3.25rem;
   --control-radius: var(--radius-md);
-  --control-border: var(--border-strong);
+  --control-border: var(--line);
   --control-bg: var(--surface);
   --control-padding-inline: var(--space-3);
 
   /* Section and stack rhythm aliases are defined above from the shared spacing scale. */
   /* Radius roles, so "a card" and "a pill button" are the same decision
      everywhere. */
-  --radius-card: var(--radius-lg);
+  --radius-card: var(--radius);
   --radius-control: var(--radius-md);
   --radius-panel: var(--radius-xl);
 
@@ -268,4 +289,16 @@
 
   /* Focus ring used by every interactive element. */
   --focus-ring: 0 0 0 3px rgb(232 163 61 / 72%);
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-body: 1.0625rem;
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --header-height: 64px;
+  }
 }

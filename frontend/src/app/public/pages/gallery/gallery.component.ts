@@ -94,7 +94,13 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
     >
       @if (activeImage()) {
         <figure class="lightbox">
-          <img [src]="activeImage()!.url" [alt]="activeImage()!.altText || ''" />
+          <img
+          [src]="activeImage()!.url"
+          [alt]="activeImage()!.altText || ''"
+          width="1600"
+          height="1200"
+          decoding="async"
+        />
           @if (activeImage()!.caption) {
             <figcaption>{{ activeImage()!.caption }}</figcaption>
           }
@@ -114,7 +120,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
     `
       .album-list {
         display: grid;
-        gap: clamp(2rem, 5vw, 3.5rem);
+        gap: var(--s-12);
       }
       .album__header {
         display: flex;
@@ -128,7 +134,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
       }
       .album__title {
         margin: 0;
-        font-size: 1.3rem;
+        font-size: var(--fs-h3);
       }
       .album__description {
         margin: var(--space-1) 0 0;
@@ -141,7 +147,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
         font-weight: 600;
         color: var(--text-faint);
         background: var(--surface-muted);
-        padding: 0.2rem 0.6rem;
+        padding: var(--s-1) var(--s-3);
         border-radius: var(--radius-pill);
       }
       .album__grid {
@@ -194,7 +200,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
       .album-grid {
         display: grid;
         grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
-        gap: clamp(1rem, 2.5vw, 1.75rem);
+        gap: var(--s-6);
       }
     `,
   ],

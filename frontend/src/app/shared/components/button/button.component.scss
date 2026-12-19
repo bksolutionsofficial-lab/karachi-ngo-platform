@@ -1,28 +1,37 @@
+:host {
+  display: inline-flex;
+  min-width: 0;
+}
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
+  gap: var(--s-2);
   min-height: 3rem;
-  padding-inline: 1.5rem;
-  border: 1px solid transparent;
+  padding-inline: var(--s-6);
+  border: 1.5px solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: var(--fs-body);
   font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   text-align: center;
   transition:
-    background 200ms ease,
-    border-color 200ms ease,
-    color 200ms ease,
-    transform 200ms ease,
-    box-shadow 200ms ease;
+    background var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    transform var(--transition),
+    box-shadow var(--transition);
+
+  &:hover:not(:disabled):not([aria-disabled='true']) {
+    transform: translateY(-1px);
+  }
 
   &:active:not(:disabled) {
-    transform: translateY(1px);
+    transform: translateY(0);
   }
 
   &:focus-visible {
@@ -40,7 +49,7 @@
 
 .btn--sm {
   min-height: 2.75rem;
-  padding-inline: 1rem;
+  padding-inline: var(--s-5);
   font-size: var(--fs-small);
 }
 
@@ -50,7 +59,7 @@
 
 .btn--lg {
   min-height: 3.25rem;
-  padding-inline: 1.9rem;
+  padding-inline: var(--s-8);
 }
 .btn--block {
   width: 100%;
@@ -60,7 +69,7 @@
   background: var(--brand-primary);
   color: var(--text-inverse);
   border-color: var(--brand-primary);
-  box-shadow: var(--shadow-xs);
+  box-shadow: var(--shadow-sm);
 
   &:hover {
     background: var(--brand-primary-strong);
@@ -70,14 +79,14 @@
 }
 
 .btn--secondary {
-  background: var(--brand-secondary);
-  color: var(--ink-900);
-  border-color: var(--brand-secondary);
+  background: var(--bg);
+  color: var(--ink);
+  border-color: var(--line);
 
   &:hover {
-    background: var(--brand-secondary-strong);
-    border-color: var(--brand-secondary-strong);
-    color: var(--ink-900);
+    background: var(--bg);
+    border-color: var(--brand);
+    color: var(--brand);
   }
 }
 
@@ -87,8 +96,8 @@
   border-color: var(--accent);
 
   &:hover {
-    background: color-mix(in srgb, var(--accent) 88%, #000);
-    border-color: color-mix(in srgb, var(--accent) 88%, #000);
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
     color: var(--ink);
   }
 }
@@ -101,7 +110,7 @@
   &:hover {
     background: var(--brand);
     border-color: var(--brand);
-    color: #fff;
+    color: var(--text-inverse);
   }
 }
 
@@ -114,6 +123,18 @@
     background: var(--brand-primary-soft);
     border-color: var(--brand-primary);
     color: var(--brand-primary-strong);
+  }
+}
+
+.btn--ghost-light {
+  background: transparent;
+  color: var(--text-inverse);
+  border-color: var(--on-dark-border);
+
+  &:hover {
+    background: var(--bg);
+    border-color: var(--bg);
+    color: var(--brand);
   }
 }
 
@@ -141,7 +162,7 @@
 }
 
 .btn__icon {
-  font-size: 1.05em;
+  font-size: inherit;
   line-height: 1;
 }
 
@@ -152,6 +173,21 @@
   border-right-color: transparent;
   border-radius: 50%;
   animation: btn-spin 0.7s linear infinite;
+}
+
+@media (max-width: 479px) {
+  :host-context(.hero__actions),
+  :host-context(.page-hero__actions),
+  :host-context(.form-actions) {
+    display: flex;
+    width: 100%;
+  }
+
+  :host-context(.hero__actions) .btn,
+  :host-context(.page-hero__actions) .btn,
+  :host-context(.form-actions) .btn {
+    width: 100%;
+  }
 }
 
 @keyframes btn-spin {

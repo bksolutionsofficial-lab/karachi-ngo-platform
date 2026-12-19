@@ -32,6 +32,7 @@
         }
         <span class="brand__text">
           <span class="brand__name">{{ settings().siteName }}</span>
+          <span class="brand__short" aria-hidden="true">SDDO</span>
           @if (settings().tagline) {
             <span class="brand__tagline">{{ settings().tagline }}</span>
           }
@@ -72,10 +73,10 @@
 
       <div class="header-bar__actions">
         <a routerLink="/volunteer" class="header-bar__secondary">Volunteer</a>
-        <app-button link="/donation-information" variant="primary" size="sm">Donate</app-button>
+        <app-button link="/donation-information" variant="accent" size="sm">Donate</app-button>
         <button
           type="button"
-          class="menu-toggle"
+          class="icon-btn menu-toggle"
           [attr.aria-expanded]="menuOpen()"
           aria-controls="mobile-nav"
           [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'"
@@ -98,8 +99,9 @@
     role="dialog"
     aria-modal="true"
     aria-label="Site navigation"
+    (click)="closeMenu(true)"
   >
-    <nav aria-label="Mobile">
+    <nav aria-label="Mobile" (click)="$event.stopPropagation()">
       <div class="mobile-nav__header">
         <a routerLink="/" class="brand" (click)="closeMenu()" aria-label="Home">
           @if (settings().logoUrl) {
@@ -115,11 +117,12 @@
           }
           <span class="brand__text">
             <span class="brand__name">{{ settings().siteName }}</span>
+            <span class="brand__short" aria-hidden="true">SDDO</span>
           </span>
         </a>
         <button
           type="button"
-          class="mobile-nav__close"
+          class="icon-btn mobile-nav__close"
           aria-label="Close menu"
           (click)="closeMenu(true)"
         >
@@ -129,7 +132,12 @@
       <ul class="mobile-nav__list">
         @for (link of topLevel(); track link.id + link.url) {
           <li>
-            <a [routerLink]="link.url" (click)="closeMenu()">{{ link.label }}</a>
+            <a
+              [routerLink]="link.url"
+              routerLinkActive="is-active"
+              [routerLinkActiveOptions]="{ exact: link.url === '/' }"
+              (click)="closeMenu()"
+            >{{ link.label }}</a>
             @if (link.children.length) {
               <ul class="mobile-nav__sub">
                 @for (child of link.children; track child.id) {
@@ -146,7 +154,7 @@
         <app-button link="/volunteer" variant="ghost" block (pressed)="closeMenu()">
           Volunteer with us
         </app-button>
-        <app-button link="/donation-information" variant="primary" block (pressed)="closeMenu()">
+        <app-button link="/donation-information" variant="accent" block (pressed)="closeMenu()">
           Donate
         </app-button>
       </div>

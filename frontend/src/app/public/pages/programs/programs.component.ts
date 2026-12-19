@@ -45,7 +45,7 @@ import { withPhoto } from '../../utils/photo-fallback';
           message="Our team is preparing programme details. Please check back, or contact us to learn what we are working on."
         />
       } @else {
-        <div class="grid grid-3">
+        <div class="grid grid-3 scroll-row">
           @for (card of cards(); track card.link) {
             <app-content-card [data]="card" />
           }

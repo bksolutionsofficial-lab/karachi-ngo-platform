@@ -37,7 +37,7 @@ import {
             <h2 class="modal__title" [id]="titleId">{{ title() }}</h2>
             <button
               type="button"
-              class="modal__close"
+              class="icon-btn modal__close"
               aria-label="Close dialog"
               (click)="closed.emit()"
             >

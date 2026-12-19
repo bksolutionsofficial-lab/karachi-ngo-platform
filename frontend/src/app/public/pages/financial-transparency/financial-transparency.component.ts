@@ -72,7 +72,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       .content-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: clamp(2rem, 5vw, 4rem);
+        gap: var(--s-12);
         align-items: start;
         margin-top: var(--space-6);
       }
@@ -86,7 +86,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       }
       .content-layout__aside-title {
         margin: 0 0 var(--space-3);
-        font-size: 1rem;
+        font-size: var(--fs-body);
       }
       .doc-list {
         margin: 0 0 var(--space-4);
@@ -97,7 +97,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       }
       .doc__link {
         display: grid;
-        gap: 0.15rem;
+        gap: var(--s-1);
         padding: var(--space-2) var(--space-3);
         border-radius: var(--radius-sm);
         background: var(--surface-muted);
@@ -113,7 +113,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       }
       .doc__meta {
         display: flex;
-        gap: 0.5rem;
+        gap: var(--s-2);
         font-size: var(--text-xs);
         color: var(--text-faint);
       }

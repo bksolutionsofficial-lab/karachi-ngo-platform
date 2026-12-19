@@ -70,7 +70,7 @@ import { withPhoto } from '../../utils/photo-fallback';
           message="Try another category, or browse our programmes to see the wider work."
         />
       } @else {
-        <div class="grid grid-3">
+        <div class="grid grid-3 scroll-row">
           @for (card of cards(); track card.link) {
             <app-content-card [data]="card" />
           }
@@ -97,7 +97,8 @@ import { withPhoto } from '../../utils/photo-fallback';
         margin-bottom: var(--space-6);
       }
       .chip {
-        padding: 0.4rem 0.9rem;
+        min-height: 44px;
+        padding: var(--s-2) var(--s-4);
         border: 1px solid var(--border-subtle);
         border-radius: var(--radius-pill);
         background: var(--surface-raised);
@@ -114,7 +115,7 @@ import { withPhoto } from '../../utils/photo-fallback';
       .chip--active {
         background: var(--brand-primary);
         border-color: var(--brand-primary);
-        color: #fff;
+        color: var(--text-inverse);
       }
     `,
   ],
