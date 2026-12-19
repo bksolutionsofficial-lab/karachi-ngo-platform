@@ -9,6 +9,7 @@ import { PageHeroComponent } from '../../components/page-hero/page-hero.componen
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 interface ReportGroup {
   label: string;
@@ -25,7 +26,14 @@ interface ReportGroup {
 @Component({
   selector: 'app-annual-reports',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DecimalPipe, PageHeroComponent, SkeletonComponent, EmptyStateComponent, AlertComponent],
+  imports: [
+    DecimalPipe,
+    PageHeroComponent,
+    SkeletonComponent,
+    EmptyStateComponent,
+    AlertComponent,
+    ButtonComponent,
+  ],
   template: `
     <app-page-hero
       eyebrow="Accountability"
@@ -40,9 +48,21 @@ interface ReportGroup {
       </app-alert>
 
       @if (loading()) {
-        <div class="report-stack">
+        <div
+          class="report-stack"
+          role="status"
+          aria-busy="true"
+          aria-label="Loading annual reports"
+        >
           <app-skeleton height="5rem" radius="var(--radius-card)" />
           <app-skeleton height="5rem" radius="var(--radius-card)" />
+        </div>
+      } @else if (failed()) {
+        <div class="reports-error">
+          <app-alert tone="danger" title="Reports could not be loaded">
+            Check your connection and try again. No report data has been changed.
+          </app-alert>
+          <app-button variant="ghost" (pressed)="loadReports()">Try again</app-button>
         </div>
       } @else if (reports().length === 0) {
         <app-empty-state
@@ -100,6 +120,11 @@ interface ReportGroup {
         display: grid;
         gap: var(--space-3);
         margin-top: var(--space-5);
+      }
+      .reports-error {
+        display: grid;
+        justify-items: start;
+        gap: var(--space-3);
       }
       .report-group {
         margin-top: var(--space-7);
@@ -194,6 +219,7 @@ export class AnnualReportsComponent {
   private readonly sanitizer = inject(DomSanitizer);
 
   protected readonly loading = signal(true);
+  protected readonly failed = signal(false);
   protected readonly reports = signal<ReportDocument[]>([]);
 
   protected readonly groups = computed<ReportGroup[]>(() => {
@@ -216,9 +242,20 @@ export class AnnualReportsComponent {
         'Download our annual reports, financial statements and audit documents. Published after board approval.',
       path: '/annual-reports',
     });
+    this.loadReports();
+  }
+
+  protected loadReports(): void {
+    this.loading.set(true);
+    this.failed.set(false);
     this.content
       .reports()
-      .pipe(catchError(() => of([] as ReportDocument[])))
+      .pipe(
+        catchError(() => {
+          this.failed.set(true);
+          return of([] as ReportDocument[]);
+        }),
+      )
       .subscribe((reports) => {
         this.reports.set(reports);
         this.loading.set(false);

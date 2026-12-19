@@ -1,11 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   computed,
   contentChild,
   input,
   effect,
   signal,
+  viewChild,
 } from '@angular/core';
 import { NgControl, Validators } from '@angular/forms';
 
@@ -37,7 +39,7 @@ import { NgControl, Validators } from '@angular/forms';
         <p class="field__hint" [id]="hintId()">{{ hint() }}</p>
       }
 
-      <div class="field__control" [attr.aria-describedby]="describedBy()">
+      <div class="field__control" #controlHost>
         <ng-content />
       </div>
 
@@ -61,6 +63,7 @@ export class FormFieldComponent {
   readonly maxLength = input<number | null>(null);
 
   private readonly generated = `field-${Math.random().toString(36).slice(2, 9)}`;
+  private readonly controlHost = viewChild<ElementRef<HTMLElement>>('controlHost');
   protected readonly control = contentChild(NgControl);
   private readonly errorState = signal<string | null>(null);
   private readonly lengthState = signal<number>(0);
@@ -91,12 +94,17 @@ export class FormFieldComponent {
         this.errorState.set(this.computeError(control));
         const value = control.value;
         this.lengthState.set(typeof value === 'string' ? value.length : 0);
+        this.syncNativeAttributes();
       };
       sync();
-      const subscription = control.statusChanges?.subscribe(sync);
+      // `markAllAsTouched()` emits a TouchedChangeEvent, not a value/status change. Subscribe to
+      // the unified event stream so submit attempts immediately reveal their errors accessibly.
+      const eventsSubscription = control.control?.events.subscribe(sync);
+      const statusSubscription = control.statusChanges?.subscribe(sync);
       const valueSubscription = control.valueChanges?.subscribe(sync);
       onCleanup(() => {
-        subscription?.unsubscribe();
+        eventsSubscription?.unsubscribe();
+        statusSubscription?.unsubscribe();
         valueSubscription?.unsubscribe();
       });
     });
@@ -109,15 +117,29 @@ export class FormFieldComponent {
   );
   readonly currentLength = computed(() => this.lengthState());
 
+  private syncNativeAttributes(): void {
+    const input =
+      this.controlHost()?.nativeElement.querySelector<HTMLElement>('input, select, textarea');
+    if (!input) return;
+
+    const descriptionIds = this.describedBy();
+    if (descriptionIds) input.setAttribute('aria-describedby', descriptionIds);
+    else input.removeAttribute('aria-describedby');
+
+    if (this.showError()) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
   private computeError(control: NgControl): string | null {
     const errors = control.errors;
     if (!errors) {
       return null;
     }
-    const touched = control.touched || control.dirty;
-    if (!touched && !this.required()) {
-      // Only surface errors once the user has interacted, unless the field is mandatory and
-      // was submitted empty (then `touched` is set by the submit handler anyway).
+    const interacted = control.touched || control.dirty;
+    if (!interacted) {
+      // Required fields are invalid from the moment the form is constructed. That is an
+      // internal validation state, not yet a useful message to show the visitor. Submit
+      // handlers mark every control touched, so errors still appear after an attempted submit.
       return null;
     }
     if (errors['required']) {

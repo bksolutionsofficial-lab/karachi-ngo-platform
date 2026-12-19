@@ -89,7 +89,7 @@ const PATHS: Record<EmptyIcon, string> = {
         display: grid;
         justify-items: center;
         gap: var(--space-2);
-        padding: var(--s-16) var(--s-4);
+        padding: var(--section-gap-tight) var(--s-4);
         text-align: center;
         background: var(--bg-alt);
         border: 0;

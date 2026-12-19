@@ -46,7 +46,7 @@ const HERO_PHOTO_SET = [PHOTO.hero, PHOTO.girls, PHOTO.training];
  * Kept as a named constant rather than a literal in the interval, because it appears in the
  * copy in the admin editor's hint and in the docs, and three copies of `3000` drift.
  */
-const HERO_INTERVAL_MS = 3000;
+const HERO_INTERVAL_MS = 7000;
 
 interface HeroSlide {
   id: number;
@@ -233,16 +233,22 @@ export class HomeComponent implements OnDestroy {
     typeof window !== 'undefined' && typeof window.matchMedia === 'function'
       ? window.matchMedia('(prefers-reduced-motion: reduce)')
       : null;
+  protected readonly reducedMotion = signal(this.motionQuery?.matches ?? false);
 
   protected readonly autoplayPaused = signal(false);
+  protected readonly interactionPaused = signal(false);
 
   private startOrStopAutoplay(): void {
     this.stopAutoplay();
-    if (!this.hasSlides() || this.autoplayPaused() || this.motionQuery?.matches) return;
-    // 3s, per the operator's request. WCAG 2.2.2 needs a pause mechanism above 5s only, so
-    // 3s is not more demanding of us legally — but it is more demanding of the reader, and a
-    // headline that changes before it can be read is the failure mode this whole feature has
-    // to avoid. The pause control is therefore not decoration; it is what makes 3s acceptable.
+    if (
+      !this.hasSlides() ||
+      this.autoplayPaused() ||
+      this.interactionPaused() ||
+      this.reducedMotion()
+    )
+      return;
+    // Keep each editorial slide on screen long enough to read. A visible pause/play control
+    // provides direct control for people who do not use hover or keyboard focus.
     this.autoplayHandle = setInterval(() => {
       this.activeSlide.update((current) => (current + 1) % this.slideCount());
     }, HERO_INTERVAL_MS);
@@ -261,14 +267,28 @@ export class HomeComponent implements OnDestroy {
   }
 
   protected pauseAutoplay(): void {
-    this.autoplayPaused.set(true);
+    this.interactionPaused.set(true);
     this.stopAutoplay();
   }
 
   protected resumeAutoplay(): void {
-    this.autoplayPaused.set(false);
+    this.interactionPaused.set(false);
     this.startOrStopAutoplay();
   }
+
+  protected toggleAutoplay(): void {
+    if (this.reducedMotion()) return;
+    // Explicit user choice takes precedence over the hover/focus pause that led to this click.
+    this.interactionPaused.set(false);
+    this.autoplayPaused.update((paused) => !paused);
+    this.startOrStopAutoplay();
+  }
+
+  private readonly onMotionPreferenceChange = (event: MediaQueryListEvent): void => {
+    this.reducedMotion.set(event.matches);
+    if (event.matches) this.stopAutoplay();
+    else this.startOrStopAutoplay();
+  };
 
   // ---- 2. Impact ------------------------------------------------------------------------
 
@@ -490,6 +510,7 @@ export class HomeComponent implements OnDestroy {
   );
 
   constructor() {
+    this.motionQuery?.addEventListener('change', this.onMotionPreferenceChange);
     this.seo.apply({
       title: this.settingsService.siteName(),
       description:
@@ -533,6 +554,7 @@ export class HomeComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     this.stopAutoplay();
+    this.motionQuery?.removeEventListener('change', this.onMotionPreferenceChange);
     if (typeof window !== 'undefined') {
       window.removeEventListener('resize', this.onResize);
     }

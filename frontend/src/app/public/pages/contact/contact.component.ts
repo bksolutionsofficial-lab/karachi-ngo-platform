@@ -10,6 +10,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { CaptchaComponent } from '../../../shared/components/captcha/captcha.component';
 import { ApiError } from '../../../core/models/api.models';
+import { phoneNumberValidator } from '../../../shared/validators/phone-number.validator';
 
 /**
  * Contact page.
@@ -46,12 +47,17 @@ export class ContactComponent {
   protected readonly captchaToken = signal<string | null>(null);
   protected readonly reference = signal<string | null>(null);
 
-  protected readonly hasAddress = computed(() => this.settings().addressLines.length > 0);
+  protected readonly hasAddress = computed(
+    () =>
+      this.settings().addressLines.length > 0 ||
+      !!this.settings().city ||
+      !!this.settings().country,
+  );
 
   protected readonly form = this.fb.nonNullable.group({
     fullName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(160)]],
-    phone: ['', [Validators.maxLength(30), Validators.pattern(/^[0-9+()\-\s]*$/)]],
+    phone: ['', [Validators.maxLength(40), phoneNumberValidator()]],
     organization: ['', [Validators.maxLength(160)]],
     subject: ['', [Validators.required, Validators.minLength(4), Validators.maxLength(200)]],
     message: ['', [Validators.required, Validators.minLength(20), Validators.maxLength(4000)]],
@@ -67,6 +73,7 @@ export class ContactComponent {
   }
 
   submit(): void {
+    if (this.submitting()) return;
     this.failure.set(null);
     this.form.markAllAsTouched();
     if (this.form.invalid) {

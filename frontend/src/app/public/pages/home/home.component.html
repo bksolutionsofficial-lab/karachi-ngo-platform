@@ -34,7 +34,16 @@
   <span class="hero__wash" aria-hidden="true"></span>
 
   <div class="hero__inner container">
-    <div class="hero__copy" [attr.aria-live]="hasSlides() ? 'polite' : null">
+    <div
+      class="hero__copy"
+      [attr.aria-live]="
+        hasSlides()
+          ? autoplayPaused() || interactionPaused() || reducedMotion()
+            ? 'polite'
+            : 'off'
+          : null
+      "
+    >
       <p class="eyebrow hero__eyebrow">
         <span class="hero__dot" aria-hidden="true"></span>
         {{ currentSlide().eyebrow }}
@@ -131,6 +140,22 @@
               ></button>
             }
           </div>
+          <button
+            type="button"
+            class="icon-btn hero__autoplay"
+            [disabled]="reducedMotion()"
+            [attr.aria-pressed]="autoplayPaused()"
+            [attr.aria-label]="
+              reducedMotion()
+                ? 'Automatic slide changes are disabled by your motion preference'
+                : autoplayPaused()
+                  ? 'Resume automatic slide changes'
+                  : 'Pause automatic slide changes'
+            "
+            (click)="toggleAutoplay()"
+          >
+            <app-icon [name]="autoplayPaused() ? 'play' : 'pause'" [size]="18" />
+          </button>
         </div>
       }
     </div>
@@ -254,8 +279,8 @@
               Programmes built around the child
             </h2>
             <p class="section-head__note">
-              Each one removes a specific barrier to learning — from foundational literacy to keeping
-              girls in school through secondary.
+              Each one removes a specific barrier to learning — from foundational literacy to
+              keeping girls in school through secondary.
             </p>
           </div>
           <a class="link-arrow section-head__all" routerLink="/programs">All programmes</a>
@@ -339,9 +364,10 @@
               }
             </div>
           }
-        <p class="section-foot section-foot--mobile"><a class="link-arrow" routerLink="/programs">All programmes</a></p>
+          <p class="section-foot section-foot--mobile">
+            <a class="link-arrow" routerLink="/programs">All programmes</a>
+          </p>
         </div>
-
       </div>
     </section>
   }
@@ -410,8 +436,9 @@
             </li>
           }
         </ul>
-        <p class="section-foot section-foot--mobile"><a class="link-arrow" routerLink="/projects">All projects</a></p>
-
+        <p class="section-foot section-foot--mobile">
+          <a class="link-arrow" routerLink="/projects">All projects</a>
+        </p>
       </div>
     </section>
   }
@@ -425,8 +452,8 @@
             <p class="eyebrow">Support a cause</p>
             <h2 class="section-head__title" id="campaigns-title">Campaigns making progress</h2>
             <p class="section-head__note">
-              Progress is calculated from recorded contributions only. A pledge is not money until it
-              arrives, so it does not move these bars.
+              Progress is calculated from recorded contributions only. A pledge is not money until
+              it arrives, so it does not move these bars.
             </p>
           </div>
           <a class="link-arrow section-head__all" routerLink="/campaigns">All campaigns</a>
@@ -475,7 +502,10 @@
                       </span>
                       <span class="campaign__goal">
                         of {{ campaign.currency }} {{ campaign.goalAmount | number: '1.0-0' }} goal
-                        @if (campaign.progressPercent !== null && campaign.progressPercent !== undefined) {
+                        @if (
+                          campaign.progressPercent !== null &&
+                          campaign.progressPercent !== undefined
+                        ) {
                           · {{ campaign.progressPercent }}%
                         }
                       </span>
@@ -492,8 +522,9 @@
             </li>
           }
         </ul>
-        <p class="section-foot section-foot--mobile"><a class="link-arrow" routerLink="/campaigns">All campaigns</a></p>
-
+        <p class="section-foot section-foot--mobile">
+          <a class="link-arrow" routerLink="/campaigns">All campaigns</a>
+        </p>
       </div>
     </section>
   }
@@ -661,8 +692,9 @@
             </li>
           }
         </ul>
-        <p class="section-foot section-foot--mobile"><a class="link-arrow" routerLink="/news">All news</a></p>
-
+        <p class="section-foot section-foot--mobile">
+          <a class="link-arrow" routerLink="/news">All news</a>
+        </p>
       </div>
     </section>
   }

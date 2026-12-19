@@ -34,7 +34,7 @@
 /* `--tight` for a section that follows another closely, `--flush` when the
    next block supplies its own spacing (a full-bleed band, for example). */
 .section--tight {
-  padding-block: var(--section-y);
+  padding-block: var(--section-gap-tight);
 }
 
 .section--flush-top {
@@ -70,7 +70,7 @@
   align-items: start;
   gap: var(--s-3);
   max-width: 40rem;
-  margin: 0 0 var(--s-10);
+  margin: 0 0 var(--s-8);
   text-align: left;
 }
 
@@ -646,7 +646,10 @@ a.card:hover .card__media img {
   color: var(--ink);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
-  transition: border-color var(--transition), color var(--transition), background var(--transition);
+  transition:
+    border-color var(--transition),
+    color var(--transition),
+    background var(--transition);
 }
 
 .icon-btn:hover {

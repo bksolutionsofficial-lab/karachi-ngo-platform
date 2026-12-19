@@ -56,7 +56,9 @@
   --bg: #ffffff;
   --bg-alt: #f5f7fa;
   --bg-dark: #0f1a24;
-  --section-y: clamp(3rem, 2rem + 4vw, 6rem);
+  /* Section rhythm stays deliberate instead of scaling to 86px at common desktop widths.
+     Standard sections land around 48px at 1366px and clamp to 32–56px overall. */
+  --section-y: clamp(2rem, 1.5rem + 1.75vw, 3.5rem);
   --container: 75rem;
   --radius-lg: 20px;
   --radius: 16px;
@@ -114,7 +116,7 @@
 
   /* Space */
   --section-gap: var(--section-y);
-  --section-gap-tight: var(--section-y);
+  --section-gap-tight: clamp(1.5rem, 1rem + 1vw, 2rem);
   --stack-gap: var(--s-6);
   --stack-gap-lg: var(--s-8);
   --gutter: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);

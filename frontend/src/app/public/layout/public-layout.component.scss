@@ -109,13 +109,15 @@
 }
 
 .primary-nav {
+  min-width: 0;
   margin-left: auto;
 }
 
 .primary-nav__list {
   display: flex;
   align-items: center;
-  gap: var(--s-4);
+  flex-wrap: nowrap;
+  gap: var(--s-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -123,6 +125,7 @@
 
 .primary-nav__item {
   position: relative;
+  flex: none;
 }
 
 .primary-nav__link {
@@ -130,7 +133,7 @@
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  padding: var(--s-2) var(--s-3);
+  padding: var(--s-2) var(--s-2);
   font-size: var(--text-sm);
   font-weight: 550;
   color: var(--text-heading);
@@ -589,7 +592,7 @@
   }
 }
 
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   .primary-nav,
   .header-bar__secondary {
     display: none;

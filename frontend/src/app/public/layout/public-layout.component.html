@@ -137,7 +137,8 @@
               routerLinkActive="is-active"
               [routerLinkActiveOptions]="{ exact: link.url === '/' }"
               (click)="closeMenu()"
-            >{{ link.label }}</a>
+              >{{ link.label }}</a
+            >
             @if (link.children.length) {
               <ul class="mobile-nav__sub">
                 @for (child of link.children; track child.id) {
@@ -238,7 +239,7 @@
               >
             }
           } @else {
-            <span class="footer-contact__empty">Address to be published in Settings</span>
+            <span class="footer-contact__empty">Address not currently available.</span>
           }
           @if (settings().contactPhone) {
             <a [href]="'tel:' + settings().contactPhone">{{ settings().contactPhone }}</a>

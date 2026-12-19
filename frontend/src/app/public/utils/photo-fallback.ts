@@ -25,6 +25,7 @@ const FALLBACKS: readonly string[] = [
   PHOTO.training,
   PHOTO.teacher,
   PHOTO.community,
+  PHOTO.hero,
 ];
 
 export const PHOTO_ALT: Record<string, string> = {

@@ -9,6 +9,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
 import { CaptchaComponent } from '../../../shared/components/captcha/captcha.component';
 import { ApiError } from '../../../core/models/api.models';
+import { phoneNumberValidator } from '../../../shared/validators/phone-number.validator';
 
 const INTEREST_AREAS = [
   'Teaching & tutoring',
@@ -67,10 +68,7 @@ export class VolunteerComponent {
   protected readonly form = this.fb.nonNullable.group({
     fullName: ['', [Validators.required, Validators.minLength(2), Validators.maxLength(120)]],
     email: ['', [Validators.required, Validators.email, Validators.maxLength(160)]],
-    phone: [
-      '',
-      [Validators.required, Validators.maxLength(30), Validators.pattern(/^[0-9+()\-\s]*$/)],
-    ],
+    phone: ['', [Validators.required, Validators.maxLength(40), phoneNumberValidator()]],
     city: ['', [Validators.required, Validators.maxLength(80)]],
     occupation: ['', [Validators.maxLength(120)]],
     availability: ['', [Validators.required]],
@@ -90,6 +88,7 @@ export class VolunteerComponent {
   }
 
   submit(): void {
+    if (this.submitting()) return;
     this.failure.set(null);
     this.form.markAllAsTouched();
     if (this.form.invalid) {

@@ -24,22 +24,19 @@ fields. Zeroes would render.
 
 | Token                         | Role                                                                                                    |
 | ----------------------------- | ------------------------------------------------------------------------------------------------------- |
-| `--brand-primary` `#0f5c4e`   | Structural weight: the impact band, primary buttons, links.                                             |
-| `--brand-secondary` `#c9922a` | Spent only on things a visitor should press or notice: the Donate CTA, active nav rule, progress fills. |
-| `--surface-page` / `--paper`  | The warm off-white the public site sits on.                                                             |
-| `--surface-sunken`            | Alternating sections, so consecutive blocks do not blur together.                                       |
+| `--brand-primary` `#1f5fa8`   | Structural weight: the impact band, primary buttons, links.                                             |
+| `--brand-secondary` `#e8a33d` | Spent on the Donate CTA, active nav rule, and progress fills.                                            |
+| `--surface-page` / `--paper`  | White page surface used by the public site.                                                               |
+| `--surface-sunken`            | Ash-grey alternating sections, so consecutive blocks do not blur together.                              |
 
 No decorative gradients. Two flat radial tints sit behind the hero and nothing else does; both are
 `pointer-events: none` decoration with `aria-hidden`.
 
-Contrast: body copy is `--ink-600` on `--paper` (7.4:1). The muted `--ink-500` is used only for
-secondary text at ≥ 15px. `--ink-400` never carries information on its own.
+Contrast: body copy (`--text: #4a5563`) on white is 7.58:1; muted text (`--muted: #6b7280`) on white is 4.83:1. Check the resolved foreground/background pair when a component uses a tinted or dark surface.
 
 ## 3. Type
 
-- Display face: **Fraunces** (`--font-display`) for headings, numerals in the impact band, and
-  pull quotes. Optical sizing is on, so the 3.8rem hero and the 1.45rem quote are drawn
-  differently rather than scaled.
+- Heading face: **Poppins** (`--font-head` / `--font-display`) for the hero, section headings, and pull quotes.
 - Body face: **Inter** (`--font-body`).
 - Headings use `text-wrap: balance`; paragraphs `text-wrap: pretty`. Both degrade silently.
 - Measure is capped around 62–68 characters. Nothing runs the full container width except the
@@ -90,15 +87,14 @@ Breakpoints, in the order the page collapses:
 | 1024px | Hero, story and transparency go single-column; the hero photograph moves above the copy; section headings stack. |
 | 940px  | Detail pages drop their right-hand rail.                                                                         |
 | 900px  | Impact page aside un-sticks.                                                                                     |
-| 768px  | Nav collapses to the drawer.                                                                                     |
+| 1180px | Nav collapses to the drawer before the full desktop menu crowds the brand and Donate action.                       |
 | 720px  | Hero actions stack; impact band goes 2-up; transparency actions stack.                                           |
 | 640px  | `.grid-2/3/4` collapse; `.data-table--stack` turns labelled rows into a stack; plain tables keep `40rem` and scroll. |
 | 560px  | Two-column forms become one.                                                                                     |
 | 480px  | Container gutter drops to 1rem.                                                                                  |
 | 420px  | Impact band goes 1-up so long labels never hyphenate; the decorative hero ring is dropped.                       |
 
-Test at **320, 360, 375, 390, 430, 768, 1024, 1280, 1440, 1920**. 320 is the one that breaks
-things; test it first.
+Test at **320, 375, 390, 430, 768, 1024, 1280, 1366, 1440, 1920, 2560** and at 125%, 150%, and 200% zoom. 320 is the one that breaks things; test it first.
 
 Tables scroll inside their own container, never the page. `.table-scroll` is the wrapper for a bare
 table; `app-content-list-shell` does it itself. A table that would read badly at 320px gets
