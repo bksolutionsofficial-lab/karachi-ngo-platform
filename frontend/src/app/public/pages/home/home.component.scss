@@ -1248,14 +1248,26 @@
   height: 100%;
 }
 
-.hero__swiper .swiper-wrapper,
-.hero__swiper .swiper-slide {
+.hero__swiper .swiper-wrapper {
+  display: block;
   height: 100%;
+  transform: none !important;
+  transition: none !important;
 }
 
 .hero__swiper .swiper-slide {
-  position: relative;
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  opacity: 0;
   overflow: hidden;
+  transition: opacity 800ms ease;
+}
+
+.hero__swiper .swiper-slide-active,
+.hero__swiper:not(.swiper-initialized) .swiper-slide:first-child {
+  z-index: 1;
+  opacity: 1;
 }
 
 .hero__image {
@@ -1425,5 +1437,11 @@
   .campaign__body,
   .news-card__body {
     padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__swiper .swiper-slide {
+    transition: none;
   }
 }

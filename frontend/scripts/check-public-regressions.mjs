@@ -95,8 +95,8 @@ expect(homeHtml.includes('Illustrative photo'), 'Fallback programme photography 
 expect(/'school-support':\s*PHOTO\.girls[\s\S]*?'after-school-learning':\s*PHOTO\.literacy[\s\S]*?'teacher-development':\s*PHOTO\.training[\s\S]*?'digital-literacy':\s*PHOTO\.teacher/.test(read('../src/app/public/utils/photo-fallback.ts')), 'Seeded programmes must map to distinct, relevant fallback images.');
 expect(!/hero__arrow|hero__dots|hero__dot-btn|Previous slide|Next slide|hero__controls/.test(homeHtml + homeStyles), 'Visible hero arrows, pagination, or a control bar remain.');
 expect(/hero__playback-toggle/.test(homeHtml) && /:focus-visible[\s\S]*?opacity:\s*1/.test(homeStyles), 'Keyboard users need a focus-revealed playback control.');
-expect(/import Swiper from 'swiper'/.test(homeTs) && /modules:\s*\[A11y, Autoplay, EffectFade\]/.test(homeTs), 'The hero must use the Swiper carousel library.');
-expect(/delay:\s*5000/.test(homeTs) && /speed:\s*this\.reducedMotion \? 0 : 800/.test(homeTs), 'Hero autoplay must use a five-second delay and 800ms fade.');
+expect(/import Swiper from 'swiper'/.test(homeTs) && /modules:\s*\[A11y, Autoplay\]/.test(homeTs), 'The hero must use the Swiper carousel library.');
+expect(/delay:\s*5000/.test(homeTs) && /transition:\s*opacity 800ms ease/.test(homeStyles), 'Hero autoplay must use a five-second delay and an 800ms fade.');
 expect(/loop:\s*slides\.length > 1/.test(homeTs) && /allowTouchMove:\s*slides\.length > 1/.test(homeTs), 'Hero must loop and accept swipes when multiple images exist.');
 expect(/matchMedia\('\(prefers-reduced-motion: reduce\)'\)/.test(homeTs) && /!this\.reducedMotion[\s\S]*?\? \{ delay: 5000/.test(homeTs), 'Reduced-motion preferences must disable autoplay.');
 expect(/\.hero__image\s*\{[^}]*object-fit:\s*cover/s.test(homeStyles), 'Hero images must cover a consistent slide frame.');

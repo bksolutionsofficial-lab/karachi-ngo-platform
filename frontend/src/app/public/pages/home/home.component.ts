@@ -13,9 +13,8 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import Swiper from 'swiper';
-import { A11y, Autoplay, EffectFade } from 'swiper/modules';
+import { A11y, Autoplay } from 'swiper/modules';
 import 'swiper/css';
-import 'swiper/css/effect-fade';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { PublicContentService } from '../../../core/services/public-content.service';
@@ -223,7 +222,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   private readonly onMotionPreferenceChange = (event: MediaQueryListEvent): void => {
     this.reducedMotion = event.matches;
     this.heroReducedMotion.set(this.reducedMotion);
-    if (this.heroSwiper) this.heroSwiper.params.speed = this.reducedMotion ? 0 : 800;
+    if (this.heroSwiper) this.heroSwiper.params.speed = 0;
     this.updateHeroAutoplay();
   };
 
@@ -246,12 +245,10 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.heroSwiper = this.zone.runOutsideAngular(
       () =>
         new Swiper(element, {
-          modules: [A11y, Autoplay, EffectFade],
+          modules: [A11y, Autoplay],
           slidesPerView: 1,
           loop: slides.length > 1,
-          effect: 'fade',
-          fadeEffect: { crossFade: true },
-          speed: this.reducedMotion ? 0 : 800,
+          speed: 0,
           autoplay:
             slides.length > 1 && !this.reducedMotion
               ? { delay: 5000, disableOnInteraction: false, waitForTransition: true }
