@@ -50,6 +50,7 @@
                   class="hero__image"
                   [src]="slide.imageUrl"
                   [alt]="slide.imageAlt"
+                  (error)="onHeroImageError($event, slide.fallbackImageUrl)"
                   width="760"
                   height="475"
                   [attr.fetchpriority]="i === 0 ? 'high' : 'low'"

@@ -1248,6 +1248,16 @@
   height: 100%;
 }
 
+.hero__swiper .swiper-wrapper,
+.hero__swiper .swiper-slide {
+  height: 100%;
+}
+
+.hero__swiper .swiper-slide {
+  position: relative;
+  overflow: hidden;
+}
+
 .hero__image {
   display: block;
   width: 100%;

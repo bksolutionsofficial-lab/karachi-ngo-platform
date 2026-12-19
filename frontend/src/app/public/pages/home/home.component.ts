@@ -53,6 +53,7 @@ interface HeroContent {
 
 interface HeroSlide extends HeroContent {
   id: number;
+  fallbackImageUrl: string;
 }
 
 interface StoryQuote {
@@ -138,6 +139,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
           secondaryUrl: '/programs',
           imageUrl: PHOTO.hero,
           imageAlt: PHOTO_ALT[PHOTO.hero],
+          fallbackImageUrl: PHOTO.hero,
         },
       ];
     }
@@ -155,6 +157,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
         secondaryUrl: section.secondaryCtaUrl || '/programs',
         imageUrl: section.imageUrl || fallbackImage,
         imageAlt: section.imageUrl ? '' : PHOTO_ALT[fallbackImage],
+        fallbackImageUrl: fallbackImage,
       };
     });
   });
@@ -201,6 +204,13 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     this.focusPausesHero =
       next instanceof HTMLElement && section.contains(next) && !next.closest('.hero__playback-toggle');
     this.updateHeroAutoplay();
+  }
+
+  protected onHeroImageError(event: Event, fallbackImageUrl: string): void {
+    const image = event.currentTarget as HTMLImageElement;
+    if (image.dataset['fallbackApplied'] === 'true') return;
+    image.dataset['fallbackApplied'] = 'true';
+    image.src = fallbackImageUrl;
   }
 
   protected toggleHeroAutoplay(): void {

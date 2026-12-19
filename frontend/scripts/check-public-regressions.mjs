@@ -100,6 +100,7 @@ expect(/delay:\s*5000/.test(homeTs) && /speed:\s*this\.reducedMotion \? 0 : 800/
 expect(/loop:\s*slides\.length > 1/.test(homeTs) && /allowTouchMove:\s*slides\.length > 1/.test(homeTs), 'Hero must loop and accept swipes when multiple images exist.');
 expect(/matchMedia\('\(prefers-reduced-motion: reduce\)'\)/.test(homeTs) && /!this\.reducedMotion[\s\S]*?\? \{ delay: 5000/.test(homeTs), 'Reduced-motion preferences must disable autoplay.');
 expect(/\.hero__image\s*\{[^}]*object-fit:\s*cover/s.test(homeStyles), 'Hero images must cover a consistent slide frame.');
+expect(/onHeroImageError\(\$event, slide\.fallbackImageUrl\)/.test(homeHtml) && /fallbackApplied/.test(homeTs), 'CMS image load failures must fall back to an approved local hero image.');
 expect(/\.hero__inner\s*\{[^}]*min-height:\s*490px/s.test(homeStyles), 'Desktop hero height should target 480–500px.');
 expect(/\.hero__title\s*\{[^}]*font-size:\s*48px/s.test(homeStyles), 'Desktop hero title should be 48px.');
 expect(/@media \(max-width:\s*1023px\)[\s\S]*?\.hero__title\s*\{[^}]*font-size:\s*40px/s.test(homeStyles), 'Tablet hero title should be 40px.');
