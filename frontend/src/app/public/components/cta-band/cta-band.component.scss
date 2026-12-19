@@ -1,6 +1,8 @@
-/* The conversion band at the foot of most pages.
-   Matches the homepage's impact band: solid deep teal, warm cream text, and a
-   single soft ochre glow in the corner — decoration, not a gradient wash. */
+/* The conversion band at the foot of most pages. */
+:host {
+  display: block;
+  margin-block-end: var(--section-padding);
+}
 
 .cta-band {
   position: relative;
