@@ -6,43 +6,72 @@
 -->
 
 <!-- ================================================================= 1. HERO -->
-<!-- One static, image-led hero using the first enabled HERO item published in the CMS. -->
-<section class="hero" aria-labelledby="hero-title">
+<section
+  class="hero"
+  role="region"
+  aria-labelledby="hero-title"
+  aria-roledescription="carousel"
+  (mouseenter)="onHeroPointerEnter()"
+  (mouseleave)="onHeroPointerLeave()"
+  (focusin)="onHeroFocusIn()"
+  (focusout)="onHeroFocusOut($event)"
+>
   <div class="hero__inner container">
-    <div class="hero__copy">
-      <p class="eyebrow hero__eyebrow">
-        {{ heroContent().eyebrow }}
-      </p>
+    <div class="hero__copy" [attr.aria-live]="heroAutoplayPaused() ? 'polite' : 'off'">
+      <p class="eyebrow hero__eyebrow">{{ currentSlide().eyebrow }}</p>
+      <h1 class="hero__title display" id="hero-title">{{ currentSlide().title }}</h1>
 
-      <h1 class="hero__title display" id="hero-title">{{ heroContent().title }}</h1>
-
-      @if (heroContent().body) {
-        <p class="hero__body">{{ heroContent().body }}</p>
+      @if (currentSlide().body) {
+        <p class="hero__body">{{ currentSlide().body }}</p>
       }
 
       <div class="hero__actions">
-        <app-button [link]="heroContent().primaryUrl" size="lg" variant="accent">
-          {{ heroContent().primaryLabel }}
+        <app-button [link]="currentSlide().primaryUrl" size="lg" variant="accent">
+          {{ currentSlide().primaryLabel }}
         </app-button>
-        <app-button [link]="heroContent().secondaryUrl" size="lg" variant="ghost-light">
-          {{ heroContent().secondaryLabel }}
+        <app-button [link]="currentSlide().secondaryUrl" size="lg" variant="ghost-light">
+          {{ currentSlide().secondaryLabel }}
         </app-button>
       </div>
-
     </div>
 
     <div class="hero__media">
-      <figure class="hero__frame">
-        <img
-          class="hero__image"
-          [src]="heroContent().imageUrl"
-          [alt]="heroContent().imageAlt"
-          width="760"
-          height="475"
-          fetchpriority="high"
-          loading="eager"
-          decoding="async"
-        />
+      <figure class="hero__frame" aria-label="Featured images">
+        <div #heroSlider id="hero-swiper" class="swiper hero__swiper" aria-live="off">
+          <div class="swiper-wrapper">
+            @for (slide of heroSlides(); track slide.id; let i = $index) {
+              <div
+                class="swiper-slide"
+                role="group"
+                aria-roledescription="slide"
+                [attr.aria-label]="(i + 1) + ' of ' + heroSlides().length"
+              >
+                <img
+                  class="hero__image"
+                  [src]="slide.imageUrl"
+                  [alt]="slide.imageAlt"
+                  width="760"
+                  height="475"
+                  [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
+                  loading="eager"
+                  decoding="async"
+                />
+              </div>
+            }
+          </div>
+        </div>
+        @if (heroSlides().length > 1 && !heroReducedMotion()) {
+          <button
+            type="button"
+            class="hero__playback-toggle"
+            aria-controls="hero-swiper"
+            [attr.aria-label]="heroManuallyPaused() ? 'Resume automatic slideshow' : 'Pause automatic slideshow'"
+            [attr.aria-pressed]="heroManuallyPaused()"
+            (click)="toggleHeroAutoplay()"
+          >
+            {{ heroManuallyPaused() ? 'Resume slideshow' : 'Pause slideshow' }}
+          </button>
+        }
       </figure>
     </div>
   </div>

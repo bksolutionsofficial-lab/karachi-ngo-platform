@@ -92,14 +92,14 @@
 }
 
 .btn--accent {
-  background: var(--color-accent);
-  color: var(--text-on-accent);
-  border-color: var(--color-accent);
+  background: var(--color-gold);
+  color: var(--color-navy);
+  border-color: var(--color-gold);
 
   &:hover:not(:disabled):not([aria-disabled='true']) {
-    background: var(--color-accent-hover);
-    border-color: var(--color-accent-hover);
-    color: var(--text-on-accent);
+    background: var(--color-gold-hover);
+    border-color: var(--color-gold-hover);
+    color: var(--color-navy);
   }
 }
 

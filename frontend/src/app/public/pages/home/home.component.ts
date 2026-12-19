@@ -1,12 +1,21 @@
 import { DatePipe, DecimalPipe } from '@angular/common';
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
   Component,
   computed,
+  ElementRef,
   inject,
+  NgZone,
+  OnDestroy,
   signal,
+  ViewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import Swiper from 'swiper';
+import { A11y, Autoplay, EffectFade } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/effect-fade';
 import { forkJoin, of } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { PublicContentService } from '../../../core/services/public-content.service';
@@ -42,6 +51,10 @@ interface HeroContent {
   imageAlt: string;
 }
 
+interface HeroSlide extends HeroContent {
+  id: number;
+}
+
 interface StoryQuote {
   quote: string;
   attribution: string;
@@ -72,7 +85,7 @@ interface StoryQuote {
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent {
+export class HomeComponent implements AfterViewInit, OnDestroy {
   private readonly content = inject(PublicContentService);
   private readonly settingsService = inject(SettingsService);
   private readonly seo = inject(SeoService);
@@ -89,44 +102,184 @@ export class HomeComponent {
   protected readonly settings = this.settingsService.settings;
   protected readonly photo = PHOTO;
 
+  @ViewChild('heroSlider') private heroSliderElement?: ElementRef<HTMLElement>;
+  private readonly zone = inject(NgZone);
+  private heroSwiper?: Swiper;
+  private heroViewReady = false;
+  private heroRebuildTimer?: number;
+  private reducedMotion = false;
+  private hoveringHero = false;
+  private focusPausesHero = false;
+  private motionPreference?: MediaQueryList;
+  protected readonly heroManuallyPaused = signal(false);
+  protected readonly heroReducedMotion = signal(false);
+  protected readonly heroAutoplayPaused = signal(true);
+
   private section(key: string): HomepageSection | undefined {
     return this.sections().find((candidate) => candidate.sectionKey === key && candidate.enabled);
   }
 
-  /** First enabled CMS HERO row, rendered as a static banner. */
-  protected readonly heroContent = computed<HeroContent>(() => {
-    const section = this.sections()
-      .filter((candidate) => candidate.sectionType === 'HERO' && candidate.enabled)
-      .sort((a, b) => a.sortOrder - b.sortOrder)
-      .find((candidate) => !!candidate.title?.trim());
+  /** All enabled, titled CMS HERO rows, ordered as configured by the editor. */
+  protected readonly heroSlides = computed<HeroSlide[]>(() => {
+    const configured = this.sections()
+      .filter((section) => section.sectionType === 'HERO' && section.enabled && !!section.title?.trim())
+      .sort((a, b) => a.sortOrder - b.sortOrder);
 
-    if (!section) {
-      return {
-        eyebrow: 'Sindh Desert Development Organization',
-        title: 'Education programmes and public information.',
-        body: 'Explore published programmes, projects and information from SDDO.',
-        primaryLabel: 'Support our mission',
-        primaryUrl: '/donation-information',
-        secondaryLabel: 'Explore our work',
-        secondaryUrl: '/programs',
-        imageUrl: PHOTO.hero,
-        imageAlt: PHOTO_ALT[PHOTO.hero],
-      };
+    if (!configured.length) {
+      return [
+        {
+          id: 0,
+          eyebrow: 'Sindh Desert Development Organization',
+          title: 'Education programmes and public information.',
+          body: 'Explore published programmes, projects and information from SDDO.',
+          primaryLabel: 'Support our mission',
+          primaryUrl: '/donation-information',
+          secondaryLabel: 'Explore our work',
+          secondaryUrl: '/programs',
+          imageUrl: PHOTO.hero,
+          imageAlt: PHOTO_ALT[PHOTO.hero],
+        },
+      ];
     }
 
-    const fallbackImage = HERO_PHOTO_SET[0];
-    return {
-      eyebrow: section.subtitle?.trim() || 'Sindh Desert Development Organization',
-      title: section.title as string,
-      body: section.body?.trim() || '',
-      primaryLabel: section.ctaLabel || 'Support our mission',
-      primaryUrl: section.ctaUrl || '/donation-information',
-      secondaryLabel: section.secondaryCtaLabel || 'Explore our work',
-      secondaryUrl: section.secondaryCtaUrl || '/programs',
-      imageUrl: section.imageUrl || fallbackImage,
-      imageAlt: section.imageUrl ? '' : PHOTO_ALT[fallbackImage],
-    };
+    return configured.map((section, index) => {
+      const fallbackImage = HERO_PHOTO_SET[index % HERO_PHOTO_SET.length];
+      return {
+        id: section.id,
+        eyebrow: section.subtitle?.trim() || 'Sindh Desert Development Organization',
+        title: section.title as string,
+        body: section.body?.trim() || '',
+        primaryLabel: section.ctaLabel || 'Support our mission',
+        primaryUrl: section.ctaUrl || '/donation-information',
+        secondaryLabel: section.secondaryCtaLabel || 'Explore our work',
+        secondaryUrl: section.secondaryCtaUrl || '/programs',
+        imageUrl: section.imageUrl || fallbackImage,
+        imageAlt: section.imageUrl ? '' : PHOTO_ALT[fallbackImage],
+      };
+    });
   });
+
+  protected readonly activeHeroIndex = signal(0);
+  protected readonly currentSlide = computed(
+    () => this.heroSlides()[this.activeHeroIndex()] ?? this.heroSlides()[0],
+  );
+
+  ngAfterViewInit(): void {
+    this.heroViewReady = true;
+    this.motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.reducedMotion = this.motionPreference.matches;
+    this.heroReducedMotion.set(this.reducedMotion);
+    this.motionPreference.addEventListener('change', this.onMotionPreferenceChange);
+    this.rebuildHeroSwiper();
+  }
+
+  ngOnDestroy(): void {
+    this.heroViewReady = false;
+    this.motionPreference?.removeEventListener('change', this.onMotionPreferenceChange);
+    if (this.heroRebuildTimer !== undefined) window.clearTimeout(this.heroRebuildTimer);
+    this.heroSwiper?.destroy(true, true);
+  }
+
+  protected onHeroPointerEnter(): void {
+    this.hoveringHero = true;
+    this.updateHeroAutoplay();
+  }
+
+  protected onHeroPointerLeave(): void {
+    this.hoveringHero = false;
+    this.updateHeroAutoplay();
+  }
+
+  protected onHeroFocusIn(): void {
+    this.focusPausesHero = true;
+    this.updateHeroAutoplay();
+  }
+
+  protected onHeroFocusOut(event: FocusEvent): void {
+    const section = event.currentTarget as HTMLElement;
+    const next = event.relatedTarget;
+    this.focusPausesHero =
+      next instanceof HTMLElement && section.contains(next) && !next.closest('.hero__playback-toggle');
+    this.updateHeroAutoplay();
+  }
+
+  protected toggleHeroAutoplay(): void {
+    const resume = this.heroManuallyPaused();
+    this.heroManuallyPaused.set(!resume);
+    if (resume) this.focusPausesHero = false;
+    this.updateHeroAutoplay();
+  }
+
+  private readonly onMotionPreferenceChange = (event: MediaQueryListEvent): void => {
+    this.reducedMotion = event.matches;
+    this.heroReducedMotion.set(this.reducedMotion);
+    if (this.heroSwiper) this.heroSwiper.params.speed = this.reducedMotion ? 0 : 800;
+    this.updateHeroAutoplay();
+  };
+
+  private scheduleHeroSwiperRebuild(): void {
+    if (!this.heroViewReady) return;
+    if (this.heroRebuildTimer !== undefined) window.clearTimeout(this.heroRebuildTimer);
+    this.heroRebuildTimer = window.setTimeout(() => {
+      this.heroRebuildTimer = undefined;
+      this.rebuildHeroSwiper();
+    }, 0);
+  }
+
+  private rebuildHeroSwiper(): void {
+    const element = this.heroSliderElement?.nativeElement;
+    if (!element) return;
+
+    const slides = this.heroSlides();
+    this.heroSwiper?.destroy(true, true);
+    this.activeHeroIndex.set(0);
+    this.heroSwiper = this.zone.runOutsideAngular(
+      () =>
+        new Swiper(element, {
+          modules: [A11y, Autoplay, EffectFade],
+          slidesPerView: 1,
+          loop: slides.length > 1,
+          effect: 'fade',
+          fadeEffect: { crossFade: true },
+          speed: this.reducedMotion ? 0 : 800,
+          autoplay:
+            slides.length > 1 && !this.reducedMotion
+              ? { delay: 5000, disableOnInteraction: false, waitForTransition: true }
+              : false,
+          allowTouchMove: slides.length > 1,
+          observer: true,
+          observeParents: true,
+          observeSlideChildren: true,
+          a11y: {
+            enabled: true,
+            containerMessage: 'Featured content',
+            containerRoleDescriptionMessage: 'carousel',
+            itemRoleDescriptionMessage: 'slide',
+            slideLabelMessage: '{{index}} of {{slidesLength}}',
+          },
+          on: {
+            slideChange: (swiper) =>
+              this.zone.run(() => this.activeHeroIndex.set(swiper.realIndex)),
+          },
+        }),
+    );
+    this.updateHeroAutoplay();
+  }
+
+  private updateHeroAutoplay(): void {
+    const paused =
+      this.heroSlides().length < 2 ||
+      this.reducedMotion ||
+      this.hoveringHero ||
+      this.focusPausesHero ||
+      this.heroManuallyPaused();
+    this.heroAutoplayPaused.set(paused);
+
+    const autoplay = this.heroSwiper?.autoplay;
+    if (!autoplay) return;
+    if (paused) autoplay.stop();
+    else autoplay.start();
+  }
 
   // ---- 2. Impact ------------------------------------------------------------------------
 
@@ -274,6 +427,7 @@ export class HomeComponent {
       this.reports.set(reports);
       this.news.set(news);
       this.loading.set(false);
+      this.scheduleHeroSwiperRebuild();
     });
   }
 }

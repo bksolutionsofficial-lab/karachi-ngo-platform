@@ -9,7 +9,7 @@
   }
 
   <div class="header-bar">
-    <div class="container header-bar__inner">
+    <div class="header-container header-bar__inner">
       <a routerLink="/" class="brand" (click)="closeMenu()" aria-label="Home">
         @if (settings().logoUrl) {
           <img class="brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
