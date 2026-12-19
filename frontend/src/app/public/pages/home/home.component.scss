@@ -1348,29 +1348,6 @@
   margin-bottom: 0;
 }
 
-:host-context(.involve) .btn--accent {
-  background: var(--color-navy);
-  border-color: var(--color-navy);
-  color: var(--color-on-dark);
-}
-
-:host-context(.involve) .btn--accent:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--brand-primary-strong);
-  border-color: var(--brand-primary-strong);
-  color: var(--color-on-dark);
-}
-
-:host-context(.involve) .btn--ghost-light {
-  color: var(--color-navy);
-  border-color: var(--color-navy);
-}
-
-:host-context(.involve) .btn--ghost-light:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--color-navy);
-  border-color: var(--color-navy);
-  color: var(--color-on-dark);
-}
-
 @media (max-width: 1023px) {
   .hero__inner {
     min-height: 0;

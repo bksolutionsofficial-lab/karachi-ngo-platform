@@ -100,6 +100,8 @@ expect(/delay:\s*3000/.test(homeTs) && /waitForTransition:\s*false/.test(homeTs)
 expect(/loop:\s*slides\.length > 1/.test(homeTs) && /allowTouchMove:\s*slides\.length > 1/.test(homeTs), 'Hero must loop and accept swipes when multiple images exist.');
 expect(/matchMedia\('\(prefers-reduced-motion: reduce\)'\)/.test(homeTs) && /!this\.reducedMotion[\s\S]*?\? \{ delay: 3000/.test(homeTs), 'Reduced-motion preferences must disable autoplay.');
 expect(/\.hero__image\s*\{[^}]*object-fit:\s*cover/s.test(homeStyles), 'Hero images must cover a consistent slide frame.');
+expect(/:host-context\(\.involve\) \.btn--accent\s*\{[^}]*background:\s*var\(--color-navy\)[^}]*color:\s*var\(--color-on-dark\)/s.test(buttons), 'Donate in the gold involvement band must use a visible navy button, not gold-on-gold.');
+expect(/:host-context\(\.involve\) \.btn--ghost-light\s*\{[^}]*color:\s*var\(--color-navy\)[^}]*border-color:\s*var\(--color-navy\)/s.test(buttons), 'Involvement secondary buttons must use navy text and borders on gold.');
 expect(/onHeroImageError\(\$event, slide\.fallbackImageUrl\)/.test(homeHtml) && /fallbackApplied/.test(homeTs), 'CMS image load failures must fall back to an approved local hero image.');
 expect(/\.hero__inner\s*\{[^}]*min-height:\s*490px/s.test(homeStyles), 'Desktop hero height should target 480–500px.');
 expect(/\.hero__title\s*\{[^}]*font-size:\s*48px/s.test(homeStyles), 'Desktop hero title should be 48px.');

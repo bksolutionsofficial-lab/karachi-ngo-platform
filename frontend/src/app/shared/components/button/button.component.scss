@@ -134,7 +134,31 @@
 }
 
 :host-context(.involve) .btn:focus-visible {
-  outline-color: var(--color-primary);
+  outline-color: var(--color-navy);
+}
+
+/* Gold-on-gold makes the Donate action disappear in the gold involvement band. */
+:host-context(.involve) .btn--accent {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-on-dark);
+}
+
+:host-context(.involve) .btn--accent:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--brand-primary-strong);
+  border-color: var(--brand-primary-strong);
+  color: var(--color-on-dark);
+}
+
+:host-context(.involve) .btn--ghost-light {
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+:host-context(.involve) .btn--ghost-light:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-on-dark);
 }
 
 .btn--ghost {
