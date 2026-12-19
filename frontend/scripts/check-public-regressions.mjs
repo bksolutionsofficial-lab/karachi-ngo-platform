@@ -7,6 +7,7 @@ const globalStyles = read('../src/styles.scss');
 const homeStyles = read('../src/app/public/pages/home/home.component.scss');
 const homeHtml = read('../src/app/public/pages/home/home.component.html');
 const homeTs = read('../src/app/public/pages/home/home.component.ts');
+const campaignsTs = read('../src/app/public/pages/campaigns/campaigns.component.ts');
 const footerHtml = read('../src/app/public/layout/public-layout.component.html');
 const layoutStyles = read('../src/app/public/layout/public-layout.component.scss');
 const footerTs = read('../src/app/public/layout/public-layout.component.ts');
@@ -100,6 +101,8 @@ expect(/delay:\s*3000/.test(homeTs) && /waitForTransition:\s*false/.test(homeTs)
 expect(/loop:\s*slides\.length > 1/.test(homeTs) && /allowTouchMove:\s*slides\.length > 1/.test(homeTs), 'Hero must loop and accept swipes when multiple images exist.');
 expect(/matchMedia\('\(prefers-reduced-motion: reduce\)'\)/.test(homeTs) && /!this\.reducedMotion[\s\S]*?\? \{ delay: 3000/.test(homeTs), 'Reduced-motion preferences must disable autoplay.');
 expect(/\.hero__image\s*\{[^}]*object-fit:\s*cover/s.test(homeStyles), 'Hero images must cover a consistent slide frame.');
+expect(/app-alert\.campaigns__transparency\s*\{[^}]*margin-block-end:\s*var\(--s-8\)/s.test(campaignsTs), 'Campaign transparency alert must be separated from the campaign list heading.');
+expect(/\.group-title\s*\{[^}]*margin:\s*0 0 var\(--s-4\)/s.test(campaignsTs), 'Campaign headings must have clear spacing before their cards.');
 expect(/:host-context\(\.involve\) \.btn--accent\s*\{[^}]*background:\s*var\(--color-navy\)[^}]*color:\s*var\(--color-on-dark\)/s.test(buttons), 'Donate in the gold involvement band must use a visible navy button, not gold-on-gold.');
 expect(/:host-context\(\.involve\) \.btn--ghost-light\s*\{[^}]*background:\s*var\(--color-navy\)[^}]*color:\s*var\(--color-on-dark\)[^}]*border-color:\s*var\(--color-navy\)/s.test(buttons), 'Every involvement action must use the same solid navy button treatment on gold.');
 expect(/onHeroImageError\(\$event, slide\.fallbackImageUrl\)/.test(homeHtml) && /fallbackApplied/.test(homeTs), 'CMS image load failures must fall back to an approved local hero image.');

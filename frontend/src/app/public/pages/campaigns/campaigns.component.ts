@@ -35,7 +35,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
     />
 
     <div class="container section">
-      <app-alert tone="info" title="How progress is calculated">
+      <app-alert class="campaigns__transparency" tone="info" title="How progress is calculated">
         A campaign's raised total includes only donations our finance team has verified. Pledges,
         unconfirmed transfers and anonymous notes are excluded until they are verified.
       </app-alert>
@@ -86,6 +86,19 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
   `,
   styles: [
     `
+      app-alert.campaigns__transparency {
+        display: block;
+        margin-block-end: var(--s-8);
+      }
+
+      .group-title {
+        margin: 0 0 var(--s-4);
+      }
+
+      .group-title--muted {
+        margin-block-start: var(--s-10);
+      }
+
       .campaigns__loading {
         margin-top: var(--s-8);
       }
