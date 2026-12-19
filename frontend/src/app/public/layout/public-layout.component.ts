@@ -14,7 +14,6 @@ import { SeoService } from '../../core/services/seo.service';
 import { StructuredDataService } from '../../core/services/structured-data.service';
 import { NavItem } from '../../core/models/content.models';
 import { ButtonComponent } from '../../shared/components/button/button.component';
-import { BUILD_INFO } from '../../build-info';
 
 /**
  * Public site shell: sticky header with mega-ish navigation, and a rich footer.
@@ -44,7 +43,6 @@ export class PublicLayoutComponent {
 
   protected readonly settings = this.settingsService.settings;
   protected readonly year = new Date().getFullYear();
-  protected readonly buildInfo = BUILD_INFO;
 
   /** Only top-level visible items; children render as a dropdown group. */
   protected readonly topLevel = computed(() =>

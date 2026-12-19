@@ -61,9 +61,9 @@
 }
 
 .meter {
-  height: 6px;
+  height: 8px;
   border-radius: var(--radius-pill);
-  background: var(--border-subtle);
+  background: var(--line);
   overflow: hidden;
 }
 
@@ -71,7 +71,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--brand-secondary);
+  background: var(--accent);
   transition: width var(--transition-slow);
 }
 
@@ -98,7 +98,20 @@
 }
 
 .campaign-card__cta {
-  margin-top: var(--space-1);
+  display: flex;
+  justify-content: center;
+  min-height: 3rem;
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: #fff;
+  text-align: center;
+}
+
+.campaign-card__cta:hover {
+  background: var(--brand-dark);
+  color: #fff;
 }
 
 @media (prefers-reduced-motion: reduce) {

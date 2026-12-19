@@ -2,21 +2,24 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: var(--space-2);
+  gap: 0.5rem;
+  min-height: 3rem;
+  padding-inline: 1.5rem;
   border: 1px solid transparent;
   border-radius: var(--radius-pill);
   font-family: var(--font-body);
+  font-size: 1rem;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
   text-decoration: none;
   cursor: pointer;
   text-align: center;
   transition:
-    background var(--transition),
-    border-color var(--transition),
-    color var(--transition),
-    transform var(--transition),
-    box-shadow var(--transition);
+    background 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
 
   &:active:not(:disabled) {
     transform: translateY(1px);
@@ -36,21 +39,18 @@
 }
 
 .btn--sm {
-  min-height: var(--control-height-sm);
-  padding: 0.45rem 1rem;
-  font-size: var(--text-sm);
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  font-size: var(--fs-small);
 }
 
 .btn--md {
-  min-height: var(--control-height);
-  padding: 0.7rem 1.4rem;
-  font-size: var(--text-base);
+  min-height: 3rem;
 }
 
 .btn--lg {
-  min-height: var(--control-height-lg);
-  padding: 0.9rem 1.9rem;
-  font-size: var(--text-md);
+  min-height: 3.25rem;
+  padding-inline: 1.9rem;
 }
 .btn--block {
   width: 100%;
@@ -78,6 +78,30 @@
     background: var(--brand-secondary-strong);
     border-color: var(--brand-secondary-strong);
     color: var(--ink-900);
+  }
+}
+
+.btn--accent {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+
+  &:hover {
+    background: color-mix(in srgb, var(--accent) 88%, #000);
+    border-color: color-mix(in srgb, var(--accent) 88%, #000);
+    color: var(--ink);
+  }
+}
+
+.btn--outline {
+  background: transparent;
+  color: var(--brand);
+  border: 1.5px solid var(--brand);
+
+  &:hover {
+    background: var(--brand);
+    border-color: var(--brand);
+    color: #fff;
   }
 }
 

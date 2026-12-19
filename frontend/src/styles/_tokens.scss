@@ -1,48 +1,66 @@
 /* ============================================================================
    Design tokens
-   Brand colours are CSS custom properties so the admin panel can override them
-   at runtime from the settings API (see ThemeService). Defaults below are the
-   seeded palette for an education-focused NGO: a deep teal for trust, a warm
-   ochre accent for calls to action, and neutral paper tones.
+   The public site and admin share one type scale, palette, spacing rhythm and
+   elevation system. Brand primary may be overridden at runtime by ThemeService.
    ========================================================================= */
 :root {
-  /* Brand */
-  --brand-primary: #1e5f9a;
-  --brand-primary-strong: #174a78;
+  /* Primary design-system tokens. */
+  --font-head: 'Poppins', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-h1: clamp(2.125rem, 1.5rem + 3vw, 3.25rem);
+  --fs-h2: clamp(1.75rem, 1.4rem + 1.5vw, 2.25rem);
+  --fs-h3: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem);
+  --fs-body: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);
+  --fs-small: 0.875rem;
+  --fs-eyebrow: 0.8125rem;
+
+  --brand-primary: #1f5fa8;
+  --brand: var(--brand-primary);
+  --brand-primary-strong: #174a84;
+  --brand-dark: var(--brand-primary-strong);
   --brand-primary-soft: #e8f1f8;
   --brand-primary-border: #c9dbea;
-  --brand-secondary: #66727e;
-  /* Text on the ash-grey secondary surface; white keeps the contrast legible. */
-  --text-on-accent: #ffffff;
-  --brand-secondary-strong: #4f5b67;
-  --brand-secondary-soft: #eef1f4;
-  --brand-accent: #193b5a;
+  --accent: #e8a33d;
+  --brand-secondary: var(--accent);
+  --text-on-accent: var(--ink);
+  --brand-secondary-strong: #bd7922;
+  --brand-secondary-soft: #fbf1e2;
+  --brand-accent: #0f1a24;
 
-  /* Neutrals */
-  --ink-900: #17212b;
+  --ink: #17212b;
+  --text: #4a5563;
+  --muted: #6b7280;
+  --line: #e3e7ec;
+  --bg: #ffffff;
+  --bg-alt: #f5f7fa;
+  --bg-dark: #0f1a24;
+  --section-y: clamp(4rem, 3rem + 4vw, 6rem);
+  --container: 75rem;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgb(16 24 40 / 6%), 0 4px 16px rgb(16 24 40 / 6%);
+  --shadow-hover: 0 8px 28px rgb(16 24 40 / 12%);
+
+  /* Legacy aliases retained so existing templates keep working while they adopt the tokens. */
+  --ink-900: var(--ink);
   --ink-800: #26323d;
   --ink-700: #3c4a57;
-  --ink-600: #53616e;
-  --ink-500: #6c7884;
-  --ink-400: #909ba6;
-  /* --ink-300 sits between the lightest text colour and the hairline borders: dividers,
-     disabled glyphs, chart gridlines. */
+  --ink-600: var(--text);
+  --ink-500: var(--muted);
+  --ink-400: #6b7280;
   --ink-300: #b8c0c8;
   --line-300: #d1d7de;
-  --line-200: #e2e6eb;
+  --line-200: var(--line);
   --line-100: #eff1f4;
-  --paper: #f7f8fa;
-  --surface: #ffffff;
-  --surface-sunken: #eef0f3;
-  /* The page background. Components referenced this from the start; it was never defined,
-     so `background: var(--surface-page)` was dropped and those sections inherited whatever
-     their parent had -- which is why the home page read as flat white in places and green
-     in others instead of the intended warm paper. */
-  --surface-page: #f7f8fa;
+  --paper: var(--bg);
+  --surface: var(--bg);
+  --surface-sunken: var(--bg-alt);
+  --surface-page: var(--bg);
 
   /* Feedback */
-  --success: #1f7a4d;
-  --success-soft: #e7f5ec;
+  --success: #1e7b3c;
+  --success-soft: #e7f6ec;
   --warning: #b07514;
   --warning-soft: #fdf4e3;
   --danger: #b3261e;
@@ -52,33 +70,33 @@
   --info: #1f5f8b;
   --info-soft: #e8f1f8;
 
-  /* Type */
-  --font-display: Arial, Helvetica, sans-serif;
-  --font-body: Arial, Helvetica, sans-serif;
+  /* Compatibility aliases for older templates. */
+  --font-display: var(--font-head);
   --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
 
-  --text-xs: 0.75rem;
-  --text-sm: 0.8125rem;
-  --text-base: 0.9375rem;
-  --text-md: 1rem;
-  --text-lg: 1.125rem;
-  --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: 2.25rem;
-  --text-4xl: 3rem;
-  --text-5xl: clamp(2.5rem, 5vw, 4rem);
+  --text-xs: var(--fs-small);
+  --text-sm: var(--fs-small);
+  --text-base: var(--fs-body);
+  --text-md: var(--fs-body);
+  --text-lg: var(--fs-lead);
+  --text-xl: var(--fs-h3);
+  --text-2xl: var(--fs-h2);
+  --text-3xl: var(--fs-h1);
+  --text-4xl: clamp(2.5rem, 2rem + 3vw, 3.5rem);
+  --text-5xl: clamp(2.5rem, 2rem + 4vw, 4rem);
 
   --leading-tight: 1.15;
   --leading-snug: 1.35;
   --leading-normal: 1.6;
 
   /* Space */
-  /* Page container. Defined here because .container used it without it existing anywhere:
-     an undefined custom property makes min(100% - 2.5rem, var(--container)) invalid at
-     computed-value time, so `width` fell back to auto and every page ran edge to edge
-     against the viewport. 78rem leaves comfortable margins on a 1920px screen without
-     making the measure too long on a 2560px one. */
-  --container: 78rem;
+  --section-gap: var(--section-y);
+  --section-gap-tight: var(--section-y);
+  --stack-gap: 1.5rem;
+  --stack-gap-lg: 2rem;
+  --gutter: clamp(1.25rem, 1rem + 1.5vw, 2.5rem);
+  --content-max: var(--container);
+  --content-narrow: 46rem;
 
   --space-1: 0.25rem;
   --space-2: 0.5rem;
@@ -97,20 +115,18 @@
   --space-24: 6rem;
 
   /* Radius / elevation */
-  --radius-sm: 6px;
+  --radius-sm: 10px;
   --radius-md: 10px;
-  --radius-lg: 16px;
+  --radius-lg: var(--radius);
   --radius-xl: 24px;
   --radius-pill: 999px;
 
-  --shadow-xs: 0 1px 2px rgb(16 31 28 / 6%);
-  --shadow-sm: 0 1px 3px rgb(16 31 28 / 8%), 0 1px 2px rgb(16 31 28 / 4%);
-  --shadow-md: 0 6px 16px -6px rgb(16 31 28 / 14%), 0 2px 6px -2px rgb(16 31 28 / 8%);
-  --shadow-lg: 0 20px 40px -20px rgb(16 31 28 / 26%);
+  --shadow-xs: 0 1px 2px rgb(16 24 40 / 6%);
+  --shadow-sm: var(--shadow);
+  --shadow-md: var(--shadow-hover);
+  --shadow-lg: 0 20px 40px -20px rgb(16 24 40 / 20%);
 
   /* Layout */
-  --content-max: 74rem;
-  --content-narrow: 46rem;
   --header-height: 72px;
 
   --transition: 160ms cubic-bezier(0.2, 0.7, 0.3, 1);
@@ -131,14 +147,13 @@
   --surface-accent-soft: var(--brand-primary-soft);
   --surface-highlight-soft: var(--brand-secondary-soft);
 
-  /* Text hierarchy. `--text-strong` is for headings, `--text-body` for prose,
-     `--text-muted` for captions and metadata. */
-  --text-strong: var(--ink-900);
-  --text-heading: var(--ink-800);
-  --text-body: var(--ink-600);
-  --text-muted: var(--ink-500);
-  --text-faint: var(--ink-400);
-  --text-inverse: var(--paper);
+  /* One neutral text ramp for body, headings and accessible metadata. */
+  --text-strong: var(--ink);
+  --text-heading: var(--ink);
+  --text-body: var(--text);
+  --text-muted: var(--muted);
+  --text-faint: var(--muted);
+  --text-inverse: #ffffff;
   --text-inverse-muted: rgb(251 252 250 / 72%);
   --text-link: var(--brand-primary);
   --text-link-hover: var(--brand-primary-strong);
@@ -149,10 +164,8 @@
   --border-strong: var(--line-300);
 
   /* Interaction. */
-  --focus-ring-color: rgb(30 95 154 / 38%);
-  /* The same ring at the weight an inset field can take: a form control already
-     has a border competing with it. Three components had picked three alphas. */
-  --focus-ring-color-soft: rgb(30 95 154 / 18%);
+  --focus-ring-color: rgb(232 163 61 / 72%);
+  --focus-ring-color-soft: rgb(232 163 61 / 38%);
   --focus-ring-color-danger: rgb(179 38 30 / 18%);
   --focus-ring-offset: 2px;
   --disabled-opacity: 0.55;
@@ -171,25 +184,15 @@
 
   /* Form controls. Height is shared so a text input, a select and a button in
      the same row line up on their baselines without per-form nudging. */
-  --control-height-sm: 2.25rem;
-  --control-height: 2.75rem;
+  --control-height-sm: 2.75rem;
+  --control-height: 3rem;
   --control-height-lg: 3.25rem;
   --control-radius: var(--radius-md);
   --control-border: var(--border-strong);
   --control-bg: var(--surface);
   --control-padding-inline: var(--space-3);
 
-  /* Section rhythm. Public pages use --section-gap between blocks; admin
-     uses --stack-gap between cards in a column. */
-  --section-gap: clamp(3.5rem, 7vw, 6.5rem);
-  /* A block that continues the one above it rather than opening a new topic: the impact
-     band after the hero, a footnote after a grid. Half the main gap, so the grouping is
-     visible without the page looking padded. */
-  --section-gap-tight: clamp(2rem, 4vw, 3.25rem);
-  --stack-gap: var(--space-4);
-  --stack-gap-lg: var(--space-6);
-  --gutter: clamp(1.25rem, 4vw, 2.75rem);
-
+  /* Section and stack rhythm aliases are defined above from the shared spacing scale. */
   /* Radius roles, so "a card" and "a pill button" are the same decision
      everywhere. */
   --radius-card: var(--radius-lg);
@@ -221,9 +224,11 @@
      same ladder. These were four hand-picked hex values in one stylesheet; the
      fourth (#8fa39d) failed contrast against the footer background for the
      small print, which is the kind of thing a shared ramp catches once. */
+  --footer-heading: #c9d1da;
+  --footer-link: rgb(255 255 255 / 75%);
   --footer-text: rgb(251 252 250 / 94%);
-  --footer-text-muted: rgb(251 252 250 / 74%);
-  --footer-text-faint: rgb(251 252 250 / 60%);
+  --footer-text-muted: var(--footer-link);
+  --footer-text-faint: var(--footer-link);
   --footer-border: rgb(251 252 250 / 14%);
   --footer-hover: rgb(251 252 250 / 9%);
 
@@ -261,8 +266,6 @@
   --warning-strong: #6b4706;
   --warning-text-on-soft: #7d5308;
 
-  /* Focus ring used by every interactive element. Defined once so keyboard users get the
-     same visible affordance everywhere; without it those outlines were dropped entirely,
-     which is an accessibility failure and not only a cosmetic one. */
-  --focus-ring: 0 0 0 3px rgb(30 95 154 / 38%);
+  /* Focus ring used by every interactive element. */
+  --focus-ring: 0 0 0 3px rgb(232 163 61 / 72%);
 }

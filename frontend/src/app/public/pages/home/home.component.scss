@@ -46,14 +46,8 @@
   /* The photograph was the smaller column, so the frame never got the width it deserved.
      Giving it slightly more than half keeps it the visual anchor without making the
      headline look like a sidebar. */
-  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-  /* Stretch, so neither column floats. `center` was the previous attempt and it traded one
-     fault for another: the copy column is ~536px and the photograph ~497px at 1440px, and
-     130px apart at 1024px, so centring left a band of empty page above and below the picture.
-     `start` was worse again — a visible step under the buttons.
-     With stretch both columns fill the row; the frame's own aspect-ratio becomes a minimum
-     rather than a fixed height, and the image covers whatever height it is given. */
-  align-items: stretch;
+  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.98fr);
+  align-items: center;
   gap: clamp(2rem, 4.5vw, 4rem);
 }
 
@@ -408,14 +402,23 @@
 /* ---------------------------------------------------------------- 3./5. cards */
 
 .program-card__media,
-.news-card__media {
-  aspect-ratio: 16 / 11;
+.news-card__media,
+.project-card__media,
+.campaign__media {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--bg-alt);
 }
 
-.news-card__media {
-  /* Overrides the shared 16/11 above. Same specificity, declared later, which is the
-     order-dependent rule Sass will keep warning about if it is moved. */
-  aspect-ratio: 16 / 9;
+.program-card__media img,
+.news-card__media img,
+.project-card__media img,
+.campaign__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .news-card__meta {
@@ -442,7 +445,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: clamp(1.25rem, 2.5vw, 1.6rem);
+  padding: 1.5rem;
 }
 
 .program-card__title,
@@ -482,14 +485,14 @@
 /* ---------------------------------------------------------------- 4. projects */
 
 .project-card__media {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 10;
 }
 
 .project-card__body {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: clamp(1.5rem, 3vw, 2rem);
+  padding: 1.5rem;
 }
 
 .project-card__meta {
@@ -505,13 +508,16 @@
   color: var(--text-faint);
 }
 
-/* Status is a dot plus a word, not a coloured pill: it reads at a glance and
-   still makes sense without colour. */
 .status-dot {
   display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  color: var(--text-body);
+  gap: 0.4rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-alt);
+  color: var(--muted);
+  letter-spacing: 0;
+  text-transform: none;
 }
 
 .status-dot::before {
@@ -523,15 +529,18 @@
 }
 
 .status-dot[data-status='ACTIVE'] {
-  color: var(--success);
+  background: #e7f6ec;
+  color: #1e7b3c;
 }
 
 .status-dot[data-status='COMPLETED'] {
-  color: var(--text-muted);
+  background: var(--bg-alt);
+  color: var(--muted);
 }
 
 .status-dot[data-status='ON_HOLD'] {
-  color: var(--warning);
+  background: #fdf4e3;
+  color: var(--warning-strong);
 }
 
 .project-card__category::after,
@@ -590,7 +599,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  padding: clamp(1.25rem, 2.5vw, 1.6rem);
+  padding: 1.5rem;
 }
 
 .campaign__title {
@@ -618,9 +627,9 @@
 
 .meter {
   position: relative;
-  height: 6px;
+  height: 8px;
   border-radius: var(--radius-pill);
-  background: var(--border-subtle);
+  background: var(--line);
   overflow: hidden;
 }
 
@@ -628,7 +637,7 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--brand-secondary);
+  background: var(--accent);
   transition: width var(--transition-slow);
 }
 
@@ -653,7 +662,21 @@
 }
 
 .campaign__body .text-link {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
   margin-top: auto;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-pill);
+  background: var(--brand);
+  color: #fff;
+  text-align: center;
+}
+
+.campaign__body .text-link:hover {
+  background: var(--brand-dark);
+  color: #fff;
 }
 
 /* ---------------------------------------------------------------- 6. story */
@@ -726,32 +749,36 @@
 
 .story__pillars li {
   display: grid;
-  grid-template-columns: 2.25rem minmax(0, 1fr);
+  grid-template-columns: 2.5rem minmax(0, 1fr);
   gap: var(--space-4);
 }
 
 .story__pillar-mark {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  color: var(--brand-secondary);
-  padding-top: 0.35rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+  font-family: var(--font-body);
+  font-size: var(--fs-small);
+  font-weight: 700;
+  color: var(--brand);
 }
 
 .story__pillars h3 {
   margin: 0;
-  font-family: var(--font-body);
-  font-size: var(--text-base);
-  font-weight: 700;
-  color: var(--text-strong);
+  font-family: var(--font-head);
+  font-size: var(--fs-h3);
+  font-weight: 600;
+  color: var(--ink);
 }
 
 .story__pillars p {
   margin: 0.3rem 0 0;
-  font-size: var(--text-sm);
-  line-height: 1.6;
-  color: var(--text-muted);
+  font-size: var(--fs-body);
+  line-height: 1.65;
+  color: var(--text);
 }
 
 /* ---------------------------------------------------------------- 7. voices */
@@ -858,12 +885,14 @@
 
 .transparency__empty {
   margin: 0;
-  padding: var(--space-5);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius-card);
-  font-size: var(--text-sm);
+  padding: 1.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg);
+  box-shadow: var(--shadow);
+  font-size: var(--fs-body);
   line-height: 1.65;
-  color: var(--text-faint);
+  color: var(--text);
 }
 
 .doc-list {
@@ -1032,7 +1061,7 @@
 
 /* Tablet: the two-column hero and story stack, but the impact grid keeps four
    across until it genuinely cannot. */
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .hero__inner,
   .story__inner,
   .transparency__inner {
@@ -1043,8 +1072,12 @@
     max-width: 40rem;
   }
 
+  .hero__copy {
+    order: 0;
+  }
+
   .hero__media {
-    order: -1;
+    order: 1;
     max-width: 34rem;
   }
 
@@ -1248,7 +1281,7 @@
    shows three and the percentage stops being the right unit. */
 @media (max-width: 640px) {
   .programs-track {
-    --card-w: min(78vw, 20rem);
+    --card-w: min(85vw, 20rem);
   }
 
   .programs-dots {
@@ -1299,6 +1332,28 @@
 
 .programs-arrow--next {
   inset-inline-end: calc(var(--gutter) - 1.375rem);
+}
+
+@media (min-width: 1024px) {
+  .programs-arrow {
+    top: -3.5rem;
+    translate: 0 0;
+  }
+
+  .programs-arrow--prev {
+    inset-inline-start: auto;
+    inset-inline-end: calc(var(--gutter) + 3.5rem);
+  }
+
+  .programs-arrow--next {
+    inset-inline-end: var(--gutter);
+  }
+}
+
+@media (min-width: 1200px) {
+  .programs-track {
+    --card-w: calc(25% - 0.75rem);
+  }
 }
 
 /* On a touch screen the swipe is the affordance and the arrows only crowd the cards. */
