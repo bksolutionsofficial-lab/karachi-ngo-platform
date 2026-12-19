@@ -40,6 +40,10 @@ export class PublicLayoutComponent {
   private bodyOverflowBeforeMenu: string | null = null;
   protected readonly navItems = signal<NavItem[]>(FALLBACK_NAV);
   protected readonly footerItems = signal<NavItem[]>(FALLBACK_FOOTER);
+  protected readonly footerAbout = computed(() => {
+    const copy = this.settings().footerAbout.trim();
+    return /placeholder|admin panel|configured for|managed from/i.test(copy) ? '' : copy;
+  });
   protected readonly footerExploreItems = computed(() =>
     this.footerItems().filter(
       (link) =>

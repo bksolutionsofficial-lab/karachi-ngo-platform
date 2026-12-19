@@ -128,7 +128,6 @@ h4 {
   font-weight: 800;
   line-height: var(--line-display);
   letter-spacing: -0.02em;
-  color: var(--ink);
 }
 :root body .site-footer h2.footer-col__title[class] {
   font-family: var(--font-body);
@@ -174,9 +173,51 @@ p {
   color: var(--footer-text-muted);
 }
 
+/* Surface-specific text roles must outrank generic display and paragraph rules. */
+:root body .hero h1.hero__title {
+  color: var(--text-inverse);
+}
+
+:root body .hero p.hero__body[class][class] {
+  color: var(--on-dark-body);
+}
+
+:root body .hero p.hero__eyebrow[class][class],
+:root body .section--campaigns p.eyebrow[class][class] {
+  color: var(--on-dark-eyebrow);
+}
+
+:root body .section--campaigns h2.section-head__title {
+  color: var(--text-inverse);
+}
+
+:root body .section--campaigns p.section-head__note[class][class] {
+  color: var(--on-dark-body);
+}
+
+:root body .section--campaigns a.section-head__all {
+  color: var(--text-inverse);
+}
+
+:root body .section--campaigns a.section-head__all:hover {
+  color: var(--color-accent);
+}
+
+:root body .involve h2.involve__band-title {
+  color: var(--text-inverse);
+}
+
+:root body .involve p.involve__band-text[class][class] {
+  color: var(--on-dark-body);
+}
+
+:root body .site-footer .footer-bottom p.footer-bottom__copyright[class][class] {
+  color: var(--footer-text);
+}
+
 :root body :is(.impact, .cta-band, .section--inverse) p.eyebrow[class][class],
 :root body .auth__aside p.eyebrow[class][class] {
-  color: var(--on-dark-muted);
+  color: var(--on-dark-eyebrow);
 }
 
 .eyebrow {

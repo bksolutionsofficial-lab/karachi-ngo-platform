@@ -9,6 +9,7 @@
   --color-primary: #123d58;
   --color-secondary: #236a92;
   --color-accent: #e6aa47;
+  --color-accent-hover: #edbc60;
   --color-background: #ffffff;
   --color-surface: #f5f7f8;
   --color-heading: #182630;
@@ -211,7 +212,7 @@
   --text-muted: var(--muted);
   --text-faint: var(--muted);
   --text-inverse: #ffffff;
-  --text-inverse-muted: rgb(251 252 250 / 72%);
+  --text-inverse-muted: #e5edf3;
   --text-link: var(--brand-primary);
   --text-link-hover: var(--brand-primary-strong);
 
@@ -281,11 +282,11 @@
      same ladder. These were four hand-picked hex values in one stylesheet; the
      fourth (#8fa39d) failed contrast against the footer background for the
      small print, which is the kind of thing a shared ramp catches once. */
-  --footer-heading: #c9d1da;
-  --footer-link: rgb(255 255 255 / 75%);
-  --footer-text: rgb(251 252 250 / 94%);
-  --footer-text-muted: var(--footer-link);
-  --footer-text-faint: var(--footer-link);
+  --footer-heading: #ffffff;
+  --footer-link: #e5edf3;
+  --footer-text: #ffffff;
+  --footer-text-muted: #e5edf3;
+  --footer-text-faint: #e5edf3;
   --footer-border: rgb(251 252 250 / 14%);
   --footer-hover: rgb(251 252 250 / 9%);
 
@@ -294,10 +295,11 @@
      footer ladder's cousins, so they live beside it rather than as literals. */
   --on-dark-border: rgb(251 252 250 / 38%);
   --on-dark-hover: rgb(251 252 250 / 12%);
-  --on-dark-muted: rgb(251 252 250 / 82%);
-  --on-dark-caption: rgb(251 252 250 / 74%);
-  --on-dark-faint: rgb(251 252 250 / 62%);
-  --on-dark-body: rgb(251 252 250 / 86%);
+  --on-dark-muted: #e5edf3;
+  --on-dark-caption: #e5edf3;
+  --on-dark-faint: #e5edf3;
+  --on-dark-body: #e5edf3;
+  --on-dark-eyebrow: var(--color-accent);
   --on-dark-rule: rgb(251 252 250 / 9%);
   --on-dark-chip: rgb(251 252 250 / 12%);
   /* The auth panel's deep end: the gradient must land somewhere darker than

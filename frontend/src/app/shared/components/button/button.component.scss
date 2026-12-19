@@ -35,13 +35,15 @@
   }
 
   &:focus-visible {
-    outline: none;
-    box-shadow: var(--focus-ring);
+    outline: 3px solid var(--color-primary);
+    outline-offset: 2px;
+    box-shadow: none;
   }
 
   &:disabled,
   &[aria-disabled='true'] {
-    opacity: 0.55;
+    /* Keep the foreground/background contrast intact while still exposing the disabled state. */
+    opacity: 1;
     cursor: not-allowed;
     pointer-events: none;
   }
@@ -65,15 +67,15 @@
 }
 
 .btn--primary {
-  background: var(--color-accent);
-  color: var(--color-primary);
-  border-color: var(--color-accent);
+  background: var(--color-primary);
+  color: var(--text-inverse);
+  border-color: var(--color-primary);
   box-shadow: none;
 
-  &:hover {
-    background: var(--accent-dark);
-    border-color: var(--accent-dark);
-    color: var(--color-primary);
+  &:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--brand-primary-strong);
+    border-color: var(--brand-primary-strong);
+    color: var(--text-inverse);
   }
 }
 
@@ -82,7 +84,7 @@
   color: var(--text-inverse);
   border-color: var(--color-primary);
 
-  &:hover {
+  &:hover:not(:disabled):not([aria-disabled='true']) {
     background: var(--brand-primary-strong);
     border-color: var(--brand-primary-strong);
     color: var(--text-inverse);
@@ -90,27 +92,46 @@
 }
 
 .btn--accent {
-  background: var(--accent);
-  color: var(--ink);
-  border-color: var(--accent);
+  background: var(--color-accent);
+  color: var(--text-on-accent);
+  border-color: var(--color-accent);
 
-  &:hover {
-    background: var(--accent-dark);
-    border-color: var(--accent-dark);
-    color: var(--ink);
+  &:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--color-accent-hover);
+    border-color: var(--color-accent-hover);
+    color: var(--text-on-accent);
   }
 }
 
 .btn--outline {
   background: transparent;
-  color: var(--brand);
-  border: 1.5px solid var(--brand);
+  color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
 
-  &:hover {
-    background: var(--brand);
-    border-color: var(--brand);
+  &:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--color-primary);
+    border-color: var(--color-primary);
     color: var(--text-inverse);
   }
+}
+
+:host-context(.hero) .btn--outline,
+:host-context(.section--campaigns) .btn--outline,
+:host-context(.involve) .btn--outline {
+  border-color: var(--text-inverse);
+  color: var(--text-inverse);
+
+  &:hover:not(:disabled):not([aria-disabled='true']) {
+    background: var(--text-inverse);
+    border-color: var(--text-inverse);
+    color: var(--color-primary);
+  }
+}
+
+:host-context(.hero) .btn:focus-visible,
+:host-context(.section--campaigns) .btn:focus-visible,
+:host-context(.involve) .btn:focus-visible {
+  outline-color: var(--color-accent);
 }
 
 .btn--ghost {

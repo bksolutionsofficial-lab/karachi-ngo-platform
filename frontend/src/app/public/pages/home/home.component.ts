@@ -2,7 +2,6 @@ import { DatePipe, DecimalPipe } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
-  OnDestroy,
   computed,
   inject,
   signal,
@@ -28,22 +27,11 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
 import { PHOTO, PHOTO_ALT, fallbackPhoto, withPhoto } from '../../utils/photo-fallback';
 
 /**
- * The hero's photographs, in slide order.
- *
- * The classroom is first because it was the single hero image before the slideshow existed.
- * Each slide gets its own picture: one photograph crossfading into itself hides the rotation,
- * which is the entire point of the arrows and dots. The alt text is looked up rather than
- * written twice, so a changed file cannot leave a stale description behind.
+ * Decorative photographs for CMS hero slides without an uploaded image. Each slide gets a
+ * distinct image, and the alt text stays paired with the selected asset.
  */
 const HERO_PHOTO_SET = [PHOTO.hero, PHOTO.girls, PHOTO.training];
 
-/**
- * How long each hero slide stays up.
- *
- * Kept as a named constant rather than a literal in the interval, because it appears in the
- * copy in the admin editor's hint and in the docs, and three copies of `3000` drift.
- */
-const HERO_INTERVAL_MS = 7000;
 
 interface HeroSlide {
   id: number;
@@ -88,7 +76,7 @@ interface StoryQuote {
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
-export class HomeComponent implements OnDestroy {
+export class HomeComponent {
   private readonly content = inject(PublicContentService);
   private readonly settingsService = inject(SettingsService);
   private readonly seo = inject(SeoService);
@@ -112,10 +100,8 @@ export class HomeComponent implements OnDestroy {
   /**
    * Every enabled HERO section, in the order an editor set.
    *
-   * This used to read the one key `hero`. The table always allowed more — `section_key` is
-   * unique, `section_type` is not — so a second and third row of type HERO were always
-   * legal; the page simply never looked for them. Reading the type instead of the key means
-   * adding a slide is an editorial decision, not a deployment.
+ * The CMS may publish multiple HERO rows. Visitors control movement with the visible arrows,
+ * keyboard arrow keys or a touch swipe; the slideshow never rotates automatically.
    *
    * If no HERO row is enabled the page still needs a headline, so the bundled default is
    * returned as a single slide. A blank top of homepage is not a design.
@@ -159,7 +145,7 @@ export class HomeComponent implements OnDestroy {
     }));
   });
 
-  /** The visible slide. One slide means no timer and no controls. */
+  /** The visible slide. A single published slide needs no navigation controls. */
   protected readonly activeSlide = signal(0);
   protected readonly slideCount = computed(() => this.heroSlides().length);
   protected readonly hasSlides = computed(() => this.slideCount() > 1);
@@ -172,7 +158,6 @@ export class HomeComponent implements OnDestroy {
     const count = this.slideCount();
     if (count === 0) return;
     this.activeSlide.set(((index % count) + count) % count);
-    this.restartAutoplay();
   }
 
   protected nextSlide(): void {
@@ -186,7 +171,6 @@ export class HomeComponent implements OnDestroy {
   private touchStartX: number | null = null;
 
   protected onTouchStart(event: TouchEvent): void {
-    this.pauseAutoplay();
     this.touchStartX = event.changedTouches.item(0)?.clientX ?? null;
   }
 
@@ -200,78 +184,7 @@ export class HomeComponent implements OnDestroy {
         delta < 0 ? this.nextSlide() : this.previousSlide();
       }
     }
-    this.resumeAutoplay();
   }
-
-  /**
-   * Autoplay, paused whenever a person is interacting.
-   *
-   * WCAG 2.2.2 asks that anything moving for more than five seconds can be paused; the
-   * hover/focus pause plus the explicit controls satisfy that. It also stops on
-   * `prefers-reduced-motion`, where an auto-advancing headline is exactly the motion the
-   * setting exists to suppress.
-   */
-  private autoplayHandle: ReturnType<typeof setInterval> | null = null;
-  private readonly motionQuery =
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)')
-      : null;
-  protected readonly reducedMotion = signal(this.motionQuery?.matches ?? false);
-
-  protected readonly autoplayPaused = signal(false);
-  protected readonly interactionPaused = signal(false);
-
-  private startOrStopAutoplay(): void {
-    this.stopAutoplay();
-    if (
-      !this.hasSlides() ||
-      this.autoplayPaused() ||
-      this.interactionPaused() ||
-      this.reducedMotion()
-    )
-      return;
-    // Keep each editorial slide on screen long enough to read. A visible pause/play control
-    // provides direct control for people who do not use hover or keyboard focus.
-    this.autoplayHandle = setInterval(() => {
-      this.activeSlide.update((current) => (current + 1) % this.slideCount());
-    }, HERO_INTERVAL_MS);
-  }
-
-  private stopAutoplay(): void {
-    if (this.autoplayHandle !== null) {
-      clearInterval(this.autoplayHandle);
-      this.autoplayHandle = null;
-    }
-  }
-
-  /** A manual interaction resets the clock, so a click never causes an immediate jump. */
-  private restartAutoplay(): void {
-    this.startOrStopAutoplay();
-  }
-
-  protected pauseAutoplay(): void {
-    this.interactionPaused.set(true);
-    this.stopAutoplay();
-  }
-
-  protected resumeAutoplay(): void {
-    this.interactionPaused.set(false);
-    this.startOrStopAutoplay();
-  }
-
-  protected toggleAutoplay(): void {
-    if (this.reducedMotion()) return;
-    // Explicit user choice takes precedence over the hover/focus pause that led to this click.
-    this.interactionPaused.set(false);
-    this.autoplayPaused.update((paused) => !paused);
-    this.startOrStopAutoplay();
-  }
-
-  private readonly onMotionPreferenceChange = (event: MediaQueryListEvent): void => {
-    this.reducedMotion.set(event.matches);
-    if (event.matches) this.stopAutoplay();
-    else this.startOrStopAutoplay();
-  };
 
   // ---- 2. Impact ------------------------------------------------------------------------
 
@@ -280,17 +193,7 @@ export class HomeComponent implements OnDestroy {
 
   // ---- 3. Programmes --------------------------------------------------------------------
 
-  /**
-   * Programmes to show: featured ones first, then fill from the rest, capped at three. An editor
-   * who has not ticked "featured" on anything still gets a populated section.
-   */
-  /**
-   * Every programme, featured first.
-   *
-   * This used to end in `.slice(0, 3)`, which meant a fourth programme existed in the
-   * database, was editable in the admin panel, and never appeared on the homepage — the
-   * section silently cap'd at three with nothing in the UI to say so. A responsive grid keeps every published programme visible without a horizontal scroller.
-   */
+  /** Every published programme, featured first, in the responsive homepage grid. */
   protected readonly programCards = computed(() => {
     const all = this.programs();
     const featured = all.filter((program) => program.featured);
@@ -299,9 +202,7 @@ export class HomeComponent implements OnDestroy {
   });
 
   protected programImage(program: Program): string {
-    // Hashed from the slug rather than taken from list position, so a programme keeps its
-    // photograph when another is added above it — and so the homepage strip and the
-    // programmes index choose the same one.
+    // Slug-mapped illustrations stay stable across the homepage grid and programmes index.
     return program.coverImageUrl || fallbackPhoto(program.slug).url;
   }
 
@@ -403,7 +304,6 @@ export class HomeComponent implements OnDestroy {
   );
 
   constructor() {
-    this.motionQuery?.addEventListener('change', this.onMotionPreferenceChange);
     this.seo.apply({
       title: this.settingsService.siteName(),
       description:
@@ -432,15 +332,6 @@ export class HomeComponent implements OnDestroy {
       this.reports.set(reports);
       this.news.set(news);
       this.loading.set(false);
-      // Sections arrive asynchronously, so autoplay cannot start in the constructor: there
-      // is one slide (the fallback) and nothing to rotate to.
-      this.startOrStopAutoplay();
     });
-
-  }
-
-  ngOnDestroy(): void {
-    this.stopAutoplay();
-    this.motionQuery?.removeEventListener('change', this.onMotionPreferenceChange);
   }
 }

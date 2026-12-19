@@ -16,4 +16,20 @@ describe('fallbackPhoto', () => {
 
     expect(new Set(selected).size).toBe(selected.length);
   });
+
+  it('assigns distinct, relevant illustrations to the four seeded programmes', () => {
+    const slugs = [
+      'school-support',
+      'after-school-learning',
+      'teacher-development',
+      'digital-literacy',
+    ];
+    const selected = slugs.map((slug) => fallbackPhoto(slug).url);
+
+    expect(new Set(selected).size).toBe(4);
+    expect(selected[0]).toBe('/images/program-girls.jpg');
+    expect(selected[1]).toBe('/images/program-literacy.jpg');
+    expect(selected[2]).toBe('/images/program-training.jpg');
+    expect(selected[3]).toBe('/images/story-teacher.jpg');
+  });
 });

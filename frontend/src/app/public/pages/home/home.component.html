@@ -7,26 +7,16 @@
 
 <!-- ================================================================= 1. HERO -->
 <!--
-  A headline slideshow. Each enabled HERO section in the CMS is one slide; editors add and
-  order them in the admin panel, so rotating the top of the site is an editorial decision.
-
-  Accessibility choices, because an auto-advancing hero is the most common way to fail
-  WCAG 2.2.2:
-    - The region is a live region only when it rotates, so a screen reader is told the
-      headline changed instead of hearing it once and losing it.
-    - Hover and keyboard focus both pause it, and the pause is not a hidden setting.
-    - prefers-reduced-motion stops it entirely — an auto-advancing headline is exactly the
-      motion that setting exists to suppress.
-    - Every control is a real button with a name; the dots carry "Show slide N of M".
+  A headline slider. Each enabled HERO section in the CMS is one slide; visitors choose when
+  to move between slides using accessible previous/next buttons, keyboard arrows or touch swipes.
+  There is no automatic rotation.
 -->
 <section
   class="hero"
   [class.hero--single]="!hasSlides()"
   aria-labelledby="hero-title"
-  (mouseenter)="pauseAutoplay()"
-  (mouseleave)="resumeAutoplay()"
-  (focusin)="pauseAutoplay()"
-  (focusout)="resumeAutoplay()"
+  (keydown.arrowleft)="previousSlide()"
+  (keydown.arrowright)="nextSlide()"
   (touchstart)="onTouchStart($event)"
   (touchend)="onTouchEnd($event)"
   (touchcancel)="onTouchEnd($event)"
@@ -36,13 +26,7 @@
   <div class="hero__inner container">
     <div
       class="hero__copy"
-      [attr.aria-live]="
-        hasSlides()
-          ? autoplayPaused() || interactionPaused() || reducedMotion()
-            ? 'polite'
-            : 'off'
-          : null
-      "
+      [attr.aria-live]="hasSlides() ? 'polite' : null"
     >
       <p class="eyebrow hero__eyebrow">
         <span class="hero__dot" aria-hidden="true"></span>
@@ -57,7 +41,7 @@
       }
 
       <div class="hero__actions">
-        <app-button [link]="currentSlide().primaryUrl" size="lg" variant="primary">
+        <app-button [link]="currentSlide().primaryUrl" size="lg" variant="accent">
           {{ currentSlide().primaryLabel }}
         </app-button>
         <app-button [link]="currentSlide().secondaryUrl" size="lg" variant="ghost-light">
@@ -83,7 +67,10 @@
           />
         }
 
-        @if (hasSlides()) {
+      </figure>
+
+      @if (hasSlides()) {
+        <div class="hero__controls" role="group" aria-label="Featured content navigation">
           <button
             type="button"
             class="icon-btn hero__arrow hero__arrow--prev"
@@ -99,39 +86,6 @@
             aria-label="Next slide"
           >
             <app-icon name="chevron-right" [size]="20" />
-          </button>
-        }
-      </figure>
-
-      @if (hasSlides()) {
-        <div class="hero__meta">
-          <div class="hero__dots" role="group" aria-label="Choose a slide">
-            @for (slide of heroSlides(); track slide.id; let i = $index) {
-              <button
-                type="button"
-                class="hero__dot-btn"
-                [class.hero__dot-btn--active]="i === activeSlide()"
-                [attr.aria-current]="i === activeSlide() ? 'true' : null"
-                [attr.aria-label]="'Show slide ' + (i + 1) + ' of ' + slideCount()"
-                (click)="goToSlide(i)"
-              ></button>
-            }
-          </div>
-          <button
-            type="button"
-            class="icon-btn hero__autoplay"
-            [disabled]="reducedMotion()"
-            [attr.aria-pressed]="autoplayPaused()"
-            [attr.aria-label]="
-              reducedMotion()
-                ? 'Automatic slide changes are disabled by your motion preference'
-                : autoplayPaused()
-                  ? 'Resume automatic slide changes'
-                  : 'Pause automatic slide changes'
-            "
-            (click)="toggleAutoplay()"
-          >
-            <app-icon [name]="autoplayPaused() ? 'play' : 'pause'" [size]="18" />
           </button>
         </div>
       }
@@ -225,6 +179,9 @@
                     loading="lazy"
                     decoding="async"
                   />
+                  @if (!program.coverImageUrl) {
+                    <span class="program-card__image-note">Illustrative photo</span>
+                  }
                 </a>
                 <div class="program-card__body">
                   <h3 class="program-card__title">
@@ -588,14 +545,13 @@
   <section class="involve section" aria-labelledby="involve-title">
     <div class="container involve__inner">
       <div class="involve__copy">
-        <p class="eyebrow">Get involved</p>
-        <h2 class="involve__band-title" id="involve-title">Get involved with SDDO</h2>
-        <p class="involve__band-text">Choose a way to support the organisation’s work.</p>
+        <h2 class="involve__band-title" id="involve-title">Get involved</h2>
+        <p class="involve__band-text">Choose how you would like to support SDDO.</p>
       </div>
       <div class="involve__actions" aria-label="Ways to get involved">
-        <app-button link="/donation-information" variant="secondary">Donate</app-button>
-        <app-button link="/volunteer" variant="secondary">Volunteer</app-button>
-        <app-button link="/partner" variant="secondary">Partner with us</app-button>
+        <app-button link="/donation-information" variant="accent">Donate</app-button>
+        <app-button link="/volunteer" variant="ghost-light">Volunteer</app-button>
+        <app-button link="/partner" variant="ghost-light">Partner with us</app-button>
       </div>
     </div>
   </section>
