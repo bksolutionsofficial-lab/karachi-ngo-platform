@@ -251,7 +251,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
           speed: 0,
           autoplay:
             slides.length > 1 && !this.reducedMotion
-              ? { delay: 3000, disableOnInteraction: false, waitForTransition: true }
+              ? { delay: 3000, disableOnInteraction: false, waitForTransition: false }
               : false,
           allowTouchMove: slides.length > 1,
           observer: true,
