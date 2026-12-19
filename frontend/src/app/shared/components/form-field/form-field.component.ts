@@ -167,6 +167,9 @@ export class FormFieldComponent {
     if (errors['passwordMismatch']) {
       return 'The two passwords do not match.';
     }
+    if (errors['server']) {
+      return String(errors['server']);
+    }
     if (errors['requiredTrue']) {
       return 'You must accept this to continue.';
     }

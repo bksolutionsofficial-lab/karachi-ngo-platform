@@ -89,14 +89,22 @@ interface ReportGroup {
                           <span>{{ report.periodYear }}</span>
                         }
                         @if (report.documentFilename) {
-                          <span aria-hidden="true">·</span>
+                          @if (report.periodYear) {
+                            <span aria-hidden="true">·</span>
+                          }
                           <span>{{ report.documentFilename }}</span>
                         }
                         @if (report.documentSizeBytes) {
-                          <span aria-hidden="true">·</span>
+                          @if (report.periodYear || report.documentFilename) {
+                            <span aria-hidden="true">·</span>
+                          }
                           <span>{{ report.documentSizeBytes | number: '1.0-0' }} bytes</span>
                         }
-                        <span aria-hidden="true">·</span>
+                        @if (
+                          report.periodYear || report.documentFilename || report.documentSizeBytes
+                        ) {
+                          <span aria-hidden="true">·</span>
+                        }
                         <span>{{ report.downloadCount | number }} downloads</span>
                       </p>
                     </div>
@@ -170,6 +178,8 @@ interface ReportGroup {
         margin: 0;
         font-family: var(--font-body);
         font-size: var(--text-md);
+        overflow-wrap: anywhere;
+        text-wrap: pretty;
       }
       .report-row__description {
         margin: var(--s-1) 0 0;

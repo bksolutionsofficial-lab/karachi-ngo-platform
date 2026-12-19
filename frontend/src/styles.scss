@@ -93,6 +93,17 @@ h4 { font-size: var(--fs-h4); }
 :root body h3[class] { font-size: var(--fs-h3); font-weight: 600; }
 :root body h4[class] { font-size: var(--fs-h4); font-weight: 600; }
 
+/* Semantic heading resets should not make narrow sidebar labels as large as page headings. */
+:root body aside h2[class],
+:root body aside h3[class] {
+  font-size: var(--fs-h4);
+}
+
+/* Report rows use a compact card-title scale, even though their title is an h3 in the outline. */
+:root body h3.report-row__title {
+  font-size: var(--text-md);
+}
+
 :root body h1.display,
 .display {
   font-family: var(--font-head);
@@ -246,7 +257,8 @@ textarea {
 }
 
 .section {
-  margin: 0;
+  /* Preserve `.container`'s inline auto margins when both utilities are applied. */
+  margin-block: 0;
   padding-block: var(--section-y);
   scroll-margin-top: calc(var(--header-height) + var(--s-4));
 }
@@ -366,6 +378,85 @@ textarea {
 
 .has-error {
   border-color: var(--danger) !important;
+}
+
+/*
+ * Form-field controls are projected through <app-form-field>. Angular's emulated
+ * encapsulation intentionally prevents the field component stylesheet from styling
+ * those projected native elements, so the control contract belongs in global styles.
+ * Keep the control rules here: every public form uses the same component wrapper.
+ */
+.field__control {
+  width: 100%;
+  min-width: 0;
+}
+
+.field__control :where(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: max(var(--control-height), 48px);
+  padding: var(--s-3) var(--control-padding-inline);
+  border: 1.5px solid var(--control-border);
+  border-radius: var(--control-radius);
+  background-color: var(--control-bg);
+  color: var(--text-strong);
+  font: inherit;
+  font-size: var(--text-base);
+  line-height: 1.4;
+  transition:
+    border-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.field__control
+  :where(input:not([type='checkbox']):not([type='radio']), select, textarea)::placeholder {
+  color: var(--text-faint);
+}
+
+.field__control
+  :where(input:not([type='checkbox']):not([type='radio']), select, textarea):focus-visible {
+  outline: none;
+  border-color: var(--brand-primary);
+  box-shadow: 0 0 0 4px var(--brand-soft);
+}
+
+.field__control :where(input:disabled, select:disabled, textarea:disabled) {
+  background-color: var(--surface-muted);
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+.field__control textarea {
+  min-height: 7.5rem;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.field__control select {
+  appearance: none;
+  padding-inline-end: var(--s-10);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7c76' d='M1.4 0 6 4.6 10.6 0 12 1.4 6 7.4 0 1.4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+}
+
+.field__control input[type='checkbox'],
+.field__control input[type='radio'],
+.consent input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+  min-height: 0;
+  padding: 0;
+  accent-color: var(--brand-primary);
+}
+
+.field--invalid .field__control :where(input, select, textarea) {
+  border-color: var(--danger);
+}
+
+.field--invalid .field__control :where(input, select, textarea):focus-visible {
+  box-shadow: 0 0 0 3px var(--focus-ring-color-danger);
 }
 
 /* ============================================================ responsiveness

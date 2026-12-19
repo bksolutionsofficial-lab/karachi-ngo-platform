@@ -61,7 +61,9 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
               <span>By {{ article()!.authorName }}</span>
             }
             @if (article()!.publishedAt) {
-              <span aria-hidden="true">·</span>
+              @if (article()!.authorName) {
+                <span aria-hidden="true">·</span>
+              }
               <time [attr.datetime]="article()!.publishedAt">
                 {{ article()!.publishedAt | date: 'd MMMM y' }}
               </time>

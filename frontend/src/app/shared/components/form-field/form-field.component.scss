@@ -48,77 +48,9 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Style projected native controls consistently. */
+/* Native controls are styled globally in styles.scss because they are projected
+   content and do not receive this component's emulated-encapsulation attribute. */
 .field__control {
-  :where(input, select, textarea) {
-    width: 100%;
-    font: inherit;
-    font-size: var(--text-base);
-    color: var(--text-strong);
-    background: var(--control-bg);
-    border: 1.5px solid var(--control-border);
-    border-radius: var(--control-radius);
-    padding-inline: var(--control-padding-inline);
-    padding-block: var(--s-3);
-    /* The shared control height, and never below the 44px touch target. */
-    min-height: max(var(--control-height), 44px);
-    transition:
-      border-color var(--transition),
-      box-shadow var(--transition);
-
-    &::placeholder {
-      color: var(--text-faint);
-    }
-
-    &:focus {
-      outline: none;
-      border-color: var(--brand-primary);
-      box-shadow: 0 0 0 4px var(--brand-soft);
-    }
-
-    &:disabled {
-      background: var(--surface-muted);
-      color: var(--text-muted);
-      cursor: not-allowed;
-    }
-  }
-
-  textarea {
-    min-height: 120px;
-    resize: vertical;
-    line-height: 1.55;
-  }
-
-  select {
-    appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236b7c76' d='M1.4 0 6 4.6 10.6 0 12 1.4 6 7.4 0 1.4z'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 0.85rem center;
-    padding-right: var(--s-10);
-  }
-
-  input[type='checkbox'],
-  input[type='radio'] {
-    width: 1.15rem;
-    height: 1.15rem;
-    min-height: 0;
-    accent-color: var(--brand-primary);
-    margin: 0;
-  }
-
-  input[type='color'] {
-    padding: var(--s-1);
-    height: 2.75rem;
-    cursor: pointer;
-  }
-}
-
-.field--invalid {
-  .field__control :where(input, select, textarea) {
-    border-color: var(--danger);
-
-    &:focus {
-      box-shadow: 0 0 0 3px var(--focus-ring-color-danger);
-    }
-  }
+  width: 100%;
+  min-width: 0;
 }

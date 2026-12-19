@@ -183,8 +183,8 @@
           </span>
         }
         <p class="footer-brand__name">{{ settings().siteName }}</p>
-        @if (settings().footerAbout || settings().description) {
-          <p class="footer-brand__about">{{ settings().footerAbout || settings().description }}</p>
+        @if (settings().footerAbout) {
+          <p class="footer-brand__about">{{ settings().footerAbout }}</p>
         }
         @if (settings().social.length) {
           <ul class="footer-social" aria-label="Social media">

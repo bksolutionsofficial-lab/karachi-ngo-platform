@@ -467,6 +467,8 @@
   font-weight: 600;
   line-height: 1.24;
   color: var(--text-strong);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
 }
 
 .program-card__title a,
@@ -554,29 +556,19 @@
   color: var(--warning-strong);
 }
 
-.project-card__category::after,
-.project-card__location::before {
-  content: '·';
-  margin-left: var(--s-4);
-  color: var(--ink-300);
-}
-
-.project-card__category::after {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-/* The category is followed by the location, so the dot belongs after it; when
-   there is no location it would dangle, so it is only drawn when one exists. */
+/* The location owns the single separator between category and location. */
 .project-card__category + .project-card__location::before {
   content: '·';
-  margin-right: var(--s-4);
+  margin-inline: var(--s-4);
+  color: var(--ink-300);
 }
 
 .project-card__title {
   margin: 0;
   font-family: var(--font-display);
   font-size: var(--fs-h3);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
   font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.01em;

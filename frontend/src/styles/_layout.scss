@@ -26,7 +26,9 @@
 
 /* Vertical rhythm between page blocks. */
 .section {
-  margin: 0;
+  /* Do not use the `margin` shorthand here: pages commonly combine this utility
+     with `.container`, whose inline auto margins centre the content shell. */
+  margin-block: 0;
   padding-block: var(--section-y);
   scroll-margin-top: calc(var(--header-height) + var(--s-4));
 }
