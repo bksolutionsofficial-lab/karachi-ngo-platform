@@ -8,8 +8,8 @@
   align-items: center;
   justify-content: center;
   gap: var(--s-2);
-  min-height: var(--button-height);
-  padding-inline: var(--space-5);
+  min-height: 48px;
+  padding-inline: 24px;
   border: 1px solid transparent;
   border-radius: var(--radius-button);
   font-family: var(--font-body);
@@ -24,13 +24,13 @@
     border-color var(--transition),
     color var(--transition),
     transform var(--transition),
-    box-shadow var(--transition);
+    box-shadow 180ms ease;
 
   &:hover:not(:disabled):not([aria-disabled='true']) {
     transform: translateY(-1px);
   }
 
-  &:active:not(:disabled) {
+  &:active:not(:disabled):not([aria-disabled='true']) {
     transform: translateY(0);
   }
 
@@ -50,8 +50,8 @@
 }
 
 .btn--sm {
-  min-height: var(--button-height);
-  padding-inline: var(--space-4);
+  min-height: 48px;
+  padding-inline: 22px;
 }
 
 .btn--md {
@@ -60,7 +60,7 @@
 
 .btn--lg {
   min-height: 48px;
-  padding-inline: var(--space-5);
+  padding-inline: 24px;
 }
 .btn--block {
   width: 100%;
@@ -129,9 +129,12 @@
 }
 
 :host-context(.hero) .btn:focus-visible,
-:host-context(.section--campaigns) .btn:focus-visible,
+:host-context(.section--campaigns) .btn:focus-visible {
+  outline-color: var(--color-gold);
+}
+
 :host-context(.involve) .btn:focus-visible {
-  outline-color: var(--color-accent);
+  outline-color: var(--color-primary);
 }
 
 .btn--ghost {
@@ -139,7 +142,7 @@
   color: var(--brand-primary);
   border-color: var(--border-subtle);
 
-  &:hover {
+  &:hover:not(:disabled):not([aria-disabled='true']) {
     background: var(--brand-primary-soft);
     border-color: var(--brand-primary);
     color: var(--brand-primary-strong);
@@ -151,7 +154,7 @@
   color: var(--text-inverse);
   border-color: var(--on-dark-border);
 
-  &:hover {
+  &:hover:not(:disabled):not([aria-disabled='true']) {
     background: var(--bg);
     border-color: var(--bg);
     color: var(--brand);
@@ -163,7 +166,7 @@
   color: var(--text-inverse);
   border-color: var(--danger);
 
-  &:hover {
+  &:hover:not(:disabled):not([aria-disabled='true']) {
     background: var(--danger-strong);
     border-color: var(--danger-strong);
     color: var(--text-inverse);
@@ -175,7 +178,7 @@
   color: var(--text-body);
   border-color: transparent;
 
-  &:hover {
+  &:hover:not(:disabled):not([aria-disabled='true']) {
     background: var(--surface-muted);
     color: var(--text-heading);
   }

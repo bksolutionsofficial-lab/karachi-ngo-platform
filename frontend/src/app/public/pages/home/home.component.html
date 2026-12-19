@@ -6,46 +6,26 @@
 -->
 
 <!-- ================================================================= 1. HERO -->
-<!--
-  A headline slider. Each enabled HERO section in the CMS is one slide; visitors choose when
-  to move between slides using accessible previous/next buttons, keyboard arrows or touch swipes.
-  There is no automatic rotation.
--->
-<section
-  class="hero"
-  [class.hero--single]="!hasSlides()"
-  aria-labelledby="hero-title"
-  (keydown.arrowleft)="previousSlide()"
-  (keydown.arrowright)="nextSlide()"
-  (touchstart)="onTouchStart($event)"
-  (touchend)="onTouchEnd($event)"
-  (touchcancel)="onTouchEnd($event)"
->
-  <span class="hero__wash" aria-hidden="true"></span>
-
+<!-- One static, image-led hero using the first enabled HERO item published in the CMS. -->
+<section class="hero" aria-labelledby="hero-title">
   <div class="hero__inner container">
-    <div
-      class="hero__copy"
-      [attr.aria-live]="hasSlides() ? 'polite' : null"
-    >
+    <div class="hero__copy">
       <p class="eyebrow hero__eyebrow">
-        <span class="hero__dot" aria-hidden="true"></span>
-        {{ currentSlide().eyebrow }}
+        {{ heroContent().eyebrow }}
       </p>
 
-      <!-- One h1 for the document; the slide counter tells a reader there are more. -->
-      <h1 class="hero__title display" id="hero-title">{{ currentSlide().title }}</h1>
+      <h1 class="hero__title display" id="hero-title">{{ heroContent().title }}</h1>
 
-      @if (currentSlide().body) {
-        <p class="hero__body">{{ currentSlide().body }}</p>
+      @if (heroContent().body) {
+        <p class="hero__body">{{ heroContent().body }}</p>
       }
 
       <div class="hero__actions">
-        <app-button [link]="currentSlide().primaryUrl" size="lg" variant="accent">
-          {{ currentSlide().primaryLabel }}
+        <app-button [link]="heroContent().primaryUrl" size="lg" variant="accent">
+          {{ heroContent().primaryLabel }}
         </app-button>
-        <app-button [link]="currentSlide().secondaryUrl" size="lg" variant="ghost-light">
-          {{ currentSlide().secondaryLabel }}
+        <app-button [link]="heroContent().secondaryUrl" size="lg" variant="ghost-light">
+          {{ heroContent().secondaryLabel }}
         </app-button>
       </div>
 
@@ -53,42 +33,17 @@
 
     <div class="hero__media">
       <figure class="hero__frame">
-        @for (slide of heroSlides(); track slide.id; let i = $index) {
-          <img
-            class="hero__image"
-            [class.hero__image--active]="i === activeSlide()"
-            [src]="slide.imageUrl"
-            [alt]="i === activeSlide() ? slide.imageAlt : ''"
-            width="760"
-            height="475"
-            [attr.fetchpriority]="i === 0 ? 'high' : 'low'"
-            [attr.loading]="i === 0 ? 'eager' : 'lazy'"
-            decoding="async"
-          />
-        }
-
+        <img
+          class="hero__image"
+          [src]="heroContent().imageUrl"
+          [alt]="heroContent().imageAlt"
+          width="760"
+          height="475"
+          fetchpriority="high"
+          loading="eager"
+          decoding="async"
+        />
       </figure>
-
-      @if (hasSlides()) {
-        <div class="hero__controls" role="group" aria-label="Featured content navigation">
-          <button
-            type="button"
-            class="icon-btn hero__arrow hero__arrow--prev"
-            (click)="previousSlide()"
-            aria-label="Previous slide"
-          >
-            <app-icon name="chevron-right" [size]="20" />
-          </button>
-          <button
-            type="button"
-            class="icon-btn hero__arrow hero__arrow--next"
-            (click)="nextSlide()"
-            aria-label="Next slide"
-          >
-            <app-icon name="chevron-right" [size]="20" />
-          </button>
-        </div>
-      }
     </div>
   </div>
 </section>

@@ -26,15 +26,11 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { PHOTO, PHOTO_ALT, fallbackPhoto, withPhoto } from '../../utils/photo-fallback';
 
-/**
- * Decorative photographs for CMS hero slides without an uploaded image. Each slide gets a
- * distinct image, and the alt text stays paired with the selected asset.
- */
+/** Approved image fallbacks for a CMS hero without an uploaded image. */
 const HERO_PHOTO_SET = [PHOTO.hero, PHOTO.girls, PHOTO.training];
 
 
-interface HeroSlide {
-  id: number;
+interface HeroContent {
   eyebrow: string;
   title: string;
   body: string;
@@ -97,42 +93,29 @@ export class HomeComponent {
     return this.sections().find((candidate) => candidate.sectionKey === key && candidate.enabled);
   }
 
-  /**
-   * Every enabled HERO section, in the order an editor set.
-   *
- * The CMS may publish multiple HERO rows. Visitors control movement with the visible arrows,
- * keyboard arrow keys or a touch swipe; the slideshow never rotates automatically.
-   *
-   * If no HERO row is enabled the page still needs a headline, so the bundled default is
-   * returned as a single slide. A blank top of homepage is not a design.
-   */
-  protected readonly heroSlides = computed<HeroSlide[]>(() => {
-    const heroes = this.sections()
-      .filter((section) => section.sectionType === 'HERO' && section.enabled)
-      .sort((a, b) => a.sortOrder - b.sortOrder);
+  /** First enabled CMS HERO row, rendered as a static banner. */
+  protected readonly heroContent = computed<HeroContent>(() => {
+    const section = this.sections()
+      .filter((candidate) => candidate.sectionType === 'HERO' && candidate.enabled)
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .find((candidate) => !!candidate.title?.trim());
 
-    const configuredHeroes = heroes.filter((section) => !!section.title?.trim());
-    const slideSource = configuredHeroes.length ? configuredHeroes : [];
-
-    if (slideSource.length === 0) {
-      return [
-        {
-          id: 0,
-          eyebrow: 'Sindh Desert Development Organization',
-          title: 'Education programmes and public information.',
-          body: 'Explore published programmes, projects and information from SDDO.',
-          primaryLabel: 'Support our mission',
-          primaryUrl: '/donation-information',
-          secondaryLabel: 'Explore our work',
-          secondaryUrl: '/programs',
-          imageUrl: PHOTO.hero,
-          imageAlt: PHOTO_ALT[PHOTO.hero],
-        },
-      ];
+    if (!section) {
+      return {
+        eyebrow: 'Sindh Desert Development Organization',
+        title: 'Education programmes and public information.',
+        body: 'Explore published programmes, projects and information from SDDO.',
+        primaryLabel: 'Support our mission',
+        primaryUrl: '/donation-information',
+        secondaryLabel: 'Explore our work',
+        secondaryUrl: '/programs',
+        imageUrl: PHOTO.hero,
+        imageAlt: PHOTO_ALT[PHOTO.hero],
+      };
     }
 
-    return slideSource.map((section, index) => ({
-      id: section.id,
+    const fallbackImage = HERO_PHOTO_SET[0];
+    return {
       eyebrow: section.subtitle?.trim() || 'Sindh Desert Development Organization',
       title: section.title as string,
       body: section.body?.trim() || '',
@@ -140,51 +123,10 @@ export class HomeComponent {
       primaryUrl: section.ctaUrl || '/donation-information',
       secondaryLabel: section.secondaryCtaLabel || 'Explore our work',
       secondaryUrl: section.secondaryCtaUrl || '/programs',
-      imageUrl: section.imageUrl || HERO_PHOTO_SET[index % HERO_PHOTO_SET.length],
-      imageAlt: section.imageUrl ? '' : PHOTO_ALT[HERO_PHOTO_SET[index % HERO_PHOTO_SET.length]],
-    }));
+      imageUrl: section.imageUrl || fallbackImage,
+      imageAlt: section.imageUrl ? '' : PHOTO_ALT[fallbackImage],
+    };
   });
-
-  /** The visible slide. A single published slide needs no navigation controls. */
-  protected readonly activeSlide = signal(0);
-  protected readonly slideCount = computed(() => this.heroSlides().length);
-  protected readonly hasSlides = computed(() => this.slideCount() > 1);
-
-  protected readonly currentSlide = computed(
-    () => this.heroSlides()[this.activeSlide()] ?? this.heroSlides()[0],
-  );
-
-  protected goToSlide(index: number): void {
-    const count = this.slideCount();
-    if (count === 0) return;
-    this.activeSlide.set(((index % count) + count) % count);
-  }
-
-  protected nextSlide(): void {
-    this.goToSlide(this.activeSlide() + 1);
-  }
-
-  protected previousSlide(): void {
-    this.goToSlide(this.activeSlide() - 1);
-  }
-
-  private touchStartX: number | null = null;
-
-  protected onTouchStart(event: TouchEvent): void {
-    this.touchStartX = event.changedTouches.item(0)?.clientX ?? null;
-  }
-
-  protected onTouchEnd(event: TouchEvent): void {
-    const startX = this.touchStartX;
-    const endX = event.changedTouches.item(0)?.clientX;
-    this.touchStartX = null;
-    if (startX !== null && endX !== undefined) {
-      const delta = endX - startX;
-      if (Math.abs(delta) >= 48) {
-        delta < 0 ? this.nextSlide() : this.previousSlide();
-      }
-    }
-  }
 
   // ---- 2. Impact ------------------------------------------------------------------------
 

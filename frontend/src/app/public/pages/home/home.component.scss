@@ -20,31 +20,6 @@
   overflow: clip;
 }
 
-/* Two soft flat tints, not a gradient: a warm block behind the photograph and a
-   pale teal one behind the headline. They are separate elements so print and
-   forced-colours modes can drop them without touching the text. */
-/* Behind the photograph, not beside it. The previous inset pushed it past the right edge of
-   the viewport, so on a wide screen a bare tongue of colour showed beyond the picture with
-   nothing on it — it read as a rendering fault rather than a design element. */
-.hero__wash {
-  position: absolute;
-  inset-block: -6% 14%;
-  inset-inline-end: 2%;
-  width: min(38rem, 46vw);
-  z-index: -1;
-  border-radius: 42% 58% 46% 54% / 50% 44% 56% 50%;
-  background: var(--brand-secondary-soft);
-  opacity: 0.7;
-}
-
-/* The 30rem hairline ring that used to sit here was removed, not resized.
-   At -12rem inline-start it was 192px outside the viewport, so two thirds of a 480px
-   circle showed against the page edge with nothing on it: on the screenshot it read as a
-   stray graphic bleeding off the left of the layout. `overflow: clip` on .hero kept it from
-   causing a scrollbar, which is exactly why it survived — the bug was invisible to any
-   automated check and obvious to a person looking at the page. Nothing replaces it; the
-   photograph and the wash are enough weight on the right, and the left column is text. */
-
 .hero__inner {
   display: grid;
   /* The photograph was the smaller column, so the frame never got the width it deserved.
@@ -65,12 +40,6 @@
   gap: var(--s-2);
 }
 
-.hero__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand-secondary);
-}
 
 .hero__title {
   margin: var(--s-4) 0 0;
@@ -122,8 +91,6 @@
   background: var(--brand-primary-soft);
 }
 
-/* Slides stack in the same box and crossfade. A transform/opacity transition is the only
-   animation here — it composites without reflowing the copy beside it. */
 .hero__image {
   position: absolute;
   inset: 0;
@@ -132,19 +99,6 @@
   height: 100%;
   object-fit: cover;
   object-position: center 35%;
-  opacity: 0;
-  transition: opacity 600ms ease;
-}
-
-.hero__image--active {
-  opacity: 1;
-}
-
-/* The first slide is the LCP element; fading it in from zero would delay that paint. */
-.hero--single .hero__image,
-.hero__image--active:first-child {
-  opacity: 1;
-  transition: none;
 }
 
 /* ---------------------------------------------------------------- 2. impact */
@@ -591,14 +545,6 @@
     aspect-ratio: 16 / 11;
   }
 
-  /* Removed, not clipped. In one column the photograph spans the container, so
-     there is no space beside it for a decorative shape — and the -18% inset put
-     one outside the viewport, where a strip of it showed against the page edge
-     with nothing on it. */
-  .hero__wash {
-    display: none;
-  }
-
   .story__media {
     aspect-ratio: 16 / 10;
     max-width: 36rem;
@@ -708,9 +654,6 @@
   color: var(--text-inverse);
 }
 
-.hero__wash {
-  display: none;
-}
 
 .hero__inner {
   grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
@@ -732,9 +675,6 @@
   color: var(--text-inverse-muted);
 }
 
-.hero__dot {
-  background: var(--color-accent);
-}
 
 .hero__title {
   margin-top: 12px;
@@ -769,46 +709,6 @@
   aspect-ratio: 16 / 10;
   border-radius: 0;
   box-shadow: none;
-}
-
-.hero__controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  padding-top: 8px;
-}
-
-.hero__arrow {
-  position: static;
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  min-height: 44px;
-  padding: 0;
-  border: 1px solid var(--on-dark-border);
-  border-radius: var(--radius-button);
-  background: transparent;
-  color: var(--text-inverse);
-  box-shadow: none;
-  opacity: 1;
-  rotate: none;
-  cursor: pointer;
-}
-
-.hero__arrow:hover {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: var(--color-primary);
-}
-
-.hero__arrow:focus-visible {
-  outline: 3px solid var(--color-accent);
-  outline-offset: 2px;
-}
-
-.hero__arrow--prev app-icon {
-  rotate: 180deg;
 }
 
 .story {
@@ -1270,5 +1170,208 @@
   .programs-track {
     grid-template-columns: minmax(0, 1fr);
     gap: 16px;
+  }
+}
+
+
+/* Targeted SDDO finishing pass: one static image-led hero, restrained surfaces, and
+   consistent card and CTA geometry. These last rules intentionally supersede legacy
+   handoff declarations above without changing page structure or CMS content. */
+.hero {
+  padding: 0;
+  background: var(--color-navy);
+}
+
+.hero__inner {
+  min-height: 490px;
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  gap: 0;
+  align-items: stretch;
+}
+
+.hero__copy {
+  padding-block: 40px;
+  padding-inline: 0 40px;
+}
+
+.hero__eyebrow {
+  color: var(--color-gold);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+}
+
+
+.hero__title {
+  margin-top: 16px;
+  font-size: 48px;
+  line-height: 1.14;
+  color: var(--color-on-dark);
+}
+
+.hero__body {
+  margin-top: 16px;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--color-muted-on-dark);
+}
+
+.hero__actions {
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.hero__media,
+.hero__frame {
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+}
+
+.hero__frame {
+  aspect-ratio: auto;
+  border-radius: 0;
+  background: var(--color-navy);
+  box-shadow: none;
+}
+
+.hero__image {
+  opacity: 1;
+  object-fit: cover;
+  object-position: center;
+  transition: none;
+}
+
+.program-card__body,
+.project-card__body,
+.campaign__body,
+.news-card__body {
+  padding: 20px;
+}
+
+.program-card__title,
+.news-card__title,
+.project-card__title,
+.campaign__title {
+  font-size: 21px;
+  line-height: 1.3;
+}
+
+.program-card__text,
+.news-card__text,
+.project-card__text,
+.campaign__summary {
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.programs-track,
+.grid-3,
+.transparency-grid {
+  gap: 24px;
+}
+
+.involve {
+  padding-block: 40px;
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.involve__band-title,
+.involve__band-text {
+  color: var(--color-navy);
+}
+
+.involve__band-text {
+  margin-bottom: 0;
+}
+
+:host-context(.involve) .btn--accent {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-on-dark);
+}
+
+:host-context(.involve) .btn--accent:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--brand-primary-strong);
+  border-color: var(--brand-primary-strong);
+  color: var(--color-on-dark);
+}
+
+:host-context(.involve) .btn--ghost-light {
+  color: var(--color-navy);
+  border-color: var(--color-navy);
+}
+
+:host-context(.involve) .btn--ghost-light:hover {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--color-on-dark);
+}
+
+@media (max-width: 1023px) {
+  .hero__inner {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .hero__copy {
+    padding-block: 40px;
+    padding-inline: 0;
+  }
+
+  .hero__title {
+    font-size: 40px;
+  }
+
+  .hero__media {
+    height: auto;
+  }
+
+  .hero__frame {
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  .programs-track,
+  .grid-3 {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .hero__copy {
+    padding-block: 32px;
+  }
+
+  .hero__title {
+    font-size: 32px;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .hero__media,
+  .hero__frame {
+    width: 100%;
+  }
+
+  .hero__frame {
+    aspect-ratio: 16 / 10;
+  }
+
+  .programs-track,
+  .grid-3,
+  .transparency-grid {
+    gap: 16px;
+  }
+
+  .program-card__body,
+  .project-card__body,
+  .campaign__body,
+  .news-card__body {
+    padding: 20px;
   }
 }

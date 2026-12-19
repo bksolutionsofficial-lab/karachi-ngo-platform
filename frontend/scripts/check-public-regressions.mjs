@@ -10,6 +10,7 @@ const homeTs = read('../src/app/public/pages/home/home.component.ts');
 const footerHtml = read('../src/app/public/layout/public-layout.component.html');
 const footerTs = read('../src/app/public/layout/public-layout.component.ts');
 const settings = read('../src/app/core/services/settings.service.ts');
+const paletteMigration = read('../../backend/src/main/resources/db/migration/V15__set_sddo_canonical_palette.sql');
 
 const failures = [];
 const expect = (condition, message) => {
@@ -37,6 +38,13 @@ function contrast(foreground, background) {
 
 const primary = token('color-primary');
 const accent = token('color-accent');
+expect(token('color-navy') === '#123d58', 'Canonical navy token is incorrect.');
+expect(token('color-blue') === '#1769a6', 'Canonical blue token is incorrect.');
+expect(accent === '#f4bb55', 'Canonical gold token is incorrect.');
+expect(token('color-gold-hover') === '#eba83d', 'Canonical gold hover token is incorrect.');
+expect(token('color-surface') === '#f4f7fa', 'Canonical surface token is incorrect.');
+expect(token('color-heading') === '#142433', 'Canonical heading token is incorrect.');
+expect(token('color-border') === '#dce4eb', 'Canonical border token is incorrect.');
 const accentHover = token('color-accent-hover');
 const inverse = token('text-inverse');
 const onDark = token('on-dark-body');
@@ -50,8 +58,8 @@ for (const [role, foreground, background] of [
   ['Hero body', onDark, primary],
   ['Dark-section eyebrow', accent, primary],
   ['Footer copyright', footer, primary],
-  ['Get Involved heading', inverse, primary],
-  ['Get Involved body', onDark, primary],
+  ['Get Involved heading', primary, accent],
+  ['Get Involved body', primary, accent],
   ['Dark-section focus indicator', accent, primary],
   ['Light-surface focus indicator', primary, '#ffffff'],
 ]) {
@@ -61,8 +69,12 @@ for (const [role, foreground, background] of [
 }
 
 expect(settings.includes("primaryColor: '#123d58'"), 'Runtime primary fallback is not the approved navy.');
-expect(settings.includes("secondaryColor: '#236a92'"), 'Runtime secondary fallback is not the approved blue.');
-expect(settings.includes("accentColor: '#e6aa47'"), 'Runtime accent fallback is not the approved gold.');
+expect(settings.includes("secondaryColor: '#1769a6'"), 'Runtime secondary fallback is not the approved blue.');
+expect(settings.includes("accentColor: '#f4bb55'"), 'Runtime accent fallback is not the approved gold.');
+expect(paletteMigration.includes("setting_value = '#1769A6'"), 'Forward palette migration does not update the default blue.');
+expect(paletteMigration.includes("setting_value = '#F4BB55'"), 'Forward palette migration does not update the default gold.');
+expect(/min-height:\s*48px;[\s\S]*?padding-inline:\s*24px;/.test(buttons), 'Shared buttons must be at least 48px high with 24px horizontal padding.');
+expect(buttons.includes('box-shadow 180ms ease'), 'Shared button transition must remain a restrained 180ms.');
 expect(/\.btn--primary[\s\S]*?background:\s*var\(--color-primary\)[\s\S]*?color:\s*var\(--text-inverse\)/.test(buttons), 'Primary button must use navy with white text.');
 expect(/\.btn--accent[\s\S]*?background:\s*var\(--color-accent\)[\s\S]*?color:\s*var\(--text-on-accent\)/.test(buttons), 'Accent/donate button must use gold with semantic navy text.');
 expect(/:host-context\(\.hero\)[\s\S]*?\.btn--outline[\s\S]*?border-color:\s*var\(--text-inverse\)[\s\S]*?color:\s*var\(--text-inverse\)/.test(buttons), 'Outline buttons on dark surfaces must use a white border and text.');
@@ -71,14 +83,21 @@ expect(/:root body \.hero h1\.hero__title/.test(globalStyles), 'Hero heading doe
 expect(/:root body \.hero p\.hero__body\[class\]\[class\]/.test(globalStyles), 'Hero body does not outrank generic paragraph color.');
 expect(/:root body \.site-footer \.footer-bottom p\.footer-bottom__copyright/.test(globalStyles), 'Footer copyright needs an explicit high-specificity foreground.');
 expect(/\.programs-track\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:\s*repeat\(4,\s*minmax\(0,\s*1fr\)\)/s.test(homeStyles), 'Programme track is not explicitly a four-column desktop grid.');
+expect(/\.involve\s*\{[^}]*background:\s*var\(--color-gold\)/s.test(homeStyles), 'Get Involved must use the warm gold band.');
+expect(/\.involve__band-title[\s\S]*?color:\s*var\(--color-navy\)/s.test(homeStyles), 'Get Involved heading must use navy on gold.');
 expect(/@media \(max-width:\s*1023px\)[\s\S]*?\.programs-track\s*\{[^}]*repeat\(2,\s*minmax\(0,\s*1fr\)\)[^}]*gap:\s*20px/s.test(homeStyles), 'Programme tablet grid must use two columns and a 20px gap.');
 expect(/@media \(max-width:\s*599px\)[\s\S]*?\.programs-track\s*\{[^}]*minmax\(0,\s*1fr\)[^}]*gap:\s*16px/s.test(homeStyles), 'Programme mobile grid must use one column and a 16px gap.');
 expect(/\.program-card__media[^}]*aspect-ratio:\s*16\s*\/\s*9/s.test(homeStyles), 'Programme card images must retain a 16:9 ratio.');
 expect(/\.program-card__body\s*\{[^}]*flex:\s*1/s.test(homeStyles), 'Programme card bodies must stretch to keep CTAs aligned.');
 expect(homeHtml.includes('Illustrative photo'), 'Fallback programme photography must be identified as illustrative.');
 expect(/'school-support':\s*PHOTO\.girls[\s\S]*?'after-school-learning':\s*PHOTO\.literacy[\s\S]*?'teacher-development':\s*PHOTO\.training[\s\S]*?'digital-literacy':\s*PHOTO\.teacher/.test(read('../src/app/public/utils/photo-fallback.ts')), 'Seeded programmes must map to distinct, relevant fallback images.');
-expect(!/hero__dots|hero__dot-btn|hero__autoplay/.test(homeHtml), 'Hero pagination or play/pause markup remains.');
-expect(!/setInterval|Autoplay|autoplay/i.test(homeTs), 'Hero still contains auto-rotation logic.');
+expect(!/hero__controls|hero__arrow|hero__dots|hero__dot-btn|hero__autoplay|Previous slide|Next slide|slide navigation/i.test(homeHtml), 'Hero controls, pagination, or reserved navigation markup remains.');
+expect(!/hero__controls|hero__arrow|previousSlide|nextSlide|goToSlide|onTouch(Start|End)|activeSlide|slideCount|setInterval|Autoplay|autoplay/i.test(homeTs + homeHtml), 'Hero carousel or rotation logic remains.');
+expect(!/\.hero__controls|\.hero__arrow/.test(homeStyles), 'Hero control styles remain.');
+expect(/\.hero__inner\s*\{[^}]*min-height:\s*490px/s.test(homeStyles), 'Desktop hero height should target 480–500px.');
+expect(/\.hero__title\s*\{[^}]*font-size:\s*48px/s.test(homeStyles), 'Desktop hero title should be 48px.');
+expect(/@media \(max-width:\s*1023px\)[\s\S]*?\.hero__title\s*\{[^}]*font-size:\s*40px/s.test(homeStyles), 'Tablet hero title should be 40px.');
+expect(/@media \(max-width:\s*767px\)[\s\S]*?\.hero__title\s*\{[^}]*font-size:\s*32px/s.test(homeStyles), 'Mobile hero title should be 32px.');
 expect(footerHtml.includes('© {{ year }} Sindh Desert Development Organization. All rights reserved.'), 'Footer must display the required SDDO copyright line.');
 expect(/footerAbout\s*=\s*computed\(\(\)\s*=>[\s\S]*?placeholder\|admin panel\|configured for\|managed from/i.test(footerTs), 'Public footer must suppress CMS placeholder/administration copy.');
 

@@ -4,17 +4,23 @@
    elevation system. Brand primary may be overridden at runtime by ThemeService.
    ========================================================================= */
 :root {
-  /* Canonical public design-system tokens. Legacy names below alias these values. */
-  /* Canonical SDDO visual direction; legacy tokens below alias these roles. */
-  --color-primary: #123d58;
-  --color-secondary: #236a92;
-  --color-accent: #e6aa47;
-  --color-accent-hover: #edbc60;
+  /* Canonical SDDO palette. Older names below remain aliases for existing templates. */
+  --color-navy: #123d58;
+  --color-blue: #1769a6;
+  --color-gold: #f4bb55;
+  --color-gold-hover: #eba83d;
   --color-background: #ffffff;
-  --color-surface: #f5f7f8;
-  --color-heading: #182630;
+  --color-surface: #f4f7fa;
+  --color-heading: #142433;
   --color-text: #52616b;
-  --color-border: #dfe5e9;
+  --color-border: #dce4eb;
+  --color-on-dark: #ffffff;
+  --color-muted-on-dark: #e5edf3;
+
+  --color-primary: #123d58;
+  --color-secondary: #1769a6;
+  --color-accent: #f4bb55;
+  --color-accent-hover: #eba83d;
   --color-success: #287a53;
   --color-error: #b42318;
 
@@ -26,7 +32,7 @@
   --fs-h2: 2.25rem;
   --fs-h3: 1.75rem;
   --fs-h4: 1.375rem;
-  --fs-card-title: 1.375rem;
+  --fs-card-title: 1.25rem;
   --fs-news-title: 1.25rem;
   --fs-card-description: 0.9375rem;
   --line-news-title: 28px;
@@ -65,7 +71,7 @@
   --brand-soft: var(--brand-primary-soft);
   --brand-primary-border: #c6d5df;
   --accent: var(--color-accent);
-  --accent-dark: #c78a29;
+  --accent-dark: var(--color-gold-hover);
   --accent-soft: #fbf1e0;
   /* Historical brand-secondary is the warm CTA/accent role; the blue secondary
      brand color is exposed as --color-secondary for explicit use. */
@@ -90,10 +96,10 @@
   --container: var(--container-max);
   --container-gutter: 32px;
   --input-height: 48px;
-  --button-height: 44px;
+  --button-height: 48px;
   --field-gap: 20px;
-  --radius-button: 8px;
-  --radius-card: 12px;
+  --radius-button: 6px;
+  --radius-card: 8px;
   --radius-lg: var(--radius-card);
   --radius: var(--radius-card);
   --radius-sm: 8px;
@@ -253,7 +259,7 @@
   /* Section and stack rhythm aliases are defined above from the shared spacing scale. */
   /* Radius roles, so "a card" and "a pill button" are the same decision
      everywhere. */
-  --radius-card: 12px;
+  --radius-card: 8px;
   --radius-control: var(--radius-button);
   --radius-panel: 16px;
 
@@ -299,7 +305,7 @@
   --on-dark-caption: #e5edf3;
   --on-dark-faint: #e5edf3;
   --on-dark-body: #e5edf3;
-  --on-dark-eyebrow: var(--color-accent);
+  --on-dark-eyebrow: #f4bb55;
   --on-dark-rule: rgb(251 252 250 / 9%);
   --on-dark-chip: rgb(251 252 250 / 12%);
   /* The auth panel's deep end: the gradient must land somewhere darker than
