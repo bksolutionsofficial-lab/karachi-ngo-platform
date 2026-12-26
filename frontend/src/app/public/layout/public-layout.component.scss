@@ -749,3 +749,43 @@
     height: 3rem;
   }
 }
+
+/* Phase 2: institutional masthead and compact, easy-to-scan footer. */
+@media (min-width: 1151px) {
+  .header-container {
+    padding-inline: 24px;
+  }
+  .brand {
+    flex-basis: 270px;
+  }
+  .primary-nav__list {
+    gap: 4px;
+  }
+  .primary-nav__link {
+    padding-inline: 9px;
+  }
+}
+
+.footer-grid {
+  align-items: start;
+  gap: clamp(24px, 3vw, 40px);
+}
+.footer-col__title {
+  border-bottom: 1px solid var(--footer-border);
+  padding-block-end: 12px;
+  margin-block-end: 4px;
+}
+.footer-col ul {
+  gap: 0;
+}
+.footer-col a {
+  min-height: 44px;
+}
+.footer-brand__name,
+.footer-brand__about,
+.footer-contact {
+  overflow-wrap: anywhere;
+}
+.footer-bottom {
+  padding-block: 12px;
+}

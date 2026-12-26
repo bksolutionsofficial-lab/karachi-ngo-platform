@@ -57,6 +57,11 @@
                   loading="eager"
                   decoding="async"
                 />
+                <span
+                  class="hero__photo-note"
+                  [class.hero__photo-note--visible]="slide.illustrative"
+                  >Illustrative photo</span
+                >
               </div>
             }
           </div>
@@ -112,11 +117,15 @@
           <img
             [src]="aboutContent.imageUrl"
             alt=""
+            (error)="onHeroImageError($event, photo.community)"
             width="700"
             height="525"
             loading="lazy"
             decoding="async"
           />
+          @if (aboutContent.illustrative) {
+            <span class="program-card__image-note">Illustrative photo</span>
+          }
         </figure>
 
         <div class="story__copy">
@@ -137,12 +146,14 @@
 
   <!-- =============================================================== 3. PROGRAMMES -->
   @if (programCards().length) {
-    <section class="section" aria-labelledby="programs-title">
+    <section class="section home-section" aria-labelledby="programs-title">
       <div class="container">
         <header class="programmes-head">
           <div>
-            <h2 class="section-head__title" id="programs-title">Our educational programmes</h2>
-            <p class="section-head__note">Explore the programmes currently published by SDDO.</p>
+            <h2 class="section-head__title" id="programs-title">Our programmes</h2>
+            <p class="section-head__note">
+              Education, skills, inclusion and community development.
+            </p>
           </div>
           <a class="link-arrow" routerLink="/programs">View all programmes</a>
         </header>
@@ -158,6 +169,7 @@
               >
                 <img
                   [src]="programImage(program)"
+                  (error)="onHeroImageError($event, photo.literacy)"
                   alt=""
                   width="640"
                   height="460"
@@ -194,15 +206,14 @@
 
   <!-- =============================================================== 4. PROJECTS -->
   @if (projectCards().length) {
-    <section class="section section--alt" aria-labelledby="projects-title">
+    <section class="section home-section section--alt" aria-labelledby="projects-title">
       <div class="container">
         <header class="section-head section-head--row">
           <div>
             <p class="eyebrow">On the ground</p>
             <h2 class="section-head__title" id="projects-title">Projects in action</h2>
             <p class="section-head__note">
-              Live and completed projects, with the status our programme team has published — not a
-              rounded-up progress bar.
+              Explore active and completed projects across our communities.
             </p>
           </div>
           <a class="link-arrow section-head__all" routerLink="/projects">All projects</a>
@@ -218,13 +229,17 @@
                 aria-hidden="true"
               >
                 <img
-                  [src]="projectImage(i, project)"
+                  [src]="projectImage(project)"
+                  (error)="onHeroImageError($event, photo.community)"
                   alt=""
                   width="760"
                   height="520"
                   loading="lazy"
                   decoding="async"
                 />
+                @if (!project.coverImageUrl) {
+                  <span class="program-card__image-note">Illustrative photo</span>
+                }
               </a>
 
               <div class="project-card__body">
@@ -333,21 +348,19 @@
 
   <!-- =============================================================== 6. CAMPAIGNS -->
   @if (campaignCards().length) {
-    <section class="section section--campaigns" aria-labelledby="campaigns-title">
+    <section class="section home-section section--campaigns" aria-labelledby="campaigns-title">
       <div class="container">
         <header class="section-head section-head--row">
           <div>
-            <p class="eyebrow">Support a cause</p>
             <h2 class="section-head__title" id="campaigns-title">Support a cause</h2>
             <p class="section-head__note">
-              Progress is calculated from recorded contributions only. A pledge is not money until
-              it arrives, so it does not move these bars.
+              Fundraising progress reflects recorded contributions only.
             </p>
           </div>
           <a class="link-arrow section-head__all" routerLink="/campaigns">All campaigns</a>
         </header>
 
-        <ul class="grid grid-3" role="list">
+        <ul class="grid grid-3 campaign-grid" role="list">
           @for (campaign of campaignCards(); track campaign.id; let i = $index) {
             <li class="card campaign">
               <a
@@ -358,12 +371,16 @@
               >
                 <img
                   [src]="campaign.coverImageUrl || photo.literacy"
+                  (error)="onHeroImageError($event, photo.literacy)"
                   alt=""
                   width="640"
                   height="420"
                   loading="lazy"
                   decoding="async"
                 />
+                @if (!campaign.coverImageUrl) {
+                  <span class="program-card__image-note">Illustrative photo</span>
+                }
               </a>
 
               <div class="campaign__body">
@@ -475,7 +492,7 @@
           <div>
             <p class="eyebrow">Latest</p>
             <h2 class="section-head__title" id="news-title">Latest news and updates</h2>
-            <p class="section-head__note">Updates published by the organization.</p>
+            <p class="section-head__note">News from our programmes and community.</p>
           </div>
           <a class="link-arrow section-head__all" routerLink="/news">All news</a>
         </header>
@@ -491,12 +508,16 @@
               >
                 <img
                   [src]="article.imageUrl"
+                  (error)="onHeroImageError($event, photo.community)"
                   alt=""
                   width="640"
                   height="400"
                   loading="lazy"
                   decoding="async"
                 />
+                @if (!article.coverImageUrl) {
+                  <span class="program-card__image-note">Illustrative photo</span>
+                }
               </a>
               <div class="news-card__body">
                 <p class="news-card__meta">
