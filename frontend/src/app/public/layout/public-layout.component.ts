@@ -78,7 +78,7 @@ export class PublicLayoutComponent {
 
     this.content.navigation('HEADER').subscribe({
       next: (items) => {
-        if (items.length) {
+        if (Array.isArray(items) && items.length) {
           this.navItems.set(items);
         }
       },
@@ -86,7 +86,7 @@ export class PublicLayoutComponent {
     });
     this.content.navigation('FOOTER').subscribe({
       next: (items) => {
-        if (items.length) {
+        if (Array.isArray(items) && items.length) {
           this.footerItems.set(items);
         }
       },
