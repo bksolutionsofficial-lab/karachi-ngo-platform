@@ -76,15 +76,21 @@ export function fallbackPhoto(seed: string): { url: string; alt: string } {
 export function withPhoto(
   item: { slug: string; coverImageUrl?: string | null },
   altOverride?: string | null,
-): { imageUrl: string; imageAlt: string } {
-  if (item.coverImageUrl) {
-    // An editor's own image has no description in the CMS yet, so the title is the best
-    // available answer. Empty alt keeps a decorative image out of the tab order instead of
-    // reading a filename aloud.
-    return { imageUrl: item.coverImageUrl, imageAlt: altOverride ?? '' };
-  }
+): {
+  imageUrl: string;
+  imageAlt: string;
+  fallbackImageUrl: string;
+  fallbackImageAlt: string;
+  illustrative: boolean;
+} {
   const photo = fallbackPhoto(item.slug);
-  return { imageUrl: photo.url, imageAlt: altOverride ?? photo.alt };
+  return {
+    imageUrl: item.coverImageUrl || photo.url,
+    imageAlt: item.coverImageUrl ? (altOverride ?? '') : photo.alt,
+    fallbackImageUrl: photo.url,
+    fallbackImageAlt: photo.alt,
+    illustrative: !item.coverImageUrl,
+  };
 }
 
 /**

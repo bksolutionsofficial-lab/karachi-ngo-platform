@@ -28,14 +28,14 @@ import { withPhoto } from '../../utils/photo-fallback';
   ],
   template: `
     <app-page-hero
-      eyebrow="News"
-      title="From our schools and communities"
-      subtitle="Programme updates, milestones and the occasional hard lesson — written by the people doing the work."
+      [listing]="true"
+      title="News and updates"
+      subtitle="Read programme updates, community stories and the latest announcements from SDDO."
     />
 
-    <div class="container section">
+    <div class="container section listing-section">
       @if (categories().length) {
-        <div class="filter-bar" role="group" aria-label="Filter news by category">
+        <div class="listing-filter" role="group" aria-label="Filter news by category">
           <button
             type="button"
             class="chip"
@@ -60,7 +60,7 @@ import { withPhoto } from '../../utils/photo-fallback';
       }
 
       @if (loading()) {
-        <div class="grid grid-3">
+        <div class="listing-grid">
           <app-skeleton height="19rem" radius="var(--radius-card)" />
           <app-skeleton height="19rem" radius="var(--radius-card)" />
           <app-skeleton height="19rem" radius="var(--radius-card)" />
@@ -74,13 +74,13 @@ import { withPhoto } from '../../utils/photo-fallback';
       } @else {
         @if (lead() && page() === 0) {
           <div class="lead">
-            <app-content-card [data]="lead()!" layout="horizontal" />
+            <app-content-card [data]="lead()!" layout="horizontal" [eager]="true" />
           </div>
         }
 
-        <div class="grid grid-3">
-          @for (card of pagedCards(); track card.link) {
-            <app-content-card [data]="card" />
+        <div class="listing-grid">
+          @for (card of pagedCards(); track card.link; let i = $index) {
+            <app-content-card [data]="card" [eager]="i < 3" />
           }
         </div>
 
@@ -97,8 +97,8 @@ import { withPhoto } from '../../utils/photo-fallback';
     <div class="container">
       <app-cta-band
         eyebrow="Stay connected"
-        title="Prefer updates straight to your inbox?"
-        body="Join our volunteer network to hear when we publish new fieldwork updates and open roles."
+        title="Stay connected with SDDO"
+        body="Explore volunteer opportunities and get in touch with our team."
         primaryLabel="Join our volunteer network"
         primaryLink="/volunteer"
         secondaryLabel="Contact us"
@@ -108,33 +108,6 @@ import { withPhoto } from '../../utils/photo-fallback';
   `,
   styles: [
     `
-      .filter-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-        margin-bottom: var(--space-6);
-      }
-      .chip {
-        min-height: 44px;
-        padding: var(--s-2) var(--s-4);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-pill);
-        background: var(--surface-raised);
-        font-size: var(--text-sm);
-        font-weight: 500;
-        color: var(--text-body);
-        cursor: pointer;
-        transition: all var(--transition);
-      }
-      .chip:hover {
-        border-color: var(--brand-primary);
-        color: var(--brand-primary);
-      }
-      .chip--active {
-        background: var(--brand-primary);
-        border-color: var(--brand-primary);
-        color: var(--text-inverse);
-      }
       .lead {
         margin-bottom: var(--s-8);
       }

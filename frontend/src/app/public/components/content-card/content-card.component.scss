@@ -1,53 +1,54 @@
-/* The shell, media, body and typography come from the global `.card` /
-   `.card__*` primitives in styles/_layout.scss. Only what makes this card
-   different from the others lives here: the horizontal variant, the
-   line-clamped summary, and the tag chips. */
-
+/* Shared editorial card, using the same dimensions across public listings. */
 :host {
   display: block;
   height: 100%;
+  min-width: 0;
 }
-
 .card {
   height: 100%;
 }
-
-/* Horizontal layout for a featured article at the top of a listing, or the
-   "related" strip under a detail page. The media keeps a fixed share of the
-   width until 640px, where it stacks. */
-.card--horizontal {
-  flex-direction: row;
-  align-items: stretch;
+.card__media {
+  position: relative;
+  aspect-ratio: 16 / 9;
 }
-
-.card--horizontal .card__media {
-  width: 38%;
-  flex: none;
-  aspect-ratio: auto;
-  min-height: 12rem;
+.card__body {
+  padding: var(--s-5);
+  gap: var(--s-3);
+  min-width: 0;
 }
-
-/* Three lines keeps a mixed grid aligned without truncating a headline — the
-   title is not clamped, so the card grows to fit it and the grid follows. */
+.card__title a {
+  display: block;
+  min-height: 0;
+}
 .card__summary {
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  display: block;
+  overflow: visible;
+  max-width: none;
 }
-
 .card__eyebrow {
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--brand-secondary-strong);
+  color: var(--color-blue);
+  font-weight: 600;
 }
-
 .card__meta time {
-  color: var(--text-faint);
+  color: var(--text-body);
 }
-
+.card__meta > app-badge {
+  padding: 0;
+  background: transparent;
+}
+.card__location {
+  margin: 0;
+  color: var(--text-body);
+  font-size: var(--fs-small);
+}
+.card__foot {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: var(--s-2);
+}
+.card__foot .text-link {
+  width: 100%;
+  justify-content: space-between;
+}
 .card__tags {
   display: flex;
   flex-wrap: wrap;
@@ -56,37 +57,37 @@
   padding: 0;
   list-style: none;
 }
-
 .card__tags li {
   padding: var(--s-1) var(--s-2);
   border-radius: var(--radius-pill);
   background: var(--surface-muted);
   font-size: var(--fs-xs);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
+  font-weight: 500;
+  color: var(--text-body);
 }
-
-/* No photograph: a tinted panel with a single line icon, not an emoji. */
-.card__placeholder {
-  display: grid;
-  place-items: center;
-  width: 100%;
-  height: 100%;
-  min-height: 10rem;
-  background: var(--surface-muted);
-  color: var(--ink-300);
+.card--horizontal {
+  flex-direction: row;
+  align-items: stretch;
 }
-
+.card--horizontal .card__media {
+  width: 42%;
+  flex: none;
+  aspect-ratio: auto;
+  min-height: 14rem;
+}
+.card--horizontal .card__body {
+  padding: var(--s-6);
+}
 @media (max-width: 640px) {
   .card--horizontal {
     flex-direction: column;
   }
-
   .card--horizontal .card__media {
     width: 100%;
     min-height: 0;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
+  }
+  .card--horizontal .card__body {
+    padding: var(--s-5);
   }
 }

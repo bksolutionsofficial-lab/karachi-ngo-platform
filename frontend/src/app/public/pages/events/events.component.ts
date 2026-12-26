@@ -24,12 +24,12 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
   ],
   template: `
     <app-page-hero
-      eyebrow="Events"
-      title="Where to find us"
-      subtitle="Open days, volunteer orientations, fundraisers and community meetings."
+      [listing]="true"
+      title="Events"
+      subtitle="Find upcoming activities, volunteer orientations and community meetings."
     />
 
-    <div class="container section">
+    <div class="container section listing-section">
       @if (loading()) {
         <div class="event-stack">
           <app-skeleton height="6rem" radius="var(--radius-card)" />
@@ -155,7 +155,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         box-shadow: var(--shadow-sm);
       }
       .event-card--past {
-        opacity: 0.72;
+        background: var(--bg-alt);
       }
       .event-card__date {
         display: grid;
@@ -204,6 +204,9 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
         color: var(--text-muted);
       }
       .event-card__cta {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         flex: none;
         font-size: var(--text-sm);
         font-weight: 600;
@@ -218,7 +221,7 @@ import { EmptyStateComponent } from '../../../shared/components/empty-state/empt
           flex-wrap: wrap;
         }
         .event-card__cta {
-          margin-left: calc(3.6rem + var(--space-4));
+          margin-inline-start: calc(3.6rem + var(--space-4));
         }
       }
     `,

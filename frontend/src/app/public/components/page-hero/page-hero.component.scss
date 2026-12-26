@@ -226,3 +226,18 @@
     aspect-ratio: 16 / 10;
   }
 }
+
+/* Listing headings align with the content grid, not a narrow article column. */
+.page-hero--listing:not(.page-hero--image) {
+  padding-block: clamp(28px, 4vw, 48px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+.page-hero--listing .page-hero__inner {
+  max-width: var(--container-max);
+}
+.page-hero--listing .page-hero__title {
+  margin: 0;
+}
+.page-hero--listing .page-hero__subtitle {
+  margin-block-start: var(--s-3);
+}

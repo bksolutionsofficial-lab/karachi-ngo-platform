@@ -123,6 +123,41 @@ expect(/padding-inline:\s*40px/.test(layoutStyles) && /padding-inline:\s*24px/.t
 expect(footerHtml.includes('© {{ year }} Sindh Desert Development Organization. All rights reserved.'), 'Footer must display the required SDDO copyright line.');
 expect(/footerAbout\s*=\s*computed\(\(\)\s*=>[\s\S]*?placeholder\|admin panel\|configured for\|managed from/i.test(footerTs), 'Public footer must suppress CMS placeholder/administration copy.');
 
+// Phase 3: guard the observed desktop story issue and shared listing card contract.
+const cardStyles = read('../src/app/public/components/content-card/content-card.component.scss');
+const listingStyles = read('../src/styles/_layout.scss');
+expect(
+  /\.story__inner\s*\{[^}]*display:\s*grid;[^}]*grid-template-columns:/s.test(homeStyles),
+  'Homepage story must use a real grid, not a full-width stacked desktop image.',
+);
+expect(
+  /\.card__media\s*\{[^}]*aspect-ratio:\s*16\s*\/\s*9/s.test(cardStyles),
+  'Public listing images must have a consistent 16:9 aspect ratio.',
+);
+expect(
+  contrast(token('color-blue'), token('color-surface')) >= 4.5,
+  'Public card category labels must meet 4.5:1 contrast.',
+);
+expect(
+  /\.listing-grid\s*\{[^}]*display:\s*grid;[^}]*repeat\(3,\s*minmax\(0,\s*1fr\)\)/s.test(
+    listingStyles,
+  ),
+  'Public listing grid must use three columns on desktop.',
+);
+expect(
+  /@media \(max-width:\s*599px\)[\s\S]*?\.listing-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/s.test(
+    listingStyles,
+  ),
+  'Public listing grid must stack on phones.',
+);
+for (const page of ['programs', 'projects']) {
+  const source = read('../src/app/public/pages/' + page + '/' + page + '.component.ts');
+  expect(
+    !source.includes('scroll-row'),
+    page + ' listing may not hide cards in a sideways scroller.',
+  );
+}
+
 if (failures.length) {
   console.error('\nPublic regression checks failed:');
   for (const failure of failures) console.error(`- ${failure}`);
