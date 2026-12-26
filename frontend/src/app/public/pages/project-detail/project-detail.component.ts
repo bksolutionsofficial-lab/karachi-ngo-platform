@@ -238,13 +238,13 @@ export class ProjectDetailComponent {
         }),
       });
     }
-    if (project.budgetAmount !== null) {
+    if (typeof project.budgetAmount === 'number' && Number.isFinite(project.budgetAmount)) {
       rows.push({ label: 'Budget', value: `PKR ${project.budgetAmount.toLocaleString('en-US')}` });
     }
-    if (project.spentAmount !== null) {
+    if (typeof project.spentAmount === 'number' && Number.isFinite(project.spentAmount)) {
       rows.push({ label: 'Spent', value: `PKR ${project.spentAmount.toLocaleString('en-US')}` });
     }
-    if (project.beneficiaryCount !== null) {
+    if (typeof project.beneficiaryCount === 'number' && Number.isFinite(project.beneficiaryCount)) {
       rows.push({
         label: 'Reached',
         value: `${project.beneficiaryCount.toLocaleString('en-US')} people`,

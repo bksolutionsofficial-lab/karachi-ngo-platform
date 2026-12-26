@@ -64,4 +64,36 @@ describe('ProjectDetailComponent', () => {
     expect(renderedText).toContain('Partner: Sindh Bank');
     expect(renderedText).toContain('Help this work reach more learners.');
   });
+
+  it('does not crash when the API omits optional financial fields', async () => {
+    const projectWithoutAmounts = { ...project };
+    delete projectWithoutAmounts.budgetAmount;
+    delete projectWithoutAmounts.spentAmount;
+    delete projectWithoutAmounts.beneficiaryCount;
+    const content = {
+      project: vi.fn(() => of(projectWithoutAmounts)),
+      projects: vi.fn(() => of([])),
+    };
+    TestBed.configureTestingModule({
+      imports: [ProjectDetailComponent],
+      providers: [
+        provideRouter([]),
+        { provide: PublicContentService, useValue: content },
+        { provide: SeoService, useValue: { apply: vi.fn() } },
+      ],
+    });
+
+    const fixture = TestBed.createComponent(ProjectDetailComponent);
+    fixture.componentRef.setInput('slug', project.slug);
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    const renderedText = fixture.nativeElement.textContent as string;
+    expect(renderedText).toContain(project.title);
+    expect(renderedText).toContain('Memon Goth, Karachi');
+    expect(renderedText).not.toContain('Budget');
+    expect(renderedText).not.toContain('Spent');
+    expect(renderedText).not.toContain('Reached');
+  });
 });

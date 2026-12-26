@@ -120,9 +120,10 @@ export interface Project {
   publishStatus: string;
   startDate: string | null;
   endDate: string | null;
-  budgetAmount: number | null;
-  spentAmount: number | null;
-  beneficiaryCount: number | null;
+  /** Financial metrics are omitted by the API when no verified value is recorded. */
+  budgetAmount?: number | null;
+  spentAmount?: number | null;
+  beneficiaryCount?: number | null;
   featured: boolean;
   seoTitle: string | null;
   seoDescription: string | null;
