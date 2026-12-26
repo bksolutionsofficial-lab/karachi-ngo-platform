@@ -274,7 +274,16 @@ export class ProjectDetailComponent {
         .pipe(
           timeout({ first: 20_000 }),
           catchError((error: unknown) => {
-            const notFound = error instanceof HttpErrorResponse && error.status === 404;
+            const status =
+              error instanceof HttpErrorResponse
+                ? error.status
+                : typeof error === 'object' &&
+                    error !== null &&
+                    'status' in error &&
+                    typeof error.status === 'number'
+                  ? error.status
+                  : null;
+            const notFound = status === 404;
             this.missing.set(notFound);
             this.loadError.set(!notFound);
             return of(null);
