@@ -1,6 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
-import { of } from 'rxjs';
+import { of, throwError } from 'rxjs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -60,5 +60,21 @@ describe('CMS public layout', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('app-not-found')).toBeNull();
     expect(fixture.nativeElement.textContent).toContain('Further information');
+  });
+  it('shows a recoverable error instead of a false 404 if a published page fails to load', async () => {
+    const content = configure(CmsPageComponent, page);
+    content.page.mockReturnValueOnce(throwError(() => ({ status: 503 })));
+    const fixture = TestBed.createComponent(CmsPageComponent);
+    fixture.componentRef.setInput('slug', 'privacy-policy');
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-not-found')).toBeNull();
+    expect(fixture.nativeElement.textContent).toContain('Please try again');
+    fixture.nativeElement.querySelector('app-button button').click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.textContent).toContain('Our privacy information.');
   });
 });
