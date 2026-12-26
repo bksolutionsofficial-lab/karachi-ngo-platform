@@ -31,6 +31,8 @@ const FALLBACKS: readonly string[] = [
 /* Distinct, relevant educational illustrations for the seeded programme slugs. */
 const PROGRAMME_PHOTOS: Readonly<Record<string, string>> = {
   'school-support': PHOTO.girls,
+  'inclusive-education-and-school-management': PHOTO.teacher,
+  'non-formal-education-and-accelerated-learning': PHOTO.community,
   'after-school-learning': PHOTO.literacy,
   'teacher-development': PHOTO.training,
   'digital-literacy': PHOTO.teacher,
