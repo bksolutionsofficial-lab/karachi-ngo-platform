@@ -12,7 +12,7 @@ const footerHtml = read('../src/app/public/layout/public-layout.component.html')
 const layoutStyles = read('../src/app/public/layout/public-layout.component.scss');
 const footerTs = read('../src/app/public/layout/public-layout.component.ts');
 const settings = read('../src/app/core/services/settings.service.ts');
-const paletteMigration = read('../../backend/src/main/resources/db/migration/V15__set_sddo_canonical_palette.sql');
+const paletteMigration = read('../../backend/src/main/resources/db/migration/V17__set_sddo_canonical_palette.sql');
 
 const failures = [];
 const expect = (condition, message) => {
