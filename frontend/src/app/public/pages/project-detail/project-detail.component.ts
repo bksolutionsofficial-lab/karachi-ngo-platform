@@ -7,8 +7,7 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { HttpErrorResponse } from '@angular/common/http';
-import { catchError, of, timeout } from 'rxjs';
+import { catchError, map, of, switchMap, timeout } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { Project } from '../../../core/models/content.models';
@@ -76,7 +75,15 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
       </app-detail-layout>
 
       <div class="container">
-        <app-cta-band />
+        <app-cta-band
+          eyebrow="Support our projects"
+          title="Help this work reach more learners."
+          body="Your contribution supports learning spaces, materials and practical skills programmes."
+          primaryLabel="Donate"
+          primaryLink="/donation-information"
+          secondaryLabel="Volunteer with us"
+          secondaryLink="/volunteer"
+        />
       </div>
     }
   `,
@@ -269,39 +276,42 @@ export class ProjectDetailComponent {
         return;
       }
 
+      const findInPublishedProjects = () =>
+        this.content
+          .projects()
+          .pipe(map((projects) => projects.find((item) => item.slug === slug) ?? null));
+
       const request = this.content
         .project(slug)
         .pipe(
           timeout({ first: 20_000 }),
-          catchError((error: unknown) => {
-            const status =
-              error instanceof HttpErrorResponse
-                ? error.status
-                : typeof error === 'object' &&
-                    error !== null &&
-                    'status' in error &&
-                    typeof error.status === 'number'
-                  ? error.status
-                  : null;
-            const notFound = status === 404;
-            this.missing.set(notFound);
-            this.loadError.set(!notFound);
-            return of(null);
-          }),
+          catchError(() => of(null)),
+          switchMap((project) =>
+            project?.slug === slug && project.title?.trim()
+              ? of(project)
+              : findInPublishedProjects(),
+          ),
         )
-        .subscribe((project) => {
-          this.loading.set(false);
-          if (!project) {
-            return;
-          }
-          this.project.set(project);
-          this.seo.apply({
-            title: project.seoTitle || project.title,
-            description: project.seoDescription ?? project.shortDescription ?? '',
-            image: project.coverImageUrl,
-            path: `/projects/${project.slug}`,
-            type: 'article',
-          });
+        .subscribe({
+          next: (project) => {
+            this.loading.set(false);
+            if (!project) {
+              this.missing.set(true);
+              return;
+            }
+            this.project.set(project);
+            this.seo.apply({
+              title: project.seoTitle || project.title,
+              description: project.seoDescription ?? project.shortDescription ?? '',
+              image: project.coverImageUrl,
+              path: `/projects/${project.slug}`,
+              type: 'article',
+            });
+          },
+          error: () => {
+            this.loading.set(false);
+            this.loadError.set(true);
+          },
         });
 
       onCleanup(() => request.unsubscribe());
