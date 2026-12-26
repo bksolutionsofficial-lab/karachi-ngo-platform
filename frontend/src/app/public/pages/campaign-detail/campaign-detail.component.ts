@@ -15,6 +15,8 @@ import { SeoService } from '../../../core/services/seo.service';
 import { SettingsService } from '../../../core/services/settings.service';
 import { Campaign } from '../../../core/models/content.models';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
+import { EditorialBodyComponent } from '../../components/editorial-body/editorial-body.component';
+import { fallbackPhoto } from '../../utils/photo-fallback';
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
@@ -36,6 +38,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
     RouterLink,
     PageHeroComponent,
     RichTextComponent,
+    EditorialBodyComponent,
     SkeletonComponent,
     NotFoundComponent,
     AlertComponent,
@@ -55,21 +58,28 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         [subtitle]="campaign()!.shortDescription ?? ''"
         [imageUrl]="campaign()!.coverImageUrl"
         [imageAlt]="campaign()!.title"
+        [editorial]="true"
+        [crumbs]="crumbs()"
+        [fallbackImageUrl]="photo().url"
+        [fallbackImageAlt]="photo().alt"
       />
 
       <app-detail-layout
-        [crumbs]="crumbs()"
-        ctaTitle="Contribute to this campaign"
-        ctaBody="Every contribution is recorded and verified before it moves the bar above."
+        [ctaTitle]="closed() ? 'Campaign closed' : 'Contribute to this campaign'"
+        [ctaBody]="
+          closed()
+            ? 'Explore other campaigns to find ways to support our work.'
+            : 'Every contribution is recorded and verified before it updates fundraising progress.'
+        "
         [actions]="actions()"
         backLink="/campaigns"
         backLabel="All campaigns"
         railLabel="Campaign progress"
       >
         <div class="campaign-body">
-          <app-rich-text [content]="campaign()!.descriptionHtml" />
+          <app-editorial-body [content]="campaign()!.descriptionHtml" />
 
-          @if (settings().donationInstructions) {
+          @if (!closed() && settings().donationInstructions) {
             <section class="give" aria-labelledby="give-title">
               <h2 class="give__title" id="give-title">How to contribute</h2>
               <app-rich-text [content]="settings().donationInstructions" />
@@ -79,7 +89,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
 
         <div class="progress-card" aside>
           <p class="progress-card__eyebrow">Verified so far</p>
-          @if (campaign()!.raisedAmount > 0) {
+          @if (campaign()!.raisedAmount >= 0) {
             <p class="progress-card__raised">
               {{ campaign()!.currency }} {{ campaign()!.raisedAmount | number: '1.0-0' }}
             </p>
@@ -87,7 +97,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
               of {{ campaign()!.currency }} {{ campaign()!.goalAmount | number: '1.0-0' }} goal
             </p>
           } @else {
-            <p class="progress-card__goal">Be the first to give</p>
+            <p class="progress-card__goal">No verified contributions recorded yet</p>
           }
 
           <div
@@ -104,7 +114,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
 
           @if (campaign()!.endDate) {
             <p class="progress-card__dates">
-              Runs until
+              {{ closed() ? 'Ended' : 'Runs until' }}
               <time [attr.datetime]="campaign()!.endDate">{{
                 campaign()!.endDate | date: 'd MMMM y'
               }}</time>
@@ -115,7 +125,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
             We record donations manually after verification — this page never accepts card details.
           </app-alert>
 
-          @if (bank()) {
+          @if (!closed() && bank()) {
             <dl class="bank">
               <div>
                 <dt>Bank</dt>
@@ -160,7 +170,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         font-weight: 700;
         letter-spacing: 0.1em;
         text-transform: uppercase;
-        color: var(--brand-secondary-strong);
+        color: var(--text-link);
       }
       .progress-card__raised {
         margin: 0;
@@ -186,7 +196,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         display: block;
         height: 100%;
         border-radius: inherit;
-        background: linear-gradient(90deg, var(--accent), var(--accent-dark));
+        background: var(--brand-primary);
         transition: width var(--transition-slow);
       }
       .progress-card__percent {
@@ -221,6 +231,8 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         margin: 0;
         font-weight: 550;
         text-align: right;
+        overflow-wrap: anywhere;
+        min-width: 0;
         color: var(--text-heading);
       }
       .bank__number {
@@ -257,6 +269,17 @@ export class CampaignDetailComponent {
   protected readonly campaign = signal<Campaign | null>(null);
   protected readonly settings = this.settingsService.settings;
 
+  protected readonly photo = computed(() => fallbackPhoto(this.slug()));
+  protected readonly closed = computed(() => {
+    const item = this.campaign();
+    return (
+      !!item &&
+      (/^(closed|completed|cancelled|ended|archived)$/i.test(item.status) ||
+        (!!item.endDate &&
+          new Date(item.endDate + (item.endDate.length === 10 ? 'T23:59:59+05:00' : '')).getTime() <
+            Date.now()))
+    );
+  });
   protected readonly percent = computed(() => {
     const campaign = this.campaign();
     if (!campaign) {
@@ -273,6 +296,7 @@ export class CampaignDetailComponent {
   ]);
 
   protected readonly actions = computed(() => {
+    if (this.closed()) return [{ label: 'Explore campaigns', link: '/campaigns' }];
     const bank = this.bank();
     return bank
       ? [{ label: 'How to give', link: '/donation-information' }]
@@ -297,6 +321,8 @@ export class CampaignDetailComponent {
       if (!slug) {
         return;
       }
+      this.loading.set(true);
+      this.missing.set(false);
       this.content
         .campaign(slug)
         .pipe(catchError(() => of(null)))

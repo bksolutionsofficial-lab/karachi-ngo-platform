@@ -46,6 +46,7 @@ export interface AsideAction {
       </article>
 
       <aside class="split__rail split__rail--sticky detail__rail" [attr.aria-label]="railLabel()">
+        <ng-content select="[aside]" />
         @if (ctaTitle()) {
           <div class="rail-card rail-card--cta section--inverse">
             <h2 class="rail-card__title">{{ ctaTitle() }}</h2>
@@ -95,8 +96,6 @@ export interface AsideAction {
             }
           </nav>
         }
-
-        <ng-content select="[aside]" />
       </aside>
     </div>
   `,

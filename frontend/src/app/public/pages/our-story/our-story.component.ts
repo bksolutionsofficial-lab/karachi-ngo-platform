@@ -6,6 +6,6 @@ import { CmsPageComponent } from '../cms-page/cms-page.component';
   selector: 'app-our-story',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CmsPageComponent],
-  template: `<app-cms-page slug="our-story" />`,
+  template: `<app-cms-page slug="our-story" [editorial]="true" />`,
 })
 export class OurStoryComponent {}

@@ -1,7 +1,7 @@
 <app-page-hero
-  eyebrow="Volunteer"
-  title="Give your time where it counts"
-  subtitle="Two hours a week in a classroom changes more than a donation of the same value. Tell us what you can offer."
+  [listing]="true"
+  title="Volunteer with us"
+  subtitle="Share your skills and availability to support education in our communities."
 />
 
 <div class="container section">
@@ -180,7 +180,18 @@
                 form.controls.consent.touched && form.controls.consent.invalid
               "
             >
-              <input id="vol-consent" type="checkbox" formControlName="consent" />
+              <input
+                id="vol-consent"
+                type="checkbox"
+                formControlName="consent"
+                aria-required="true"
+                [attr.aria-invalid]="form.controls.consent.touched && form.controls.consent.invalid"
+                [attr.aria-describedby]="
+                  form.controls.consent.touched && form.controls.consent.invalid
+                    ? 'consent-error'
+                    : null
+                "
+              />
               <label for="vol-consent">
                 I confirm the information above is accurate and consent to it being used to process
                 my volunteer application, in line with the
@@ -188,6 +199,11 @@
                 <span class="consent__required" aria-hidden="true">*</span>
               </label>
             </div>
+            @if (form.controls.consent.touched && form.controls.consent.invalid) {
+              <p class="consent-error" id="consent-error" role="alert">
+                Please confirm your consent to continue.
+              </p>
+            }
           </fieldset>
 
           <app-captcha (tokenChange)="onCaptchaToken($event)" />

@@ -29,17 +29,21 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
   ],
   template: `
     <app-page-hero
+      [listing]="true"
       eyebrow="Donation information"
       title="Give with confidence"
       subtitle="Bank details, what your contribution funds, and exactly how every donation is recorded and receipted."
     />
 
     <div class="container section">
+      <p class="bank-jump">
+        <a href="#bank-information">View official bank account and finance contact ↓</a>
+      </p>
       <div class="donation-grid">
         <div class="donation-grid__main">
           <section class="block" aria-labelledby="ways-to-give">
             <h2 id="ways-to-give" class="block__title">Ways to give</h2>
-            <ol class="ways">
+            <ul class="ways">
               <li>
                 <h3>Bank transfer</h3>
                 <p>
@@ -61,7 +65,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
                   items received.
                 </p>
               </li>
-            </ol>
+            </ul>
           </section>
 
           @if (settings().donationInstructions) {
@@ -137,7 +141,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
         </div>
 
         <aside class="donation-grid__aside" aria-label="Bank details and support">
-          <div class="bank-card">
+          <div class="bank-card" id="bank-information">
             <h2 class="bank-card__title">Official bank account</h2>
             @if (bank()) {
               <dl class="bank">
@@ -198,7 +202,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
       .donation-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 21rem;
-        gap: var(--s-12);
+        gap: clamp(24px, 4vw, 48px);
         align-items: start;
       }
       .donation-grid__aside {
@@ -221,7 +225,23 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
         display: grid;
         gap: var(--space-4);
         margin: 0;
-        padding-left: var(--s-5);
+        padding: 0;
+        list-style: none;
+        grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+      }
+      .ways li,
+      .steps li {
+        padding: var(--space-4);
+        background: var(--surface-raised);
+        border: var(--card-border);
+        border-radius: var(--radius-card);
+      }
+      .bank-jump {
+        margin: 0 0 var(--space-4);
+        font-weight: 600;
+      }
+      #bank-information {
+        scroll-margin-top: calc(var(--header-height) + 24px);
       }
       .ways h3,
       .steps h3 {
@@ -307,6 +327,8 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
         margin: 0;
         font-weight: 550;
         text-align: right;
+        overflow-wrap: anywhere;
+        min-width: 0;
         color: var(--text-heading);
       }
       .bank__number {
@@ -342,7 +364,7 @@ import { RichTextComponent } from '../../components/rich-text/rich-text.componen
       }
       @media (max-width: 900px) {
         .donation-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
         .donation-grid__aside {
           position: static;

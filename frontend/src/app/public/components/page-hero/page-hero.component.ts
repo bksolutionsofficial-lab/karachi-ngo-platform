@@ -53,19 +53,20 @@ import {
     } @else {
       <section
         class="page-hero"
-        [class.page-hero--image]="!!imageUrl()"
+        [class.page-hero--image]="!!originalImage()"
         [class.page-hero--listing]="listing()"
       >
-        @if (imageUrl()) {
+        @if (originalImage(); as image) {
           <img
             class="page-hero__image"
-            [src]="imageUrl()!"
+            [src]="image"
             [alt]="imageAlt()"
             width="1600"
             height="900"
             loading="eager"
             fetchpriority="high"
             decoding="async"
+            (error)="onImageError(image)"
           />
           <div class="page-hero__wash" aria-hidden="true"></div>
         }
@@ -97,6 +98,10 @@ export class PageHeroComponent {
   readonly fallbackImageAlt = input('');
 
   private readonly failedImages = signal<ReadonlySet<string>>(new Set());
+  protected readonly originalImage = computed(() => {
+    const url = this.imageUrl();
+    return url && !this.failedImages().has(url) ? url : null;
+  });
   protected readonly resolvedImage = computed(() => {
     const original = this.imageUrl();
     const fallback = this.fallbackImageUrl();

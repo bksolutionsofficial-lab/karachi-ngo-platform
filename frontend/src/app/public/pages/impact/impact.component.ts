@@ -5,7 +5,6 @@ import { PublicContentService } from '../../../core/services/public-content.serv
 import { ReportDocument } from '../../../core/models/content.models';
 import { CmsPageComponent } from '../cms-page/cms-page.component';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
-import {} from '../../components/rich-text/rich-text.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 
@@ -22,6 +21,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   imports: [RouterLink, CmsPageComponent, PageHeroComponent, CtaBandComponent, ButtonComponent],
   template: `
     <app-page-hero
+      [listing]="true"
       eyebrow="Our impact"
       title="What changed, measured honestly"
       subtitle="We publish what our programmes achieved and what they did not. Read the detail in our reports rather than in a headline number."
@@ -30,7 +30,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     <div class="container section">
       <div class="impact-grid">
         <article class="impact-grid__main">
-          <app-cms-page slug="our-impact" />
+          <app-cms-page slug="our-impact" [embedded]="true" [editorial]="true" />
         </article>
 
         <aside class="impact-grid__aside" aria-labelledby="impact-evidence">
@@ -74,7 +74,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       .impact-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: var(--s-12);
+        gap: clamp(24px, 4vw, 48px);
         align-items: start;
       }
       .impact-grid__aside {
@@ -128,7 +128,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
       }
       @media (max-width: 900px) {
         .impact-grid {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
         .impact-grid__aside {
           position: static;

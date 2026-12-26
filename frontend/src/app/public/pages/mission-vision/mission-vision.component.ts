@@ -6,6 +6,6 @@ import { CmsPageComponent } from '../cms-page/cms-page.component';
   selector: 'app-mission-vision',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CmsPageComponent],
-  template: `<app-cms-page slug="mission-vision" />`,
+  template: `<app-cms-page slug="mission-vision" [editorial]="true" />`,
 })
 export class MissionVisionComponent {}

@@ -31,6 +31,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
   ],
   template: `
     <app-page-hero
+      [listing]="true"
       eyebrow="Financial transparency"
       title="Where the money goes"
       subtitle="Audited statements, funding policy and the documents behind every figure we publish."
@@ -44,7 +45,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
 
       <div class="content-layout">
         <article class="content-layout__main">
-          <app-cms-page slug="financial-transparency" />
+          <app-cms-page slug="financial-transparency" [embedded]="true" [editorial]="true" />
         </article>
 
         <aside class="content-layout__aside" aria-labelledby="doc-heading">
@@ -99,7 +100,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
       .content-layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: var(--s-12);
+        gap: clamp(24px, 4vw, 48px);
         align-items: start;
         margin-top: var(--space-6);
       }
@@ -157,7 +158,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
       }
       @media (max-width: 900px) {
         .content-layout {
-          grid-template-columns: 1fr;
+          grid-template-columns: minmax(0, 1fr);
         }
         .content-layout__aside {
           position: static;

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { CmsPageComponent } from '../cms-page/cms-page.component';
 
 /**
@@ -14,7 +14,7 @@ import { CmsPageComponent } from '../cms-page/cms-page.component';
   imports: [CmsPageComponent],
   template: `
     <div class="legal">
-      <app-cms-page />
+      <app-cms-page [slug]="slug()" />
     </div>
   `,
   styles: [
@@ -28,4 +28,6 @@ import { CmsPageComponent } from '../cms-page/cms-page.component';
     `,
   ],
 })
-export class LegalPageComponent {}
+export class LegalPageComponent {
+  readonly slug = input('');
+}
