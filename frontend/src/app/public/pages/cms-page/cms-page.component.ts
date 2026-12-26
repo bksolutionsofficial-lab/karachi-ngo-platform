@@ -17,6 +17,7 @@ import { EditorialBodyComponent } from '../../components/editorial-body/editoria
 import { PHOTO, PHOTO_ALT } from '../../utils/photo-fallback';
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { ButtonComponent } from '../../../shared/components/button/button.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 
 /**
@@ -34,6 +35,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
     EditorialBodyComponent,
     SkeletonComponent,
     NotFoundComponent,
+    ButtonComponent,
     DatePipe,
   ],
   template: `
@@ -45,6 +47,16 @@ import { NotFoundComponent } from '../not-found/not-found.component';
           <app-skeleton height="1rem" width="92%" />
           <app-skeleton height="1rem" width="80%" />
           <app-skeleton height="1rem" width="88%" />
+        </div>
+      </div>
+    } @else if (failed()) {
+      @if (!embedded()) {
+        <app-page-hero [title]="fallbackTitle()" [listing]="true" />
+      }
+      <div [class.container]="!embedded()" [class.section]="!embedded()">
+        <div class="cms-empty" role="status">
+          <p>We could not load this content right now. Please try again.</p>
+          <app-button variant="ghost" (pressed)="retryPage()">Try again</app-button>
         </div>
       </div>
     } @else if (missing()) {
@@ -128,6 +140,18 @@ export class CmsPageComponent {
 
   protected readonly loading = signal(true);
   protected readonly missing = signal(false);
+  protected readonly failed = signal(false);
+  protected readonly fallbackTitle = computed(
+    () =>
+      this.slug()
+        .split('-')
+        .filter(Boolean)
+        .map((word) => word[0].toUpperCase() + word.slice(1))
+        .join(' ') || 'Information',
+  );
+  protected retryPage(): void {
+    this.load(this.slug());
+  }
   protected readonly page = signal<PublicPage | null>(null);
 
   constructor() {
@@ -149,13 +173,19 @@ export class CmsPageComponent {
   private load(slug: string): void {
     this.loading.set(true);
     this.missing.set(false);
+    this.failed.set(false);
     this.content
       .page(slug)
-      .pipe(catchError(() => of(null)))
+      .pipe(
+        catchError((error: { status?: number }) => {
+          if (error?.status !== 404) this.failed.set(true);
+          return of(null);
+        }),
+      )
       .subscribe((page) => {
         this.loading.set(false);
         if (!page) {
-          this.missing.set(true);
+          this.missing.set(!this.failed());
           return;
         }
         this.page.set(page);

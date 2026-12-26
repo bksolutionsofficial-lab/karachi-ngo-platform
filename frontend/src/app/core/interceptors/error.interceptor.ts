@@ -2,7 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { ToastService } from '../services/toast.service';
 import { ApiError } from '../models/api.models';
-import { catchError, throwError } from 'rxjs';
+import { catchError, retry, throwError, timer } from 'rxjs';
 
 /**
  * Normalises HTTP failures into a consistent `ApiError` and surfaces a toast for errors the user
@@ -12,7 +12,17 @@ import { catchError, throwError } from 'rxjs';
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const toasts = inject(ToastService);
 
+  const publicRead = req.method === 'GET' && /\/api\/v1\/public\//.test(req.url);
   return next(req).pipe(
+    retry({
+      count: publicRead ? 1 : 0,
+      delay: (error: unknown) => {
+        // Read-only, transient failures only. Never retry writes or rate-limited requests.
+        if (error instanceof HttpErrorResponse && [0, 502, 503, 504].includes(error.status))
+          return timer(800);
+        return throwError(() => error);
+      },
+    }),
     catchError((error: unknown) => {
       if (error instanceof HttpErrorResponse) {
         const apiError = toApiError(error);
