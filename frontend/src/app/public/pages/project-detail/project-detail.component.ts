@@ -7,7 +7,8 @@ import {
   input,
   signal,
 } from '@angular/core';
-import { catchError, of } from 'rxjs';
+import { HttpErrorResponse } from '@angular/common/http';
+import { catchError, of, timeout } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { Project } from '../../../core/models/content.models';
@@ -15,6 +16,7 @@ import { PageHeroComponent } from '../../components/page-hero/page-hero.componen
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
+import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { DetailLayoutComponent } from '../../components/detail-layout/detail-layout.component';
 
@@ -31,22 +33,34 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
     CtaBandComponent,
     DetailLayoutComponent,
     SkeletonComponent,
+    EmptyStateComponent,
     NotFoundComponent,
   ],
   template: `
     @if (loading()) {
-      <div class="container section">
+      <div class="container section" role="status" aria-live="polite" aria-label="Loading project">
         <app-skeleton height="2.6rem" width="min(24rem, 100%)" />
+        <p class="loading-message">Loading project details…</p>
+      </div>
+    } @else if (loadError()) {
+      <div class="container section">
+        <app-empty-state
+          icon="compass"
+          title="Project details couldn’t be loaded"
+          message="Please check your connection and try again. The project page is still available."
+        >
+          <button type="button" class="retry-button" (click)="retry()">Try again</button>
+        </app-empty-state>
       </div>
     } @else if (missing()) {
       <app-not-found />
-    } @else {
+    } @else if (project(); as currentProject) {
       <app-page-hero
-        [eyebrow]="project()!.categoryName ?? 'Project'"
-        [title]="project()!.title"
-        [subtitle]="project()!.shortDescription ?? ''"
-        [imageUrl]="project()!.coverImageUrl"
-        [imageAlt]="project()!.title"
+        [eyebrow]="currentProject.categoryName ?? 'Project'"
+        [title]="currentProject.title"
+        [subtitle]="currentProject.shortDescription ?? ''"
+        [imageUrl]="currentProject.coverImageUrl"
+        [imageAlt]="currentProject.title"
       />
       <app-detail-layout
         [crumbs]="crumbs()"
@@ -58,7 +72,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         backLink="/projects"
         backLabel="All projects"
       >
-        <app-rich-text [content]="project()!.descriptionHtml" />
+        <app-rich-text [content]="currentProject.descriptionHtml" />
       </app-detail-layout>
 
       <div class="container">
@@ -68,6 +82,32 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
   `,
   styles: [
     `
+      .loading-message {
+        margin: var(--space-3) 0 0;
+        color: var(--text-muted);
+      }
+
+      .retry-button {
+        min-height: 44px;
+        padding: var(--space-2) var(--space-4);
+        border: 0;
+        border-radius: var(--radius-pill);
+        background: var(--brand-primary);
+        color: var(--text-inverse);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .retry-button:hover {
+        background: var(--brand-primary-hover, var(--brand-primary));
+      }
+
+      .retry-button:focus-visible {
+        outline: none;
+        box-shadow: var(--focus-ring);
+      }
+
       .layout {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 19rem;
@@ -142,7 +182,13 @@ export class ProjectDetailComponent {
 
   protected readonly loading = signal(true);
   protected readonly missing = signal(false);
+  protected readonly loadError = signal(false);
   protected readonly project = signal<Project | null>(null);
+  private readonly retryCount = signal(0);
+
+  protected retry(): void {
+    this.retryCount.update((count) => count + 1);
+  }
 
   protected readonly crumbs = computed(() => [
     { label: 'Home', link: '/' },
@@ -209,18 +255,34 @@ export class ProjectDetailComponent {
   }
 
   constructor() {
-    effect(() => {
+    effect((onCleanup) => {
       const slug = this.slug();
+      this.retryCount();
+      this.loading.set(true);
+      this.missing.set(false);
+      this.loadError.set(false);
+      this.project.set(null);
+
       if (!slug) {
+        this.loading.set(false);
+        this.missing.set(true);
         return;
       }
-      this.content
+
+      const request = this.content
         .project(slug)
-        .pipe(catchError(() => of(null)))
+        .pipe(
+          timeout({ first: 20_000 }),
+          catchError((error: unknown) => {
+            const notFound = error instanceof HttpErrorResponse && error.status === 404;
+            this.missing.set(notFound);
+            this.loadError.set(!notFound);
+            return of(null);
+          }),
+        )
         .subscribe((project) => {
           this.loading.set(false);
           if (!project) {
-            this.missing.set(true);
             return;
           }
           this.project.set(project);
@@ -232,6 +294,8 @@ export class ProjectDetailComponent {
             type: 'article',
           });
         });
+
+      onCleanup(() => request.unsubscribe());
     });
   }
 }
