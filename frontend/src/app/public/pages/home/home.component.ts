@@ -34,25 +34,7 @@ import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { PHOTO, PHOTO_ALT, fallbackPhoto, withPhoto } from '../../utils/photo-fallback';
 
-/** Approved image fallbacks for a CMS hero without an uploaded image. */
-const HERO_PHOTO_SET = [PHOTO.hero, PHOTO.girls, PHOTO.training];
-
-interface HeroContent {
-  eyebrow: string;
-  title: string;
-  body: string;
-  primaryLabel: string;
-  primaryUrl: string;
-  secondaryLabel: string;
-  secondaryUrl: string;
-  imageUrl: string;
-  imageAlt: string;
-}
-
-interface HeroSlide extends HeroContent {
-  id: number;
-  fallbackImageUrl: string;
-}
+import { buildHeroSlides, HeroSlide } from './hero-slides';
 
 interface StoryQuote {
   quote: string;
@@ -113,46 +95,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   /** All enabled, titled CMS HERO rows, ordered as configured by the editor. */
   protected readonly heroSlides = computed<HeroSlide[]>(() => {
-    const configured = this.sections()
-      .filter(
-        (section) => section.sectionType === 'HERO' && section.enabled && !!section.title?.trim(),
-      )
-      .sort((a, b) => a.sortOrder - b.sortOrder);
-
-    if (!configured.length) {
-      return [
-        {
-          id: 0,
-          eyebrow: 'Sindh Desert Development Organization',
-          title: 'Education programmes and public information.',
-          body: 'Explore published programmes, projects and information from SDDO.',
-          primaryLabel: 'Support our mission',
-          primaryUrl: '/donation-information',
-          secondaryLabel: 'Explore our work',
-          secondaryUrl: '/programs',
-          imageUrl: PHOTO.hero,
-          imageAlt: PHOTO_ALT[PHOTO.hero],
-          fallbackImageUrl: PHOTO.hero,
-        },
-      ];
-    }
-
-    return configured.map((section, index) => {
-      const fallbackImage = HERO_PHOTO_SET[index % HERO_PHOTO_SET.length];
-      return {
-        id: section.id,
-        eyebrow: section.subtitle?.trim() || 'Sindh Desert Development Organization',
-        title: section.title as string,
-        body: section.body?.trim() || '',
-        primaryLabel: section.ctaLabel || 'Support our mission',
-        primaryUrl: section.ctaUrl || '/donation-information',
-        secondaryLabel: section.secondaryCtaLabel || 'Explore our work',
-        secondaryUrl: section.secondaryCtaUrl || '/programs',
-        imageUrl: section.imageUrl || fallbackImage,
-        imageAlt: section.imageUrl ? '' : PHOTO_ALT[fallbackImage],
-        fallbackImageUrl: fallbackImage,
-      };
-    });
+    return buildHeroSlides(this.sections());
   });
 
   protected readonly activeHeroIndex = signal(0);
@@ -205,7 +148,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const image = event.currentTarget as HTMLImageElement;
     if (image.dataset['fallbackApplied'] === 'true') return;
     image.dataset['fallbackApplied'] = 'true';
-    image.src = fallbackImageUrl;
+    if (image.getAttribute('src') !== fallbackImageUrl) image.src = fallbackImageUrl;
+    image.alt = PHOTO_ALT[fallbackImageUrl] ?? '';
+    image.parentElement?.classList.add('uses-fallback-photo');
   }
 
   protected toggleHeroAutoplay(): void {
@@ -291,12 +236,12 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
 
   // ---- 3. Programmes --------------------------------------------------------------------
 
-  /** Every published programme, featured first, in the responsive homepage grid. */
+  /** A curated preview; the programmes index retains every published programme. */
   protected readonly programCards = computed(() => {
     const all = this.programs();
     const featured = all.filter((program) => program.featured);
     const rest = all.filter((program) => !program.featured);
-    return [...featured, ...rest];
+    return [...featured, ...rest].slice(0, 4);
   });
 
   protected programImage(program: Program): string {
@@ -313,7 +258,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     return [...featured, ...rest].slice(0, 3);
   });
 
-  protected projectImage(index: number, project: Project): string {
+  protected projectImage(project: Project): string {
     // Offset past the programme photographs so a project card never repeats the one above it.
     return project.coverImageUrl || fallbackPhoto(project.slug).url;
   }
@@ -338,12 +283,24 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   /**
    * Optional About introduction, supplied by the homepage CMS.
    *
-   * No default mission statement or history is composed here: without owner-approved title and
-   * body copy the section is omitted rather than presenting sample seed text as organizational fact.
+   * Uses the published homepage story or the published organization description; no fabricated metrics or history.
    */
   protected readonly story = computed(() => {
-    const section = this.section('impact-story') ?? this.section('story');
-    if (!section?.title?.trim() || !section.body?.trim()) return null;
+    const section = this.section('story');
+    if (!section?.title?.trim() || !section.body?.trim()) {
+      const published = this.settings().footerAbout.trim();
+      if (!published || /placeholder|admin panel|configured for|managed from/i.test(published))
+        return null;
+      return {
+        eyebrow: 'About us',
+        title: 'Working with communities across Sindh',
+        body: published,
+        ctaLabel: 'Learn about SDDO',
+        ctaUrl: '/about',
+        imageUrl: PHOTO.community,
+        illustrative: true,
+      };
+    }
 
     return {
       eyebrow: section.subtitle || 'About us',
@@ -352,6 +309,7 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       ctaLabel: section.ctaLabel || 'About us',
       ctaUrl: section.ctaUrl || '/about',
       imageUrl: section.imageUrl || PHOTO.community,
+      illustrative: !section.imageUrl,
     };
   });
 

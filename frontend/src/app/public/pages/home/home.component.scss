@@ -22,12 +22,6 @@
 
 .hero__inner {
   display: grid;
-  /* The photograph was the smaller column, so the frame never got the width it deserved.
-     Giving it slightly more than half keeps it the visual anchor without making the
-     headline look like a sidebar. */
-  grid-template-columns: minmax(0, 1.22fr) minmax(0, 0.98fr);
-  align-items: center;
-  gap: var(--s-12);
 }
 
 .hero__copy {
@@ -71,23 +65,6 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-}
-
-/* The frame is intentionally off-square: a tall 4:5 portrait, inset from the
-   wash behind it, with the caption sitting on the bottom-left corner. */
-.hero__frame {
-  position: relative;
-  margin: 0;
-  border-radius: clamp(1.25rem, 3vw, 2rem);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  /* The ratio is a floor, not a ceiling. `stretch` on the grid gives this column the height
-     of the copy beside it; `min-height` keeps the picture from collapsing when the copy is
-     short, and the image covers the rest. Was 4/5, which made the hero ~900px tall on a
-     laptop with the headline occupying a third of it. */
-  aspect-ratio: 4 / 5;
-  min-height: clamp(20rem, 34vw, 30rem);
-  background: var(--brand-primary-soft);
 }
 
 .hero__image {
@@ -1416,5 +1393,91 @@
 @media (prefers-reduced-motion: reduce) {
   .hero__swiper .swiper-slide {
     transition: none;
+  }
+}
+
+/* Phase 2: a compact, image-led homepage with aligned section headings. */
+@media (min-width: 1024px) {
+  .hero__inner.container {
+    width: 100%;
+    max-width: none;
+    padding-inline-start: max(32px, calc((100% - 1440px) / 2));
+    grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  }
+  .hero__copy {
+    align-self: center;
+    max-width: 42rem;
+  }
+  .hero__media {
+    height: auto;
+    min-height: 490px;
+  }
+}
+
+.hero__photo-note {
+  display: none;
+  position: absolute;
+  inset-inline-end: 16px;
+  inset-block-end: 16px;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: var(--radius-button);
+  background: var(--color-navy);
+  color: var(--color-on-dark);
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.hero__photo-note--visible,
+.uses-fallback-photo .hero__photo-note {
+  display: block;
+}
+
+.home-section,
+.story {
+  padding-block: clamp(40px, 5vw, 64px);
+}
+
+.programmes-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 16px;
+  text-align: start;
+  margin-bottom: 24px;
+}
+
+.programmes-head .section-head__note {
+  margin-inline: 0;
+}
+
+.story__media,
+.project-card__media,
+.campaign__media,
+.news-card__media {
+  position: relative;
+}
+
+.uses-fallback-photo:not(.swiper-slide)::after {
+  content: 'Illustrative photo';
+  position: absolute;
+  inset: auto 12px 12px auto;
+  padding: 4px 8px;
+  border-radius: var(--radius-button);
+  background: var(--color-navy);
+  color: var(--color-on-dark);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.campaign-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+}
+
+@media (max-width: 767px) {
+  .programmes-head {
+    align-items: start;
+    gap: 8px;
   }
 }
