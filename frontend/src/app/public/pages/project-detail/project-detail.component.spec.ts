@@ -62,7 +62,12 @@ describe('ProjectDetailComponent', () => {
     expect(renderedText).toContain(project.title);
     expect(renderedText).toContain(project.shortDescription);
     expect(renderedText).toContain('Partner: Sindh Bank');
-    expect(renderedText).toContain('Help this work reach more learners.');
+    expect(renderedText).toContain('Support this project');
+    expect(renderedText).toContain('Illustrative photograph');
+    expect(fixture.nativeElement.querySelector('.rail-card__actions .btn--accent')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('.rail-card__actions .btn--ghost-light'),
+    ).not.toBeNull();
   });
 
   it('does not crash when the API omits optional financial fields', async () => {

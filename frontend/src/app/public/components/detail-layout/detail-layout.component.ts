@@ -9,7 +9,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 export interface AsideAction {
   label: string;
   link: string;
-  variant?: 'primary' | 'ghost' | 'secondary';
+  variant?: 'primary' | 'ghost' | 'secondary' | 'accent' | 'ghost-light';
 }
 
 /**
@@ -34,7 +34,10 @@ export interface AsideAction {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, BreadcrumbComponent, ButtonComponent],
   template: `
-    <div class="page-container section split">
+    <div
+      class="page-container section split detail-layout"
+      [class.detail-layout--editorial]="editorial()"
+    >
       <article class="detail__main">
         @if (crumbs().length) {
           <app-breadcrumb [items]="crumbs()" />
@@ -44,21 +47,27 @@ export interface AsideAction {
 
       <aside class="split__rail split__rail--sticky detail__rail" [attr.aria-label]="railLabel()">
         @if (ctaTitle()) {
-          <div class="rail-card rail-card--cta">
+          <div class="rail-card rail-card--cta section--inverse">
             <h2 class="rail-card__title">{{ ctaTitle() }}</h2>
             @if (ctaBody()) {
               <p class="rail-card__body">{{ ctaBody() }}</p>
             }
-            @for (action of actions(); track action.link) {
-              <app-button
-                [link]="action.link"
-                [variant]="action.variant || 'primary'"
-                block
-                size="sm"
-              >
-                {{ action.label }}
-              </app-button>
-            }
+            <div class="rail-card__actions">
+              @for (action of actions(); track action.link) {
+                <app-button
+                  [link]="action.link"
+                  [variant]="
+                    action.variant === 'ghost' || action.variant === 'ghost-light'
+                      ? 'ghost-light'
+                      : 'accent'
+                  "
+                  block
+                  size="sm"
+                >
+                  {{ action.label }}
+                </app-button>
+              }
+            </div>
           </div>
         }
 
@@ -93,6 +102,36 @@ export interface AsideAction {
   `,
   styles: [
     `
+      .detail-layout--editorial {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--s-8);
+      }
+
+      .detail-layout--editorial .detail__rail {
+        position: static;
+        grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
+        align-items: start;
+        gap: var(--s-6);
+        border-top: 1px solid var(--border-subtle);
+        padding-top: var(--s-8);
+      }
+
+      .detail-layout--editorial .rail-links {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--s-6);
+      }
+
+      .rail-card__actions {
+        display: grid;
+        gap: var(--s-3);
+      }
+
+      .detail-layout--editorial .rail-card__actions {
+        grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+      }
+
       .detail__main {
         min-width: 0;
       }
@@ -201,6 +240,7 @@ export interface AsideAction {
 })
 export class DetailLayoutComponent {
   readonly crumbs = input<Crumb[]>([]);
+  readonly editorial = input(false);
   readonly railLabel = input('Further information');
 
   readonly ctaTitle = input('');

@@ -12,8 +12,8 @@ import { PublicContentService } from '../../../core/services/public-content.serv
 import { SeoService } from '../../../core/services/seo.service';
 import { Project } from '../../../core/models/content.models';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
-import { RichTextComponent } from '../../components/rich-text/rich-text.component';
-import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
+import { EditorialBodyComponent } from '../../components/editorial-body/editorial-body.component';
+import { fallbackPhoto } from '../../utils/photo-fallback';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
@@ -28,8 +28,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     PageHeroComponent,
-    RichTextComponent,
-    CtaBandComponent,
+    EditorialBodyComponent,
     DetailLayoutComponent,
     SkeletonComponent,
     EmptyStateComponent,
@@ -60,9 +59,13 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         [subtitle]="currentProject.shortDescription ?? ''"
         [imageUrl]="currentProject.coverImageUrl"
         [imageAlt]="currentProject.title"
+        [editorial]="true"
+        [crumbs]="crumbs()"
+        [fallbackImageUrl]="photo().url"
+        [fallbackImageAlt]="photo().alt"
       />
       <app-detail-layout
-        [crumbs]="crumbs()"
+        [editorial]="true"
         ctaTitle="Support this project"
         ctaBody="Contributions are recorded against this project's costs and appear in our annual report."
         [actions]="actions()"
@@ -71,24 +74,16 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         backLink="/projects"
         backLabel="All projects"
       >
-        <app-rich-text [content]="currentProject.descriptionHtml" />
+        <h2 class="detail-overview">About this project</h2>
+        <app-editorial-body [content]="currentProject.descriptionHtml" />
       </app-detail-layout>
-
-      <div class="container">
-        <app-cta-band
-          eyebrow="Support our projects"
-          title="Help this work reach more learners."
-          body="Your contribution supports learning spaces, materials and practical skills programmes."
-          primaryLabel="Donate"
-          primaryLink="/donation-information"
-          secondaryLabel="Volunteer with us"
-          secondaryLink="/volunteer"
-        />
-      </div>
     }
   `,
   styles: [
     `
+      .detail-overview {
+        margin: 0 0 var(--s-4);
+      }
       .loading-message {
         margin: var(--space-3) 0 0;
         color: var(--text-muted);
@@ -202,6 +197,8 @@ export class ProjectDetailComponent {
     { label: 'Projects', link: '/projects' },
     { label: this.project()?.title ?? 'Project' },
   ]);
+
+  protected readonly photo = computed(() => fallbackPhoto(this.project()?.slug ?? ''));
 
   protected readonly actions = computed(() => [
     { label: 'How to donate', link: '/donation-information' },

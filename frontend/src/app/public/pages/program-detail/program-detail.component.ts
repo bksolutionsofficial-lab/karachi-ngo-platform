@@ -12,8 +12,8 @@ import { PublicContentService } from '../../../core/services/public-content.serv
 import { SeoService } from '../../../core/services/seo.service';
 import { Program } from '../../../core/models/content.models';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
-import { RichTextComponent } from '../../components/rich-text/rich-text.component';
-import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
+import { EditorialBodyComponent } from '../../components/editorial-body/editorial-body.component';
+import { fallbackPhoto } from '../../utils/photo-fallback';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { DetailLayoutComponent } from '../../components/detail-layout/detail-layout.component';
@@ -24,8 +24,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     PageHeroComponent,
-    RichTextComponent,
-    CtaBandComponent,
+    EditorialBodyComponent,
     SkeletonComponent,
     NotFoundComponent,
     DetailLayoutComponent,
@@ -47,9 +46,13 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         [subtitle]="program()!.shortDescription ?? ''"
         [imageUrl]="program()!.coverImageUrl"
         [imageAlt]="program()!.title"
+        [editorial]="true"
+        [crumbs]="crumbs()"
+        [fallbackImageUrl]="photo().url"
+        [fallbackImageAlt]="photo().alt"
       />
       <app-detail-layout
-        [crumbs]="crumbs()"
+        [editorial]="true"
         ctaTitle="Support this programme"
         ctaBody="Contributions are recorded against programme costs and reported in our annual report."
         [actions]="actions()"
@@ -57,16 +60,16 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         backLabel="All programmes"
         [backLinks]="[{ label: 'Ask a question', link: '/contact' }]"
       >
-        <app-rich-text [content]="program()!.descriptionHtml" />
+        <h2 class="detail-overview">About this programme</h2>
+        <app-editorial-body [content]="program()!.descriptionHtml" />
       </app-detail-layout>
-
-      <div class="container">
-        <app-cta-band />
-      </div>
     }
   `,
   styles: [
     `
+      .detail-overview {
+        margin: 0 0 var(--s-4);
+      }
       .layout__main {
         min-width: 0;
       }
@@ -94,6 +97,8 @@ export class ProgramDetailComponent {
     { label: 'Programmes', link: '/programs' },
     { label: this.program()?.title ?? 'Programme' },
   ]);
+
+  protected readonly photo = computed(() => fallbackPhoto(this.program()?.slug ?? ''));
 
   protected readonly actions = computed(() => [
     { label: 'How to donate', link: '/donation-information' },

@@ -5,6 +5,8 @@ import { PublicContentService } from '../../../core/services/public-content.serv
 import { SeoService } from '../../../core/services/seo.service';
 import { PublicPage } from '../../../core/models/content.models';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
+import { EditorialBodyComponent } from '../../components/editorial-body/editorial-body.component';
+import { PHOTO, PHOTO_ALT } from '../../utils/photo-fallback';
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
@@ -18,7 +20,14 @@ import { NotFoundComponent } from '../not-found/not-found.component';
 @Component({
   selector: 'app-cms-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageHeroComponent, RichTextComponent, SkeletonComponent, NotFoundComponent, DatePipe],
+  imports: [
+    PageHeroComponent,
+    RichTextComponent,
+    EditorialBodyComponent,
+    SkeletonComponent,
+    NotFoundComponent,
+    DatePipe,
+  ],
   template: `
     @if (loading()) {
       <div class="container section" aria-busy="true">
@@ -38,10 +47,18 @@ import { NotFoundComponent } from '../not-found/not-found.component';
         [subtitle]="page()!.subtitle ?? page()!.excerpt ?? ''"
         [imageUrl]="page()!.heroImageUrl"
         [imageAlt]="page()!.title"
+        [editorial]="editorial()"
+        [crumbs]="editorial() ? [{ label: 'Home', link: '/' }, { label: page()!.title }] : []"
+        [fallbackImageUrl]="profilePhoto"
+        [fallbackImageAlt]="profilePhotoAlt"
       />
       <div class="container section">
-        <article class="cms-body prose">
-          <app-rich-text [content]="page()!.contentHtml" />
+        <div class="cms-body" [class.prose]="!editorial()">
+          @if (editorial()) {
+            <app-editorial-body [content]="page()!.contentHtml" [profile]="true" />
+          } @else {
+            <app-rich-text [content]="page()!.contentHtml" />
+          }
           @if (page()!.updatedAt) {
             <footer class="cms-body__footer">
               Last updated
@@ -50,7 +67,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
               }}</time>
             </footer>
           }
-        </article>
+        </div>
       </div>
     }
   `,
@@ -82,6 +99,9 @@ export class CmsPageComponent {
 
   /** Bound from the route via withComponentInputBinding. */
   readonly slug = input<string>('');
+  readonly editorial = input(false);
+  protected readonly profilePhoto = PHOTO.community;
+  protected readonly profilePhotoAlt = PHOTO_ALT[PHOTO.community];
 
   protected readonly loading = signal(true);
   protected readonly missing = signal(false);
