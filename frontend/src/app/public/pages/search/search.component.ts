@@ -52,7 +52,7 @@ interface SearchResult extends ContentCardData {
       subtitle="Search programmes, projects, campaigns, news and events."
     />
 
-    <div class="container section">
+    <div class="container section listing-section">
       <form [formGroup]="form" (ngSubmit)="search()" class="search-form" role="search">
         <app-form-field label="Search terms" inputId="search-input">
           <input
@@ -67,7 +67,7 @@ interface SearchResult extends ContentCardData {
       </form>
 
       @if (loading()) {
-        <div class="results-grid">
+        <div class="listing-grid">
           <app-skeleton height="16rem" radius="var(--radius-card)" />
           <app-skeleton height="16rem" radius="var(--radius-card)" />
         </div>
@@ -84,7 +84,7 @@ interface SearchResult extends ContentCardData {
             message="Try a broader term, or browse our programmes and news directly."
           />
         } @else {
-          <div class="results-grid">
+          <div class="listing-grid">
             @for (result of results(); track result.link + result.title) {
               <app-content-card [data]="result" />
             }
@@ -112,20 +112,7 @@ interface SearchResult extends ContentCardData {
         font-size: var(--text-sm);
         color: var(--text-muted);
       }
-      .results-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(min(19rem, 100%), 1fr));
-        gap: var(--s-6);
-      }
-      @media (max-width: 980px) {
-        .results-grid {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-      }
       @media (max-width: 700px) {
-        .results-grid {
-          grid-template-columns: 1fr;
-        }
         .search-form {
           flex-direction: column;
         }

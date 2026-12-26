@@ -170,6 +170,18 @@ p {
   color: var(--text);
 }
 
+/* Public card copy is deliberately one step smaller than article body copy. */
+:root body app-content-card p.card__summary[class][class],
+:root body app-campaign-card p.campaign-card__summary[class][class] {
+  font-size: var(--fs-card-description);
+  line-height: 1.6;
+}
+:root body app-content-card p.card__location[class][class],
+:root body .listing-heading p.listing-count[class][class] {
+  font-size: var(--fs-small);
+  color: var(--text-body);
+}
+
 :root body p.eyebrow[class][class],
 :root body p[class*='meta'][class][class],
 :root body p.footer-build[class][class] {

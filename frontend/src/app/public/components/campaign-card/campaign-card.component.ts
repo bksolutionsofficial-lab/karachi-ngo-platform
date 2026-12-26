@@ -2,6 +2,7 @@ import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Campaign } from '../../../core/models/content.models';
+import { CardPhotoComponent } from '../card-photo/card-photo.component';
 import { withPhoto } from '../../utils/photo-fallback';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 
@@ -15,7 +16,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 @Component({
   selector: 'app-campaign-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DecimalPipe, ButtonComponent],
+  imports: [RouterLink, DecimalPipe, ButtonComponent, CardPhotoComponent],
   template: `
     <article class="card campaign-card">
       <a
@@ -24,35 +25,18 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         tabindex="-1"
         aria-hidden="true"
       >
-        @if (photo().imageUrl) {
-          <img
-            [src]="photo().imageUrl"
-            [alt]="photo().imageAlt"
-            loading="lazy"
-            decoding="async"
-            width="640"
-            height="400"
-          />
-        } @else {
-          <span class="campaign-card__placeholder" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <circle cx="12" cy="12" r="4.5" />
-              <circle cx="12" cy="12" r="1" />
-            </svg>
-          </span>
-        }
+        <app-card-photo
+          [url]="photo().imageUrl"
+          [alt]="photo().imageAlt"
+          [fallback]="photo().fallbackImageUrl"
+          [fallbackAlt]="photo().fallbackImageAlt"
+          [illustrative]="photo().illustrative"
+          [eager]="eager()"
+        />
         @if (campaign().status === 'COMPLETED') {
-          <span class="campaign-card__flag">Goal reached</span>
+          <span class="campaign-card__flag">{{
+            percent() === 100 ? 'Goal reached' : 'Campaign closed'
+          }}</span>
         }
       </a>
 
@@ -105,6 +89,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
 })
 export class CampaignCardComponent {
   readonly campaign = input.required<Campaign>();
+  readonly eager = input(false);
 
   /**
    * The campaign's own photograph, or one that ships with the site.

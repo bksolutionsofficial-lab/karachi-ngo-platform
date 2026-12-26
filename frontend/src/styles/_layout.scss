@@ -851,3 +851,77 @@ a.card:hover .card__media img {
     transform: none;
   }
 }
+
+/* Public listing pages: actual vertical grids on phones, stable columns on larger screens. */
+.listing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s-6);
+  align-items: stretch;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.listing-section {
+  padding-block: clamp(28px, 4vw, 48px);
+}
+.listing-heading {
+  margin: 0 0 var(--s-5);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-4);
+}
+.listing-heading h2 {
+  margin: 0;
+  font-size: var(--fs-h3);
+}
+.listing-count {
+  margin: 0;
+  color: var(--text-body);
+  font-size: var(--fs-small);
+}
+.listing-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin: 0 0 var(--s-5);
+}
+.listing-filter .chip {
+  min-height: 44px;
+  max-width: 100%;
+  padding: 8px 16px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-button);
+  background: var(--surface-raised);
+  color: var(--text-body);
+  font: 600 var(--fs-small)/1.4 var(--font-body);
+  cursor: pointer;
+}
+.listing-filter .chip:hover {
+  border-color: var(--brand-primary);
+  color: var(--brand-primary);
+}
+.listing-filter .chip--active,
+.listing-filter .chip--active:hover {
+  background: var(--color-navy);
+  border-color: var(--color-navy);
+  color: var(--text-inverse);
+}
+.listing-filter .chip:focus-visible {
+  outline: 3px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+@media (max-width: 1023px) {
+  .listing-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--s-5);
+  }
+}
+@media (max-width: 599px) {
+  .listing-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s-4);
+  }
+}

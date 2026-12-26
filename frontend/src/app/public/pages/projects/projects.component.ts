@@ -11,9 +11,10 @@ import {
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
+import { filterProjects, groupProjectCategories } from './project-filters';
 import { withPhoto } from '../../utils/photo-fallback';
 
-/** Projects index with category filter (server-side filtering by category id). */
+/** Projects index with category groups; all public project records remain available. */
 @Component({
   selector: 'app-projects',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -26,14 +27,14 @@ import { withPhoto } from '../../utils/photo-fallback';
   ],
   template: `
     <app-page-hero
-      eyebrow="Projects"
-      title="Initiatives on the ground"
-      subtitle="Locations, timelines and status — published by the programme team as work progresses."
+      [listing]="true"
+      title="Our projects"
+      subtitle="Explore published projects, locations and current progress across our communities."
     />
 
-    <div class="container section">
-      @if (categories().length) {
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+    <div class="container section listing-section">
+      @if (filters().length) {
+        <div class="listing-filter" role="group" aria-label="Filter projects by category">
           <button
             type="button"
             class="chip"
@@ -43,22 +44,22 @@ import { withPhoto } from '../../utils/photo-fallback';
           >
             All
           </button>
-          @for (category of categories(); track category.id) {
+          @for (category of filters(); track category.key) {
             <button
               type="button"
               class="chip"
-              [class.chip--active]="activeCategory() === category.id"
-              [attr.aria-pressed]="activeCategory() === category.id"
-              (click)="selectCategory(category.id)"
+              [class.chip--active]="activeCategory() === category.key"
+              [attr.aria-pressed]="activeCategory() === category.key"
+              (click)="selectCategory(category.key)"
             >
-              {{ category.name }}
+              {{ category.label }}
             </button>
           }
         </div>
       }
 
       @if (loading()) {
-        <div class="grid grid-3">
+        <div class="listing-grid">
           <app-skeleton height="19rem" radius="var(--radius-card)" />
           <app-skeleton height="19rem" radius="var(--radius-card)" />
           <app-skeleton height="19rem" radius="var(--radius-card)" />
@@ -70,9 +71,13 @@ import { withPhoto } from '../../utils/photo-fallback';
           message="Try another category, or browse our programmes to see the wider work."
         />
       } @else {
-        <div class="grid grid-3 scroll-row">
-          @for (card of cards(); track card.link) {
-            <app-content-card [data]="card" />
+        <div class="listing-heading">
+          <h2>Explore projects</h2>
+          <p class="listing-count" role="status">{{ cards().length }} projects</p>
+        </div>
+        <div class="listing-grid">
+          @for (card of cards(); track card.link; let i = $index) {
+            <app-content-card [data]="card" [eager]="i < 3" />
           }
         </div>
       }
@@ -81,44 +86,15 @@ import { withPhoto } from '../../utils/photo-fallback';
     <div class="container">
       <app-cta-band
         eyebrow="Get involved"
-        title="Projects move faster with volunteers."
+        title="Volunteer with SDDO"
         body="If you have time, skills or a network, there is a role for you."
         primaryLabel="Volunteer with us"
         primaryLink="/volunteer"
+        secondaryLabel=""
       />
     </div>
   `,
-  styles: [
-    `
-      .filter-bar {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-        margin-bottom: var(--space-6);
-      }
-      .chip {
-        min-height: 44px;
-        padding: var(--s-2) var(--s-4);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-pill);
-        background: var(--surface-raised);
-        font-size: var(--text-sm);
-        font-weight: 500;
-        color: var(--text-body);
-        cursor: pointer;
-        transition: all var(--transition);
-      }
-      .chip:hover {
-        border-color: var(--brand-primary);
-        color: var(--brand-primary);
-      }
-      .chip--active {
-        background: var(--brand-primary);
-        border-color: var(--brand-primary);
-        color: var(--text-inverse);
-      }
-    `,
-  ],
+  styles: [``],
 })
 export class ProjectsComponent {
   private readonly content = inject(PublicContentService);
@@ -127,16 +103,22 @@ export class ProjectsComponent {
   protected readonly loading = signal(true);
   protected readonly projects = signal<Project[]>([]);
   protected readonly categories = signal<ProjectCategory[]>([]);
-  protected readonly activeCategory = signal<number | null>(null);
+  protected readonly activeCategory = signal<string | null>(null);
+  protected readonly filters = computed(() => groupProjectCategories(this.categories()));
 
   protected readonly cards = computed<ContentCardData[]>(() =>
-    this.projects().map((project) => ({
+    filterProjects(
+      this.projects(),
+      this.filters().find((f) => f.key === this.activeCategory()),
+    ).map((project) => ({
       title: project.title,
       summary: project.shortDescription,
       ...withPhoto(project, project.title),
       link: `/projects/${project.slug}`,
       eyebrow: project.categoryName ?? 'Project',
-      status: project.status === 'ACTIVE' ? null : project.status,
+      status: project.status,
+      location: project.location,
+      ctaLabel: 'View project',
     })),
   );
 
@@ -144,7 +126,7 @@ export class ProjectsComponent {
     this.seo.apply({
       title: 'Projects',
       description:
-        'Active and completed education projects — where they are, what they cost and whether they are on track.',
+        'Explore published SDDO projects across Sindh, including their locations and status.',
       path: '/projects',
     });
     this.content
@@ -153,21 +135,17 @@ export class ProjectsComponent {
       .subscribe({
         next: (categories) => this.categories.set(categories),
       });
-    this.fetch(null);
+    this.fetch();
   }
 
-  selectCategory(id: number | null): void {
-    if (this.activeCategory() === id) {
-      return;
-    }
-    this.activeCategory.set(id);
-    this.fetch(id);
+  selectCategory(key: string | null): void {
+    this.activeCategory.set(key);
   }
 
-  private fetch(categoryId: number | null): void {
+  private fetch(): void {
     this.loading.set(true);
     this.content
-      .projects(categoryId ?? undefined)
+      .projects()
       .pipe(catchError(() => of([] as Project[])))
       .subscribe((projects) => {
         this.projects.set(projects);

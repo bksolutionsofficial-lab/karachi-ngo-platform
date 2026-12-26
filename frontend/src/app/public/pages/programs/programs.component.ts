@@ -27,13 +27,13 @@ import { withPhoto } from '../../utils/photo-fallback';
   template: `
     <app-page-hero
       eyebrow="Programmes"
-      title="The work, in detail"
-      subtitle="Each programme addresses one barrier that keeps children out of a good school — and is designed to be measured."
+      title="Our programmes"
+      subtitle="Explore education, skills, inclusion and community development programmes across Sindh."
     />
 
-    <div class="container section">
+    <div class="container section listing-section">
       @if (loading()) {
-        <div class="grid grid-3">
+        <div class="listing-grid">
           <app-skeleton height="19rem" radius="var(--radius-lg)" />
           <app-skeleton height="19rem" radius="var(--radius-lg)" />
           <app-skeleton height="19rem" radius="var(--radius-lg)" />
@@ -45,9 +45,13 @@ import { withPhoto } from '../../utils/photo-fallback';
           message="Our team is preparing programme details. Please check back, or contact us to learn what we are working on."
         />
       } @else {
-        <div class="grid grid-3 scroll-row">
-          @for (card of cards(); track card.link) {
-            <app-content-card [data]="card" />
+        <div class="listing-heading">
+          <h2>Explore programmes</h2>
+          <p class="listing-count" role="status">{{ cards().length }} programmes</p>
+        </div>
+        <div class="listing-grid">
+          @for (card of cards(); track card.link; let i = $index) {
+            <app-content-card [data]="card" [eager]="i < 3" />
           }
         </div>
       }
@@ -56,7 +60,7 @@ import { withPhoto } from '../../utils/photo-fallback';
     <div class="container">
       <app-cta-band
         eyebrow="Support"
-        title="Fund a programme, not a poster."
+        title="Support our programmes"
         body="Contributions are recorded against specific programme costs — teaching, materials and training."
       />
     </div>
@@ -79,7 +83,7 @@ export class ProgramsComponent {
       // icons, because no programme has a cover image yet.
       ...withPhoto(program, program.title),
       link: `/programs/${program.slug}`,
-      eyebrow: 'Programme',
+      ctaLabel: 'Learn more',
     })),
   );
 
@@ -87,7 +91,7 @@ export class ProgramsComponent {
     this.seo.apply({
       title: 'Programmes',
       description:
-        'Education programmes run by our team across Karachi — foundational literacy, teacher training, learning materials and school infrastructure.',
+        'Education, skills, inclusion and community development programmes across Sindh.',
       path: '/programs',
     });
     this.content

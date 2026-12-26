@@ -29,19 +29,19 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
   ],
   template: `
     <app-page-hero
-      eyebrow="Campaigns"
-      title="Fundraising with the lights on"
-      subtitle="Each campaign states its goal and what the money pays for. Progress counts verified contributions only."
+      [listing]="true"
+      title="Fundraising campaigns"
+      subtitle="Support published campaigns. Fundraising progress counts verified contributions only."
     />
 
-    <div class="container section">
+    <div class="container section listing-section">
       <app-alert class="campaigns__transparency" tone="info" title="How progress is calculated">
         A campaign's raised total includes only donations our finance team has verified. Pledges,
         unconfirmed transfers and anonymous notes are excluded until they are verified.
       </app-alert>
 
       @if (loading()) {
-        <div class="grid grid-3 campaigns__loading">
+        <div class="listing-grid campaigns__loading">
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
           <app-skeleton height="21rem" radius="var(--radius-lg)" />
@@ -55,17 +55,17 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       } @else {
         @if (active().length) {
           <h2 class="group-title">Open campaigns</h2>
-          <div class="grid grid-3">
-            @for (campaign of active(); track campaign.id) {
-              <app-campaign-card [campaign]="campaign" />
+          <div class="listing-grid">
+            @for (campaign of active(); track campaign.id; let i = $index) {
+              <app-campaign-card [campaign]="campaign" [eager]="i < 3" />
             }
           </div>
         }
         @if (closed().length) {
           <h2 class="group-title group-title--muted">Closed campaigns</h2>
-          <div class="grid grid-3">
-            @for (campaign of closed(); track campaign.id) {
-              <app-campaign-card [campaign]="campaign" />
+          <div class="listing-grid">
+            @for (campaign of closed(); track campaign.id; let i = $index) {
+              <app-campaign-card [campaign]="campaign" [eager]="i < 3" />
             }
           </div>
         }

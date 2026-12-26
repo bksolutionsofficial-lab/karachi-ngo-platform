@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { CardPhotoComponent } from '../card-photo/card-photo.component';
 import { BadgeComponent } from '../../../shared/components/badge/badge.component';
 
 export interface ContentCardData {
@@ -8,6 +9,10 @@ export interface ContentCardData {
   summary?: string | null;
   imageUrl?: string | null;
   imageAlt?: string | null;
+  fallbackImageUrl?: string | null;
+  fallbackImageAlt?: string | null;
+  illustrative?: boolean;
+  location?: string | null;
   link: string;
   eyebrow?: string | null;
   date?: string | null;
@@ -32,41 +37,25 @@ export interface ContentCardData {
 @Component({
   selector: 'app-content-card',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe, BadgeComponent],
+  imports: [RouterLink, DatePipe, BadgeComponent, CardPhotoComponent],
   template: `
     <article
       class="card"
       [class.card--interactive]="true"
       [class.card--horizontal]="layout() === 'horizontal'"
     >
-      <a class="card__media" [routerLink]="data().link" tabindex="-1" aria-hidden="true">
-        @if (data().imageUrl) {
-          <img
-            [src]="data().imageUrl!"
-            [alt]="data().imageAlt || ''"
-            loading="lazy"
-            decoding="async"
-            width="640"
-            height="420"
+      @if (data().imageUrl || data().fallbackImageUrl) {
+        <a class="card__media" [routerLink]="data().link" tabindex="-1" aria-hidden="true">
+          <app-card-photo
+            [url]="data().imageUrl ?? null"
+            [alt]="data().imageAlt ?? ''"
+            [fallback]="data().fallbackImageUrl ?? null"
+            [fallbackAlt]="data().fallbackImageAlt ?? ''"
+            [illustrative]="data().illustrative ?? false"
+            [eager]="eager()"
           />
-        } @else {
-          <span class="card__placeholder" aria-hidden="true">
-            <svg
-              viewBox="0 0 24 24"
-              width="28"
-              height="28"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.4"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
-            </svg>
-          </span>
-        }
-      </a>
+        </a>
+      }
 
       <div class="card__body">
         @if (data().eyebrow || data().date || data().status) {
@@ -86,6 +75,10 @@ export interface ContentCardData {
         <h3 class="card__title">
           <a [routerLink]="data().link">{{ data().title }}</a>
         </h3>
+
+        @if (data().location) {
+          <p class="card__location">{{ data().location }}</p>
+        }
 
         @if (data().summary) {
           <p class="card__text card__summary">{{ data().summary }}</p>
@@ -115,5 +108,5 @@ export class ContentCardComponent {
   readonly data = input.required<ContentCardData>();
   readonly layout = input<'vertical' | 'horizontal'>('vertical');
 
-  protected readonly hasImage = computed(() => !!this.data().imageUrl);
+  readonly eager = input(false);
 }

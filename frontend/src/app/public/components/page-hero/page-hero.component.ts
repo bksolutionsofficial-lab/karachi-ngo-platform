@@ -51,7 +51,11 @@ import {
         </div>
       </section>
     } @else {
-      <section class="page-hero" [class.page-hero--image]="!!imageUrl()">
+      <section
+        class="page-hero"
+        [class.page-hero--image]="!!imageUrl()"
+        [class.page-hero--listing]="listing()"
+      >
         @if (imageUrl()) {
           <img
             class="page-hero__image"
@@ -87,6 +91,7 @@ export class PageHeroComponent {
   readonly imageUrl = input<string | null>(null);
   readonly imageAlt = input('');
   readonly editorial = input(false);
+  readonly listing = input(false);
   readonly crumbs = input<Crumb[]>([]);
   readonly fallbackImageUrl = input<string | null>(null);
   readonly fallbackImageAlt = input('');

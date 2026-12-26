@@ -243,3 +243,24 @@
     transform: rotate(360deg);
   }
 }
+
+/* Avoid clipped labels and preserve keyboard focus on dark public CTA surfaces. */
+:host {
+  max-width: 100%;
+}
+.btn {
+  max-width: 100%;
+  min-width: 0;
+}
+.btn__label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+:host-context(.cta-band) .btn:focus-visible,
+:host-context(.section--inverse) .btn:focus-visible,
+:host-context(.page-hero--image) .btn:focus-visible {
+  outline-color: var(--color-gold);
+}
+:host-context(.card) .btn:focus-visible {
+  outline-color: var(--color-navy);
+}
