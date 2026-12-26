@@ -44,7 +44,7 @@
                 class="swiper-slide"
                 role="group"
                 aria-roledescription="slide"
-                [attr.aria-label]="(i + 1) + ' of ' + heroSlides().length"
+                [attr.aria-label]="i + 1 + ' of ' + heroSlides().length"
               >
                 <img
                   class="hero__image"
@@ -66,7 +66,9 @@
             type="button"
             class="hero__playback-toggle"
             aria-controls="hero-swiper"
-            [attr.aria-label]="heroManuallyPaused() ? 'Resume automatic slideshow' : 'Pause automatic slideshow'"
+            [attr.aria-label]="
+              heroManuallyPaused() ? 'Resume automatic slideshow' : 'Pause automatic slideshow'
+            "
             [attr.aria-pressed]="heroManuallyPaused()"
             (click)="toggleHeroAutoplay()"
           >
@@ -140,50 +142,48 @@
         <header class="programmes-head">
           <div>
             <h2 class="section-head__title" id="programs-title">Our educational programmes</h2>
-            <p class="section-head__note">
-              Explore the programmes currently published by SDDO.
-            </p>
+            <p class="section-head__note">Explore the programmes currently published by SDDO.</p>
           </div>
           <a class="link-arrow" routerLink="/programs">View all programmes</a>
         </header>
 
         <ul class="programs-track" role="list" aria-label="Programmes">
           @for (program of programCards(); track program.id) {
-              <li class="card program-card">
-                <a
-                  class="program-card__media"
-                  [routerLink]="['/programs', program.slug]"
-                  tabindex="-1"
-                  aria-hidden="true"
-                >
-                  <img
-                    [src]="programImage(program)"
-                    alt=""
-                    width="640"
-                    height="460"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  @if (!program.coverImageUrl) {
-                    <span class="program-card__image-note">Illustrative photo</span>
-                  }
+            <li class="card program-card">
+              <a
+                class="program-card__media"
+                [routerLink]="['/programs', program.slug]"
+                tabindex="-1"
+                aria-hidden="true"
+              >
+                <img
+                  [src]="programImage(program)"
+                  alt=""
+                  width="640"
+                  height="460"
+                  loading="lazy"
+                  decoding="async"
+                />
+                @if (!program.coverImageUrl) {
+                  <span class="program-card__image-note">Illustrative photo</span>
+                }
+              </a>
+              <div class="program-card__body">
+                <h3 class="program-card__title">
+                  <a [routerLink]="['/programs', program.slug]">{{ program.title }}</a>
+                </h3>
+                @if (program.shortDescription) {
+                  <p class="program-card__text">{{ program.shortDescription }}</p>
+                }
+                <a class="text-link" [routerLink]="['/programs', program.slug]">
+                  Learn more
+                  <span class="sr-only">about {{ program.title }}</span>
+                  <span aria-hidden="true">→</span>
                 </a>
-                <div class="program-card__body">
-                  <h3 class="program-card__title">
-                    <a [routerLink]="['/programs', program.slug]">{{ program.title }}</a>
-                  </h3>
-                  @if (program.shortDescription) {
-                    <p class="program-card__text">{{ program.shortDescription }}</p>
-                  }
-                  <a class="text-link" [routerLink]="['/programs', program.slug]">
-                    Learn more
-                    <span class="sr-only">about {{ program.title }}</span>
-                    <span aria-hidden="true">→</span>
-                  </a>
-                </div>
-              </li>
-            }
-          </ul>
+              </div>
+            </li>
+          }
+        </ul>
 
         <p class="section-foot section-foot--mobile">
           <a class="link-arrow" routerLink="/programs">All programmes</a>
@@ -301,7 +301,6 @@
     </section>
   }
 
-
   <!-- Verified impact measures, shown only when published records exist. -->
   @if (hasMetrics()) {
     <section class="impact" aria-labelledby="impact-title">
@@ -310,7 +309,8 @@
           <p class="eyebrow">Published measures</p>
           <h2 class="impact__title" id="impact-title">Our impact, in published figures.</h2>
           <p class="impact__note">
-            Figures appear here only when they are available in the organization’s published records.
+            Figures appear here only when they are available in the organization’s published
+            records.
           </p>
         </div>
 
@@ -330,7 +330,6 @@
       </div>
     </section>
   }
-
 
   <!-- =============================================================== 6. CAMPAIGNS -->
   @if (campaignCards().length) {
@@ -424,7 +423,9 @@
       <header class="section-head section-head--row transparency__header">
         <div>
           <p class="eyebrow">Transparency</p>
-          <h2 class="section-head__title" id="transparency-title">Transparency and accountability</h2>
+          <h2 class="section-head__title" id="transparency-title">
+            Transparency and accountability
+          </h2>
         </div>
       </header>
 
@@ -439,7 +440,9 @@
             @if (!reportItems().length) {
               <p class="transparency-card__status">No reports have been published yet.</p>
             }
-            <a class="text-link" routerLink="/annual-reports">View annual reports <span aria-hidden="true">→</span></a>
+            <a class="text-link" routerLink="/annual-reports"
+              >View annual reports <span aria-hidden="true">→</span></a
+            >
           </div>
         </li>
         <li class="transparency-card">
@@ -449,7 +452,9 @@
           <div class="transparency-card__content">
             <h3>Financial Transparency</h3>
             <p>View financial documents made available for publication.</p>
-            <a class="text-link" routerLink="/financial-transparency">View published documents <span aria-hidden="true">→</span></a>
+            <a class="text-link" routerLink="/financial-transparency"
+              >View published documents <span aria-hidden="true">→</span></a
+            >
           </div>
         </li>
       </ul>

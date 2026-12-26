@@ -95,12 +95,12 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
       @if (activeImage()) {
         <figure class="lightbox">
           <img
-          [src]="activeImage()!.url"
-          [alt]="activeImage()!.altText || ''"
-          width="1600"
-          height="1200"
-          decoding="async"
-        />
+            [src]="activeImage()!.url"
+            [alt]="activeImage()!.altText || ''"
+            width="1600"
+            height="1200"
+            decoding="async"
+          />
           @if (activeImage()!.caption) {
             <figcaption>{{ activeImage()!.caption }}</figcaption>
           }

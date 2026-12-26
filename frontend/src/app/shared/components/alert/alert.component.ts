@@ -25,7 +25,12 @@ export type AlertTone = 'info' | 'success' | 'warning' | 'danger';
         <div class="alert__content"><ng-content /></div>
       </div>
       @if (dismissible()) {
-        <button type="button" class="icon-btn alert__close" aria-label="Dismiss" (click)="dismiss.emit()">
+        <button
+          type="button"
+          class="icon-btn alert__close"
+          aria-label="Dismiss"
+          (click)="dismiss.emit()"
+        >
           <span aria-hidden="true">×</span>
         </button>
       }

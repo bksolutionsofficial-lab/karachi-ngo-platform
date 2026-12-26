@@ -37,7 +37,6 @@ import { PHOTO, PHOTO_ALT, fallbackPhoto, withPhoto } from '../../utils/photo-fa
 /** Approved image fallbacks for a CMS hero without an uploaded image. */
 const HERO_PHOTO_SET = [PHOTO.hero, PHOTO.girls, PHOTO.training];
 
-
 interface HeroContent {
   eyebrow: string;
   title: string;
@@ -74,14 +73,7 @@ interface StoryQuote {
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [
-    RouterLink,
-    DatePipe,
-    DecimalPipe,
-    ButtonComponent,
-    SkeletonComponent,
-    IconComponent,
-  ],
+  imports: [RouterLink, DatePipe, DecimalPipe, ButtonComponent, SkeletonComponent, IconComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
@@ -122,7 +114,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   /** All enabled, titled CMS HERO rows, ordered as configured by the editor. */
   protected readonly heroSlides = computed<HeroSlide[]>(() => {
     const configured = this.sections()
-      .filter((section) => section.sectionType === 'HERO' && section.enabled && !!section.title?.trim())
+      .filter(
+        (section) => section.sectionType === 'HERO' && section.enabled && !!section.title?.trim(),
+      )
       .sort((a, b) => a.sortOrder - b.sortOrder);
 
     if (!configured.length) {
@@ -201,7 +195,9 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
     const section = event.currentTarget as HTMLElement;
     const next = event.relatedTarget;
     this.focusPausesHero =
-      next instanceof HTMLElement && section.contains(next) && !next.closest('.hero__playback-toggle');
+      next instanceof HTMLElement &&
+      section.contains(next) &&
+      !next.closest('.hero__playback-toggle');
     this.updateHeroAutoplay();
   }
 

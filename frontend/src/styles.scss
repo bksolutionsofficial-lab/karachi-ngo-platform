@@ -91,10 +91,26 @@ h4 {
 }
 
 /* Semantic levels establish consistent defaults while component classes may refine roles. */
-:root body h1[class] { font-size: var(--fs-h1); font-weight: 800; line-height: var(--line-page-title); }
-:root body h2[class] { font-size: var(--fs-h2); font-weight: 750; line-height: var(--line-section-title); }
-:root body h3[class] { font-size: var(--fs-h3); font-weight: 700; line-height: var(--line-subsection); }
-:root body h4[class] { font-size: var(--fs-h4); font-weight: 700; line-height: var(--line-card-title); }
+:root body h1[class] {
+  font-size: var(--fs-h1);
+  font-weight: 800;
+  line-height: var(--line-page-title);
+}
+:root body h2[class] {
+  font-size: var(--fs-h2);
+  font-weight: 750;
+  line-height: var(--line-section-title);
+}
+:root body h3[class] {
+  font-size: var(--fs-h3);
+  font-weight: 700;
+  line-height: var(--line-subsection);
+}
+:root body h4[class] {
+  font-size: var(--fs-h4);
+  font-weight: 700;
+  line-height: var(--line-card-title);
+}
 
 /* Compact titles inside constrained supporting layouts and content cards. */
 :root body aside :is(h2, h3)[class] {
@@ -102,7 +118,9 @@ h4 {
   line-height: var(--line-card-title);
 }
 
-:root body h3:is(
+:root
+  body
+  h3:is(
     .program-card__title,
     .news-card__title,
     .project-card__title,
@@ -295,20 +313,14 @@ textarea {
 /* ---------- layout helpers ---------- */
 /* The container width includes its responsive gutter and remains a single centered box. */
 .container {
-  width: min(
-    var(--container-max),
-    calc(100% - var(--container-gutter) - var(--container-gutter))
-  );
+  width: min(var(--container-max), calc(100% - var(--container-gutter) - var(--container-gutter)));
   max-width: var(--container-max);
   min-width: 0;
   margin-inline: auto;
 }
 
 .container--narrow {
-  width: min(
-    var(--content-narrow),
-    calc(100% - var(--container-gutter) - var(--container-gutter))
-  );
+  width: min(var(--content-narrow), calc(100% - var(--container-gutter) - var(--container-gutter)));
   max-width: var(--content-narrow);
   min-width: 0;
   margin-inline: auto;
