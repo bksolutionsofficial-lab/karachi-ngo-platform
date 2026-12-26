@@ -14,6 +14,7 @@ const footerTs = read('../src/app/public/layout/public-layout.component.ts');
 const settings = read('../src/app/core/services/settings.service.ts');
 const paletteMigration = read('../../backend/src/main/resources/db/migration/V17__set_sddo_canonical_palette.sql');
 const sddoContentMigration = read('../../backend/src/main/resources/db/migration/V19__refresh_sddo_program_and_project_content.sql');
+const partnerContentMigration = read('../../backend/src/main/resources/db/migration/V20__refresh_partner_page_from_profile.sql');
 
 const failures = [];
 const expect = (condition, message) => {
@@ -105,6 +106,8 @@ expect(/\.hero__image\s*\{[^}]*object-fit:\s*cover/s.test(homeStyles), 'Hero ima
 expect(/title = 'About SDDO'[\s\S]*?subtitle = 'A community-rooted organization working with underserved communities across Sindh\.'/s.test(sddoContentMigration), 'About page should use a concise title and summary from the SDDO profile.');
 expect(['aaltp-umerkot-kunri', 'arb-school-system-karachi', 'assistive-devices-cm-fund', 'nfe-centres-umerkot', 'nfe-centres-tharparkar', 'computer-lab-arb-sindh-bank', 'dems-study-unesco-iiep-mofept', 'arb-school-umerkot-enrollment-2025', 'flood-response-awaz-cds', 'middle-high-school-program-sef', 'bbsydp-youth-development'].every((slug) => sddoContentMigration.includes(`'${slug}'`)), 'Projects listed in the supplied SDDO profile must be published from the existing projects page.');
 expect(/SET publish_status = 'DRAFT'[\s\S]*?WHERE slug = 'scholarship-cycle'/s.test(sddoContentMigration), 'The generic scholarship seed project must no longer appear as a real SDDO project.');
+expect(/title = 'Partner with SDDO'[\s\S]*?WHERE slug = 'become-a-partner'/s.test(partnerContentMigration), 'The existing partner page must use SDDO profile content.');
+expect(/does not mean every relationship is current, funded or a formal institutional partnership/i.test(partnerContentMigration), 'Partner names must be qualified according to the source profile’s verification caution.');
 expect(/app-alert\.campaigns__transparency\s*\{[^}]*margin-block-end:\s*var\(--s-8\)/s.test(campaignsTs), 'Campaign transparency alert must be separated from the campaign list heading.');
 expect(/\.group-title\s*\{[^}]*margin:\s*0 0 var\(--s-4\)/s.test(campaignsTs), 'Campaign headings must have clear spacing before their cards.');
 expect(/:host-context\(\.involve\) \.btn--accent\s*\{[^}]*background:\s*var\(--color-navy\)[^}]*color:\s*var\(--color-on-dark\)/s.test(buttons), 'Donate in the gold involvement band must use a visible navy button, not gold-on-gold.');
