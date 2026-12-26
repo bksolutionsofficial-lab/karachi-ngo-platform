@@ -8,7 +8,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [CmsPageComponent, CtaBandComponent],
   template: `
-    <app-cms-page slug="become-a-partner" />
+    <app-cms-page slug="become-a-partner" [editorial]="true" />
     <div class="container">
       <app-cta-band
         eyebrow="Start a conversation"

@@ -1,38 +1,82 @@
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, input, signal } from '@angular/core';
+import {
+  BreadcrumbComponent,
+  Crumb,
+} from '../../../shared/components/breadcrumb/breadcrumb.component';
 
-/**
- * Standard inner-page hero: editorial title block over an optional image.
- * Keeps every inner page visually consistent without duplicating markup.
- */
+/** Inner-page hero; editorial pages opt into a compact split photograph layout. */
 @Component({
   selector: 'app-page-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [BreadcrumbComponent],
   template: `
-    <section class="page-hero" [class.page-hero--image]="!!imageUrl()">
-      @if (imageUrl()) {
-        <img
-          class="page-hero__image"
-          [src]="imageUrl()!"
-          [alt]="imageAlt()"
-          width="1600"
-          height="900"
-          loading="eager"
-          fetchpriority="high"
-          decoding="async"
-        />
-        <div class="page-hero__wash" aria-hidden="true"></div>
-      }
-      <div class="container page-hero__inner">
-        @if (eyebrow()) {
-          <p class="eyebrow">{{ eyebrow() }}</p>
-        }
-        <h1 class="page-hero__title">{{ title() }}</h1>
-        @if (subtitle()) {
-          <p class="page-hero__subtitle">{{ subtitle() }}</p>
-        }
-        <div class="page-hero__actions"><ng-content /></div>
+    @if (crumbs().length) {
+      <div class="page-container page-hero__trail">
+        <app-breadcrumb [items]="crumbs()" />
       </div>
-    </section>
+    }
+    @if (editorial()) {
+      <section class="page-hero-editorial section--inverse">
+        <div
+          class="page-container page-hero-editorial__grid"
+          [class.page-hero-editorial__grid--text]="!resolvedImage()"
+        >
+          <div class="page-hero-editorial__copy">
+            @if (eyebrow()) {
+              <p class="eyebrow">{{ eyebrow() }}</p>
+            }
+            <h1 class="page-hero-editorial__title">{{ title() }}</h1>
+            @if (subtitle()) {
+              <p class="page-hero-editorial__subtitle">{{ subtitle() }}</p>
+            }
+            <div class="page-hero__actions"><ng-content select="[editorial-actions]" /></div>
+          </div>
+          @if (resolvedImage(); as image) {
+            <figure class="page-hero-editorial__figure">
+              <img
+                [src]="image"
+                [alt]="illustrative() ? fallbackImageAlt() : imageAlt()"
+                width="800"
+                height="600"
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+                (error)="onImageError(image)"
+              />
+              @if (illustrative()) {
+                <figcaption>Illustrative photograph</figcaption>
+              }
+            </figure>
+          }
+        </div>
+      </section>
+    } @else {
+      <section class="page-hero" [class.page-hero--image]="!!imageUrl()">
+        @if (imageUrl()) {
+          <img
+            class="page-hero__image"
+            [src]="imageUrl()!"
+            [alt]="imageAlt()"
+            width="1600"
+            height="900"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+          <div class="page-hero__wash" aria-hidden="true"></div>
+        }
+        <div class="container page-hero__inner">
+          @if (eyebrow()) {
+            <p class="eyebrow">{{ eyebrow() }}</p>
+          }
+          <h1 class="page-hero__title">{{ title() }}</h1>
+          @if (subtitle()) {
+            <p class="page-hero__subtitle">{{ subtitle() }}</p>
+          }
+          <div class="page-hero__actions"><ng-content /></div>
+        </div>
+      </section>
+    }
   `,
   styleUrl: './page-hero.component.scss',
 })
@@ -42,4 +86,27 @@ export class PageHeroComponent {
   readonly subtitle = input('');
   readonly imageUrl = input<string | null>(null);
   readonly imageAlt = input('');
+  readonly editorial = input(false);
+  readonly crumbs = input<Crumb[]>([]);
+  readonly fallbackImageUrl = input<string | null>(null);
+  readonly fallbackImageAlt = input('');
+
+  private readonly failedImages = signal<ReadonlySet<string>>(new Set());
+  protected readonly resolvedImage = computed(() => {
+    const original = this.imageUrl();
+    const fallback = this.fallbackImageUrl();
+    const failed = this.failedImages();
+    if (original && !failed.has(original)) return original;
+    return fallback && !failed.has(fallback) ? fallback : null;
+  });
+  protected readonly illustrative = computed(
+    () =>
+      !!this.resolvedImage() &&
+      this.resolvedImage() === this.fallbackImageUrl() &&
+      this.resolvedImage() !== this.imageUrl(),
+  );
+
+  protected onImageError(url: string): void {
+    this.failedImages.update((images) => new Set([...images, url]));
+  }
 }
