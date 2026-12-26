@@ -10,14 +10,7 @@ import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 export type ButtonVariant =
-  | 'primary'
-  | 'secondary'
-  | 'accent'
-  | 'outline'
-  | 'ghost'
-  | 'ghost-light'
-  | 'danger'
-  | 'quiet';
+  'primary' | 'secondary' | 'accent' | 'outline' | 'ghost' | 'ghost-light' | 'danger' | 'quiet';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 /**

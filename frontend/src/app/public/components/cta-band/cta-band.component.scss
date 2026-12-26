@@ -12,7 +12,6 @@
   color: var(--text-inverse);
 }
 
-
 .cta-band__inner {
   position: relative;
   z-index: 1;
@@ -55,7 +54,6 @@
   flex-wrap: wrap;
   gap: var(--space-3);
 }
-
 
 @media (max-width: 860px) {
   .cta-band__actions {

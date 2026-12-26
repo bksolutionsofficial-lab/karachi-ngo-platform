@@ -40,7 +40,6 @@
   gap: var(--s-2);
 }
 
-
 .hero__title {
   margin: var(--s-4) 0 0;
   font-family: var(--font-head);
@@ -612,7 +611,6 @@
   .impact__value {
     font-size: var(--fs-h2);
   }
-
 }
 
 /* Smallest phones (320px): one statistic per row so the labels never hyphenate
@@ -654,7 +652,6 @@
   color: var(--text-inverse);
 }
 
-
 .hero__inner {
   grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
   align-items: stretch;
@@ -674,7 +671,6 @@
 .hero__eyebrow {
   color: var(--text-inverse-muted);
 }
-
 
 .hero__title {
   margin-top: 12px;
@@ -1173,7 +1169,6 @@
   }
 }
 
-
 /* Targeted SDDO finishing pass: an image-led CMS carousel, restrained surfaces, and
    consistent card and CTA geometry. These last rules intentionally supersede legacy
    handoff declarations above without changing page structure or CMS content. */
@@ -1200,7 +1195,6 @@
   font-weight: 600;
   letter-spacing: 0.09em;
 }
-
 
 .hero__title {
   margin-top: 16px;
@@ -1293,7 +1287,9 @@
   opacity: 0;
   pointer-events: none;
   transform: translateY(-4px);
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
 }
 
 .hero__playback-toggle:focus-visible {

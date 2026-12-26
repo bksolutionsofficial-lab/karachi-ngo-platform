@@ -18,10 +18,7 @@
 
 /* The container every page uses. Defined once; pages must not redefine it. */
 .page-container {
-  width: min(
-    var(--container-max),
-    calc(100% - var(--container-gutter) - var(--container-gutter))
-  );
+  width: min(var(--container-max), calc(100% - var(--container-gutter) - var(--container-gutter)));
   max-width: var(--container-max);
   min-width: 0;
   margin-inline: auto;

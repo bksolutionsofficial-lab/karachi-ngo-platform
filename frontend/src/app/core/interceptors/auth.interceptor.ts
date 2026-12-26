@@ -44,11 +44,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
         return throwError(() => error);
       }
       const requestPath = req.url.replace(environment.apiBaseUrl, '');
-      if (
-        requestPath.endsWith(REFRESH_URL) ||
-        requestPath.endsWith('/auth/login') ||
-        !token
-      ) {
+      if (requestPath.endsWith(REFRESH_URL) || requestPath.endsWith('/auth/login') || !token) {
         return throwError(() => error);
       }
       return handleUnauthorized(withCsrf, next, store, auth, router);

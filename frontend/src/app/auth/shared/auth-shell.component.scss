@@ -5,8 +5,7 @@
   min-height: 100vh;
   min-height: 100svh;
   background:
-    radial-gradient(ellipse at 85% 10%, rgb(30 95 154 / 5%), transparent 34rem),
-    var(--surface-page);
+    radial-gradient(ellipse at 85% 10%, rgb(30 95 154 / 5%), transparent 34rem), var(--surface-page);
   color: var(--auth-ink);
   font-family: var(--font-body);
 }
@@ -166,7 +165,9 @@
   border: 1px solid #e5e9ee;
   border-radius: 1.25rem;
   background: #fff;
-  box-shadow: 0 20px 55px rgb(28 48 68 / 8%), 0 2px 8px rgb(28 48 68 / 3%);
+  box-shadow:
+    0 20px 55px rgb(28 48 68 / 8%),
+    0 2px 8px rgb(28 48 68 / 3%);
 }
 
 .auth__title {
