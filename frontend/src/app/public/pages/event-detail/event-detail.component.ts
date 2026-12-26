@@ -12,7 +12,7 @@ import { PublicContentService } from '../../../core/services/public-content.serv
 import { SeoService } from '../../../core/services/seo.service';
 import { EventItem } from '../../../core/models/content.models';
 import { PageHeroComponent } from '../../components/page-hero/page-hero.component';
-import { RichTextComponent } from '../../components/rich-text/rich-text.component';
+import { EditorialBodyComponent } from '../../components/editorial-body/editorial-body.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { DetailLayoutComponent } from '../../components/detail-layout/detail-layout.component';
@@ -23,7 +23,7 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
     PageHeroComponent,
-    RichTextComponent,
+    EditorialBodyComponent,
     SkeletonComponent,
     NotFoundComponent,
     DetailLayoutComponent,
@@ -40,85 +40,26 @@ import { DetailLayoutComponent } from '../../components/detail-layout/detail-lay
         [subtitle]="event()!.locationName ?? ''"
         [imageUrl]="event()!.coverImageUrl"
         [imageAlt]="event()!.title"
+        [editorial]="true"
+        [crumbs]="crumbs()"
       />
       <app-detail-layout
-        [crumbs]="crumbs()"
-        ctaTitle="Attend this event"
-        ctaBody="Registration is handled by our team. Places are confirmed by email."
+        [ctaTitle]="past() ? 'Event concluded' : 'Attend this event'"
+        [ctaBody]="
+          past()
+            ? 'See our events page for other opportunities.'
+            : 'Use the registration link if provided, or contact our team for details.'
+        "
         [actions]="actions()"
         factsTitle="When and where"
         [facts]="facts()"
         backLink="/events"
         backLabel="All events"
       >
-        <app-rich-text [content]="event()!.descriptionHtml" />
+        <app-editorial-body [content]="event()!.descriptionHtml" />
       </app-detail-layout>
     }
   `,
-  styles: [
-    `
-      .layout {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 20rem;
-        gap: var(--s-12);
-        align-items: start;
-      }
-      .layout__aside {
-        position: sticky;
-        top: 6.5rem;
-      }
-      .details {
-        display: grid;
-        gap: var(--space-4);
-        padding: var(--space-5);
-        background: var(--surface-raised);
-        border: 1px solid var(--border-subtle);
-        border-radius: var(--radius-card);
-      }
-      .details__title {
-        margin: 0;
-        font-size: var(--fs-h4);
-      }
-      .details__list {
-        margin: 0;
-        display: grid;
-        gap: var(--space-3);
-      }
-      .details__list > div {
-        display: grid;
-        gap: var(--s-1);
-      }
-      .details__list dt {
-        font-size: var(--text-xs);
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--text-faint);
-      }
-      .details__list dd {
-        margin: 0;
-        font-size: var(--text-sm);
-        color: var(--text-heading);
-        line-height: 1.5;
-      }
-      .back {
-        font-size: var(--text-sm);
-        color: var(--text-muted);
-        text-decoration: none;
-      }
-      .back:hover {
-        color: var(--brand-primary);
-      }
-      @media (max-width: 900px) {
-        .layout {
-          grid-template-columns: 1fr;
-        }
-        .layout__aside {
-          position: static;
-        }
-      }
-    `,
-  ],
 })
 export class EventDetailComponent {
   private readonly content = inject(PublicContentService);
@@ -136,9 +77,14 @@ export class EventDetailComponent {
     { label: this.event()?.title ?? 'Event' },
   ]);
 
-  protected readonly actions = computed(() => {
+  protected readonly past = computed(() => {
     const event = this.event();
-    return event?.registrationUrl
+    return !!event && new Date(event.endsAt ?? event.startsAt).getTime() < Date.now();
+  });
+
+  protected readonly actions = computed(() => {
+    if (this.past()) return [{ label: 'View other events', link: '/events' }];
+    return this.safeRegistrationUrl()
       ? [{ label: 'Register for this event', link: this.safeRegistrationUrl() }]
       : [{ label: 'Ask about this event', link: '/contact' }];
   });
@@ -172,7 +118,12 @@ export class EventDetailComponent {
   /** Only http(s) URLs are rendered as registration links, blocking javascript: URLs. */
   protected safeRegistrationUrl(): string {
     const url = this.event()?.registrationUrl ?? '';
-    return /^https?:\/\//i.test(url) ? url : '';
+    try {
+      const parsed = new URL(url);
+      return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : '';
+    } catch {
+      return '';
+    }
   }
 
   constructor() {
@@ -181,6 +132,8 @@ export class EventDetailComponent {
       if (!slug) {
         return;
       }
+      this.loading.set(true);
+      this.missing.set(false);
       this.content
         .event(slug)
         .pipe(catchError(() => of(null)))

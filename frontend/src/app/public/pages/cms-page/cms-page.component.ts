@@ -1,5 +1,13 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  signal,
+} from '@angular/core';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -30,7 +38,7 @@ import { NotFoundComponent } from '../not-found/not-found.component';
   ],
   template: `
     @if (loading()) {
-      <div class="container section" aria-busy="true">
+      <div [class.container]="!embedded()" [class.section]="!embedded()" aria-busy="true">
         <app-skeleton height="2.5rem" width="min(20rem, 100%)" />
         <div class="cms-skeleton">
           <app-skeleton height="1rem" />
@@ -40,22 +48,28 @@ import { NotFoundComponent } from '../not-found/not-found.component';
         </div>
       </div>
     } @else if (missing()) {
-      <app-not-found />
+      @if (embedded()) {
+        <p class="cms-empty">Further information will be published here when available.</p>
+      } @else {
+        <app-not-found />
+      }
     } @else {
-      <app-page-hero
-        [title]="page()!.title"
-        [subtitle]="page()!.subtitle ?? page()!.excerpt ?? ''"
-        [imageUrl]="page()!.heroImageUrl"
-        [imageAlt]="page()!.title"
-        [editorial]="editorial()"
-        [crumbs]="editorial() ? [{ label: 'Home', link: '/' }, { label: page()!.title }] : []"
-        [fallbackImageUrl]="profilePhoto"
-        [fallbackImageAlt]="profilePhotoAlt"
-      />
-      <div class="container section">
+      @if (!embedded()) {
+        <app-page-hero
+          [title]="page()!.title"
+          [subtitle]="page()!.subtitle ?? page()!.excerpt ?? ''"
+          [imageUrl]="page()!.heroImageUrl"
+          [imageAlt]="page()!.title"
+          [editorial]="editorial()"
+          [crumbs]="editorial() ? [{ label: 'Home', link: '/' }, { label: page()!.title }] : []"
+          [fallbackImageUrl]="profilePhoto()"
+          [fallbackImageAlt]="profilePhotoAlt"
+        />
+      }
+      <div [class.container]="!embedded()" [class.section]="!embedded()">
         <div class="cms-body" [class.prose]="!editorial()">
           @if (editorial()) {
-            <app-editorial-body [content]="page()!.contentHtml" [profile]="true" />
+            <app-editorial-body [content]="page()!.contentHtml" [profile]="!embedded()" />
           } @else {
             <app-rich-text [content]="page()!.contentHtml" />
           }
@@ -73,6 +87,12 @@ import { NotFoundComponent } from '../not-found/not-found.component';
   `,
   styles: [
     `
+      .cms-empty {
+        padding: var(--space-5);
+        border: var(--card-border);
+        border-radius: var(--radius-card);
+        color: var(--text-muted);
+      }
       .cms-skeleton {
         display: grid;
         gap: var(--s-3);
@@ -100,7 +120,10 @@ export class CmsPageComponent {
   /** Bound from the route via withComponentInputBinding. */
   readonly slug = input<string>('');
   readonly editorial = input(false);
-  protected readonly profilePhoto = PHOTO.community;
+  readonly embedded = input(false);
+  protected readonly profilePhoto = computed(() =>
+    this.slug() === 'our-team' ? null : PHOTO.community,
+  );
   protected readonly profilePhotoAlt = PHOTO_ALT[PHOTO.community];
 
   protected readonly loading = signal(true);
@@ -136,13 +159,14 @@ export class CmsPageComponent {
           return;
         }
         this.page.set(page);
-        this.seo.apply({
-          title: page.seoTitle || page.title,
-          description: page.seoDescription ?? page.excerpt ?? '',
-          image: page.ogImageUrl ?? page.heroImageUrl,
-          path: `/${slug}`,
-          noIndex: page.noIndex,
-        });
+        if (!this.embedded())
+          this.seo.apply({
+            title: page.seoTitle || page.title,
+            description: page.seoDescription ?? page.excerpt ?? '',
+            image: page.ogImageUrl ?? page.heroImageUrl,
+            path: `/${slug}`,
+            noIndex: page.noIndex,
+          });
       });
   }
 }

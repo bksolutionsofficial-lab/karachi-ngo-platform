@@ -209,3 +209,30 @@ app-alert {
     position: static;
   }
 }
+
+.contact-layout__form {
+  min-width: 0;
+  padding: clamp(16px, 3vw, 32px);
+  background: var(--surface-raised);
+  border: var(--card-border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--card-shadow);
+}
+.form-heading {
+  font-size: clamp(24px, 3vw, 32px);
+}
+.info-card {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 620px) {
+  .contact-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .form-actions app-button {
+    width: 100%;
+  }
+  .form-actions app-button ::ng-deep button {
+    width: 100%;
+  }
+}

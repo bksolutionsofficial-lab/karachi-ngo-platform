@@ -18,7 +18,6 @@ import { PageHeroComponent } from '../../components/page-hero/page-hero.componen
 import { RichTextComponent } from '../../components/rich-text/rich-text.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
-import { BreadcrumbComponent } from '../../../shared/components/breadcrumb/breadcrumb.component';
 import { NotFoundComponent } from '../not-found/not-found.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 
@@ -33,7 +32,6 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
     RichTextComponent,
     CtaBandComponent,
     SkeletonComponent,
-    BreadcrumbComponent,
     NotFoundComponent,
     ButtonComponent,
   ],
@@ -51,11 +49,12 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         [subtitle]="article()!.excerpt ?? ''"
         [imageUrl]="article()!.coverImageUrl"
         [imageAlt]="article()!.title"
+        [editorial]="true"
+        [crumbs]="crumbs()"
       />
 
       <div class="container section">
         <article class="article">
-          <app-breadcrumb [items]="crumbs()" />
           <header class="article__meta">
             @if (article()!.authorName) {
               <span>By {{ article()!.authorName }}</span>
@@ -76,7 +75,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
             <ul class="article__tags" aria-label="Article tags">
               @for (tag of tags(); track tag) {
                 <li>
-                  <a [routerLink]="['/news']" [queryParams]="{ tag }">{{ tag }}</a>
+                  <span>{{ tag }}</span>
                 </li>
               }
             </ul>
@@ -104,7 +103,12 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
   styles: [
     `
       .article {
-        max-width: 44rem;
+        max-width: 49rem;
+        padding: clamp(16px, 4vw, 40px);
+        background: var(--surface-raised);
+        border: var(--card-border);
+        border-radius: var(--radius-card);
+        overflow-wrap: anywhere;
         margin-inline: auto;
       }
       .article__meta {
@@ -126,7 +130,7 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         padding: 0;
         list-style: none;
       }
-      .article__tags a {
+      .article__tags span {
         display: inline-block;
         padding: var(--s-1) var(--s-3);
         border-radius: var(--radius-pill);
@@ -135,10 +139,6 @@ import { ButtonComponent } from '../../../shared/components/button/button.compon
         font-weight: 600;
         color: var(--text-body);
         text-decoration: none;
-      }
-      .article__tags a:hover {
-        background: var(--brand-primary-soft);
-        color: var(--brand-primary-strong);
       }
       .article__nav {
         display: flex;
@@ -200,6 +200,9 @@ export class ArticleDetailComponent {
       if (!slug) {
         return;
       }
+      this.loading.set(true);
+      this.missing.set(false);
+      this.shareNote.set('');
       this.content
         .article(slug)
         .pipe(catchError(() => of(null)))
