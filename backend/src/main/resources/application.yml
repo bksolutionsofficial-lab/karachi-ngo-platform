@@ -198,3 +198,4 @@ logging:
   level:
     root: WARN
     com.ngo.platform: INFO
+    org.flywaydb: INFO
