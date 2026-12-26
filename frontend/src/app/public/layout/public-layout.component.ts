@@ -60,6 +60,10 @@ export class PublicLayoutComponent {
   );
 
   protected readonly settings = this.settingsService.settings;
+  protected readonly brandName = computed(
+    () => this.settings().siteName.trim() || 'Sindh Desert Development Organization',
+  );
+  protected readonly brandShort = computed(() => this.settings().shortName.trim() || 'SDDO');
   protected readonly year = new Date().getFullYear();
 
   /** Only top-level visible items; children render as a dropdown group. */

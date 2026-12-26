@@ -10,9 +10,14 @@
 
   <div class="header-bar">
     <div class="header-container header-bar__inner">
-      <a routerLink="/" class="brand" (click)="closeMenu()" aria-label="Home">
+      <a
+        routerLink="/"
+        class="brand"
+        (click)="closeMenu()"
+        [attr.aria-label]="brandName() + ' — Home'"
+      >
         @if (settings().logoUrl) {
-          <img class="brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
+          <img class="brand__logo" [src]="settings().logoUrl" [alt]="brandName()" />
         } @else {
           <!--
             The badge, as an <img> rather than inline SVG: it is 13kB of geometry (the Sindh
@@ -25,14 +30,14 @@
           <img
             class="brand__badge"
             src="brand/badge.svg"
-            [alt]="settings().siteName"
+            [alt]="brandName()"
             width="42"
             height="42"
           />
         }
         <span class="brand__text">
-          <span class="brand__name">{{ settings().siteName }}</span>
-          <span class="brand__short" aria-hidden="true">SDDO</span>
+          <span class="brand__name">{{ brandName() }}</span>
+          <span class="brand__short" aria-hidden="true">{{ brandShort() }}</span>
           @if (settings().tagline) {
             <span class="brand__tagline">{{ settings().tagline }}</span>
           }
@@ -106,21 +111,26 @@
   >
     <nav aria-label="Mobile" (click)="$event.stopPropagation()">
       <div class="mobile-nav__header">
-        <a routerLink="/" class="brand" (click)="closeMenu()" aria-label="Home">
+        <a
+          routerLink="/"
+          class="brand"
+          (click)="closeMenu()"
+          [attr.aria-label]="brandName() + ' — Home'"
+        >
           @if (settings().logoUrl) {
-            <img class="brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
+            <img class="brand__logo" [src]="settings().logoUrl" [alt]="brandName()" />
           } @else {
             <img
               class="brand__badge"
               src="brand/badge.svg"
-              [alt]="settings().siteName"
+              [alt]="brandName()"
               width="42"
               height="42"
             />
           }
           <span class="brand__text">
-            <span class="brand__name">{{ settings().siteName }}</span>
-            <span class="brand__short" aria-hidden="true">SDDO</span>
+            <span class="brand__name">{{ brandName() }}</span>
+            <span class="brand__short" aria-hidden="true">{{ brandShort() }}</span>
           </span>
         </a>
         <button
@@ -175,7 +185,7 @@
     <div class="footer-grid">
       <div class="footer-brand">
         @if (settings().logoUrl) {
-          <img class="footer-brand__logo" [src]="settings().logoUrl" [alt]="settings().siteName" />
+          <img class="footer-brand__logo" [src]="settings().logoUrl" [alt]="brandName()" />
         } @else {
           <!-- The same badge as the header, on the footer's deep ground. It is a blue disc
                against a teal one, so it sits on a cream circle rather than floating: without
@@ -185,7 +195,7 @@
             <img src="brand/badge.svg" alt="" width="56" height="56" />
           </span>
         }
-        <p class="footer-brand__name">{{ settings().siteName }}</p>
+        <p class="footer-brand__name">{{ brandName() }}</p>
         @if (footerAbout()) {
           <p class="footer-brand__about">{{ footerAbout() }}</p>
         }

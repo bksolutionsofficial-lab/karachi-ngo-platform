@@ -664,12 +664,12 @@
   }
 }
 
-@media (max-width: 380px) {
-  .brand__name {
+@media (max-width: 620px) {
+  .header-bar .brand__name {
     display: none;
   }
 
-  .brand__short {
+  .header-bar .brand__short {
     display: inline;
   }
 }
