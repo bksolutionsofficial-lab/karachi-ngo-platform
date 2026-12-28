@@ -121,3 +121,13 @@ app-editorial-body {
   display: grid;
   gap: var(--s-4);
 }
+
+@media (min-width: 601px) {
+  .editorial-body--profile .editorial-body__cards:has(> :nth-child(2):last-child),
+  .editorial-body--profile .editorial-body__cards:has(> :nth-child(4):last-child) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .editorial-body__cards:has(> :only-child) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

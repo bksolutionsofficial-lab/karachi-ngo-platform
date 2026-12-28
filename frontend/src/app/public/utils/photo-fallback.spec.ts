@@ -33,3 +33,11 @@ describe('fallbackPhoto', () => {
     expect(selected[3]).toBe('/images/story-teacher.jpg');
   });
 });
+
+describe('campaign illustrations', () => {
+  it('uses different illustrations for reading and school-year campaigns', () => {
+    expect(fallbackPhoto('build-a-reading-room').url).not.toBe(
+      fallbackPhoto('sponsor-a-school-year').url,
+    );
+  });
+});

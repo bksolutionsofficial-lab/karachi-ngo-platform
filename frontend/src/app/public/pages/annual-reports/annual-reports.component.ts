@@ -36,6 +36,7 @@ interface ReportGroup {
   ],
   template: `
     <app-page-hero
+      [listing]="true"
       eyebrow="Accountability"
       title="Annual reports & financial statements"
       subtitle="Our published record of what we set out to do, what we achieved and how we spent every rupee."

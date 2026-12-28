@@ -146,7 +146,7 @@
 
   <!-- =============================================================== 3. PROGRAMMES -->
   @if (programCards().length) {
-    <section class="section home-section" aria-labelledby="programs-title">
+    <section class="section home-section home-section--programmes" aria-labelledby="programs-title">
       <div class="container">
         <header class="programmes-head">
           <div>
@@ -196,10 +196,6 @@
             </li>
           }
         </ul>
-
-        <p class="section-foot section-foot--mobile">
-          <a class="link-arrow" routerLink="/programs">All programmes</a>
-        </p>
       </div>
     </section>
   }
@@ -271,9 +267,6 @@
             </li>
           }
         </ul>
-        <p class="section-foot section-foot--mobile">
-          <a class="link-arrow" routerLink="/projects">All projects</a>
-        </p>
       </div>
     </section>
   }
@@ -370,8 +363,8 @@
                 aria-hidden="true"
               >
                 <img
-                  [src]="campaign.coverImageUrl || photo.literacy"
-                  (error)="onHeroImageError($event, photo.literacy)"
+                  [src]="campaignImage(campaign)"
+                  (error)="onHeroImageError($event, campaignFallback(campaign))"
                   alt=""
                   width="640"
                   height="420"
@@ -427,9 +420,6 @@
             </li>
           }
         </ul>
-        <p class="section-foot section-foot--mobile">
-          <a class="link-arrow" routerLink="/campaigns">All campaigns</a>
-        </p>
       </div>
     </section>
   }
@@ -545,9 +535,6 @@
             </li>
           }
         </ul>
-        <p class="section-foot section-foot--mobile">
-          <a class="link-arrow" routerLink="/news">All news</a>
-        </p>
       </div>
     </section>
   }

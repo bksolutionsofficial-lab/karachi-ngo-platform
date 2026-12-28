@@ -26,6 +26,7 @@ import { withPhoto } from '../../utils/photo-fallback';
   ],
   template: `
     <app-page-hero
+      [listing]="true"
       eyebrow="Programmes"
       title="Our programmes"
       subtitle="Explore education, skills, inclusion and community development programmes across Sindh."

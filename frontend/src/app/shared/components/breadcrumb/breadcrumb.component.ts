@@ -39,7 +39,7 @@ export interface Crumb {
   styles: [
     `
       .crumbs {
-        margin-bottom: var(--space-4);
+        margin-bottom: var(--breadcrumb-margin-bottom, var(--space-4));
       }
 
       .crumbs__list {

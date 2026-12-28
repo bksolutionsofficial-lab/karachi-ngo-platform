@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { catchError, of } from 'rxjs';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -27,6 +27,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
   ],
   template: `
     <app-page-hero
+      [listing]="true"
       eyebrow="Gallery"
       title="Moments from the classroom"
       subtitle="A record of the everyday work — training sessions, reading circles, sports days and graduations."
@@ -42,8 +43,8 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
       } @else if (albums().length === 0) {
         <app-empty-state
           icon="camera"
-          title="No albums published yet"
-          message="Photographs are published with consent from families and schools. Our next album is being prepared."
+          title="No photographs published yet"
+          message="Check back for published photographs from our programmes and community activities."
         />
       } @else {
         <div class="album-list">
@@ -57,7 +58,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
                   }
                 </div>
                 <span class="album__count"
-                  >{{ album.imageCount }} image{{ album.imageCount === 1 ? '' : 's' }}</span
+                  >{{ album.images.length }} image{{ album.images.length === 1 ? '' : 's' }}</span
                 >
               </header>
 
@@ -111,7 +112,7 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
     <div class="container">
       <app-cta-band
         eyebrow="Volunteer"
-        title="Be in the next photograph."
+        title="Volunteer with SDDO"
         body="Tutoring, reading circles and sports coaching all need helping hands."
       />
     </div>
@@ -210,7 +211,10 @@ export class GalleryComponent {
   private readonly seo = inject(SeoService);
 
   protected readonly loading = signal(true);
-  protected readonly albums = signal<GalleryAlbum[]>([]);
+  private readonly publishedAlbums = signal<GalleryAlbum[]>([]);
+  protected readonly albums = computed(() =>
+    this.publishedAlbums().filter((album) => album.images.length > 0),
+  );
   protected readonly activeImage = signal<GalleryImage | null>(null);
 
   constructor() {
@@ -224,7 +228,7 @@ export class GalleryComponent {
       .gallery()
       .pipe(catchError(() => of([] as GalleryAlbum[])))
       .subscribe((albums) => {
-        this.albums.set(albums);
+        this.publishedAlbums.set(albums);
         this.loading.set(false);
       });
   }

@@ -167,6 +167,10 @@ app-alert {
   }
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    overflow-wrap: anywhere;
     text-decoration: none;
 
     &:hover {

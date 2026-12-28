@@ -2,6 +2,10 @@
   display: block;
   inline-size: 100%;
   min-inline-size: 0;
+  /* Small metadata must remain readable on both white and tinted surfaces. */
+  --text-muted: #52616b;
+  --text-faint: #52616b;
+  --muted: #52616b;
 }
 
 .site-header {

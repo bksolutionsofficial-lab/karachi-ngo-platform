@@ -45,14 +45,20 @@ export interface AsideAction {
         <ng-content />
       </article>
 
-      <aside class="split__rail split__rail--sticky detail__rail" [attr.aria-label]="railLabel()">
+      <aside
+        class="split__rail split__rail--sticky detail__rail"
+        [class.detail__rail--paired]="!!ctaTitle() && !!facts().length"
+        [attr.aria-label]="railLabel()"
+      >
         <ng-content select="[aside]" />
         @if (ctaTitle()) {
           <div class="rail-card rail-card--cta section--inverse">
-            <h2 class="rail-card__title">{{ ctaTitle() }}</h2>
-            @if (ctaBody()) {
-              <p class="rail-card__body">{{ ctaBody() }}</p>
-            }
+            <div class="rail-card__copy">
+              <h2 class="rail-card__title">{{ ctaTitle() }}</h2>
+              @if (ctaBody()) {
+                <p class="rail-card__body">{{ ctaBody() }}</p>
+              }
+            </div>
             <div class="rail-card__actions">
               @for (action of actions(); track action.link) {
                 <app-button
@@ -108,8 +114,8 @@ export interface AsideAction {
 
       .detail-layout--editorial .detail__rail {
         position: static;
-        grid-template-columns: repeat(auto-fit, minmax(min(22rem, 100%), 1fr));
-        align-items: start;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: stretch;
         gap: var(--s-6);
         border-top: 1px solid var(--border-subtle);
         padding-top: var(--s-8);
@@ -120,6 +126,24 @@ export interface AsideAction {
         display: flex;
         flex-wrap: wrap;
         gap: var(--s-6);
+      }
+
+      .rail-card__copy {
+        display: grid;
+        gap: var(--space-3);
+        min-width: 0;
+      }
+
+      @media (min-width: 900px) {
+        .detail-layout--editorial .detail__rail--paired {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .detail-layout--editorial .detail__rail:not(.detail__rail--paired) .rail-card--cta {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: center;
+          gap: var(--s-6);
+        }
       }
 
       .rail-card__actions {
@@ -218,6 +242,9 @@ export interface AsideAction {
       }
 
       .rail-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
         color: var(--text-link);
         text-decoration: none;
         transition: color var(--transition);

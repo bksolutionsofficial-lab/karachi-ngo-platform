@@ -158,10 +158,11 @@
 /* Editorial route hero: picture and headline are independent, so neither needs a
    scrim or an oversized empty banner. A missing image never leaves a blank column. */
 .page-hero__trail {
-  padding-block: var(--s-2);
+  --breadcrumb-margin-bottom: 0;
+  padding-block: 0;
 }
 .page-hero-editorial {
-  padding-block: clamp(1.5rem, 3.5vw, 2.75rem);
+  padding-block: clamp(1.5rem, 3vw, 2.25rem);
   background: var(--color-navy);
 }
 .page-hero-editorial__grid {
@@ -201,7 +202,8 @@
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 10;
+  max-height: 330px;
   object-fit: cover;
 }
 .page-hero-editorial__figure figcaption {
