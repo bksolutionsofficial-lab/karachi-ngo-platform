@@ -172,6 +172,10 @@ export class NewsFormComponent {
     });
   }
 
+  protected selectImage(media: {id: number; url: string}): void {
+    this.form.patchValue({coverImageId: media.id, coverImageUrl: media.url});
+  }
+
   protected uploadImage(file: File): void {
     this.uploading.set(true);
     this.media

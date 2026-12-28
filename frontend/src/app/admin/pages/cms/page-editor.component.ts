@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router } from '@angular/router';
 import { catchError, of } from 'rxjs';
-import { CmsPage } from '../../../core/models/content.models';
+import { CmsPage, PageRevision } from '../../../core/models/content.models';
 import { CmsAdminService, MediaAdminService } from '../../../core/services/content-admin.service';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { ToastService } from '../../../core/services/toast.service';
@@ -63,7 +63,11 @@ export class CmsPageEditorComponent {
   protected readonly error = signal<string | null>(null);
   protected readonly page = signal<CmsPage | null>(null);
   protected readonly dirty = signal(false);
-  protected readonly activeTab = signal<'content' | 'seo' | 'settings'>('content');
+  protected readonly activeTab = signal<'content' | 'seo' | 'settings' | 'preview' | 'history'>('content');
+  protected readonly revisions = signal<PageRevision[]>([]);
+  protected readonly revisionError = signal('');
+  protected readonly revisionLoading = signal(false);
+  protected readonly narrowPreview = signal(false);
 
   protected readonly isEdit = computed(() => !!this.page());
 
@@ -110,8 +114,9 @@ export class CmsPageEditorComponent {
     return this.dirty() && !this.saving();
   }
 
-  protected setTab(tab: 'content' | 'seo' | 'settings'): void {
+  protected setTab(tab: 'content' | 'seo' | 'settings' | 'preview' | 'history'): void {
     this.activeTab.set(tab);
+    if (tab === 'history') this.loadHistory();
   }
 
   protected save(publish?: boolean): void {
@@ -225,6 +230,40 @@ export class CmsPageEditorComponent {
       error: (error: ApiError) => this.toast.error('Delete failed', error.message),
     });
   }
+
+  protected loadHistory(): void {
+    const page = this.page();
+    if (!page) return;
+    this.revisionLoading.set(true);
+    this.revisionError.set('');
+    this.cms.revisions(page.id).subscribe({
+      next: revisions => { if (this.page()?.id === page.id) this.revisions.set(revisions); this.revisionLoading.set(false); },
+      error: () => { this.revisionError.set('Could not load revision history. Try again.'); this.revisionLoading.set(false); }
+    });
+  }
+
+  protected async loadRevision(revision: PageRevision): Promise<void> {
+    if (!this.store.can('MANAGE_PAGE') || revision.pageId !== this.page()?.id) return;
+    if (this.dirty() && !await this.confirm.ask({title: 'Replace unsaved title and content?', message: 'The revision will replace only the title and body in the editor. Nothing is published until you save.', confirmLabel: 'Load revision'})) return;
+    this.form.patchValue({title: revision.title, contentHtml: revision.contentHtml ?? ''});
+    this.activeTab.set('content');
+    this.toast.success('Revision loaded', 'Review the content before saving.');
+  }
+
+  protected selectImage(media: {id: number; url: string}, social = false): void {
+    if (social) this.form.patchValue({ogImageId: media.id, ogImageUrl: media.url});
+    else this.form.patchValue({heroImageId: media.id, heroImageUrl: media.url});
+  }
+
+  protected uploadSocialImage(file: File): void {
+    this.uploading.set(true);
+    this.media.upload(file, {category: 'CMS', altText: this.form.controls.title.value}).subscribe({
+      next: media => {this.selectImage(media, true); this.uploading.set(false);},
+      error: (error: ApiError) => {this.uploading.set(false); this.toast.error('Upload failed', error.message);}
+    });
+  }
+
+  protected removeSocialImage(): void { this.form.patchValue({ogImageId: null, ogImageUrl: ''}); }
 
   protected uploadImage(file: File): void {
     this.uploading.set(true);

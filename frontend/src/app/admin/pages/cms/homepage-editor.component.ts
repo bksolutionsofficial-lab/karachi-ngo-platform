@@ -166,7 +166,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
                 @if (section.sectionType === 'HERO' || section.sectionKey === 'story') {
                   <app-image-upload
                     label="Section image"
-                    [upload]="uploader(section)"
+                    [upload]="uploader(section)" [allowLibrary]="true" (librarySelected)="attachImage(section, $event.id)" (removed)="attachImage(section, null)"
                     [currentUrl]="section.imageUrl"
                   />
                 }
@@ -387,20 +387,23 @@ export class HomepageEditorComponent {
       });
   }
 
+  protected attachImage(section: HomepageSection, imageId: number | null): void {
+    if (!this.store.can('MANAGE_HOMEPAGE')) return;
+    const latest = this.sections().find(entry=>entry.id === section.id) ?? section;
+    this.cms.updateSection(section.id, {...latest, imageId}).subscribe({
+      next: updated => {
+        this.sections.update(sections=>sections.map(entry=>entry.id===updated.id ? updated : entry));
+        this.toast.success(imageId ? 'Image updated' : 'Image removed');
+      },
+      error: (error: ApiError) => this.toast.error('Could not update image', error.message)
+    });
+  }
+
   protected uploader(section: HomepageSection): (file: File) => void {
     return (file: File) => {
       this.media.upload(file, { category: 'HOMEPAGE', altText: section.title ?? '' }).subscribe({
         next: (media) => {
-          this.cms.updateSection(section.id, { ...section, imageId: media.id }).subscribe({
-            next: (updated) => {
-              this.sections.update((sections) =>
-                sections.map((entry) => (entry.id === updated.id ? updated : entry)),
-              );
-              this.toast.success('Image updated');
-            },
-            error: (error: ApiError) =>
-              this.toast.error('Could not attach the image', error.message),
-          });
+          this.attachImage(section, media.id);
         },
         error: (error: ApiError) => this.toast.error('Upload failed', error.message),
       });

@@ -76,6 +76,10 @@
           >
             Settings
           </button>
+          <button type="button" role="tab" class="tab" [class.tab--active]="activeTab() === 'preview'" [attr.aria-selected]="activeTab() === 'preview'" (click)="setTab('preview')">Preview</button>
+          @if (isEdit()) {
+            <button type="button" role="tab" class="tab" [class.tab--active]="activeTab() === 'history'" [attr.aria-selected]="activeTab() === 'history'" (click)="setTab('history')">History</button>
+          }
         </div>
 
         <!-- ==================================== content -->
@@ -125,7 +129,7 @@
               label="Summary"
               inputId="cms-excerpt"
               hint="Used in listings and as a fallback meta description."
-              [maxLength]="600"
+              [maxLength]="500"
             >
               <textarea id="cms-excerpt" formControlName="excerpt" rows="3"></textarea>
             </app-form-field>
@@ -133,6 +137,40 @@
             <app-form-field label="Page content" inputId="cms-content-shell">
               <app-rich-text-editor formControlName="contentHtml" label="Page body" />
             </app-form-field>
+          </div>
+        }
+
+        @if (activeTab() === 'preview') {
+          <div class="panel" role="tabpanel">
+            <div class="preview-toolbar">
+              <strong>Unsaved page preview</strong>
+              <app-button variant="outline" size="sm" (pressed)="narrowPreview.set(!narrowPreview())">{{ narrowPreview() ? 'Wide preview' : 'Mobile preview' }}</app-button>
+            </div>
+            <article class="page-preview" [class.page-preview--narrow]="narrowPreview()">
+              @if (form.controls.heroImageUrl.value) { <img [src]="form.controls.heroImageUrl.value" alt="" /> }
+              <h1>{{ form.controls.title.value || 'Untitled page' }}</h1>
+              <p>{{ form.controls.subtitle.value }}</p>
+              <div class="page-preview__body" [innerHTML]="form.controls.contentHtml.value"></div>
+            </article>
+          </div>
+        }
+        @if (activeTab() === 'history') {
+          <div class="panel" role="tabpanel">
+            <h2>Recent revisions</h2>
+            <p class="panel__note">Up to 20 saved versions of the title and body. Loading a version does not publish it; metadata and images are unchanged.</p>
+            @if (revisionLoading()) { <p role="status">Loading history…</p> }
+            @else if (revisionError()) { <app-alert tone="danger" title="History unavailable">{{revisionError()}}</app-alert><app-button size="sm" (pressed)="loadHistory()">Retry</app-button> }
+            @else if (!revisions().length) { <p>No saved revisions yet.</p> }
+            @else {
+              <div class="revision-list">
+                @for (revision of revisions(); track revision.id) {
+                  <div class="revision-row">
+                    <div><strong>{{ revision.title }}</strong><small>{{ revision.createdAt | date:'medium' }}</small></div>
+                    <app-button variant="outline" size="sm" [disabled]="!store.can('MANAGE_PAGE')" (pressed)="loadRevision(revision)">Load version</app-button>
+                  </div>
+                }
+              </div>
+            }
           </div>
         }
 
@@ -162,13 +200,8 @@
               <textarea id="cms-seo-desc" formControlName="seoDescription" rows="3"></textarea>
             </app-form-field>
 
-            <app-form-field
-              label="Social share image URL"
-              inputId="cms-og"
-              hint="Existing social share image is preserved; the hero image is used when none is set."
-            >
-              <input id="cms-og" type="url" formControlName="ogImageUrl" readonly placeholder="No custom image" />
-            </app-form-field>
+            <app-image-upload label="Social share image" [upload]="uploadSocialImage.bind(this)" [currentUrl]="form.controls.ogImageUrl.value || null" [uploading]="uploading()" [allowLibrary]="true" (librarySelected)="selectImage($event, true)" (removed)="removeSocialImage()" />
+            <p class="panel__note">The hero image is used when no social image is set.</p>
 
             <label class="check">
               <input type="checkbox" formControlName="noIndex" />
@@ -213,7 +246,7 @@
           <h2 class="side-card__title">Hero image</h2>
           <app-image-upload
             label="Page hero image"
-            [upload]="uploadImage.bind(this)"
+            [upload]="uploadImage.bind(this)" [allowLibrary]="true" (librarySelected)="selectImage($event)"
             [currentUrl]="form.controls.heroImageUrl.value"
             [uploading]="uploading()"
             (removed)="removeImage()"

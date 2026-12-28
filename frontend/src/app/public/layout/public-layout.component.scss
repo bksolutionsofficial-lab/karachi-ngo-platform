@@ -793,3 +793,32 @@
 .footer-bottom {
   padding-block: 12px;
 }
+
+/* Explicit disclosure buttons preserve links to the listing pages. */
+.primary-nav__row, .primary-nav__subrow, .mobile-nav__row { display: flex; align-items: center; min-width: 0; }
+.primary-nav__row .primary-nav__link { padding-inline-end: .2rem; }
+.primary-nav__toggle {
+  display: grid; place-items: center; flex: none; width: 1.6rem; min-height: 44px;
+  border: 0; background: transparent; color: var(--text-heading); cursor: pointer; font-size: 1.15rem;
+}
+.primary-nav__toggle[aria-expanded="true"] { color: var(--brand-primary-strong); }
+.primary-nav__toggle:focus-visible, .mobile-nav__toggle:focus-visible { outline: 2px solid var(--brand-primary-strong); outline-offset: -2px; }
+.primary-nav__sub { top: 100%; width: 15.5rem; z-index: 4; }
+.primary-nav__item:hover .primary-nav__sub:not(.is-open),
+.primary-nav__item:focus-within .primary-nav__sub:not(.is-open) { opacity: 0; visibility: hidden; }
+.primary-nav__sub.is-open { opacity: 1; visibility: visible; transform: none; }
+.primary-nav__child { position: relative; }
+.primary-nav__subrow > a { flex: 1; }
+.primary-nav__flyout {
+  position: absolute; inset-inline-start: calc(100% - 2px); top: -.5rem; z-index: 5;
+  width: min(22rem, 30vw); padding: .5rem; margin: 0; list-style: none;
+  background: var(--surface-raised); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-control); box-shadow: var(--shadow-md); visibility: hidden; opacity: 0;
+}
+.primary-nav__flyout.is-open { visibility: visible; opacity: 1; }
+.primary-nav__flyout a { line-height: 1.4; overflow-wrap: anywhere; }
+.mobile-nav__row > a { flex: 1; min-width: 0; }
+.mobile-nav__list > li > .mobile-nav__row { border-bottom: 1px solid var(--border-hairline); }
+.mobile-nav__list > li > .mobile-nav__row > a { display: flex; align-items: center; min-height: 56px; font-size: var(--fs-h3); font-weight: 550; color: var(--text-heading); text-decoration: none; }
+.mobile-nav__toggle { width: 44px; height: 44px; flex: none; border: 0; border-radius: 6px; background: var(--surface-muted); color: var(--brand-primary-strong); font-size: 1.25rem; cursor: pointer; }
+.mobile-nav__sub--nested { border-inline-start: 2px solid var(--border-subtle); margin-block: .25rem .5rem; }

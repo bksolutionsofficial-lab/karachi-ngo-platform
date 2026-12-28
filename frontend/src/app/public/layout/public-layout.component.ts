@@ -12,7 +12,8 @@ import { SettingsService } from '../../core/services/settings.service';
 import { PublicContentService } from '../../core/services/public-content.service';
 import { SeoService } from '../../core/services/seo.service';
 import { StructuredDataService } from '../../core/services/structured-data.service';
-import { NavItem } from '../../core/models/content.models';
+import { NavItem, Program } from '../../core/models/content.models';
+import { withProgrammeLinks } from './program-navigation';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 
 /**
@@ -38,6 +39,10 @@ export class PublicLayoutComponent {
   protected readonly menuOpen = signal(false);
   protected readonly scrolled = signal(false);
   private bodyOverflowBeforeMenu: string | null = null;
+  protected readonly programmes = signal<Program[]>([]);
+  protected readonly desktopOpen = signal<number | null>(null);
+  protected readonly flyoutOpen = signal<number | null>(null);
+  protected readonly mobileExpanded = signal<Set<number>>(new Set());
   protected readonly navItems = signal<NavItem[]>(FALLBACK_NAV);
   protected readonly footerItems = signal<NavItem[]>(FALLBACK_FOOTER);
   protected readonly footerAbout = computed(() => {
@@ -68,7 +73,7 @@ export class PublicLayoutComponent {
 
   /** Only top-level visible items; children render as a dropdown group. */
   protected readonly topLevel = computed(() =>
-    [...this.navItems()].filter((item) => item.visible).sort((a, b) => a.sortOrder - b.sortOrder),
+    withProgrammeLinks(this.navItems(), this.programmes()).sort((a, b) => a.sortOrder - b.sortOrder),
   );
 
   constructor() {
@@ -80,6 +85,7 @@ export class PublicLayoutComponent {
       }
     });
 
+    this.content.programs().subscribe({next: programs => this.programmes.set(programs), error: () => undefined});
     this.content.navigation('HEADER').subscribe({
       next: (items) => {
         if (Array.isArray(items) && items.length) {
@@ -109,7 +115,14 @@ export class PublicLayoutComponent {
 
   @HostListener('document:keydown', ['$event'])
   onMenuKeydown(event: KeyboardEvent): void {
-    if (!this.menuOpen()) return;
+    if (!this.menuOpen()) {
+      if (event.key === 'Escape' && this.desktopOpen() !== null) {
+        const id = this.desktopOpen();
+        this.closeDesktop();
+        document.getElementById('desktop-toggle-' + id)?.focus();
+      }
+      return;
+    }
 
     if (event.key === 'Escape') {
       this.closeMenu(true);
@@ -134,6 +147,37 @@ export class PublicLayoutComponent {
     }
   }
 
+  protected openDesktop(id: number): void {
+    if (this.desktopOpen() !== id) this.flyoutOpen.set(null);
+    this.desktopOpen.set(id);
+  }
+
+  protected onDesktopFocusOut(event: FocusEvent): void {
+    if (event.currentTarget instanceof HTMLElement && event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) this.closeDesktop();
+  }
+
+  protected closeDesktop(): void {
+    this.desktopOpen.set(null);
+    this.flyoutOpen.set(null);
+  }
+
+  protected toggleDesktop(id: number): void {
+    if (this.desktopOpen() === id) this.closeDesktop(); else this.openDesktop(id);
+  }
+
+  protected toggleMobile(id: number): void {
+    this.mobileExpanded.update(current => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  }
+
+  @HostListener('document:click', ['$event'])
+  protected onOutsideClick(event: Event): void {
+    if (!(event.target instanceof Element) || !event.target.closest('.primary-nav')) this.closeDesktop();
+  }
+
   toggleMenu(): void {
     if (this.menuOpen()) {
       this.closeMenu(true);
@@ -148,6 +192,7 @@ export class PublicLayoutComponent {
 
   closeMenu(restoreFocus = false): void {
     this.menuOpen.set(false);
+    this.mobileExpanded.set(new Set());
     if (this.bodyOverflowBeforeMenu !== null) {
       document.body.style.overflow = this.bodyOverflowBeforeMenu;
       this.bodyOverflowBeforeMenu = null;

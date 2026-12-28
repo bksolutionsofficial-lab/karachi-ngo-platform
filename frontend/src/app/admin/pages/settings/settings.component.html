@@ -64,7 +64,7 @@
                   [currentUrl]="control(item.key).value || null"
                   [currentAlt]="item.label"
                   [uploading]="uploadingKey() === item.key"
-                  [upload]="uploader(item.key)"
+                  [upload]="uploader(item.key)" [allowLibrary]="true" (librarySelected)="selectImage(item.key, $event)"
                   (removed)="clearImage(item.key)"
                 />
                 <p class="field-path">

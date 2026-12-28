@@ -61,6 +61,13 @@ public class CmsAdminController {
         return ResponseEntity.ok(cmsService.getPage(id));
     }
 
+    @GetMapping("/pages/{id}/revisions")
+    @PreAuthorize("hasAuthority('VIEW_PAGE')")
+    @Operation(summary = "List recent page title and content revisions")
+    public ResponseEntity<List<PageRevision>> revisions(@PathVariable Long id) {
+        return ResponseEntity.ok(cmsService.pageRevisions(id));
+    }
+
     @PostMapping("/pages")
     @PreAuthorize("hasAuthority('MANAGE_PAGE')")
     @Operation(summary = "Create a CMS page")
@@ -176,3 +183,4 @@ public class CmsAdminController {
         return ResponseEntity.ok(ApiMessage.of("Navigation item deleted"));
     }
 }
+

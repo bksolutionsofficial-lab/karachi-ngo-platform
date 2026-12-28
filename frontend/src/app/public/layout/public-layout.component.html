@@ -47,29 +47,39 @@
       <nav class="primary-nav" aria-label="Main">
         <ul class="primary-nav__list">
           @for (link of topLevel(); track link.id + link.url) {
-            <li class="primary-nav__item">
-              <a
-                [routerLink]="link.url"
-                routerLinkActive="is-active"
-                [routerLinkActiveOptions]="{ exact: link.url === '/' }"
-                class="primary-nav__link"
-              >
-                {{ link.label }}
+            <li class="primary-nav__item" (mouseenter)="link.children.length && openDesktop(link.id)" (mouseleave)="closeDesktop()" (focusout)="onDesktopFocusOut($event)">
+              <div class="primary-nav__row">
+                <a [routerLink]="link.url" routerLinkActive="is-active"
+                  [routerLinkActiveOptions]="{ exact: link.url === '/' }"
+                  class="primary-nav__link" (click)="closeDesktop()">{{ link.label }}</a>
                 @if (link.children.length) {
-                  <span class="primary-nav__caret" aria-hidden="true">⌄</span>
+                  <button type="button" class="primary-nav__toggle" [id]="'desktop-toggle-' + link.id"
+                    [attr.aria-label]="'Toggle ' + link.label + ' menu'" [attr.aria-expanded]="desktopOpen() === link.id"
+                    [attr.aria-controls]="'desktop-sub-' + link.id" (click)="toggleDesktop(link.id)">
+                    <span aria-hidden="true">⌄</span>
+                  </button>
                 }
-              </a>
+              </div>
               @if (link.children.length) {
-                <ul class="primary-nav__sub">
-                  @for (child of link.children; track child.id) {
-                    <li>
-                      <a
-                        [routerLink]="child.url"
-                        [target]="child.openNewTab ? '_blank' : '_self'"
-                        [attr.rel]="child.openNewTab ? 'noopener noreferrer' : null"
-                      >
-                        {{ child.label }}
-                      </a>
+                <ul class="primary-nav__sub" [class.is-open]="desktopOpen() === link.id" [id]="'desktop-sub-' + link.id">
+                  @for (child of link.children; track child.id + child.url) {
+                    <li class="primary-nav__child" (mouseenter)="flyoutOpen.set(child.children.length ? child.id : null)">
+                      <div class="primary-nav__subrow">
+                        <a [routerLink]="child.url" [target]="child.openNewTab ? '_blank' : '_self'"
+                          [attr.rel]="child.openNewTab ? 'noopener noreferrer' : null" (click)="closeDesktop()">{{ child.label }}</a>
+                        @if (child.children.length) {
+                          <button type="button" class="primary-nav__toggle" [attr.aria-label]="'Toggle ' + child.label + ' submenu'"
+                            [attr.aria-expanded]="flyoutOpen() === child.id" [attr.aria-controls]="'flyout-' + child.id"
+                            (click)="flyoutOpen.set(flyoutOpen() === child.id ? null : child.id)"><span aria-hidden="true">›</span></button>
+                        }
+                      </div>
+                      @if (child.children.length) {
+                        <ul class="primary-nav__flyout" [class.is-open]="flyoutOpen() === child.id" [id]="'flyout-' + child.id">
+                          @for (entry of child.children; track entry.id + entry.url) {
+                            <li><a [routerLink]="entry.url" (click)="closeDesktop()">{{ entry.label }}</a></li>
+                          }
+                        </ul>
+                      }
                     </li>
                   }
                 </ul>
@@ -145,18 +155,31 @@
       <ul class="mobile-nav__list">
         @for (link of topLevel(); track link.id + link.url) {
           <li>
-            <a
-              [routerLink]="link.url"
-              routerLinkActive="is-active"
-              [routerLinkActiveOptions]="{ exact: link.url === '/' }"
-              (click)="closeMenu()"
-              >{{ link.label }}</a
-            >
-            @if (link.children.length) {
+            <div class="mobile-nav__row">
+              <a [routerLink]="link.url" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: link.url === '/' }" (click)="closeMenu()">{{ link.label }}</a>
+              @if (link.children.length) {
+                <button type="button" class="mobile-nav__toggle" [attr.aria-label]="'Toggle ' + link.label + ' menu'"
+                  [attr.aria-expanded]="mobileExpanded().has(link.id)" (click)="toggleMobile(link.id)">{{ mobileExpanded().has(link.id) ? '−' : '+' }}</button>
+              }
+            </div>
+            @if (link.children.length && mobileExpanded().has(link.id)) {
               <ul class="mobile-nav__sub">
-                @for (child of link.children; track child.id) {
+                @for (child of link.children; track child.id + child.url) {
                   <li>
-                    <a [routerLink]="child.url" (click)="closeMenu()">{{ child.label }}</a>
+                    <div class="mobile-nav__row">
+                      <a [routerLink]="child.url" (click)="closeMenu()">{{ child.label }}</a>
+                      @if (child.children.length) {
+                        <button type="button" class="mobile-nav__toggle" [attr.aria-label]="'Toggle ' + child.label + ' submenu'"
+                          [attr.aria-expanded]="mobileExpanded().has(child.id)" (click)="toggleMobile(child.id)">{{ mobileExpanded().has(child.id) ? '−' : '+' }}</button>
+                      }
+                    </div>
+                    @if (child.children.length && mobileExpanded().has(child.id)) {
+                      <ul class="mobile-nav__sub mobile-nav__sub--nested">
+                        @for (entry of child.children; track entry.id + entry.url) {
+                          <li><a [routerLink]="entry.url" (click)="closeMenu()">{{ entry.label }}</a></li>
+                        }
+                      </ul>
+                    }
                   </li>
                 }
               </ul>
