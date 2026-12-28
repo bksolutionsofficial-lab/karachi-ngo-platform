@@ -330,6 +330,7 @@ export class CampaignDetailComponent {
           this.loading.set(false);
           if (!campaign) {
             this.missing.set(true);
+            this.seo.apply({ title: "Content not found", noIndex: true });
             return;
           }
           this.campaign.set(campaign);

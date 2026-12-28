@@ -55,6 +55,9 @@ public class StartupSecurityValidator implements ApplicationRunner {
         }
 
         if (deployedProfile) {
+            if (!properties.security().captcha().isTurnstile()) {
+                log.warn("CAPTCHA provider is not Turnstile; configure verified CAPTCHA before public launch.");
+            }
             if (properties.security().captcha().isTurnstile()
                     && (properties.security().captcha().turnstileSecret() == null
                     || properties.security().captcha().turnstileSecret().isBlank())) {
@@ -81,3 +84,4 @@ public class StartupSecurityValidator implements ApplicationRunner {
         return false;
     }
 }
+

@@ -210,6 +210,7 @@ export class ArticleDetailComponent {
           this.loading.set(false);
           if (!article) {
             this.missing.set(true);
+            this.seo.apply({ title: "Content not found", noIndex: true });
             return;
           }
           this.article.set(article);

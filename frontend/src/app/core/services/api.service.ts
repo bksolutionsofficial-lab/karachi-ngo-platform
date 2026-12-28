@@ -20,7 +20,7 @@ export class ApiService {
   get<T>(path: string, params?: Params): Observable<T> {
     return this.http.get<T>(this.url(path), {
       params: this.toParams(params),
-      withCredentials: true,
+      withCredentials: !path.replace(/^\//, "").startsWith("public/"),
     });
   }
 
@@ -29,7 +29,7 @@ export class ApiService {
     return this.http.get(this.url(path), {
       params: this.toParams(params),
       responseType: 'text',
-      withCredentials: true,
+      withCredentials: !path.replace(/^\//, "").startsWith("public/"),
     });
   }
 
@@ -39,12 +39,12 @@ export class ApiService {
       params: this.toParams(params),
       responseType: 'blob',
       observe: 'response',
-      withCredentials: true,
+      withCredentials: !path.replace(/^\//, "").startsWith("public/"),
     });
   }
 
   post<T>(path: string, body: unknown = {}): Observable<T> {
-    return this.http.post<T>(this.url(path), body, { withCredentials: true });
+    return this.http.post<T>(this.url(path), body, { withCredentials: !path.replace(/^\//, "").startsWith("public/") });
   }
 
   put<T>(path: string, body: unknown = {}): Observable<T> {

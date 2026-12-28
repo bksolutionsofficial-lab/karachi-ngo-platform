@@ -165,6 +165,7 @@ export class ProgramDetailComponent {
           this.loading.set(false);
           if (!program) {
             this.missing.set(true);
+            this.seo.apply({ title: "Content not found", noIndex: true });
             return;
           }
           this.program.set(program);

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { environment } from '../../../../environments/environment';
+import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { PublicContentService } from '../../../core/services/public-content.service';
 import { SettingsService } from '../../../core/services/settings.service';
@@ -63,6 +64,7 @@ export class VolunteerComponent {
   protected readonly submitting = signal(false);
   protected readonly succeeded = signal(false);
   protected readonly failure = signal<string | null>(null);
+  private readonly captcha = viewChild(CaptchaComponent);
   protected readonly captchaToken = signal<string | null>(null);
 
   protected readonly form = this.fb.nonNullable.group({
@@ -73,7 +75,7 @@ export class VolunteerComponent {
     occupation: ['', [Validators.maxLength(120)]],
     availability: ['', [Validators.required]],
     areaOfInterest: ['', [Validators.required]],
-    skills: ['', [Validators.maxLength(1000)]],
+    skills: ['', [Validators.maxLength(500)]],
     motivation: ['', [Validators.required, Validators.minLength(50), Validators.maxLength(2000)]],
     consent: [false, [Validators.requiredTrue]],
   });
@@ -96,6 +98,7 @@ export class VolunteerComponent {
       return;
     }
 
+    if (environment.captchaSiteKey && !this.captchaToken()) { this.failure.set("Complete the security verification before continuing."); return; }
     const value = this.form.getRawValue();
     const { consent, ...payload } = value;
     void consent;
@@ -113,6 +116,7 @@ export class VolunteerComponent {
         },
         error: (error: ApiError) => {
           this.submitting.set(false);
+          this.captcha()?.reset();
           const fieldErrors = error.fieldErrors ?? [];
           for (const detail of fieldErrors) {
             this.form.get(detail.field)?.setErrors({ server: detail.message });
@@ -134,7 +138,7 @@ export class VolunteerComponent {
   private focusFirstInvalid(): void {
     setTimeout(() => {
       const invalid = document.querySelector<HTMLElement>(
-        '.field--invalid input, .field--invalid textarea, .field--invalid select',
+        '.field--invalid input, .field--invalid textarea, .field--invalid select, #vol-consent[aria-invalid=true]',
       );
       invalid?.focus();
     });

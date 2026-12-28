@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { environment } from '../../../environments/environment';
+import { ChangeDetectionStrategy, Component, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/auth/auth.service';
@@ -193,6 +194,7 @@ export class LoginComponent {
   protected readonly submitting = signal(false);
   protected readonly error = signal<string | null>(null);
   protected readonly showPassword = signal(false);
+  private readonly captcha = viewChild(CaptchaComponent);
   protected readonly captchaToken = signal<string | null>(null);
   protected readonly reason = signal<string>('');
 
@@ -218,12 +220,14 @@ export class LoginComponent {
   }
 
   protected submit(): void {
+    if (this.submitting()) return;
     this.error.set(null);
     this.form.markAllAsTouched();
     if (this.form.invalid) {
       return;
     }
 
+    if (environment.captchaSiteKey && !this.captchaToken()) { this.error.set("Complete the security verification before continuing."); return; }
     const { email, password } = this.form.getRawValue();
     this.submitting.set(true);
 
@@ -241,6 +245,7 @@ export class LoginComponent {
       },
       error: (error: ApiError) => {
         this.submitting.set(false);
+        this.captcha()?.reset();
         this.error.set(this.explain(error));
         this.form.controls.password.reset('');
       },

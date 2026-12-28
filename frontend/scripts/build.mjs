@@ -41,6 +41,7 @@ const result = spawnSync(
     'build',
     `--define=__APP_BUILD_VERSION__=${JSON.stringify(buildVersion)}`,
     `--define=__APP_BUILD_TIME__=${JSON.stringify(builtAt)}`,
+    `--define=__TURNSTILE_SITE_KEY__=${JSON.stringify(process.env.TURNSTILE_SITE_KEY || "")}`,
   ],
   { cwd: frontendDir, stdio: 'inherit' },
 );
