@@ -95,3 +95,13 @@
   color: var(--danger);
   font-weight: 500;
 }
+
+.uploader__library { display: grid; gap: .75rem; margin-top: .75rem; padding: .75rem; border: 1px solid var(--border-subtle); border-radius: var(--radius-card); }
+.uploader__search { display: flex; gap: .5rem; flex-wrap: wrap; }
+.uploader__search input { flex: 1 1 8rem; min-width: 0; }
+.uploader__library-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr)); gap: .5rem; max-height: 22rem; overflow-y: auto; }
+.uploader__image-choice { display: flex; flex-direction: column; gap: .25rem; min-width: 0; padding: .3rem; text-align: start; cursor: pointer; color: var(--text-heading); background: var(--surface-raised); border: 1px solid var(--border-subtle); border-radius: 6px; }
+.uploader__image-choice:hover, .uploader__image-choice:focus-visible { border-color: var(--brand-primary-strong); outline: 2px solid var(--brand-primary-strong); outline-offset: -2px; }
+.uploader__image-choice img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
+.uploader__image-choice span { font-size: .75rem; overflow-wrap: anywhere; }
+.uploader__paging { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem; }

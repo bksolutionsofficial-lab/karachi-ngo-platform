@@ -261,6 +261,13 @@ export class SettingsComponent {
     });
   }
 
+  protected selectImage(key: string, image: {url: string}): void {
+    const control = this.control(key);
+    control.setValue(image.url);
+    control.markAsDirty();
+    this.syncDirty();
+  }
+
   protected clearImage(key: string): void {
     const control = this.control(key);
     control.setValue('');

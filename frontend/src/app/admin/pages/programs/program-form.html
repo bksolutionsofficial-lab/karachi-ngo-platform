@@ -89,6 +89,7 @@
           <app-image-upload
             label="Cover image"
             [upload]="uploadImage.bind(this)"
+            [allowLibrary]="true" (librarySelected)="selectImage($event)"
             [currentUrl]="form.controls.coverImageUrl.value"
             [uploading]="uploading()"
             (removed)="clearImage()"

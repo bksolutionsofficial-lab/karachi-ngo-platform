@@ -203,3 +203,14 @@ app-alert {
     grid-template-columns: 1fr;
   }
 }
+
+.tabs { flex-wrap: wrap; }
+.preview-toolbar, .revision-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
+.page-preview { width: 100%; margin: 1rem auto 0; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); overflow-wrap: anywhere; background: var(--surface-raised); }
+.page-preview--narrow { max-width: 390px; }
+.page-preview img { display: block; max-width: 100%; height: auto; border-radius: 6px; }
+.page-preview__body { overflow-wrap: anywhere; }
+.revision-list { display: grid; gap: .5rem; }
+.revision-row { padding: .75rem; border: 1px solid var(--border-subtle); border-radius: 6px; }
+.revision-row > div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.revision-row small { display: block; color: var(--text-muted); margin-top: .25rem; }

@@ -80,6 +80,13 @@ public class CmsService {
         return toDto(requirePage(id));
     }
 
+    /** Only page-scoped snapshots, most recent first. */
+    @Transactional(readOnly = true)
+    public List<PageRevision> pageRevisions(Long id) {
+        requirePage(id);
+        return revisionRepository.findTop20ByPageIdOrderByCreatedAtDesc(id);
+    }
+
     @Transactional
     public PageResponseDto createPage(PageRequestDto request, UserPrincipal actor) {
         CmsPage page = new CmsPage();
@@ -403,3 +410,4 @@ public class CmsService {
 
 
 }
+

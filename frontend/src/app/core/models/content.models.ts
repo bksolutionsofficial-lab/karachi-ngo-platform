@@ -70,6 +70,15 @@ export interface CmsPage {
   updatedAt: string;
 }
 
+export interface PageRevision {
+  id: number;
+  pageId: number;
+  title: string;
+  contentHtml: string | null;
+  createdBy: number | null;
+  createdAt: string;
+}
+
 export interface PublicPage {
   slug: string;
   title: string;

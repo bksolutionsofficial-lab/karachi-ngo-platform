@@ -3,6 +3,7 @@ import { Observable } from 'rxjs';
 import {
   Campaign,
   CmsPage,
+  PageRevision,
   Donation,
   Donor,
   EventItem,
@@ -49,6 +50,10 @@ export class CmsAdminService {
 
   page(id: number): Observable<CmsPage> {
     return this.api.get<CmsPage>(`/admin/cms/pages/${id}`);
+  }
+
+  revisions(id: number): Observable<PageRevision[]> {
+    return this.api.get<PageRevision[]>(`/admin/cms/pages/${id}/revisions`);
   }
 
   createPage(payload: Partial<CmsPage>): Observable<CmsPage> {
