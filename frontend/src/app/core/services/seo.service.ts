@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Injectable, inject } from '@angular/core';
+import { Injectable, Injector, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { SettingsService } from './settings.service';
@@ -29,16 +29,16 @@ export class SeoService {
   private readonly document = inject(DOCUMENT);
 
   private readonly settings = inject(SettingsService);
-  private readonly router = inject(Router);
+  private readonly injector = inject(Injector);
   private appliedNavigation?: number;
 
   appliedForCurrentNavigation(): boolean {
-    const id = this.router.currentNavigation()?.id;
+    const id = this.injector.get(Router).currentNavigation()?.id;
     return id !== undefined && this.appliedNavigation === id;
   }
 
   apply(config: SeoConfig): void {
-    this.appliedNavigation = this.router.currentNavigation()?.id;
+    this.appliedNavigation = this.injector.get(Router).currentNavigation()?.id;
     const siteName = config.siteName || this.settings.siteName();
     const shortName = this.settings.settings().shortName;
     const branded = config.title.includes(siteName) || (shortName && config.title.split(/\s*[|·–]\s*/).includes(shortName));
