@@ -195,7 +195,7 @@ export class CmsPageComponent {
             title: page.seoTitle || page.title,
             description: page.seoDescription ?? page.excerpt ?? '',
             image: page.ogImageUrl ?? page.heroImageUrl,
-            path: slug === "become-a-partner" ? "/partner" : ["about", "mission-vision", "our-story", "our-team", "success-stories", "privacy-policy", "terms-and-conditions"].includes(slug) ? `/${slug}` : `/pages/${slug}`,
+            path: slug === "become-a-partner" ? "/partner" : slug === "our-impact" ? "/impact" : ["financial-transparency", "donation-information", "about", "mission-vision", "our-story", "our-team", "success-stories", "privacy-policy", "terms-and-conditions"].includes(slug) ? `/${slug}` : `/pages/${slug}`,
             noIndex: page.noIndex,
           });
       });

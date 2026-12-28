@@ -40,7 +40,7 @@ export class SeoService {
   apply(config: SeoConfig): void {
     this.appliedNavigation = this.injector.get(Router).currentNavigation()?.id;
     const siteName = config.siteName || this.settings.siteName();
-    const shortName = this.settings.settings().shortName;
+    const shortName = this.settings.settings().shortName || siteName.split(/\s+/).map(word => word[0]).join("").toUpperCase();
     const branded = config.title.includes(siteName) || (shortName && config.title.split(/\s*[|·–]\s*/).includes(shortName));
     const fullTitle = branded ? config.title : `${config.title} · ${siteName}`;
     this.title.setTitle(fullTitle);

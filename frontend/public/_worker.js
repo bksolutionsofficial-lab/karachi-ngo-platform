@@ -6,6 +6,7 @@ const cmsAliases = {
   about: '/about', 'mission-vision': '/mission-vision', 'our-story': '/our-story', 'our-team': '/our-team',
   'our-impact': '/impact', 'become-a-partner': '/partner', 'success-stories': '/success-stories',
   'privacy-policy': '/privacy-policy', 'terms-and-conditions': '/terms-and-conditions',
+  'financial-transparency': '/financial-transparency', 'donation-information': '/donation-information',
 };
 const collections = ['programs', 'projects', 'campaigns', 'news', 'events'];
 const validSlug = slug => typeof slug === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug);
