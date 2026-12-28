@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
-import { catchError, of } from 'rxjs';
+import { catchError, forkJoin, of } from 'rxjs';
 import { HomepageSection } from '../../../core/models/content.models';
 import { CmsAdminService, MediaAdminService } from '../../../core/services/content-admin.service';
 import { ToastService } from '../../../core/services/toast.service';
@@ -38,7 +38,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
   template: `
     <app-page-header
       title="Homepage sections"
-      subtitle="The hero, story blocks and section headings on the public home page. Reorder with the arrows; disabled sections are hidden."
+      subtitle="Edit public sections, visibility, copy and images. Hero slides always stay at the top."
       eyebrow="Website content"
     >
       <app-button variant="ghost" size="sm" link="/admin/cms/pages">← Pages</app-button>
@@ -49,14 +49,14 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
       }
     </app-page-header>
 
-    @if (heroCount() < 2) {
+    @if (heroCount() < 2 && !loading()) {
       <app-alert tone="info" title="The hero shows one slide">
         Add a second slide to make the headline rotate. The public page shows every visible HERO
         section, in this order, one at a time.
       </app-alert>
     }
 
-    <app-impact-metrics-editor />
+    <details class="impact-editor"><summary>Impact statistics — manage verified figures</summary><app-impact-metrics-editor /></details>
 
     @if (error()) {
       <app-alert tone="danger" title="Sections could not be loaded">{{ error() }}</app-alert>
@@ -73,14 +73,15 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
           <article class="section-card" [class.section-card--off]="!section.enabled">
             <header class="section-card__head">
               <div class="section-card__identity">
-                <span class="section-card__key">{{ section.sectionKey }}</span>
+                <span class="section-card__key">{{ section.title || section.sectionKey }}</span>
                 <span class="section-card__type">{{ section.sectionType }}</span>
               </div>
               <div class="section-card__controls">
+                <app-button size="sm" variant="outline" (pressed)="expanded.set(expanded() === section.id ? null : section.id)">{{ expanded() === section.id ? "Close" : "Edit" }}</app-button>
                 <label class="switch">
                   <input
                     type="checkbox"
-                    [checked]="section.enabled"
+                    [checked]="section.enabled" [disabled]="!store.can('MANAGE_HOMEPAGE') || saving() !== null"
                     (change)="toggleEnabled(section, $event)"
                   />
                   <span>{{ section.enabled ? 'Visible' : 'Hidden' }}</span>
@@ -88,7 +89,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
                 <button
                   type="button"
                   class="move"
-                  [disabled]="index === 0"
+                  [disabled]="index === 0 || !store.can('MANAGE_HOMEPAGE') || saving() !== null"
                   (click)="move(index, -1)"
                   aria-label="Move section up"
                 >
@@ -97,7 +98,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
                 <button
                   type="button"
                   class="move"
-                  [disabled]="index === sections().length - 1"
+                  [disabled]="index === sections().length - 1 || !store.can('MANAGE_HOMEPAGE') || saving() !== null"
                   (click)="move(index, 1)"
                   aria-label="Move section down"
                 >
@@ -116,13 +117,14 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
               </div>
             </header>
 
+            @if (expanded() === section.id) {
             @if (forms[section.id]; as form) {
               <form [formGroup]="form" (ngSubmit)="save(section)" class="section-form">
                 <div class="row">
                   <app-form-field label="Heading" [inputId]="'sec-title-' + section.id">
                     <input [id]="'sec-title-' + section.id" type="text" formControlName="title" />
                   </app-form-field>
-                  <app-form-field label="Eyebrow / small label" [inputId]="'sec-sub-' + section.id">
+                  <app-form-field label="Subtitle / small label" [inputId]="'sec-sub-' + section.id">
                     <input [id]="'sec-sub-' + section.id" type="text" formControlName="subtitle" />
                   </app-form-field>
                 </div>
@@ -151,6 +153,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
                       placeholder="/donation-information"
                     />
                   </app-form-field>
+                  <app-form-field label="Secondary button label" [inputId]="'sec-cta2-label-' + section.id"><input [id]="'sec-cta2-label-' + section.id" formControlName="secondaryCtaLabel" /></app-form-field>
                   <app-form-field label="Secondary URL" [inputId]="'sec-cta2-' + section.id">
                     <input
                       [id]="'sec-cta2-' + section.id"
@@ -160,7 +163,7 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
                   </app-form-field>
                 </div>
 
-                @if (section.sectionType === 'HERO' || section.sectionType === 'IMAGE') {
+                @if (section.sectionType === 'HERO' || section.sectionKey === 'story') {
                   <app-image-upload
                     label="Section image"
                     [upload]="uploader(section)"
@@ -168,10 +171,11 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
                   />
                 }
 
-                <app-button type="submit" size="sm" [loading]="saving() === section.id"
+                <app-button type="submit" size="sm" [disabled]="!store.can('MANAGE_HOMEPAGE')" [loading]="saving() === section.id"
                   >Save section</app-button
                 >
               </form>
+            }
             }
           </article>
         }
@@ -180,6 +184,8 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
   `,
   styles: [
     `
+      .impact-editor { margin-bottom: var(--space-4); border: 1px solid var(--border-subtle); border-radius: var(--radius-card); background: var(--surface-raised); }
+      .impact-editor summary { cursor: pointer; padding: var(--space-4); font-weight: 650; }
       .stack {
         display: grid;
         gap: var(--space-4);
@@ -200,9 +206,8 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
         align-items: center;
         justify-content: space-between;
         gap: var(--space-3);
-        margin-bottom: var(--space-4);
-        padding-bottom: var(--space-3);
-        border-bottom: 1px solid var(--border-hairline);
+        margin-bottom: 0;
+        padding-bottom: var(--space-2);
       }
       .section-card__identity {
         display: flex;
@@ -210,8 +215,8 @@ import { ImpactMetricsEditorComponent } from './impact-metrics-editor.component'
         gap: var(--space-2);
       }
       .section-card__key {
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
+        font-family: var(--font-body);
+        font-size: 0.95rem;
         font-weight: 700;
         background: var(--brand-primary-soft);
         color: var(--brand-primary-strong);
@@ -314,6 +319,7 @@ export class HomepageEditorComponent {
   protected readonly error = signal<string | null>(null);
   protected readonly sections = signal<HomepageSection[]>([]);
   protected readonly saving = signal<number | null>(null);
+  protected readonly expanded = signal<number | null>(null);
   protected forms: Record<number, FormGroup> = {};
 
   constructor() {
@@ -322,14 +328,14 @@ export class HomepageEditorComponent {
 
   protected async toggleEnabled(section: HomepageSection, event: Event): Promise<void> {
     const enabled = (event.target as HTMLInputElement).checked;
-    this.cms.updateSection(section.id, { enabled }).subscribe({
+    this.cms.updateSection(section.id, { ...section, enabled }).subscribe({
       next: (updated) => {
         this.sections.update((sections) =>
           sections.map((entry) => (entry.id === updated.id ? updated : entry)),
         );
         this.toast.success(enabled ? 'Section shown' : 'Section hidden');
       },
-      error: (error: ApiError) => this.toast.error('Could not update the section', error.message),
+      error: (error: ApiError) => { (event.target as HTMLInputElement).checked = section.enabled; this.toast.error('Could not update the section', error.message); },
     });
   }
 
@@ -341,12 +347,10 @@ export class HomepageEditorComponent {
     }
     const [moved] = list.splice(index, 1);
     list.splice(target, 0, moved);
-    // Persist the new order as sequential sortOrder values.
-    this.sections.set(list);
-    list.forEach((section, position) => {
-      this.cms.updateSection(section.id, { sortOrder: position }).subscribe({
-        error: (error: ApiError) => this.toast.error('Reorder failed', error.message),
-      });
+    this.saving.set(moved.id);
+    forkJoin(list.map((section, position) => this.cms.updateSection(section.id, {...section, sortOrder: position * 10}))).subscribe({
+      next: updated => { this.sections.set(updated); this.saving.set(null); this.toast.success('Order saved'); },
+      error: (error: ApiError) => { this.saving.set(null); this.toast.error('Reorder failed', error.message); this.load(); },
     });
   }
 
@@ -359,11 +363,13 @@ export class HomepageEditorComponent {
     const value = form.getRawValue();
     this.cms
       .updateSection(section.id, {
+        ...section,
         title: value.title || null,
         subtitle: value.subtitle || null,
         body: value.body || null,
         ctaLabel: value.ctaLabel || null,
         ctaUrl: value.ctaUrl || null,
+        secondaryCtaLabel: value.secondaryCtaLabel || null,
         secondaryCtaUrl: value.secondaryCtaUrl || null,
       })
       .subscribe({
@@ -385,7 +391,7 @@ export class HomepageEditorComponent {
     return (file: File) => {
       this.media.upload(file, { category: 'HOMEPAGE', altText: section.title ?? '' }).subscribe({
         next: (media) => {
-          this.cms.updateSection(section.id, { imageId: media.id }).subscribe({
+          this.cms.updateSection(section.id, { ...section, imageId: media.id }).subscribe({
             next: (updated) => {
               this.sections.update((sections) =>
                 sections.map((entry) => (entry.id === updated.id ? updated : entry)),
@@ -467,7 +473,7 @@ export class HomepageEditorComponent {
     this.loading.set(true);
     this.cms
       .homepage()
-      .pipe(catchError(() => of([] as HomepageSection[])))
+      .pipe(catchError(() => { this.error.set('Sections could not be loaded. Try refreshing.'); return of([] as HomepageSection[]); }))
       .subscribe((sections) => {
         this.loading.set(false);
         this.sections.set(sections);
@@ -478,6 +484,7 @@ export class HomepageEditorComponent {
             body: [section.body ?? ''],
             ctaLabel: [section.ctaLabel ?? ''],
             ctaUrl: [section.ctaUrl ?? ''],
+            secondaryCtaLabel: [section.secondaryCtaLabel ?? ''],
             secondaryCtaUrl: [section.secondaryCtaUrl ?? ''],
           });
         }

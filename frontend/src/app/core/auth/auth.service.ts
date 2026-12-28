@@ -55,8 +55,8 @@ export class AuthService {
    * Attempts to restore a session from the HttpOnly refresh cookie. Called once on application
    * start; a failure is not an error — it simply means the visitor is anonymous.
    */
-  restoreSession(): Observable<boolean> {
-    if (this.store.isAuthenticated()) {
+  restoreSession(force = false): Observable<boolean> {
+    if (!force && this.store.isAuthenticated()) {
       return of(true);
     }
     this.restoring.set(true);

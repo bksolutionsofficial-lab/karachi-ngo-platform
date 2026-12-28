@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { authGuard, guestGuard, permissionGuard } from './core/guards/auth.guard';
+import { accountSetupGuard, authGuard, guestGuard, permissionGuard } from './core/guards/auth.guard';
 
 /**
  * Route table.
@@ -55,6 +55,7 @@ export const routes: Routes = [
   {
     path: 'admin',
     canActivate: [authGuard],
+    canActivateChild: [accountSetupGuard],
     loadComponent: () =>
       import('./admin/layout/admin-layout.component').then((m) => m.AdminLayoutComponent),
     children: [

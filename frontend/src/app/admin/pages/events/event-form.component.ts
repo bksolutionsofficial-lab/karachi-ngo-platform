@@ -68,12 +68,11 @@ export class EventFormComponent {
     slug: [
       '',
       [
-        Validators.required,
         Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
         Validators.maxLength(160),
       ],
     ],
-    shortDescription: ['', [Validators.maxLength(600)]],
+    shortDescription: ['', [Validators.maxLength(500)]],
     descriptionHtml: [''],
     coverImageId: [null as number | null],
     coverImageUrl: [null as string | null],
@@ -202,7 +201,7 @@ export class EventFormComponent {
 
   protected buildPayload(): Partial<EventItem> {
     const value = this.form.getRawValue() as Record<string, unknown>;
-    return value as Partial<EventItem>;
+    return {...value, startsAt: value['startsAt'] ? new Date(String(value['startsAt'])).toISOString() : null, endsAt: value['endsAt'] ? new Date(String(value['endsAt'])).toISOString() : null, status: this.entity()?.status ?? 'DRAFT'} as Partial<EventItem>;
   }
 
   private load(id: number): void {
@@ -224,7 +223,12 @@ export class EventFormComponent {
   }
 
   protected patch(entity: EventItem): void {
-    this.form.patchValue(entity as never, { emitEvent: false });
+    const asLocal = (value: string | null) => {
+      if (!value) return '';
+      const date = new Date(value);
+      return new Date(date.getTime() - date.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
+    };
+    this.form.patchValue({...entity, startsAt: asLocal(entity.startsAt), endsAt: asLocal(entity.endsAt)} as never, { emitEvent: false });
   }
 
   private applyServerErrors(error: ApiError): void {

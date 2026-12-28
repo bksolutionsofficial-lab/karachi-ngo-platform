@@ -218,6 +218,10 @@ export class ProgrammeAdminService {
     return this.api.get<ProjectCategory[]>('/admin/projects/categories');
   }
 
+  createProjectCategory(name: string): Observable<ProjectCategory> {
+    return this.api.post<ProjectCategory>('/admin/projects/categories?name=' + encodeURIComponent(name), {});
+  }
+
   campaigns(query: ListQuery): Observable<PageResponse<Campaign>> {
     return this.api.get<PageResponse<Campaign>>('/admin/campaigns', {
       q: query.q,

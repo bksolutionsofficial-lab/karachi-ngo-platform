@@ -6,11 +6,15 @@
 
 @if (forceChange()) {
   <app-alert tone="warning" title="Change your password to continue">
-    You are signed in with a temporary password. Set a new one below — the rest of the panel stays
-    available, but this is required before your next sign-in.
+    You are signed in with a temporary password. Set a new one below to unlock the administration panel.
   </app-alert>
 }
 
+@if (store.requiresTwoFactorEnrolment()) {
+  <app-alert tone="warning" title="Two-factor authentication is required">
+    Complete the authenticator setup under Two-factor authentication to unlock the administration panel.
+  </app-alert>
+}
 <div class="profile-grid">
   <!-- ============================================================ identity -->
   <section class="card identity" aria-labelledby="identity-heading">

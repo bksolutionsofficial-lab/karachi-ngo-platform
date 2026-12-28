@@ -1,5 +1,4 @@
 import {
-  HttpErrorResponse,
   HttpEvent,
   HttpHandlerFn,
   HttpInterceptorFn,
@@ -7,7 +6,7 @@ import {
 } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { Router } from '@angular/router';
-import { BehaviorSubject, Observable, catchError, filter, switchMap, take, throwError } from 'rxjs';
+import { Observable, catchError, finalize, shareReplay, switchMap, throwError } from 'rxjs';
 import { environment } from '../../../environments/environment';
 import { AuthService } from '../auth/auth.service';
 import { AuthStore } from '../auth/auth.store';
@@ -21,8 +20,7 @@ import { AuthStore } from '../auth/auth.store';
  *  - When refresh fails, the session is cleared and the user is sent to the login screen with a
  *    `reason=expired` flag so the UI can explain what happened.
  */
-let refreshing = false;
-const refreshComplete = new BehaviorSubject<string | null>(null);
+let refreshInFlight: Observable<boolean> | null = null;
 const REFRESH_URL = '/auth/refresh';
 
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
@@ -40,11 +38,11 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   return next(withCsrf).pipe(
     catchError((error: unknown) => {
-      if (!(error instanceof HttpErrorResponse) || error.status !== 401) {
+      if (!error || typeof error !== 'object' || !('status' in error) || error.status !== 401) {
         return throwError(() => error);
       }
       const requestPath = req.url.replace(environment.apiBaseUrl, '');
-      if (requestPath.endsWith(REFRESH_URL) || requestPath.endsWith('/auth/login') || !token) {
+      if (requestPath.endsWith(REFRESH_URL) || (requestPath.startsWith('/auth/') && req.method !== 'GET') || !token) {
         return throwError(() => error);
       }
       return handleUnauthorized(withCsrf, next, store, auth, router);
@@ -59,36 +57,21 @@ function handleUnauthorized(
   auth: AuthService,
   router: Router,
 ): Observable<HttpEvent<unknown>> {
-  if (refreshing) {
-    // Wait for the in-flight refresh, then replay with the new token.
-    return refreshComplete.pipe(
-      filter((token): token is string => token !== null),
-      take(1),
-      switchMap((token) => next(withBearer(req, token))),
+  if (!refreshInFlight) {
+    refreshInFlight = auth.restoreSession(true).pipe(
+      finalize(() => { refreshInFlight = null; }),
+      shareReplay({ bufferSize: 1, refCount: false }),
     );
   }
-
-  refreshing = true;
-  refreshComplete.next(null);
-
-  return auth.restoreSession().pipe(
+  return refreshInFlight.pipe(
     switchMap((ok) => {
       const newToken = store.accessToken();
-      refreshing = false;
       if (!ok || !newToken) {
-        refreshComplete.next(null);
         auth.completeLogout(false);
         void router.navigate(['/admin/login'], { queryParams: { reason: 'expired' } });
         return throwError(() => new Error('Session expired'));
       }
-      refreshComplete.next(newToken);
       return next(withBearer(req, newToken));
-    }),
-    catchError((error: unknown) => {
-      refreshing = false;
-      auth.completeLogout(false);
-      void router.navigate(['/admin/login'], { queryParams: { reason: 'expired' } });
-      return throwError(() => error);
     }),
   );
 }

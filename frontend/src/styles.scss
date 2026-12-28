@@ -660,3 +660,23 @@ h4 {
     padding-inline: var(--gutter);
   }
 }
+
+/* Admin has a compact, operational typographic scale distinct from the editorial public site. */
+:root body app-admin-layout h1.page-header__title[class] {
+  font-size: clamp(1.65rem, 2.5vw, 2rem); line-height: 1.2; font-weight: 750;
+}
+:root body app-admin-layout h2.metric-section__title[class] {
+  font-size: 1rem; line-height: 1.4; letter-spacing: 0.055em; font-weight: 700;
+}
+:root body app-admin-layout p.stat__value[class][class] {
+  font-size: clamp(1.65rem, 3vw, 2.15rem); font-weight: 750; line-height: 1.1; color: var(--text-heading);
+}
+:root body app-admin-layout p.stat__label[class][class] { font-size: 0.875rem; color: var(--text-muted); }
+:root body app-admin-layout p.nav-group__label[class][class] {
+  font-size: 0.72rem; color: var(--sidebar-text); letter-spacing: 0.075em;
+}
+:root body app-admin-layout p.sidebar__build[class][class] { font-size: 0.68rem; color: var(--sidebar-text-muted); }
+:root body app-admin-layout main { min-width: 0; max-width: 100%; }
+:root body app-admin-layout app-content-list-shell { min-width: 0; max-width: 100%; }
+:root body app-auth-shell .auth__quote-text[class][class] { font-size: clamp(1.1rem, 2vw, 1.6rem); line-height: 1.45; max-width: 30ch; color: #fff; }
+:root body app-auth-shell .auth__quote-caption[class][class] { font-size: 0.75rem; color: #fff; }

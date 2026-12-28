@@ -15,7 +15,6 @@ import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -63,7 +62,9 @@ public class SecurityConfig {
                 // application was fine. Both forms are listed.
                 .requestMatchers("/actuator/health", "/actuator/health/**",
                         "/actuator/info",
-                        "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html", "/error").permitAll()
+                        "/error").permitAll()
+                .requestMatchers("/v3/api-docs", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html")
+                    .hasAuthority("MANAGE_SECURITY_SETTINGS")
                 .requestMatchers("/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/logout",
                         "/api/v1/auth/2fa/login-verify", "/api/v1/auth/password/forgot",
                         "/api/v1/auth/password/reset", "/api/v1/auth/invitation/accept",
@@ -106,92 +107,13 @@ public class SecurityConfig {
     }
 
     /**
-     * CSRF for the two cookie-authenticated endpoints. Bearer-token requests are not vulnerable
-     * to CSRF (an attacker cannot set the Authorization header cross-site), so those endpoints
-     * are excluded from the token requirement but are still protected by Origin verification
-     * where applicable.
+     * Business endpoints authenticate exclusively via Authorization bearer tokens, never cookies.
+     * Session-issuing and cookie-authenticated endpoints instead require a trusted Origin/Referer,
+     * regardless of the configured deployment mode. No per-token in-memory CSRF map is needed.
      */
     private void configureCsrf(HttpSecurity http) throws Exception {
-        var publicJson = new AntPathRequestMatcher("/api/v1/public/**");
-        var authNotCookieBound = new AntPathRequestMatcher("/api/v1/auth/**");
-        if (properties.security().csrf().isCookieMode()) {
-            var repository = org.springframework.security.web.csrf.CookieCsrfTokenRepository.withHttpOnlyFalse();
-            repository.setCookieName(properties.security().refresh().csrfCookieName());
-            repository.setHeaderName(properties.security().refresh().csrfHeaderName());
-            repository.setCookiePath("/");
-            repository.setCookieCustomizer(cookie -> {
-                cookie.secure(properties.security().refresh().cookieSecure());
-                cookie.sameSite("Strict");
-            });
-            http.csrf(csrf -> csrf
-                    .csrfTokenRepository(repository)
-                    .ignoringRequestMatchers(publicJson, authNotCookieBound));
-        } else {
-            // Cross-site deployment (SPA on a different origin from the API). The browser will
-            // not send a SameSite cookie at all here, so a cookie-backed token cannot work; the
-            // SPA instead receives the token in the response body of the login call. Both
-            // defences stay on:
-            //
-            //   1. the strict Origin/Referer allowlist filter below, and
-            //   2. the CSRF token requirement itself, with an in-request repository, so a state
-            //      changing call still needs a token the attacker cannot read cross-origin.
-            //
-            // Disabling CSRF outright and trusting the Origin header alone would make a
-            // single allowlist mistake enough to expose every mutating endpoint.
-            // Tokens cannot live in a shared field: two concurrent users would overwrite each
-            // other's value, so a token issued to one browser would validate a request from
-            // another. The refresh-session id in the bearer token is the natural partition.
-            var headerRepository = new org.springframework.security.web.csrf.CsrfTokenRepository() {
-
-                private final java.util.concurrent.ConcurrentHashMap<String, org.springframework.security.web.csrf.CsrfToken> tokens =
-                        new java.util.concurrent.ConcurrentHashMap<>();
-
-                /** Keyed by the bearer token's session claim, or the remote address before login. */
-                private String key(jakarta.servlet.http.HttpServletRequest request) {
-                    String header = request.getHeader("Authorization");
-                    if (header != null && header.startsWith("Bearer ")) {
-                        String raw = header.substring(7).trim();
-                        // The session id is the only per-user, per-login value available here
-                        // without parsing the JWT twice; its hash is enough to partition.
-                        return com.ngo.platform.security.TokenUtil.sha256Hex(raw);
-                    }
-                    return "anon:" + request.getRemoteAddr();
-                }
-
-                @Override
-                public org.springframework.security.web.csrf.CsrfToken generateToken(
-                        jakarta.servlet.http.HttpServletRequest request) {
-                    org.springframework.security.web.csrf.CsrfToken fresh =
-                            new org.springframework.security.web.csrf.DefaultCsrfToken(
-                                    "XSRF-TOKEN",
-                                    properties.security().refresh().csrfHeaderName(),
-                                    java.util.UUID.randomUUID().toString());
-                    tokens.put(key(request), fresh);
-                    return fresh;
-                }
-
-                @Override
-                public void saveToken(org.springframework.security.web.csrf.CsrfToken csrfToken,
-                                      jakarta.servlet.http.HttpServletRequest request,
-                                      jakarta.servlet.http.HttpServletResponse response) {
-                    if (csrfToken == null) {
-                        tokens.remove(key(request));
-                    } else {
-                        tokens.put(key(request), csrfToken);
-                    }
-                }
-
-                @Override
-                public org.springframework.security.web.csrf.CsrfToken loadToken(
-                        jakarta.servlet.http.HttpServletRequest request) {
-                    return tokens.get(key(request));
-                }
-            };
-            http.csrf(csrf -> csrf
-                    .csrfTokenRepository(headerRepository)
-                    .ignoringRequestMatchers(publicJson, authNotCookieBound));
-            http.addFilterBefore(originVerificationFilter(), UsernamePasswordAuthenticationFilter.class);
-        }
+        http.csrf(AbstractHttpConfigurer::disable);
+        http.addFilterBefore(originVerificationFilter(), UsernamePasswordAuthenticationFilter.class);
     }
 
     private OriginVerificationFilter originVerificationFilter() {
@@ -219,3 +141,4 @@ public class SecurityConfig {
         return configuration.getAuthenticationManager();
     }
 }
+

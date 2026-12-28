@@ -68,12 +68,11 @@ export class NewsFormComponent {
     slug: [
       '',
       [
-        Validators.required,
         Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
         Validators.maxLength(160),
       ],
     ],
-    shortDescription: ['', [Validators.maxLength(600)]],
+    shortDescription: ['', [Validators.maxLength(500)]],
     descriptionHtml: [''],
     coverImageId: [null as number | null],
     coverImageUrl: [null as string | null],
@@ -87,7 +86,9 @@ export class NewsFormComponent {
     scheduledPublishAt: [''],
   });
 
+  protected readonly categories = signal<import('../../../core/models/content.models').NewsCategory[]>([]);
   constructor() {
+    this.service.newsCategories().subscribe({next: items => this.categories.set(items), error: () => undefined});
     this.form.valueChanges.subscribe(() => this.dirty.set(true));
     this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       const id = params.get('id');
@@ -200,7 +201,7 @@ export class NewsFormComponent {
 
   protected buildPayload(): Partial<NewsArticle> {
     const value = this.form.getRawValue() as Record<string, unknown>;
-    return value as Partial<NewsArticle>;
+    return {...value, excerpt: value['shortDescription'] || null, contentHtml: value['descriptionHtml'] || null, scheduledPublishAt: value['scheduledPublishAt'] || null} as Partial<NewsArticle>;
   }
 
   private load(id: number): void {
@@ -222,7 +223,7 @@ export class NewsFormComponent {
   }
 
   protected patch(entity: NewsArticle): void {
-    this.form.patchValue(entity as never, { emitEvent: false });
+    this.form.patchValue({...entity, shortDescription: entity.excerpt ?? '', descriptionHtml: entity.contentHtml ?? ''} as never, { emitEvent: false });
   }
 
   private applyServerErrors(error: ApiError): void {

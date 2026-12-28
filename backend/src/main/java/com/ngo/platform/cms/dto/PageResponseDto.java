@@ -18,6 +18,7 @@ public record PageResponseDto(
         String seoTitle,
         String seoDescription,
         String ogImageUrl,
+        Long ogImageId,
         boolean noIndex,
         boolean showInNavigation,
         int sortOrder,
@@ -30,8 +31,9 @@ public record PageResponseDto(
         return new PageResponseDto(page.getId(), page.getSlug(), page.getTitle(), page.getSubtitle(),
                 page.getExcerpt(), page.getContentHtml(), page.getPageType().name(), page.getTemplate(),
                 heroUrl, page.getHeroImageId(), page.getStatus().name(), page.getSeoTitle(),
-                page.getSeoDescription(), ogUrl, page.isNoIndex(), page.isShowInNavigation(),
+                page.getSeoDescription(), ogUrl, page.getOgImageId(), page.isNoIndex(), page.isShowInNavigation(),
                 page.getSortOrder(), page.getPublishedAt(), page.getScheduledPublishAt(),
                 page.getCreatedAt(), page.getUpdatedAt());
     }
 }
+

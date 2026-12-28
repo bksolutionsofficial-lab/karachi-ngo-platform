@@ -99,7 +99,7 @@ public class AuthService {
     // Login
     // =================================================================
 
-    @Transactional
+    @Transactional(noRollbackFor = {UnauthorizedException.class, ForbiddenException.class, BusinessRuleException.class})
     public Result login(LoginRequest request, HttpServletRequest httpRequest, HttpServletResponse httpResponse) {
         String email = normalise(request.email());
         String ip = AuditService.clientIp(httpRequest);
@@ -176,7 +176,7 @@ public class AuthService {
         return new Result(startSession(user, httpRequest, httpResponse), null);
     }
 
-    @Transactional
+    @Transactional(noRollbackFor = {UnauthorizedException.class, ForbiddenException.class, BusinessRuleException.class})
     public Result verifyTwoFactor(String challengeToken, String code, HttpServletRequest httpRequest,
                                   HttpServletResponse httpResponse) {
         String ip = AuditService.clientIp(httpRequest);
@@ -260,7 +260,7 @@ public class AuthService {
     }
 
     /** Rotation with reuse detection. */
-    @Transactional
+    @Transactional(noRollbackFor = {UnauthorizedException.class, ForbiddenException.class, BusinessRuleException.class})
     public Result refresh(HttpServletRequest request, HttpServletResponse response) {
         String rawToken = readRefreshCookie(request);
         if (rawToken == null) {
@@ -415,6 +415,7 @@ public class AuthService {
         user.setTwoFactorEnabled(true);
         user.setTwoFactorConfirmedAt(Instant.now());
         userRepository.save(user);
+        sessionRepository.revokeOthersForUser(user.getId(), principal.sessionId(), "TWO_FACTOR_ENABLED", Instant.now());
         auditService.record(AuditAction.TWO_FACTOR_ENABLED, AuditModule.SECURITY, "User", user.getId(),
                 "Two-factor authentication enabled", null);
     }
@@ -422,6 +423,10 @@ public class AuthService {
     @Transactional
     public void disableTwoFactor(UserPrincipal principal, String password, String code) {
         User user = requireUser(principal.userId());
+        if (settingsService.getBoolean("security.require_2fa_for_admins", true)
+                && user.roleCodes().stream().anyMatch(role -> java.util.Set.of("SUPER_ADMIN", "ADMIN", "FINANCE_MANAGER").contains(role))) {
+            throw new BusinessRuleException("Two-factor authentication is required for this role. Contact an administrator for recovery.");
+        }
         if (!passwordEncoder.matches(password, user.getPasswordHash())) {
             throw new UnauthorizedException(ApiErrorCode.INVALID_CREDENTIALS, "The password is not correct");
         }
@@ -486,6 +491,7 @@ public class AuthService {
         }
         validatePasswordStrength(newPassword);
         applyPassword(user, newPassword);
+        sessionRepository.revokeOthersForUser(user.getId(), principal.sessionId(), "PASSWORD_CHANGED", Instant.now());
         auditService.record(AuditAction.PASSWORD_CHANGED, AuditModule.AUTH, "User", user.getId(),
                 "Password changed by the account owner", null);
     }
@@ -620,3 +626,4 @@ public class AuthService {
         }
     }
 }
+

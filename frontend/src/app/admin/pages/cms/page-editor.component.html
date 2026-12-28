@@ -95,13 +95,12 @@
               <app-form-field
                 label="URL slug"
                 inputId="cms-slug"
-                [required]="true"
-                hint="Lowercase words separated by hyphens. Changing this breaks existing links."
+                hint="Generated from the title when saved; existing links stay unchanged."
               >
                 <input
                   id="cms-slug"
                   type="text"
-                  formControlName="slug"
+                  formControlName="slug" readonly
                   placeholder="our-approach"
                 />
               </app-form-field>
@@ -166,9 +165,9 @@
             <app-form-field
               label="Social share image URL"
               inputId="cms-og"
-              hint="Absolute https URL, ideally 1200×630."
+              hint="Existing social share image is preserved; the hero image is used when none is set."
             >
-              <input id="cms-og" type="url" formControlName="ogImageUrl" placeholder="https://…" />
+              <input id="cms-og" type="url" formControlName="ogImageUrl" readonly placeholder="No custom image" />
             </app-form-field>
 
             <label class="check">

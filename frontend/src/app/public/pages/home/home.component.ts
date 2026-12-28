@@ -1,4 +1,4 @@
-import { DatePipe, DecimalPipe } from '@angular/common';
+import { DatePipe, DecimalPipe, NgTemplateOutlet } from '@angular/common';
 import {
   AfterViewInit,
   ChangeDetectionStrategy,
@@ -55,7 +55,7 @@ interface StoryQuote {
 @Component({
   selector: 'app-home',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe, DecimalPipe, ButtonComponent, SkeletonComponent, IconComponent],
+  imports: [NgTemplateOutlet, RouterLink, DatePipe, DecimalPipe, ButtonComponent, SkeletonComponent, IconComponent],
   templateUrl: './home.component.html',
   styleUrl: './home.component.scss',
 })
@@ -89,9 +89,11 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
   protected readonly heroReducedMotion = signal(false);
   protected readonly heroAutoplayPaused = signal(true);
 
-  private section(key: string): HomepageSection | undefined {
+  protected section(key: string): HomepageSection | undefined {
     return this.sections().find((candidate) => candidate.sectionKey === key && candidate.enabled);
   }
+
+  protected readonly orderedSections = computed(() => this.sections().filter(section => section.enabled && section.sectionType !== 'HERO').sort((a,b) => a.sortOrder - b.sortOrder));
 
   /** All enabled, titled CMS HERO rows, ordered as configured by the editor. */
   protected readonly heroSlides = computed<HeroSlide[]>(() => {

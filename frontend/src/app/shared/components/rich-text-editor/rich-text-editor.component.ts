@@ -35,7 +35,7 @@ import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
   template: `
     <div class="editor" [class.editor--disabled]="disabled">
       <div class="editor__toolbar" role="toolbar" aria-label="Text formatting">
-        @for (tool of tools; track tool.command) {
+        @for (tool of tools; track tool.label) {
           <button
             type="button"
             class="editor__tool"
@@ -145,7 +145,7 @@ export class RichTextEditorComponent implements ControlValueAccessor, AfterViewI
   }
 
   writeValue(value: string | null): void {
-    this.content = value ?? '';
+    this.content = this.sanitizer.sanitize(1 /* SecurityContext.HTML */, value ?? '') ?? '';
     const surface = this.surfaceRef()?.nativeElement;
     if (surface && surface.innerHTML !== this.content) {
       surface.innerHTML = this.content;

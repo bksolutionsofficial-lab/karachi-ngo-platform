@@ -68,12 +68,11 @@ export class ProjectFormComponent {
     slug: [
       '',
       [
-        Validators.required,
         Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
         Validators.maxLength(160),
       ],
     ],
-    shortDescription: ['', [Validators.maxLength(600)]],
+    shortDescription: ['', [Validators.maxLength(500)]],
     descriptionHtml: [''],
     coverImageId: [null as number | null],
     coverImageUrl: [null as string | null],
@@ -82,6 +81,8 @@ export class ProjectFormComponent {
     seoTitle: ['', [Validators.maxLength(160)]],
     seoDescription: ['', [Validators.maxLength(320)]],
     categoryId: [null as number | null],
+    programId: [null as number | null],
+    newCategory: [''],
     location: ['', [Validators.maxLength(200)]],
     status: ['PLANNED'],
     startDate: [''],
@@ -91,7 +92,25 @@ export class ProjectFormComponent {
     beneficiaryCount: [null as number | null],
   });
 
+  protected readonly categories = signal<import('../../../core/models/content.models').ProjectCategory[]>([]);
+  protected readonly programs = signal<import('../../../core/models/content.models').Program[]>([]);
+
+  protected createCategory(): void {
+    const name = this.form.controls.newCategory.value.trim();
+    if (!name) return;
+    this.service.createProjectCategory(name).subscribe({
+      next: category => {
+        this.categories.update(items => [...items, category]);
+        this.form.patchValue({ categoryId: category.id, newCategory: '' });
+        this.toast.success('Category added');
+      },
+      error: (error: ApiError) => this.toast.error('Category could not be added', error.message),
+    });
+  }
+
   constructor() {
+    this.service.projectCategories().subscribe({next: items => this.categories.set(items), error: () => undefined});
+    this.service.programs({page: 0, size: 100}).subscribe({next: result => this.programs.set(result.content), error: () => undefined});
     this.form.valueChanges.subscribe(() => this.dirty.set(true));
     this.route.paramMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       const id = params.get('id');
@@ -204,7 +223,8 @@ export class ProjectFormComponent {
 
   protected buildPayload(): Partial<Project> {
     const value = this.form.getRawValue() as Record<string, unknown>;
-    return value as Partial<Project>;
+    delete value['newCategory'];
+    return {...value, startDate: value['startDate'] || null, endDate: value['endDate'] || null} as Partial<Project>;
   }
 
   private load(id: number): void {

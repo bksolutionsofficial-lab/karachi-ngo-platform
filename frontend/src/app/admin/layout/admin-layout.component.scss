@@ -702,3 +702,9 @@
     width: min(20rem, calc(100vw - 2rem));
   }
 }
+
+
+.sidebar__mark { background: var(--surface-raised); border-radius: 50%; overflow: hidden; width: 2.25rem; height: 2.25rem; }
+.sidebar__mark img { width: 100%; height: 100%; object-fit: contain; }
+.admin-content { width: 100%; max-width: 100%; }
+.topbar { min-height: 4rem; }

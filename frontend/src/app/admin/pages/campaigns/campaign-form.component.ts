@@ -68,12 +68,11 @@ export class CampaignFormComponent {
     slug: [
       '',
       [
-        Validators.required,
         Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
         Validators.maxLength(160),
       ],
     ],
-    shortDescription: ['', [Validators.maxLength(600)]],
+    shortDescription: ['', [Validators.maxLength(500)]],
     descriptionHtml: [''],
     coverImageId: [null as number | null],
     coverImageUrl: [null as string | null],
@@ -200,7 +199,7 @@ export class CampaignFormComponent {
 
   protected buildPayload(): Partial<Campaign> {
     const value = this.form.getRawValue() as Record<string, unknown>;
-    return value as Partial<Campaign>;
+    return {...value, startDate: value['startDate'] || null, endDate: value['endDate'] || null} as Partial<Campaign>;
   }
 
   private load(id: number): void {
