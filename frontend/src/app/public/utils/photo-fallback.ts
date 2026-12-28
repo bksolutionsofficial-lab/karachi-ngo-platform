@@ -29,13 +29,17 @@ const FALLBACKS: readonly string[] = [
 ];
 
 /* Distinct, relevant educational illustrations for the seeded programme slugs. */
-const PROGRAMME_PHOTOS: Readonly<Record<string, string>> = {
+const ITEM_PHOTOS: Readonly<Record<string, string>> = {
   'school-support': PHOTO.girls,
   'inclusive-education-and-school-management': PHOTO.teacher,
   'non-formal-education-and-accelerated-learning': PHOTO.community,
   'after-school-learning': PHOTO.literacy,
   'teacher-development': PHOTO.training,
   'digital-literacy': PHOTO.teacher,
+  'aaltp-umerkot-kunri': PHOTO.training,
+  'arb-school-system-karachi': PHOTO.hero,
+  'build-a-reading-room': PHOTO.literacy,
+  'sponsor-a-school-year': PHOTO.girls,
 };
 
 export const PHOTO_ALT: Record<string, string> = {
@@ -56,7 +60,7 @@ export const PHOTO_ALT: Record<string, string> = {
  * explain and the editor did not ask for.
  */
 export function fallbackPhoto(seed: string): { url: string; alt: string } {
-  const assigned = PROGRAMME_PHOTOS[seed];
+  const assigned = ITEM_PHOTOS[seed];
   if (assigned) return { url: assigned, alt: PHOTO_ALT[assigned] ?? '' };
 
   let hash = 7;

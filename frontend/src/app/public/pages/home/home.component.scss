@@ -1495,3 +1495,26 @@
 .story__copy {
   min-width: 0;
 }
+
+/* Adjacent white sections share a smaller transition, while tinted bands retain rhythm. */
+.story:has(+ .home-section--programmes) {
+  padding-block-end: clamp(24px, 3vw, 40px);
+}
+.story + .home-section--programmes {
+  padding-block-start: clamp(24px, 3vw, 40px);
+}
+.home-section .section-head__all,
+.programmes-head > .link-arrow {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.section--campaigns .section-head__all {
+  color: var(--text-inverse);
+}
+@media (max-width: 767px) {
+  .home-section .section-head--row {
+    flex-wrap: wrap;
+    gap: var(--s-2);
+  }
+}

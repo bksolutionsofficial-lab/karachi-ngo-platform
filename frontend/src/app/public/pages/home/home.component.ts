@@ -278,6 +278,14 @@ export class HomeComponent implements AfterViewInit, OnDestroy {
       .slice(0, 3),
   );
 
+  protected campaignFallback(campaign: Campaign): string {
+    return fallbackPhoto(campaign.slug).url;
+  }
+
+  protected campaignImage(campaign: Campaign): string {
+    return campaign.coverImageUrl || this.campaignFallback(campaign);
+  }
+
   // ---- 6. Our story ---------------------------------------------------------------------
 
   /**

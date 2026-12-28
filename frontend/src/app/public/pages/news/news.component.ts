@@ -73,24 +73,35 @@ import { withPhoto } from '../../utils/photo-fallback';
         />
       } @else {
         @if (lead() && page() === 0) {
-          <div class="lead">
+          <div class="featured-news">
             <app-content-card [data]="lead()!" layout="horizontal" [eager]="true" />
           </div>
         }
 
-        <div class="listing-grid">
-          @for (card of pagedCards(); track card.link; let i = $index) {
-            <app-content-card [data]="card" [eager]="i < 3" />
-          }
-        </div>
+        @if (pagedCards().length) {
+          <div
+            class="listing-grid news-grid"
+            [class.news-grid--paired]="pagedCards().length === 2 || pagedCards().length === 4"
+          >
+            @for (card of pagedCards(); track card.link; let i = $index) {
+              <app-content-card
+                [data]="card"
+                [eager]="i < 3"
+                [layout]="pagedCards().length === 1 ? 'horizontal' : 'vertical'"
+              />
+            }
+          </div>
+        }
 
-        <app-pagination
-          [page]="page()"
-          [size]="pageSize"
-          [totalElements]="restCards().length"
-          [totalPages]="totalPages()"
-          (pageChange)="page.set($event)"
-        />
+        @if (totalPages() > 1) {
+          <app-pagination
+            [page]="page()"
+            [size]="pageSize"
+            [totalElements]="restCards().length"
+            [totalPages]="totalPages()"
+            (pageChange)="page.set($event)"
+          />
+        }
       }
     </div>
 
@@ -108,8 +119,19 @@ import { withPhoto } from '../../utils/photo-fallback';
   `,
   styles: [
     `
-      .lead {
-        margin-bottom: var(--s-8);
+      .featured-news {
+        margin-bottom: var(--s-6);
+      }
+      .featured-news:last-child {
+        margin-bottom: 0;
+      }
+      .news-grid:has(> :only-child) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      @media (min-width: 600px) {
+        .news-grid--paired {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
     `,
   ],

@@ -72,7 +72,7 @@
 .card--horizontal .card__media {
   width: 42%;
   flex: none;
-  aspect-ratio: auto;
+  aspect-ratio: 16 / 10;
   min-height: 14rem;
 }
 .card--horizontal .card__body {

@@ -55,7 +55,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
       } @else {
         @if (active().length) {
           <h2 class="group-title">Open campaigns</h2>
-          <div class="listing-grid">
+          <div class="listing-grid campaign-list">
             @for (campaign of active(); track campaign.id; let i = $index) {
               <app-campaign-card [campaign]="campaign" [eager]="i < 3" />
             }
@@ -63,7 +63,7 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
         }
         @if (closed().length) {
           <h2 class="group-title group-title--muted">Closed campaigns</h2>
-          <div class="listing-grid">
+          <div class="listing-grid campaign-list">
             @for (campaign of closed(); track campaign.id; let i = $index) {
               <app-campaign-card [campaign]="campaign" [eager]="i < 3" />
             }
@@ -97,6 +97,15 @@ import { AlertComponent } from '../../../shared/components/alert/alert.component
 
       .group-title--muted {
         margin-block-start: var(--s-10);
+      }
+
+      @media (min-width: 600px) {
+        .campaign-list:has(> :nth-child(2):last-child) {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      .campaign-list:has(> :only-child) {
+        grid-template-columns: minmax(0, 38rem);
       }
 
       .campaigns__loading {
