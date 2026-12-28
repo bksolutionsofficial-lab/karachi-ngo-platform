@@ -8,6 +8,7 @@ import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { ModalComponent } from '../../../shared/components/modal/modal.component';
 import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
+import { fallbackPhoto } from '../../utils/photo-fallback';
 
 /**
  * Gallery with an accessible lightbox.
@@ -29,8 +30,8 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
     <app-page-hero
       [listing]="true"
       eyebrow="Gallery"
-      title="Moments from the classroom"
-      subtitle="A record of the everyday work — training sessions, reading circles, sports days and graduations."
+      title="Our work in pictures"
+      subtitle="Explore albums from our education, skills, inclusion and community programmes."
     />
 
     <div class="container section">
@@ -40,13 +41,52 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
           <app-skeleton height="16rem" radius="var(--radius-card)" />
           <app-skeleton height="16rem" radius="var(--radius-card)" />
         </div>
-      } @else if (albums().length === 0) {
+      } @else if (albums().length === 0 && pendingAlbums().length === 0) {
         <app-empty-state
           icon="camera"
           title="No photographs published yet"
           message="Check back for published photographs from our programmes and community activities."
         />
       } @else {
+        @if (pendingAlbums().length) {
+          <section class="gallery-preview" aria-labelledby="gallery-preview-heading">
+            <h2 id="gallery-preview-heading">Album previews</h2>
+            <p>
+              Photographs from these activities will be added after they are approved for
+              publication.
+            </p>
+            <div class="album-grid">
+              @for (album of pendingAlbums(); track album.id) {
+                <article class="card album-preview">
+                  <div class="album-preview__media">
+                    <img
+                      [src]="album.coverImageUrl || fallbackPhoto(album.slug).url"
+                      [alt]="
+                        album.coverImageUrl
+                          ? album.title + ' album cover'
+                          : fallbackPhoto(album.slug).alt
+                      "
+                      width="640"
+                      height="360"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    @if (!album.coverImageUrl) {
+                      <span class="album-preview__note">Illustrative photo</span>
+                    }
+                  </div>
+                  <div class="card__body">
+                    <h3 class="card__title">{{ album.title }}</h3>
+                    @if (album.description) {
+                      <p class="card__summary">{{ album.description }}</p>
+                    }
+                    <p class="album-preview__status">Album photographs coming soon</p>
+                  </div>
+                </article>
+              }
+            </div>
+          </section>
+        }
         <div class="album-list">
           @for (album of albums(); track album.id) {
             <section class="album" [attr.aria-labelledby]="'album-' + album.id">
@@ -113,12 +153,44 @@ import { CtaBandComponent } from '../../components/cta-band/cta-band.component';
       <app-cta-band
         eyebrow="Volunteer"
         title="Volunteer with SDDO"
-        body="Tutoring, reading circles and sports coaching all need helping hands."
+        body="Explore ways to contribute your time and skills to our work across Sindh."
       />
     </div>
   `,
   styles: [
     `
+      .gallery-preview {
+        margin-block-end: var(--s-8);
+      }
+      .gallery-preview > p {
+        margin-block-end: var(--s-5);
+        color: var(--text-body);
+      }
+      .album-preview__media {
+        position: relative;
+        aspect-ratio: 16 / 9;
+        overflow: hidden;
+      }
+      .album-preview__media img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .album-preview__note {
+        position: absolute;
+        inset: auto 8px 8px auto;
+        background: var(--color-navy);
+        color: var(--text-inverse);
+        padding: 4px 8px;
+        font-size: var(--text-xs);
+        border-radius: var(--radius-sm);
+      }
+      .album-preview__status {
+        margin: auto 0 0;
+        color: var(--text-muted);
+        font-size: var(--text-sm);
+      }
       .album-list {
         display: grid;
         gap: var(--s-12);
@@ -215,6 +287,10 @@ export class GalleryComponent {
   protected readonly albums = computed(() =>
     this.publishedAlbums().filter((album) => album.images.length > 0),
   );
+  protected readonly pendingAlbums = computed(() =>
+    this.publishedAlbums().filter((album) => album.images.length === 0),
+  );
+  protected readonly fallbackPhoto = fallbackPhoto;
   protected readonly activeImage = signal<GalleryImage | null>(null);
 
   constructor() {
