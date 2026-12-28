@@ -141,6 +141,7 @@ export class EventDetailComponent {
           this.loading.set(false);
           if (!event) {
             this.missing.set(true);
+            this.seo.apply({ title: "Content not found", noIndex: true });
             return;
           }
           this.event.set(event);

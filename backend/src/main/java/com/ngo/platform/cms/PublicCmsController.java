@@ -6,6 +6,7 @@ import com.ngo.platform.cms.dto.PublicPageDto;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
+import java.time.Instant;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -30,6 +31,16 @@ public class PublicCmsController {
         return ResponseEntity.ok(cmsService.publicPage(slug));
     }
 
+    public record IndexablePage(String slug, Instant updatedAt) {}
+
+    @GetMapping("/indexable-pages")
+    @Operation(summary = "Published, indexable CMS page slugs for sitemap generation")
+    public List<IndexablePage> indexablePages() {
+        return cmsService.publishedSlugs().stream()
+                .map(entry -> new IndexablePage(entry.getKey(), entry.getValue()))
+                .toList();
+    }
+
     @GetMapping("/homepage")
     @Operation(summary = "Enabled homepage sections in display order")
     public ResponseEntity<List<HomepageSectionDto>> homepage() {
@@ -46,3 +57,4 @@ public class PublicCmsController {
         return ResponseEntity.ok(cmsService.publicNavigation(location));
     }
 }
+

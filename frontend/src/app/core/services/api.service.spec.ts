@@ -32,6 +32,17 @@ describe('ApiService', () => {
     request.flush({});
   });
 
+  it('does not send session cookies with public reads or form submissions', () => {
+    service.get('/public/settings').subscribe();
+    const read = http.expectOne(base + '/public/settings');
+    expect(read.request.withCredentials).toBe(false);
+    read.flush({});
+    service.post('/public/contact', {}).subscribe();
+    const write = http.expectOne(base + '/public/contact');
+    expect(write.request.withCredentials).toBe(false);
+    write.flush({});
+  });
+
   it('omits null, undefined and empty-string query parameters', () => {
     service
       .get('/admin/donations', { page: 0, size: 20, q: '', status: null, campaignId: undefined })

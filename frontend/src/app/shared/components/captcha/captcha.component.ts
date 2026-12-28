@@ -85,6 +85,16 @@ export class CaptchaComponent implements OnDestroy {
     return this.active() && !!environment.captchaSiteKey;
   }
 
+  reset(): void {
+    this.token.set(null);
+    this.tokenChange.emit(null);
+    if (this.widgetId && window.turnstile) {
+      this.pending.set(true);
+      this.failed.set(false);
+      window.turnstile.reset(this.widgetId);
+    }
+  }
+
   ngOnDestroy(): void {
     if (this.widgetId && window.turnstile) {
       window.turnstile.remove(this.widgetId);
@@ -117,6 +127,7 @@ export class CaptchaComponent implements OnDestroy {
         'error-callback': () => {
           this.failed.set(true);
           this.pending.set(false);
+          this.token.set(null);
           this.tokenChange.emit(null);
         },
       });

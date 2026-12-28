@@ -28,7 +28,7 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
   const auth = inject(AuthService);
   const router = inject(Router);
 
-  if (!isApiRequest(req)) {
+  if (!isApiRequest(req) || req.url.startsWith(environment.apiBaseUrl + "/public/")) {
     return next(req);
   }
 
@@ -98,9 +98,9 @@ function readCookie(name: string): string | null {
     return null;
   }
   const match = document.cookie.match(new RegExp(`(^|;\\s*)${name}=([^;]*)`));
-  return match ? decodeURIComponent(match[2]) : null;
+  try { return match ? decodeURIComponent(match[2]) : null; } catch { return null; }
 }
 
 function isApiRequest(req: HttpRequest<unknown>): boolean {
-  return req.url.startsWith(environment.apiBaseUrl);
+  return req.url.startsWith(environment.apiBaseUrl + "/");
 }

@@ -186,6 +186,7 @@ export class CmsPageComponent {
         this.loading.set(false);
         if (!page) {
           this.missing.set(!this.failed());
+          if (!this.embedded()) this.seo.apply({ title: this.failed() ? "Page unavailable" : "Page not found", noIndex: true });
           return;
         }
         this.page.set(page);
@@ -194,7 +195,7 @@ export class CmsPageComponent {
             title: page.seoTitle || page.title,
             description: page.seoDescription ?? page.excerpt ?? '',
             image: page.ogImageUrl ?? page.heroImageUrl,
-            path: `/${slug}`,
+            path: slug === "become-a-partner" ? "/partner" : ["about", "mission-vision", "our-story", "our-team", "success-stories", "privacy-policy", "terms-and-conditions"].includes(slug) ? `/${slug}` : `/pages/${slug}`,
             noIndex: page.noIndex,
           });
       });

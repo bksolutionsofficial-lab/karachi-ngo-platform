@@ -1,6 +1,8 @@
 import { DOCUMENT } from '@angular/common';
 import { Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { SettingsService } from './settings.service';
 import { environment } from '../../../environments/environment';
 
 export interface SeoConfig {
@@ -26,13 +28,23 @@ export class SeoService {
   private readonly meta = inject(Meta);
   private readonly document = inject(DOCUMENT);
 
+  private readonly settings = inject(SettingsService);
+  private readonly router = inject(Router);
+  private appliedNavigation?: number;
+
+  appliedForCurrentNavigation(): boolean {
+    const id = this.router.currentNavigation()?.id;
+    return id !== undefined && this.appliedNavigation === id;
+  }
+
   apply(config: SeoConfig): void {
-    const siteName = config.siteName ?? environment.siteName;
-    const fullTitle = config.title.includes(siteName)
-      ? config.title
-      : `${config.title} · ${siteName}`;
+    this.appliedNavigation = this.router.currentNavigation()?.id;
+    const siteName = config.siteName || this.settings.siteName();
+    const shortName = this.settings.settings().shortName;
+    const branded = config.title.includes(siteName) || (shortName && config.title.split(/\s*[|·–]\s*/).includes(shortName));
+    const fullTitle = branded ? config.title : `${config.title} · ${siteName}`;
     this.title.setTitle(fullTitle);
-    const description = config.description ?? environment.defaultDescription;
+    const description = config.description || this.settings.settings().seoDescription || environment.defaultDescription;
 
     this.setTag('name', 'description', description);
     this.setTag('property', 'og:title', fullTitle);
@@ -42,23 +54,33 @@ export class SeoService {
     this.setTag('name', 'twitter:title', fullTitle);
     this.setTag('name', 'twitter:description', description);
 
-    if (config.image) {
-      this.setTag('property', 'og:image', config.image);
-      this.setTag('name', 'twitter:image', config.image);
-    }
-
-    if (config.publishedAt) {
-      this.setTag('property', 'article:published_time', config.publishedAt);
-    }
-
+    const image = this.absoluteImage(config.image || this.settings.settings().ogImageUrl || this.settings.settings().logoUrl);
+    this.optionalTag('property', 'og:image', image);
+    this.optionalTag('name', 'twitter:image', image);
+    this.optionalTag('property', 'article:published_time', config.type === 'article' ? config.publishedAt : null);
     this.setRobots(config.noIndex ?? false);
-
-    if (config.path) {
-      const origin = this.siteOrigin();
-      const canonical = `${origin}${config.path}`;
+    const path = (config.path || this.document.location.pathname).split(/[?#]/)[0];
+    if (config.noIndex) {
+      this.document.head.querySelector('link[rel="canonical"]')?.remove();
+      this.optionalTag('property', 'og:url', null);
+    } else {
+      const canonical = this.siteOrigin() + '/' + path.replace(/^\/+/, '');
       this.setLink('canonical', canonical);
       this.setTag('property', 'og:url', canonical);
     }
+  }
+
+  private absoluteImage(value?: string | null): string | null {
+    try {
+      if (!value) return null;
+      const url = new URL(value, this.siteOrigin());
+      return ['http:', 'https:'].includes(url.protocol) ? url.href : null;
+    } catch { return null; }
+  }
+
+  private optionalTag(attribute: 'name' | 'property', key: string, value?: string | null): void {
+    if (value) this.setTag(attribute, key, value);
+    else this.meta.removeTag(`${attribute}="${key}"`);
   }
 
   private setTag(attribute: 'name' | 'property', key: string, value: string): void {

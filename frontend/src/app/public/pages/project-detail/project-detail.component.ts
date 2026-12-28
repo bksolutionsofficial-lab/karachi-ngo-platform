@@ -270,6 +270,7 @@ export class ProjectDetailComponent {
       if (!slug) {
         this.loading.set(false);
         this.missing.set(true);
+            this.seo.apply({ title: "Content not found", noIndex: true });
         return;
       }
 
@@ -294,6 +295,7 @@ export class ProjectDetailComponent {
             this.loading.set(false);
             if (!project) {
               this.missing.set(true);
+            this.seo.apply({ title: "Content not found", noIndex: true });
               return;
             }
             this.project.set(project);

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { environment } from '../../../../environments/environment';
+import { ChangeDetectionStrategy, Component, computed, inject, signal, viewChild } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import {} from '@angular/common';
 import { PublicContentService } from '../../../core/services/public-content.service';
@@ -44,6 +45,7 @@ export class ContactComponent {
   protected readonly submitting = signal(false);
   protected readonly succeeded = signal(false);
   protected readonly failure = signal<string | null>(null);
+  private readonly captcha = viewChild(CaptchaComponent);
   protected readonly captchaToken = signal<string | null>(null);
   protected readonly reference = signal<string | null>(null);
 
@@ -81,6 +83,7 @@ export class ContactComponent {
       return;
     }
 
+    if (environment.captchaSiteKey && !this.captchaToken()) { this.failure.set("Complete the security verification before continuing."); return; }
     const value = this.form.getRawValue();
     if (/[\d]{13,19}/.test(value.message.replace(/[\s-]/g, ''))) {
       this.failure.set(
@@ -104,6 +107,7 @@ export class ContactComponent {
         },
         error: (error: ApiError) => {
           this.submitting.set(false);
+          this.captcha()?.reset();
           this.applyServerErrors(error);
         },
       });

@@ -12,7 +12,7 @@ import {
   withRouterConfig,
 } from '@angular/router';
 import { TitleStrategy } from '@angular/router';
-import { catchError, map, of } from 'rxjs';
+import { catchError, map, of, timeout } from 'rxjs';
 
 import { routes } from './app.routes';
 import { authInterceptor } from './core/interceptors/auth.interceptor';
@@ -57,6 +57,7 @@ export const appConfig: ApplicationConfig = {
       // Referenced so the theme effect is registered before the first render.
       void theme;
       return settings.loadPublic().pipe(
+        timeout(8000),
         catchError(() => of(null)),
         map(() => undefined),
       );
