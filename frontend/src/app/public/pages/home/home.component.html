@@ -101,6 +101,22 @@
     </div>
   </section>
 } @else {
+
+  @for (item of orderedSections(); track item.id) {
+    @switch (item.sectionKey) {
+      @case ('story') { <ng-container [ngTemplateOutlet]="storyBlock" /> }
+      @case ('programs') { <ng-container [ngTemplateOutlet]="programsBlock" /> }
+      @case ('featured-projects') { <ng-container [ngTemplateOutlet]="projectsBlock" /> }
+      @case ('impact-story') { <ng-container [ngTemplateOutlet]="quotesBlock" /> }
+      @case ('stats') { <ng-container [ngTemplateOutlet]="statsBlock" /> }
+      @case ('campaigns') { <ng-container [ngTemplateOutlet]="campaignsBlock" /> }
+      @case ('transparency') { <ng-container [ngTemplateOutlet]="transparencyBlock" /> }
+      @case ('news') { <ng-container [ngTemplateOutlet]="newsBlock" /> }
+      @case ('cta-volunteer') { <ng-container [ngTemplateOutlet]="ctaBlock" /> }
+    }
+  }
+}
+<ng-template #storyBlock>
   <!-- =============================================================== 2. WHAT WE DO -->
   <!--
     Moved from sixth to second. TCF puts "About" immediately under the hero for a reason: the
@@ -144,18 +160,20 @@
     </section>
   }
 
+</ng-template>
+<ng-template #programsBlock>
   <!-- =============================================================== 3. PROGRAMMES -->
   @if (programCards().length) {
     <section class="section home-section home-section--programmes" aria-labelledby="programs-title">
       <div class="container">
         <header class="programmes-head">
           <div>
-            <h2 class="section-head__title" id="programs-title">Our programmes</h2>
+            <h2 class="section-head__title" id="programs-title">{{ section('programs')?.title || 'Our programmes' }}</h2>
             <p class="section-head__note">
-              Education, skills, inclusion and community development.
+              {{ section('programs')?.subtitle || 'Education, skills, inclusion and community development.' }}
             </p>
           </div>
-          <a class="link-arrow" routerLink="/programs">View all programmes</a>
+          <a class="link-arrow" [routerLink]="section('programs')?.ctaUrl || '/programs'">{{ section('programs')?.ctaLabel || 'View all programmes' }}</a>
         </header>
 
         <ul class="programs-track" role="list" aria-label="Programmes">
@@ -200,6 +218,8 @@
     </section>
   }
 
+</ng-template>
+<ng-template #projectsBlock>
   <!-- =============================================================== 4. PROJECTS -->
   @if (projectCards().length) {
     <section class="section home-section section--alt" aria-labelledby="projects-title">
@@ -207,12 +227,12 @@
         <header class="section-head section-head--row">
           <div>
             <p class="eyebrow">On the ground</p>
-            <h2 class="section-head__title" id="projects-title">Projects in action</h2>
+            <h2 class="section-head__title" id="projects-title">{{ section('featured-projects')?.title || 'Projects in action' }}</h2>
             <p class="section-head__note">
-              Explore active and completed projects across our communities.
+              {{ section('featured-projects')?.subtitle || 'Explore active and completed projects across our communities.' }}
             </p>
           </div>
-          <a class="link-arrow section-head__all" routerLink="/projects">All projects</a>
+          <a class="link-arrow section-head__all" [routerLink]="section('featured-projects')?.ctaUrl || '/projects'">{{ section('featured-projects')?.ctaLabel || 'All projects' }}</a>
         </header>
 
         <ul class="grid grid-3" role="list">
@@ -271,6 +291,8 @@
     </section>
   }
 
+</ng-template>
+<ng-template #quotesBlock>
   <!-- =============================================================== 5. STORIES AND APPROACH -->
   @if (quotes().length) {
     <section class="voices section" aria-labelledby="voices-title">
@@ -309,16 +331,17 @@
     </section>
   }
 
+</ng-template>
+<ng-template #statsBlock>
   <!-- Verified impact measures, shown only when published records exist. -->
   @if (hasMetrics()) {
     <section class="impact" aria-labelledby="impact-title">
       <div class="container impact__inner">
         <div class="impact__lead">
           <p class="eyebrow">Published measures</p>
-          <h2 class="impact__title" id="impact-title">Our impact, in published figures.</h2>
+          <h2 class="impact__title" id="impact-title">{{ section('stats')?.title || 'Our impact, in published figures.' }}</h2>
           <p class="impact__note">
-            Figures appear here only when they are available in the organization’s published
-            records.
+            {{ section('stats')?.subtitle || 'Figures are based on published records.' }}
           </p>
         </div>
 
@@ -339,18 +362,20 @@
     </section>
   }
 
+</ng-template>
+<ng-template #campaignsBlock>
   <!-- =============================================================== 6. CAMPAIGNS -->
   @if (campaignCards().length) {
     <section class="section home-section section--campaigns" aria-labelledby="campaigns-title">
       <div class="container">
         <header class="section-head section-head--row">
           <div>
-            <h2 class="section-head__title" id="campaigns-title">Support a cause</h2>
+            <h2 class="section-head__title" id="campaigns-title">{{ section('campaigns')?.title || 'Support a cause' }}</h2>
             <p class="section-head__note">
               Fundraising progress reflects recorded contributions only.
             </p>
           </div>
-          <a class="link-arrow section-head__all" routerLink="/campaigns">All campaigns</a>
+          <a class="link-arrow section-head__all" [routerLink]="section('campaigns')?.ctaUrl || '/campaigns'">{{ section('campaigns')?.ctaLabel || 'All campaigns' }}</a>
         </header>
 
         <ul class="grid grid-3 campaign-grid" role="list">
@@ -424,6 +449,8 @@
     </section>
   }
 
+</ng-template>
+<ng-template #transparencyBlock>
   <!-- =============================================================== 7. TRANSPARENCY -->
   <section class="transparency section section--compact" aria-labelledby="transparency-title">
     <div class="container">
@@ -431,8 +458,9 @@
         <div>
           <p class="eyebrow">Transparency</p>
           <h2 class="section-head__title" id="transparency-title">
-            Transparency and accountability
+            {{ section('transparency')?.title || 'Transparency and accountability' }}
           </h2>
+          @if (section('transparency')?.subtitle) { <p class="section-head__note">{{ section('transparency')?.subtitle }}</p> }
         </div>
       </header>
 
@@ -468,6 +496,8 @@
     </div>
   </section>
 
+</ng-template>
+<ng-template #newsBlock>
   <!-- =============================================================== 8. NEWS -->
   <!--
     The last editorial block before the footer. TCF closes its homepage the same way: news,
@@ -481,10 +511,10 @@
         <header class="section-head section-head--row">
           <div>
             <p class="eyebrow">Latest</p>
-            <h2 class="section-head__title" id="news-title">Latest news and updates</h2>
-            <p class="section-head__note">News from our programmes and community.</p>
+            <h2 class="section-head__title" id="news-title">{{ section('news')?.title || 'Latest news and updates' }}</h2>
+            <p class="section-head__note">{{ section('news')?.subtitle || 'News from our programmes and community.' }}</p>
           </div>
-          <a class="link-arrow section-head__all" routerLink="/news">All news</a>
+          <a class="link-arrow section-head__all" [routerLink]="section('news')?.ctaUrl || '/news'">{{ section('news')?.ctaLabel || 'All news' }}</a>
         </header>
 
         <ul class="grid grid-3" role="list">
@@ -539,18 +569,19 @@
     </section>
   }
 
+</ng-template>
+<ng-template #ctaBlock>
   <!-- =============================================================== 9. GET INVOLVED -->
   <section class="involve section" aria-labelledby="involve-title">
     <div class="container involve__inner">
       <div class="involve__copy">
-        <h2 class="involve__band-title" id="involve-title">Get involved</h2>
-        <p class="involve__band-text">Choose how you would like to support SDDO.</p>
+        <h2 class="involve__band-title" id="involve-title">{{ section('cta-volunteer')?.title || 'Get involved' }}</h2>
+        <p class="involve__band-text">{{ section('cta-volunteer')?.subtitle || 'Choose how you would like to support SDDO.' }}</p>
       </div>
       <div class="involve__actions" aria-label="Ways to get involved">
         <app-button link="/donation-information" variant="accent">Donate</app-button>
-        <app-button link="/volunteer" variant="ghost-light">Volunteer</app-button>
-        <app-button link="/partner" variant="ghost-light">Partner with us</app-button>
+        <app-button [link]="section('cta-volunteer')?.ctaUrl || '/volunteer'" variant="ghost-light">{{ section('cta-volunteer')?.ctaLabel || 'Volunteer' }}</app-button>
+        <app-button [link]="section('cta-volunteer')?.secondaryCtaUrl || '/partner'" variant="ghost-light">{{ section('cta-volunteer')?.secondaryCtaLabel || 'Partner with us' }}</app-button>
       </div>
     </div>
-  </section>
-}
+  </section></ng-template>

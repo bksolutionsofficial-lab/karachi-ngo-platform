@@ -37,12 +37,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     private final JwtService jwtService;
     private final RefreshSessionRepository sessionRepository;
     private final UserRepository userRepository;
+    private final com.ngo.platform.settings.SettingsService settings;
 
     public JwtAuthenticationFilter(JwtService jwtService, RefreshSessionRepository sessionRepository,
-                                   UserRepository userRepository) {
+                                   UserRepository userRepository, com.ngo.platform.settings.SettingsService settings) {
         this.jwtService = jwtService;
         this.sessionRepository = sessionRepository;
         this.userRepository = userRepository;
+        this.settings = settings;
     }
 
     @Override
@@ -55,6 +57,12 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             if (parsed != null) {
                 authenticate(request, parsed);
             }
+        }
+        if (Boolean.TRUE.equals(request.getAttribute("accountSetupRequired"))) {
+            response.setStatus(403);
+            response.setContentType("application/json");
+            response.getWriter().write("{\"status\":403,\"error\":\"ACCOUNT_SETUP_REQUIRED\",\"message\":\"Complete account security setup first\"}");
+            return;
         }
         filterChain.doFilter(request, response);
     }
@@ -78,7 +86,8 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     // currentPermissions comes from the database and must be a superset of the token's claim.
     private void authenticate(HttpServletRequest request, JwtService.ParsedToken parsed) {
         Optional<RefreshSession> session = sessionRepository.findById(parsed.sessionId());
-        if (session.isEmpty() || !session.get().isActive()) {
+        if (session.isEmpty() || !session.get().isActive()
+                || !session.get().getUserId().equals(parsed.userId())) {
             return;
         }
         Optional<User> userOpt = userRepository.findByIdAndDeletedAtIsNull(parsed.userId());
@@ -86,6 +95,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
             return;
         }
         User user = userOpt.get();
+        // Restricted accounts can access their own profile/recovery endpoints, never admin data.
+        if (request.getRequestURI().startsWith("/api/v1/admin/") &&
+                (user.isForcePasswordChange() || (!user.isTwoFactorEnabled()
+                 && settings.getBoolean("security.require_2fa_for_admins", true)
+                 && user.roleCodes().stream().anyMatch(role -> java.util.Set.of("SUPER_ADMIN", "ADMIN", "FINANCE_MANAGER").contains(role))))) {
+            request.setAttribute("accountSetupRequired", true);
+            return;
+        }
         // Permissions are re-derived from the database to make revocation immediate.
         var currentPermissions = user.permissionCodes();
         if (!currentPermissions.containsAll(parsed.permissions())) {
@@ -100,3 +117,4 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         SecurityContextHolder.getContext().setAuthentication(authentication);
     }
 }
+

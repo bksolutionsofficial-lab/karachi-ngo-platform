@@ -2,7 +2,8 @@
   display: block;
   /* The table below is wider than a phone. Containing the overflow here means the page
      itself never scrolls sideways -- only the table does. */
-  overflow-x: auto;
+  min-width: 0;
+  max-width: 100%;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -18,7 +19,7 @@
   margin-bottom: var(--space-5);
 
   app-form-field {
-    margin-bottom: var(--space-4);
+    margin-bottom: var(--space-1);
   }
 }
 
@@ -32,7 +33,9 @@
   background: var(--surface-raised);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
-  overflow: hidden;
+  overflow-x: auto;
+  max-width: 100%;
+  min-width: 0;
 }
 
 .list-card--loading {

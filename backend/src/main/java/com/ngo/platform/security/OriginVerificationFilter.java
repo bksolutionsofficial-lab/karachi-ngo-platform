@@ -30,7 +30,8 @@ public class OriginVerificationFilter extends OncePerRequestFilter {
             return true;
         }
         String path = request.getRequestURI();
-        return !(path.startsWith("/api/v1/auth/refresh") || path.startsWith("/api/v1/auth/logout"));
+        return !java.util.Set.of("/api/v1/auth/refresh", "/api/v1/auth/logout",
+                "/api/v1/auth/login", "/api/v1/auth/2fa/login-verify").contains(path);
     }
 
     @Override
@@ -58,3 +59,4 @@ public class OriginVerificationFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 }
+

@@ -68,13 +68,13 @@ export class ProgramFormComponent {
     slug: [
       '',
       [
-        Validators.required,
         Validators.pattern(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
         Validators.maxLength(160),
       ],
     ],
-    shortDescription: ['', [Validators.maxLength(600)]],
+    shortDescription: ['', [Validators.maxLength(500)]],
     descriptionHtml: [''],
+    icon: [''],
     coverImageId: [null as number | null],
     coverImageUrl: [null as string | null],
     featured: [false],

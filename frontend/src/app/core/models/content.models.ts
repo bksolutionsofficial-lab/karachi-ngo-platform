@@ -60,6 +60,7 @@ export interface CmsPage {
   seoTitle: string | null;
   seoDescription: string | null;
   ogImageUrl: string | null;
+  ogImageId: number | null;
   noIndex: boolean;
   showInNavigation: boolean;
   sortOrder: number;

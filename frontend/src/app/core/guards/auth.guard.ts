@@ -28,6 +28,19 @@ export const authGuard: CanActivateFn = (route, state) => {
   );
 };
 
+/** Recovery remains reachable while restricted admin routes are blocked server-side. */
+export const accountSetupGuard: CanActivateFn = (_route, state) => {
+  const store = inject(AuthStore);
+  const router = inject(Router);
+  if (state.url.split('?')[0] === '/admin/profile') return true;
+  if (store.mustChangePassword() || store.requiresTwoFactorEnrolment()) {
+    return router.createUrlTree(['/admin/profile'], {
+      queryParams: { forceChange: store.mustChangePassword() ? '1' : undefined },
+    });
+  }
+  return true;
+};
+
 /**
  * Requires at least one permission. This is a UX gate only: the backend enforces the same
  * permission on every endpoint, so bypassing this guard grants no data access.

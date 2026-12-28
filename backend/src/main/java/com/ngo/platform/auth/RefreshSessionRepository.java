@@ -11,7 +11,14 @@ import org.springframework.data.repository.query.Param;
 
 public interface RefreshSessionRepository extends JpaRepository<RefreshSession, UUID> {
 
+    @org.springframework.data.jpa.repository.Lock(jakarta.persistence.LockModeType.PESSIMISTIC_WRITE)
     Optional<RefreshSession> findByTokenHash(String tokenHash);
+
+    @Modifying
+    @Query("update RefreshSession s set s.revokedAt = :now, s.revokedReason = :reason " +
+           "where s.userId = :userId and s.id <> :sessionId and s.revokedAt is null")
+    int revokeOthersForUser(@Param("userId") Long userId, @Param("sessionId") UUID sessionId,
+                            @Param("reason") String reason, @Param("now") Instant now);
 
     List<RefreshSession> findByUserIdAndRevokedAtIsNullAndExpiresAtAfterOrderByCreatedAtDesc(
             Long userId, Instant now);
@@ -34,3 +41,4 @@ public interface RefreshSessionRepository extends JpaRepository<RefreshSession, 
     @Query("delete from RefreshSession s where s.expiresAt < :cutoff")
     int deleteExpiredBefore(@Param("cutoff") Instant cutoff);
 }
+

@@ -94,10 +94,6 @@ const REASON_MESSAGES: Record<string, string> = {
         </app-form-field>
 
         <div class="form-row">
-          <label class="remember">
-            <input type="checkbox" formControlName="remember" />
-            <span>Keep me signed in on this device</span>
-          </label>
           <a class="forgot" routerLink="/admin/forgot-password">Forgot password?</a>
         </div>
 
@@ -203,7 +199,6 @@ export class LoginComponent {
   protected readonly form = this.fb.nonNullable.group({
     email: ['', [Validators.required, Validators.email, Validators.maxLength(160)]],
     password: ['', [Validators.required, Validators.minLength(8), Validators.maxLength(200)]],
-    remember: [false],
   });
 
   constructor() {
@@ -229,7 +224,7 @@ export class LoginComponent {
       return;
     }
 
-    const { email, password, remember } = this.form.getRawValue();
+    const { email, password } = this.form.getRawValue();
     this.submitting.set(true);
 
     this.auth.login({ email, password, captchaToken: this.captchaToken() ?? undefined }).subscribe({
@@ -242,7 +237,7 @@ export class LoginComponent {
           });
           return;
         }
-        this.navigateAfterLogin(remember);
+        this.navigateAfterLogin();
       },
       error: (error: ApiError) => {
         this.submitting.set(false);
@@ -252,8 +247,7 @@ export class LoginComponent {
     });
   }
 
-  private navigateAfterLogin(remember: boolean): void {
-    void remember;
+  private navigateAfterLogin(): void {
     const target = this.returnUrl();
     if (this.store.mustChangePassword()) {
       void this.router.navigate(['/admin/profile'], { queryParams: { forceChange: '1' } });
