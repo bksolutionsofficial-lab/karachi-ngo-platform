@@ -40,6 +40,10 @@ const ITEM_PHOTOS: Readonly<Record<string, string>> = {
   'arb-school-system-karachi': PHOTO.hero,
   'build-a-reading-room': PHOTO.literacy,
   'sponsor-a-school-year': PHOTO.girls,
+  'sddo-education': PHOTO.hero,
+  'sddo-skills': PHOTO.training,
+  'sddo-inclusion': PHOTO.girls,
+  'sddo-community': PHOTO.community,
 };
 
 export const PHOTO_ALT: Record<string, string> = {

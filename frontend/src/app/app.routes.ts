@@ -595,6 +595,7 @@ export const routes: Routes = [
       {
         path: 'pages/:slug',
         title: 'Page',
+        data: { editorial: true },
         loadComponent: () =>
           import('./public/pages/cms-page/cms-page.component').then((m) => m.CmsPageComponent),
       },
