@@ -30,6 +30,7 @@
 }
 
 .list-card {
+  position: relative;
   background: var(--surface-raised);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-card);
