@@ -9,6 +9,7 @@ import { PageHeroComponent } from '../../components/page-hero/page-hero.componen
 import { SkeletonComponent } from '../../../shared/components/skeleton/skeleton.component';
 import { EmptyStateComponent } from '../../../shared/components/empty-state/empty-state.component';
 import { AlertComponent } from '../../../shared/components/alert/alert.component';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
 import { ButtonComponent } from '../../../shared/components/button/button.component';
 
 interface ReportGroup {
@@ -33,6 +34,7 @@ interface ReportGroup {
     EmptyStateComponent,
     AlertComponent,
     ButtonComponent,
+    IconComponent,
   ],
   template: `
     <app-page-hero
@@ -79,7 +81,7 @@ interface ReportGroup {
               <ul class="report-list">
                 @for (report of group.reports; track report.id) {
                   <li class="report-row">
-                    <span class="report-row__icon" aria-hidden="true">📄</span>
+                    <span class="report-row__icon" aria-hidden="true"><app-icon name="document" /></span>
                     <div class="report-row__body">
                       <h3 class="report-row__title">{{ report.title }}</h3>
                       @if (report.description) {

@@ -1,6 +1,7 @@
 /* Global application styles are composed here. Tokens live in `styles/_tokens.scss`. */
 @use 'styles/tokens' as *;
 @use 'styles/layout';
+@use 'styles/public-surfaces';
 
 *,
 *::before,

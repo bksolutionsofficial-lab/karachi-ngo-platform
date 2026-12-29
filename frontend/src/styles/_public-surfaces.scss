@@ -1,0 +1,156 @@
+// Public-facing surface hierarchy. Keep the admin's operational theme unchanged.
+// A pale canvas separates actionable cards from their surroundings; editorial prose stays white.
+app-public-layout {
+  --public-canvas: #f0f5f8;
+  --public-blue-panel: #e8f1f6;
+  --public-warm-panel: #fbf1e0;
+  --public-outline: #ccdce5;
+  --public-radius: 14px;
+
+  // Match the public main landmark so rules also override component-scoped defaults.
+  #main-content {
+    > :is(app-programs, app-projects, app-campaigns, app-news, app-events, app-gallery,
+      app-annual-reports, app-financial-transparency, app-donation-information, app-contact,
+      app-volunteer, app-search, app-article-detail) {
+      display: block;
+      background: var(--public-canvas);
+    }
+
+    // Use the same photograph/card treatment on listings and the homepage.
+    :is(app-content-card, app-home) .card {
+      border: 1px solid var(--public-outline);
+      border-radius: var(--public-radius);
+      box-shadow: none;
+    }
+    :is(app-content-card, app-home) .card:hover {
+      border-color: #91b0c1;
+    }
+    :is(app-content-card, app-home) .card:focus-visible {
+      outline: 3px solid var(--color-blue);
+      outline-offset: 3px;
+    }
+    app-home .home-section--programmes,
+    app-home .section--campaigns {
+      background: var(--public-canvas);
+    }
+    app-content-card .card__title {
+      font-weight: 700;
+      line-height: 1.3;
+      text-wrap: pretty;
+    }
+    app-content-card .card__meta > time {
+      background: var(--public-blue-panel);
+    }
+    app-content-card .card__foot {
+      border-color: var(--public-outline);
+    }
+    app-content-card .card__foot .text-link {
+      min-height: 44px;
+      color: var(--color-navy);
+      font-weight: 650;
+    }
+    app-content-card .card__foot .text-link:hover {
+      color: var(--color-blue);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    // Keep filter options visually distinct from results, without adding another card layer.
+    .listing-filter .chip:not(.chip--active) {
+      background: #fff;
+      border-color: var(--public-outline);
+    }
+    .listing-filter .chip:not(.chip--active):hover {
+      border-color: var(--color-blue);
+    }
+    .listing-heading h2 {
+      color: var(--color-navy);
+      font-weight: 700;
+    }
+
+    app-empty-state .empty {
+      background: #fff;
+      border: 1px solid var(--public-outline);
+      border-radius: var(--public-radius);
+      box-shadow: none;
+      padding: clamp(24px, 4vw, 44px) 20px;
+    }
+    app-empty-state .empty__icon {
+      background: var(--color-navy);
+      color: #fff;
+    }
+    app-empty-state .empty__title {
+      color: var(--color-navy);
+      font-weight: 700;
+    }
+    app-annual-reports app-empty-state {
+      display: block;
+      margin-top: var(--space-4);
+    }
+
+    // Context and facts are distinct from the main narrative and the dark CTA.
+    app-detail-layout .rail-card:not(.rail-card--cta),
+    app-impact .impact-grid__aside,
+    app-financial-transparency .content-layout__aside,
+    app-donation-information .bank-card,
+    :is(app-contact, app-volunteer) .info-card:not(.info-card--muted) {
+      background: var(--public-blue-panel);
+      border: 1px solid var(--public-outline);
+      border-radius: var(--public-radius);
+      box-shadow: none;
+    }
+    app-detail-layout .rail-facts__row + .rail-facts__row {
+      border-top: 1px solid var(--public-outline);
+      padding-top: var(--space-3);
+    }
+    app-detail-layout .rail-facts dt {
+      color: var(--color-navy);
+    }
+    app-program-detail .related-projects__empty {
+      background: var(--public-blue-panel);
+      border-color: var(--public-outline);
+      border-radius: var(--public-radius);
+    }
+    app-donation-information .support-card,
+    :is(app-contact, app-volunteer) .info-card--muted {
+      background: var(--public-warm-panel);
+      border: 1px solid #e4d4b9;
+      border-radius: var(--public-radius);
+      box-shadow: none;
+    }
+
+    // Functional surfaces are white for legibility, framed against the canvas.
+    :is(app-contact, app-volunteer, app-article-detail, app-annual-reports,
+        app-donation-information) :is(.contact-layout__form, .volunteer-layout__main,
+        .article, .report-row, .ways li, .steps li) {
+      background: #fff;
+      border: 1px solid var(--public-outline);
+      border-radius: var(--public-radius);
+      box-shadow: none;
+    }
+    app-annual-reports .report-row__icon {
+      background: var(--public-blue-panel);
+      color: var(--color-navy);
+    }
+    app-search .search-form {
+      align-items: flex-end;
+      padding: clamp(16px, 3vw, 28px);
+      background: #fff;
+      border: 1px solid var(--public-outline);
+      border-radius: var(--public-radius);
+      margin-bottom: var(--space-5);
+    }
+    app-search .search-form app-button {
+      margin-top: 0;
+    }
+    @media (max-width: 700px) {
+      app-search .search-form {
+        align-items: stretch;
+      }
+      app-search .search-form app-form-field {
+        width: 100%;
+        min-width: 0;
+      }
+    }
+  }
+}
