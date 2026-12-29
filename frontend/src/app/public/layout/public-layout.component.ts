@@ -13,6 +13,7 @@ import { PublicContentService } from '../../core/services/public-content.service
 import { StructuredDataService } from '../../core/services/structured-data.service';
 import { NavItem, Program } from '../../core/models/content.models';
 import { withProgrammeLinks } from './program-navigation';
+import { SocialLinksComponent } from '../components/social-links/social-links.component';
 import { ButtonComponent } from '../../shared/components/button/button.component';
 
 /**
@@ -25,7 +26,7 @@ import { ButtonComponent } from '../../shared/components/button/button.component
 @Component({
   selector: 'app-public-layout',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonComponent],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, ButtonComponent, SocialLinksComponent],
   templateUrl: './public-layout.component.html',
   styleUrl: './public-layout.component.scss',
 })

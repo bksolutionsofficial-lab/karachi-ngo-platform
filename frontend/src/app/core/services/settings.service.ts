@@ -1,6 +1,7 @@
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { Observable, tap } from 'rxjs';
 import { ApiService } from './api.service';
+import { SOCIAL_PROFILES, socialProfileUrl } from './social-profiles';
 import { environment } from '../../../environments/environment';
 import { SettingItem, SettingsMap } from '../models/admin.models';
 
@@ -113,18 +114,9 @@ export class SettingsService {
 
   private mapToPublic(map: SettingsMap): PublicSettings {
     const social: PublicSettings['social'] = [];
-    const candidates: [string, string, string][] = [
-      ['social.facebook', 'Facebook', 'facebook'],
-      ['social.instagram', 'Instagram', 'instagram'],
-      ['social.linkedin', 'LinkedIn', 'linkedin'],
-      ['social.youtube', 'YouTube', 'youtube'],
-      ['social.x', 'X', 'x'],
-    ];
-    for (const [key, label, icon] of candidates) {
-      const url = map[key];
-      if (url) {
-        social.push({ label, url, icon });
-      }
+    for (const { key, label, icon } of SOCIAL_PROFILES) {
+      const url = socialProfileUrl(key, map[key]);
+      if (url) social.push({ label, url, icon });
     }
     const addressLines = [map['contact.address_line1'], map['contact.address_line2']].filter(
       (line): line is string => !!line,

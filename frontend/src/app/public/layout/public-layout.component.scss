@@ -483,34 +483,6 @@
   max-width: 38ch;
 }
 
-.footer-social {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding-inline: var(--s-3);
-    border: 1px solid var(--footer-border);
-    border-radius: var(--radius-pill);
-    font-size: var(--text-xs);
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--footer-text-muted);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--brand-secondary);
-    }
-  }
-}
-
 .footer-col__title {
   margin: 0 0 12px;
   font-family: var(--font-body);
@@ -822,3 +794,20 @@
 .mobile-nav__list > li > .mobile-nav__row > a { display: flex; align-items: center; min-height: 56px; font-size: var(--fs-h3); font-weight: 550; color: var(--text-heading); text-decoration: none; }
 .mobile-nav__toggle { width: 44px; height: 44px; flex: none; border: 0; border-radius: 6px; background: var(--surface-muted); color: var(--brand-primary-strong); font-size: 1.25rem; cursor: pointer; }
 .mobile-nav__sub--nested { border-inline-start: 2px solid var(--border-subtle); margin-block: .25rem .5rem; }
+
+
+/* Utility row is outside the sticky masthead: social channels remain easy to find
+   without consuming reading space while scrolling or crowding the navigation. */
+.social-bar {
+  background: #123d58;
+  color: #fff;
+}
+.social-bar__inner {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  min-height: 44px;
+}
+@media (max-width: 420px) {
+  .social-bar__inner app-social-links { width: 100%; }
+}

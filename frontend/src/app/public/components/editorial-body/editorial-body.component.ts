@@ -5,13 +5,15 @@ import {
   input,
   ViewEncapsulation,
 } from '@angular/core';
-import { editorialSections, EditorialSection } from './editorial-sections';
+import { IconComponent } from '../../../shared/components/icon/icon.component';
+import { editorialSections, EditorialSection, editorialCardIcon } from './editorial-sections';
 
 /** A readable section layout for structured CMS profiles and programme descriptions. */
 @Component({
   selector: 'app-editorial-body',
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
+  imports: [IconComponent],
   template: `
     <article class="editorial-body" [class.editorial-body--profile]="profile()">
       @for (section of sections(); track $index) {
@@ -20,6 +22,9 @@ import { editorialSections, EditorialSection } from './editorial-sections';
           [class.editorial-body__section--paired]="isPaired(section.heading)"
           [class.editorial-body__section--cards]="hasCards(section)"
           [class.editorial-body__section--board]="isBoard(section.heading)"
+          [class.editorial-body__section--areas]="isAreas(section.heading)"
+          [class.editorial-body__section--vision]="isVision(section.heading)"
+          [class.editorial-body__section--locations]="isLocations(section.heading)"
           [attr.id]="section.id"
         >
           @if (section.heading) {
@@ -30,7 +35,12 @@ import { editorialSections, EditorialSection } from './editorial-sections';
               @if (block.items.length) {
                 <ul class="editorial-body__cards" role="list">
                   @for (item of block.items; track $index) {
-                    <li [innerHTML]="item"></li>
+                    <li>
+                      @if (cardIcon(section.heading, item); as icon) {
+                        <span class="editorial-body__card-icon" aria-hidden="true"><app-icon [name]="icon" [size]="24" /></span>
+                      }
+                      <div class="editorial-body__card-copy" [innerHTML]="item"></div>
+                    </li>
                   }
                 </ul>
               } @else {
@@ -55,6 +65,20 @@ export class EditorialBodyComponent {
 
   protected isPaired(heading: string): boolean {
     return this.profile() && /^(our )?(vision|mission)$/i.test(heading.trim());
+  }
+
+  protected readonly cardIcon = editorialCardIcon;
+
+  protected isAreas(heading: string): boolean {
+    return /^(our )?areas of work$/i.test(heading.trim());
+  }
+
+  protected isVision(heading: string): boolean {
+    return this.profile() && /^(our )?vision$/i.test(heading.trim());
+  }
+
+  protected isLocations(heading: string): boolean {
+    return /^(where we work|geographic presence|our locations)$/i.test(heading.trim());
   }
 
   protected isBoard(heading: string): boolean {
