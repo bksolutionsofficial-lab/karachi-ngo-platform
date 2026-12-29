@@ -1,3 +1,5 @@
+import type { IconName } from '../../../shared/components/icon/icon.component';
+
 export interface EditorialBlock {
   html: string;
   items: string[];
@@ -54,4 +56,20 @@ export function editorialSections(content: string | null | undefined): Editorial
   }
   flushSection();
   return sections;
+}
+
+/** Semantic icons for recognizable CMS section labels, never inferred factual content. */
+export function editorialCardIcon(heading: string, item: string): IconName | null {
+  if (/^(where we work|geographic presence|our locations)$/i.test(heading.trim())) return 'compass';
+  if (!/^(our )?areas of work$/i.test(heading.trim())) return null;
+  const template = document.createElement('template');
+  template.innerHTML = item;
+  const title = template.content.querySelector('strong, b')?.textContent?.trim().toLowerCase() ?? '';
+  if (/education|school/.test(title)) return 'book';
+  if (/skills|livelihood/.test(title)) return 'clipboard';
+  if (/disability|inclusion/.test(title)) return 'users';
+  if (/health|humanitarian/.test(title)) return 'heart';
+  if (/climate|resilience/.test(title)) return 'compass';
+  if (/research|governance/.test(title)) return 'chart';
+  return null;
 }

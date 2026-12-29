@@ -4,6 +4,7 @@ import { catchError, of } from 'rxjs';
 import { SettingItem, SettingsMap } from '../../../core/models/admin.models';
 import { ApiError } from '../../../core/models/api.models';
 import { SettingsService } from '../../../core/services/settings.service';
+import { socialProfileUrl } from '../../../core/services/social-profiles';
 import { MediaAdminService } from '../../../core/services/content-admin.service';
 import { AuthStore } from '../../../core/auth/auth.store';
 import { ToastService } from '../../../core/services/toast.service';
@@ -28,7 +29,7 @@ const GROUP_META: Record<string, { title: string; description: string; icon: str
   CONTACT: { title: 'Contact', description: 'Address, phone, email and office hours.', icon: '📍' },
   SOCIAL: {
     title: 'Social',
-    description: 'Profile links shown in the header and footer.',
+    description: 'Add the official HTTPS profile URLs. Icons appear in the public header and footer. Unfilled links are shown as coming soon.',
     icon: '🔗',
   },
   DONATION: {
@@ -67,7 +68,9 @@ type FieldValidator = ValidatorFn;
  */
 function validatorsFor(item: SettingItem): FieldValidator[] {
   const validators: FieldValidator[] = [];
-  if (item.type === 'URL' || item.type === 'IMAGE') {
+  if (item.group === 'SOCIAL' && item.type === 'URL') {
+    validators.push((control) => !String(control.value ?? '').trim() || socialProfileUrl(item.key, control.value) ? null : { invalidUrl: { message: 'Enter a complete HTTPS profile URL for this social network, or leave it blank.' } });
+  } else if (item.type === 'URL' || item.type === 'IMAGE') {
     validators.push((control) => {
       const value = control.value.trim();
       if (!value) {

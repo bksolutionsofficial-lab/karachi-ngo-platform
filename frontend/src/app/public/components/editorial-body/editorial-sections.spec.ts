@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { editorialSections } from './editorial-sections';
+import { editorialSections, editorialCardIcon } from './editorial-sections';
 
 describe('editorialSections', () => {
   it('keeps CMS headings, leading content, list and following paragraphs in order', () => {
@@ -20,6 +20,14 @@ describe('editorialSections', () => {
     );
     expect(sections[0].blocks[0].items).toEqual([]);
     expect(sections[0].blocks[0].html).toContain('<ol>');
+  });
+
+  it('uses semantic icons only for recognized topic or location sections', () => {
+    expect(editorialCardIcon('Our areas of work', '<strong>Education</strong> — Schools')).toBe('book');
+    expect(editorialCardIcon('Our areas of work', '<strong>Climate resilience</strong>')).toBe('compass');
+    expect(editorialCardIcon('Where we work', '<strong>Umerkot</strong>')).toBe('compass');
+    expect(editorialCardIcon('Our areas of work', '<strong>Other topic</strong>')).toBeNull();
+    expect(editorialCardIcon('Board of Directors', '<strong>Education</strong>')).toBeNull();
   });
 
   it('renders no sections for an empty CMS value', () => {

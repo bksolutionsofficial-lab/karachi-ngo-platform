@@ -1,3 +1,8 @@
+<div class="social-bar">
+  <div class="header-container social-bar__inner">
+    <app-social-links [links]="settings().social" variant="header" />
+  </div>
+</div>
 <header class="site-header" [class.site-header--scrolled]="scrolled()">
   @if (settings().announcement) {
     <div class="announcement">
@@ -222,22 +227,7 @@
         @if (footerAbout()) {
           <p class="footer-brand__about">{{ footerAbout() }}</p>
         }
-        @if (settings().social.length) {
-          <ul class="footer-social" aria-label="Social media">
-            @for (social of settings().social; track social.url) {
-              <li>
-                <a
-                  [href]="social.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  [attr.aria-label]="social.label"
-                >
-                  {{ social.label }}
-                </a>
-              </li>
-            }
-          </ul>
-        }
+        <app-social-links [links]="settings().social" variant="footer" />
       </div>
 
       <nav class="footer-col" aria-labelledby="footer-explore">
