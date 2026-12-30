@@ -64,7 +64,8 @@ export function editorialCardIcon(heading: string, item: string): IconName | nul
   if (!/^(our )?areas of work$/i.test(heading.trim())) return null;
   const template = document.createElement('template');
   template.innerHTML = item;
-  const title = template.content.querySelector('strong, b')?.textContent?.trim().toLowerCase() ?? '';
+  const title =
+    template.content.querySelector('strong, b')?.textContent?.trim().toLowerCase() ?? '';
   if (/education|school/.test(title)) return 'book';
   if (/skills|livelihood/.test(title)) return 'clipboard';
   if (/disability|inclusion/.test(title)) return 'users';
@@ -72,4 +73,37 @@ export function editorialCardIcon(heading: string, item: string): IconName | nul
   if (/climate|resilience/.test(title)) return 'compass';
   if (/research|governance/.test(title)) return 'chart';
   return null;
+}
+
+/** Recognize a simple CMS board entry without interpreting or discarding richer markup. */
+export function editorialBoardMember(
+  item: string,
+): { name: string; role: string; officer: boolean } | null {
+  const template = document.createElement('template');
+  template.innerHTML = item;
+  const nodes = Array.from(template.content.childNodes).filter(
+    (node) => node.nodeType !== Node.TEXT_NODE || node.textContent?.trim(),
+  );
+  const first = nodes[0];
+  if (
+    !(first instanceof HTMLElement) ||
+    !['STRONG', 'B'].includes(first.tagName) ||
+    first.children.length ||
+    nodes.slice(1).some((node) => node.nodeType !== Node.TEXT_NODE)
+  ) {
+    return null;
+  }
+  const name = first.textContent?.trim() ?? '';
+  const tail = nodes
+    .slice(1)
+    .map((node) => node.textContent ?? '')
+    .join('')
+    .trim();
+  const role = tail.match(/^[—–-]\s+(.+)$/u)?.[1]?.trim() ?? '';
+  if (!name || !role) return null;
+  return {
+    name,
+    role,
+    officer: /^(chairman|finance secretary|general secretary)$/i.test(role),
+  };
 }
