@@ -6,7 +6,12 @@ import {
   ViewEncapsulation,
 } from '@angular/core';
 import { IconComponent } from '../../../shared/components/icon/icon.component';
-import { editorialSections, EditorialSection, editorialCardIcon } from './editorial-sections';
+import {
+  editorialSections,
+  EditorialSection,
+  editorialCardIcon,
+  editorialBoardMember,
+} from './editorial-sections';
 
 /** A readable section layout for structured CMS profiles and programme descriptions. */
 @Component({
@@ -35,12 +40,24 @@ import { editorialSections, EditorialSection, editorialCardIcon } from './editor
               @if (block.items.length) {
                 <ul class="editorial-body__cards" role="list">
                   @for (item of block.items; track $index) {
-                    <li>
-                      @if (cardIcon(section.heading, item); as icon) {
-                        <span class="editorial-body__card-icon" aria-hidden="true"><app-icon [name]="icon" [size]="24" /></span>
-                      }
-                      <div class="editorial-body__card-copy" [innerHTML]="item"></div>
-                    </li>
+                    @if (isBoard(section.heading) ? boardMember(item) : null; as member) {
+                      <li
+                        class="editorial-body__member"
+                        [class.editorial-body__member--officer]="member.officer"
+                      >
+                        <strong class="editorial-body__member-name">{{ member.name }}</strong>
+                        <span class="editorial-body__member-role">{{ member.role }}</span>
+                      </li>
+                    } @else {
+                      <li>
+                        @if (cardIcon(section.heading, item); as icon) {
+                          <span class="editorial-body__card-icon" aria-hidden="true"
+                            ><app-icon [name]="icon" [size]="24"
+                          /></span>
+                        }
+                        <div class="editorial-body__card-copy" [innerHTML]="item"></div>
+                      </li>
+                    }
                   }
                 </ul>
               } @else {
@@ -68,6 +85,7 @@ export class EditorialBodyComponent {
   }
 
   protected readonly cardIcon = editorialCardIcon;
+  protected readonly boardMember = editorialBoardMember;
 
   protected isAreas(heading: string): boolean {
     return /^(our )?areas of work$/i.test(heading.trim());

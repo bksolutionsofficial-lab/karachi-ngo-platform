@@ -141,13 +141,21 @@ app-editorial-body {
   background: #123d58;
   border-color: #123d58;
 }
-.editorial-body__section--vision .editorial-body__heading { color: #fff; }
+.editorial-body__section--vision .editorial-body__heading {
+  color: #fff;
+}
 .editorial-body__section--vision .editorial-body__text.prose,
 .editorial-body__section--vision .editorial-body__text.prose p,
-.editorial-body__section--vision .editorial-body__text.prose strong { color: #e5edf3; }
-.editorial-body__section--vision .editorial-body__text.prose a { color: #f4bb55; }
+.editorial-body__section--vision .editorial-body__text.prose strong {
+  color: #e5edf3;
+}
+.editorial-body__section--vision .editorial-body__text.prose a {
+  color: #f4bb55;
+}
 
-.editorial-body__card-copy { min-width: 0; }
+.editorial-body__card-copy {
+  min-width: 0;
+}
 .editorial-body__card-icon {
   display: inline-grid;
   place-items: center;
@@ -167,7 +175,10 @@ app-editorial-body {
   background: #fbf1e0;
   border-color: #ead8b7;
 }
-.editorial-body__section--areas .editorial-body__cards > li:nth-child(3n + 2) .editorial-body__card-icon {
+.editorial-body__section--areas
+  .editorial-body__cards
+  > li:nth-child(3n + 2)
+  .editorial-body__card-icon {
   background: #f4bb55;
   color: #123d58;
 }
@@ -175,7 +186,10 @@ app-editorial-body {
   background: #e8f3ed;
   border-color: #cbded3;
 }
-.editorial-body__section--areas .editorial-body__cards > li:nth-child(3n) .editorial-body__card-icon {
+.editorial-body__section--areas
+  .editorial-body__cards
+  > li:nth-child(3n)
+  .editorial-body__card-icon {
   background: #28634d;
 }
 .editorial-body__section--locations .editorial-body__cards > li {
@@ -191,6 +205,69 @@ app-editorial-body {
   color: #123d58;
 }
 @media (max-width: 600px) {
-  .editorial-body__section--paired { padding: var(--s-5); }
-  .editorial-body__section--areas .editorial-body__cards > li { padding: var(--s-5); }
+  .editorial-body__section--paired {
+    padding: var(--s-5);
+  }
+  .editorial-body__section--areas .editorial-body__cards > li {
+    padding: var(--s-5);
+  }
+}
+
+/* A roster is not a programme-card grid: shorter cards and balanced columns keep
+   names and designations legible, while preserving the order set in the CMS. */
+.editorial-body__section--board .editorial-body__cards {
+  gap: clamp(12px, 1.4vw, 20px);
+}
+.editorial-body__section--board .editorial-body__cards > .editorial-body__member {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-block-size: 112px;
+  padding: clamp(16px, 1.6vw, 24px);
+  background: #edf4f8;
+  border-color: #ccdce5;
+}
+.editorial-body__section--board .editorial-body__cards > .editorial-body__member--officer {
+  background: #fbf1e0;
+  border-color: #e4d4b9;
+}
+.editorial-body__member-name {
+  font-family: var(--font-head);
+  font-size: clamp(1.06rem, 1.45vw, 1.22rem);
+  font-weight: 700;
+  line-height: 1.3;
+  color: #123d58;
+  overflow-wrap: anywhere;
+}
+.editorial-body__member-role {
+  color: #435d6d;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.editorial-body__member--officer .editorial-body__member-role {
+  color: #79501b;
+}
+/* Four columns fit the current eight people without leaving an orphaned row.
+   Other roster sizes retain the existing responsive grid instead of stretching. */
+@media (min-width: 1050px) {
+  .editorial-body--profile
+    .editorial-body__section--board
+    .editorial-body__cards:has(> :nth-child(8):last-child) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 601px) and (max-width: 1049px) {
+  .editorial-body--profile .editorial-body__section--board .editorial-body__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .editorial-body__section--board .editorial-body__cards > .editorial-body__member {
+    min-block-size: 0;
+    padding: 15px 16px;
+    gap: 5px;
+  }
 }
